@@ -481,7 +481,7 @@
     "unit": "gr"
    },
    {
-    "name": "pomodoro",
+    "name": "Pomodori freschi",
     "dose": 1,
     "unit": "unità"
    },
@@ -696,7 +696,7 @@
     "unit": "gr"
    },
    {
-    "name": "peperone verde",
+    "name": "Peperone",
     "dose": 150,
     "unit": "gr"
    },
@@ -706,7 +706,7 @@
     "unit": "gr"
    },
    {
-    "name": "pane raffermo",
+    "name": "Pane bianco",
     "dose": 13,
     "unit": "gr"
    },
