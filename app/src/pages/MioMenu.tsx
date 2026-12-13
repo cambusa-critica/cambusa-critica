@@ -1,0 +1,86 @@
+import { Link } from 'react-router'
+import EditableMenu from '../components/EditableMenu'
+import GroupForm from '../components/GroupForm'
+import MenuTabs from '../components/MenuTabs'
+import Valutazione from '../components/Valutazione'
+import { dayDate, generateDay, generateMenu, rng } from '../lib/genera'
+import { CURRENT_KEY, type SavedMenu } from '../lib/mioMenu'
+import { useStored } from '../lib/useStored'
+import { daysWithoutWholegrain, outOfSeason } from '../lib/valuta'
+
+const fmtDay = (d: Date) => d.toLocaleDateString('it-IT', { weekday: 'short', day: 'numeric', month: 'short' })
+
+export default function MioMenu() {
+  const [m, setM] = useStored<SavedMenu | null>(CURRENT_KEY, null)
+
+  if (!m) {
+    return (
+      <section className="panel">
+        <h1>Il mio menù</h1>
+        <p>Non hai ancora un menù.</p>
+        <p><Link to="/crea">Creane uno nuovo</Link> oppure parti da un <Link to="/modelli">menù modello</Link>.</p>
+      </section>
+    )
+  }
+
+  const update = (patch: Partial<SavedMenu>) => setM({ ...m, ...patch, updated: new Date().toISOString() })
+  const dayLabel = (i: number) => `Giorno ${i + 1} · ${fmtDay(dayDate(m.opts.start, i))}`
+  const monthOf = (i: number) => dayDate(m.opts.start, i).getMonth() + 1
+  const people = m.opts.group.male + m.opts.group.female
+  const last = dayDate(m.opts.start, m.days.length - 1)
+  const fuori = outOfSeason(m.days, monthOf)
+  const senzaIntegrale = daysWithoutWholegrain(m.days)
+  const elenco = (xs: string[]) => (xs.length > 4 ? `${xs.slice(0, 4).join(', ')} e altri ${xs.length - 4}` : xs.join(', '))
+
+  return (
+    <article>
+      <div className="title-row">
+        <input className="title-input" value={m.name} aria-label="Nome del menù" maxLength={60}
+          onChange={(e) => update({ name: e.target.value })} />
+        <div className="actions no-print">
+          <button className="mini" onClick={() => {
+            if (confirm('Rigenerare tutto il menù? Le modifiche fatte a mano andranno perse.'))
+              update({ days: generateMenu(m.opts) })
+          }}>Rigenera tutto</button>
+          <Link className="mini" to="/crea">Nuovo menù</Link>
+        </div>
+      </div>
+      <p className="meta">
+        <label className="inline no-print">Primo giorno{' '}
+          <input type="date" value={m.opts.start}
+            onChange={(e) => e.target.value && update({ opts: { ...m.opts, start: e.target.value } })} />
+        </label>{' '}
+        {m.days.length} giorni, da {fmtDay(dayDate(m.opts.start, 0))} a {fmtDay(last)} · {people} persone
+        {!m.opts.ele && ' · senza forno/elettricità'}
+      </p>
+
+      <div className="grid2">
+        <section className="panel no-print">
+          <h2>Il tuo gruppo</h2>
+          <GroupForm value={m.opts.group} onChange={(group) => update({ opts: { ...m.opts, group } })} />
+        </section>
+        <Valutazione days={m.days} notes={[
+          fuori.length === 0
+            ? { ok: true, text: 'Frutta e verdura sono tutte di stagione.' }
+            : { ok: false, text: `Fuori stagione: ${elenco([...new Set(fuori.map((x) => `${x.name} (g. ${x.day + 1})`))])}.` },
+          senzaIntegrale.length === 0
+            ? { ok: true, text: 'Pane integrale almeno una volta al giorno.' }
+            : { ok: false, text: `Niente pane integrale nei giorni ${senzaIntegrale.map((i) => i + 1).join(', ')}.` },
+        ]} />
+      </div>
+
+      <MenuTabs days={m.days} group={m.opts.group} storageKey="mio-menu" dayLabel={dayLabel}>
+        <EditableMenu
+          days={m.days}
+          opts={m.opts}
+          dayLabel={dayLabel}
+          monthOf={monthOf}
+          onChange={(i, slot, id) => update({ days: m.days.map((d, j) => (j === i ? { ...d, [slot]: id } : d)) })}
+          onRegenerateDay={(i) => update({
+            days: m.days.map((d, j) => (j === i ? generateDay(m.opts, i, m.days.slice(0, i), rng(Date.now())) : d)),
+          })}
+        />
+      </MenuTabs>
+    </article>
+  )
+}

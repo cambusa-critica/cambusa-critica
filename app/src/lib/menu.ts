@@ -29,12 +29,14 @@ export interface MenuTemplate {
   activity: Activity
   /** come nella 3.1: 0 = c'è forno/elettricità, 1 = no */
   ele: number
+  mese_min?: number
+  mese_max?: number
   days: MenuDay[]
 }
 
 interface RawTemplate {
   nome: string; branca: string; durata: number; autore: string; stagione?: string
-  descrizione: string; activity: number; ele: number; ricette: Record<string, string>[]
+  descrizione: string; activity: number; ele: number; mese_min?: number; mese_max?: number; ricette: Record<string, string>[]
 }
 
 const byCategoryName = new Map(RECIPES.map((r) => [`${r.category}|${r.name}`, r]))
@@ -54,6 +56,8 @@ export const TEMPLATES: MenuTemplate[] = (templatesJson as RawTemplate[]).map((t
   descrizione: t.descrizione,
   activity: t.activity as Activity,
   ele: t.ele,
+  mese_min: t.mese_min,
+  mese_max: t.mese_max,
   days: t.ricette.map((d) =>
     Object.fromEntries(
       SLOTS.map((s) => [s.key, byCategoryName.get(`${s.category}|${d[s.key]}`)?.id ?? null]),

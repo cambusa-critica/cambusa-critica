@@ -7,6 +7,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": false,
   "time_min": 0,
   "calorie": null,
   "months_fresh": [
@@ -34,6 +35,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 30,
   "calorie": null,
   "months_fresh": [
@@ -92,6 +94,7 @@
   ],
   "ele": 0,
   "route": 0,
+  "auto": true,
   "time_min": 30,
   "calorie": null,
   "months_fresh": [
@@ -156,6 +159,7 @@
   ],
   "ele": 0,
   "route": 0,
+  "auto": true,
   "time_min": 30,
   "calorie": null,
   "months_fresh": [
@@ -199,6 +203,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 15,
   "calorie": null,
   "months_fresh": [
@@ -238,6 +243,7 @@
   ],
   "ele": 0,
   "route": 0,
+  "auto": true,
   "time_min": 15,
   "calorie": null,
   "months_fresh": [
@@ -282,6 +288,7 @@
   ],
   "ele": 0,
   "route": 0,
+  "auto": true,
   "time_min": 15,
   "calorie": null,
   "months_fresh": [
@@ -335,6 +342,7 @@
   ],
   "ele": 0,
   "route": 0,
+  "auto": true,
   "time_min": 15,
   "calorie": null,
   "months_fresh": [
@@ -403,6 +411,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": false,
   "time_min": 0,
   "calorie": null,
   "months_fresh": [
@@ -430,6 +439,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": false,
   "time_min": 0,
   "calorie": null,
   "months_fresh": [
@@ -458,6 +468,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": false,
   "time_min": 15,
   "calorie": null,
   "months_fresh": [
@@ -509,6 +520,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": false,
   "time_min": 90,
   "calorie": null,
   "months_fresh": [
@@ -599,6 +611,7 @@
   ],
   "ele": 0,
   "route": 0,
+  "auto": true,
   "time_min": 45,
   "calorie": null,
   "months_fresh": [
@@ -675,6 +688,7 @@
   ],
   "ele": 1,
   "route": 0,
+  "auto": true,
   "time_min": 30,
   "calorie": null,
   "months_fresh": [
@@ -746,6 +760,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 45,
   "calorie": null,
   "months_fresh": [
@@ -815,6 +830,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 60,
   "calorie": null,
   "months_fresh": [
@@ -903,6 +919,7 @@
   ],
   "ele": 0,
   "route": 0,
+  "auto": true,
   "time_min": 60,
   "calorie": null,
   "months_fresh": [
@@ -985,6 +1002,7 @@
   ],
   "ele": 1,
   "route": 1,
+  "auto": true,
   "time_min": 45,
   "calorie": null,
   "months_fresh": [
@@ -1040,6 +1058,7 @@
   ],
   "ele": 1,
   "route": 1,
+  "auto": true,
   "time_min": 45,
   "calorie": null,
   "months_fresh": [
@@ -1114,6 +1133,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 30,
   "calorie": null,
   "months_fresh": [
@@ -1179,6 +1199,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 45,
   "calorie": null,
   "months_fresh": [
@@ -1245,6 +1266,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 45,
   "calorie": null,
   "months_fresh": [
@@ -1309,6 +1331,7 @@
   ],
   "ele": 0,
   "route": 0,
+  "auto": true,
   "time_min": 45,
   "calorie": null,
   "months_fresh": [
@@ -1371,6 +1394,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 45,
   "calorie": null,
   "months_fresh": [
@@ -1445,6 +1469,7 @@
   ],
   "ele": 1,
   "route": 0,
+  "auto": true,
   "time_min": 60,
   "calorie": null,
   "months_fresh": [
@@ -1524,6 +1549,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 45,
   "calorie": null,
   "months_fresh": [
@@ -1584,6 +1610,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 60,
   "calorie": null,
   "months_fresh": [
@@ -1664,6 +1691,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 45,
   "calorie": null,
   "months_fresh": [
@@ -1729,6 +1757,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 45,
   "calorie": null,
   "months_fresh": [
@@ -1803,6 +1832,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 45,
   "calorie": null,
   "months_fresh": [
@@ -1876,6 +1906,7 @@
   ],
   "ele": 0,
   "route": 0,
+  "auto": true,
   "time_min": 45,
   "calorie": null,
   "months_fresh": [
@@ -1935,6 +1966,7 @@
   ],
   "ele": 1,
   "route": 0,
+  "auto": true,
   "time_min": 60,
   "calorie": null,
   "months_fresh": [
@@ -2018,6 +2050,7 @@
   ],
   "ele": 0,
   "route": 0,
+  "auto": true,
   "time_min": 90,
   "calorie": 475,
   "months_fresh": [
@@ -2072,6 +2105,7 @@
   ],
   "ele": 0,
   "route": 0,
+  "auto": true,
   "time_min": 45,
   "calorie": null,
   "months_fresh": [
@@ -2124,6 +2158,7 @@
   ],
   "ele": 0,
   "route": 0,
+  "auto": true,
   "time_min": 45,
   "calorie": null,
   "months_fresh": [
@@ -2184,6 +2219,7 @@
   ],
   "ele": 0,
   "route": 0,
+  "auto": true,
   "time_min": 45,
   "calorie": null,
   "months_fresh": [
@@ -2255,6 +2291,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 45,
   "calorie": null,
   "months_fresh": [
@@ -2318,6 +2355,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 45,
   "calorie": null,
   "months_fresh": [
@@ -2385,6 +2423,7 @@
   ],
   "ele": 0,
   "route": 0,
+  "auto": true,
   "time_min": 45,
   "calorie": null,
   "months_fresh": [
@@ -2457,6 +2496,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 45,
   "calorie": null,
   "months_fresh": [
@@ -2526,6 +2566,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 45,
   "calorie": null,
   "months_fresh": [
@@ -2596,6 +2637,7 @@
   ],
   "ele": 0,
   "route": 0,
+  "auto": true,
   "time_min": 45,
   "calorie": null,
   "months_fresh": [
@@ -2671,6 +2713,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 45,
   "calorie": null,
   "months_fresh": [
@@ -2755,6 +2798,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": false,
   "time_min": 0,
   "calorie": null,
   "months_fresh": [
@@ -2782,6 +2826,7 @@
   ],
   "ele": 0,
   "route": 0,
+  "auto": true,
   "time_min": 90,
   "calorie": null,
   "months_fresh": [
@@ -2846,6 +2891,7 @@
   ],
   "ele": 0,
   "route": 0,
+  "auto": true,
   "time_min": 60,
   "calorie": null,
   "months_fresh": [
@@ -2921,6 +2967,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 30,
   "calorie": null,
   "months_fresh": [
@@ -2962,6 +3009,7 @@
   ],
   "ele": 0,
   "route": 0,
+  "auto": true,
   "time_min": 45,
   "calorie": null,
   "months_fresh": [
@@ -3025,6 +3073,7 @@
   ],
   "ele": 0,
   "route": 0,
+  "auto": true,
   "time_min": 45,
   "calorie": null,
   "months_fresh": [
@@ -3094,6 +3143,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 15,
   "calorie": null,
   "months_fresh": [
@@ -3136,6 +3186,7 @@
   ],
   "ele": 1,
   "route": 0,
+  "auto": true,
   "time_min": 45,
   "calorie": null,
   "months_fresh": [
@@ -3219,6 +3270,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 45,
   "calorie": null,
   "months_fresh": [
@@ -3272,6 +3324,7 @@
   ],
   "ele": 1,
   "route": 0,
+  "auto": true,
   "time_min": 45,
   "calorie": null,
   "months_fresh": [
@@ -3330,6 +3383,7 @@
   ],
   "ele": 0,
   "route": 0,
+  "auto": true,
   "time_min": 45,
   "calorie": null,
   "months_fresh": [
@@ -3393,6 +3447,7 @@
   ],
   "ele": 0,
   "route": 0,
+  "auto": true,
   "time_min": 45,
   "calorie": null,
   "months_fresh": [
@@ -3453,6 +3508,7 @@
   ],
   "ele": 0,
   "route": 0,
+  "auto": true,
   "time_min": 30,
   "calorie": null,
   "months_fresh": [
@@ -3516,6 +3572,7 @@
   ],
   "ele": 0,
   "route": 0,
+  "auto": true,
   "time_min": 45,
   "calorie": null,
   "months_fresh": [
@@ -3579,6 +3636,7 @@
   ],
   "ele": 0,
   "route": 0,
+  "auto": true,
   "time_min": 60,
   "calorie": null,
   "months_fresh": [
@@ -3645,6 +3703,7 @@
   ],
   "ele": 0,
   "route": 0,
+  "auto": true,
   "time_min": 45,
   "calorie": null,
   "months_fresh": [
@@ -3713,6 +3772,7 @@
   ],
   "ele": 0,
   "route": 0,
+  "auto": true,
   "time_min": 45,
   "calorie": null,
   "months_fresh": [
@@ -3791,6 +3851,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 30,
   "calorie": null,
   "months_fresh": [
@@ -3850,6 +3911,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 30,
   "calorie": null,
   "months_fresh": [
@@ -3901,6 +3963,7 @@
   ],
   "ele": 0,
   "route": 0,
+  "auto": true,
   "time_min": 45,
   "calorie": null,
   "months_fresh": [
@@ -3969,6 +4032,7 @@
   ],
   "ele": 0,
   "route": 0,
+  "auto": true,
   "time_min": 15,
   "calorie": null,
   "months_fresh": [
@@ -4022,6 +4086,7 @@
   ],
   "ele": 0,
   "route": 0,
+  "auto": true,
   "time_min": 30,
   "calorie": null,
   "months_fresh": [
@@ -4080,6 +4145,7 @@
   ],
   "ele": 0,
   "route": 0,
+  "auto": true,
   "time_min": 45,
   "calorie": null,
   "months_fresh": [
@@ -4126,6 +4192,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 45,
   "calorie": null,
   "months_fresh": [
@@ -4175,6 +4242,7 @@
   ],
   "ele": 0,
   "route": 0,
+  "auto": true,
   "time_min": 45,
   "calorie": null,
   "months_fresh": [
@@ -4238,6 +4306,7 @@
   ],
   "ele": 0,
   "route": 0,
+  "auto": true,
   "time_min": 45,
   "calorie": null,
   "months_fresh": [
@@ -4296,6 +4365,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 45,
   "calorie": null,
   "months_fresh": [
@@ -4369,6 +4439,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 45,
   "calorie": null,
   "months_fresh": [
@@ -4432,6 +4503,7 @@
   ],
   "ele": 0,
   "route": 0,
+  "auto": true,
   "time_min": 45,
   "calorie": null,
   "months_fresh": [
@@ -4485,6 +4557,7 @@
   ],
   "ele": 0,
   "route": 0,
+  "auto": true,
   "time_min": 45,
   "calorie": null,
   "months_fresh": [
@@ -4534,6 +4607,7 @@
   ],
   "ele": 0,
   "route": 0,
+  "auto": true,
   "time_min": 60,
   "calorie": null,
   "months_fresh": [
@@ -4607,6 +4681,7 @@
   ],
   "ele": 0,
   "route": 0,
+  "auto": true,
   "time_min": 45,
   "calorie": null,
   "months_fresh": [
@@ -4670,6 +4745,7 @@
   ],
   "ele": 1,
   "route": 0,
+  "auto": true,
   "time_min": 60,
   "calorie": null,
   "months_fresh": [
@@ -4738,6 +4814,7 @@
   ],
   "ele": 1,
   "route": 0,
+  "auto": true,
   "time_min": 90,
   "calorie": null,
   "months_fresh": [
@@ -4816,6 +4893,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": false,
   "time_min": 0,
   "calorie": 0,
   "months_fresh": [
@@ -4843,6 +4921,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 30,
   "calorie": null,
   "months_fresh": [
@@ -4887,6 +4966,7 @@
   ],
   "ele": 1,
   "route": 1,
+  "auto": true,
   "time_min": 45,
   "calorie": null,
   "months_fresh": [
@@ -4949,6 +5029,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 30,
   "calorie": null,
   "months_fresh": [
@@ -5011,6 +5092,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 60,
   "calorie": null,
   "months_fresh": [
@@ -5096,6 +5178,7 @@
   ],
   "ele": 0,
   "route": 0,
+  "auto": true,
   "time_min": 60,
   "calorie": null,
   "months_fresh": [
@@ -5151,6 +5234,7 @@
   ],
   "ele": 0,
   "route": 0,
+  "auto": true,
   "time_min": 30,
   "calorie": null,
   "months_fresh": [
@@ -5209,6 +5293,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 30,
   "calorie": null,
   "months_fresh": [
@@ -5262,6 +5347,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 30,
   "calorie": null,
   "months_fresh": [
@@ -5310,6 +5396,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 15,
   "calorie": null,
   "months_fresh": [
@@ -5353,6 +5440,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 30,
   "calorie": null,
   "months_fresh": [
@@ -5409,6 +5497,7 @@
   ],
   "ele": 0,
   "route": 0,
+  "auto": true,
   "time_min": 30,
   "calorie": null,
   "months_fresh": [
@@ -5473,6 +5562,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 45,
   "calorie": null,
   "months_fresh": [
@@ -5531,6 +5621,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 45,
   "calorie": null,
   "months_fresh": [
@@ -5584,6 +5675,7 @@
   ],
   "ele": 1,
   "route": 0,
+  "auto": true,
   "time_min": 45,
   "calorie": null,
   "months_fresh": [
@@ -5643,6 +5735,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 30,
   "calorie": null,
   "months_fresh": [
@@ -5691,6 +5784,7 @@
   ],
   "ele": 0,
   "route": 0,
+  "auto": true,
   "time_min": 30,
   "calorie": null,
   "months_fresh": [
@@ -5755,6 +5849,7 @@
   ],
   "ele": 1,
   "route": 0,
+  "auto": true,
   "time_min": 30,
   "calorie": null,
   "months_fresh": [
@@ -5797,6 +5892,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 30,
   "calorie": null,
   "months_fresh": [
@@ -5852,6 +5948,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 15,
   "calorie": null,
   "months_fresh": [
@@ -5901,6 +5998,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 30,
   "calorie": null,
   "months_fresh": [
@@ -5963,6 +6061,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 30,
   "calorie": null,
   "months_fresh": [
@@ -6016,6 +6115,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 30,
   "calorie": null,
   "months_fresh": [
@@ -6063,6 +6163,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 30,
   "calorie": null,
   "months_fresh": [
@@ -6117,6 +6218,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 30,
   "calorie": null,
   "months_fresh": [
@@ -6171,6 +6273,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 60,
   "calorie": null,
   "months_fresh": [
@@ -6222,6 +6325,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 60,
   "calorie": null,
   "months_fresh": [
@@ -6268,6 +6372,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 30,
   "calorie": null,
   "months_fresh": [
@@ -6331,6 +6436,7 @@
   ],
   "ele": 0,
   "route": 0,
+  "auto": true,
   "time_min": 30,
   "calorie": null,
   "months_fresh": [
@@ -6377,6 +6483,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 30,
   "calorie": null,
   "months_fresh": [
@@ -6439,6 +6546,7 @@
   ],
   "ele": 0,
   "route": 0,
+  "auto": true,
   "time_min": 60,
   "calorie": null,
   "months_fresh": [
@@ -6504,6 +6612,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 30,
   "calorie": null,
   "months_fresh": [
@@ -6552,6 +6661,7 @@
   ],
   "ele": 0,
   "route": 0,
+  "auto": true,
   "time_min": 45,
   "calorie": null,
   "months_fresh": [
@@ -6612,6 +6722,7 @@
   ],
   "ele": 1,
   "route": 0,
+  "auto": true,
   "time_min": 60,
   "calorie": null,
   "months_fresh": [
@@ -6675,6 +6786,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 45,
   "calorie": null,
   "months_fresh": [
@@ -6725,6 +6837,7 @@
   ],
   "ele": 1,
   "route": 0,
+  "auto": true,
   "time_min": 45,
   "calorie": null,
   "months_fresh": [
@@ -6766,6 +6879,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 45,
   "calorie": null,
   "months_fresh": [
@@ -6819,6 +6933,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": false,
   "time_min": 0,
   "calorie": null,
   "months_fresh": [
@@ -6847,6 +6962,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 60,
   "calorie": 435,
   "months_fresh": [
@@ -6924,6 +7040,7 @@
   ],
   "ele": 0,
   "route": 0,
+  "auto": true,
   "time_min": 45,
   "calorie": 0,
   "months_fresh": [
@@ -6983,6 +7100,7 @@
   ],
   "ele": 0,
   "route": 0,
+  "auto": true,
   "time_min": 45,
   "calorie": 484,
   "months_fresh": [
@@ -7036,6 +7154,7 @@
   ],
   "ele": 0,
   "route": 0,
+  "auto": true,
   "time_min": 45,
   "calorie": 0,
   "months_fresh": [
@@ -7099,6 +7218,7 @@
   ],
   "ele": 0,
   "route": 0,
+  "auto": true,
   "time_min": 60,
   "calorie": 553,
   "months_fresh": [
@@ -7198,6 +7318,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 60,
   "calorie": null,
   "months_fresh": [
@@ -7280,6 +7401,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 45,
   "calorie": 480,
   "months_fresh": [
@@ -7354,6 +7476,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 45,
   "calorie": 460,
   "months_fresh": [
@@ -7428,6 +7551,7 @@
   ],
   "ele": 0,
   "route": 0,
+  "auto": true,
   "time_min": 60,
   "calorie": 480,
   "months_fresh": [
@@ -7502,6 +7626,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 60,
   "calorie": null,
   "months_fresh": [
@@ -7573,6 +7698,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 45,
   "calorie": 420,
   "months_fresh": [
@@ -7659,6 +7785,7 @@
   ],
   "ele": 0,
   "route": 0,
+  "auto": true,
   "time_min": 30,
   "calorie": 420,
   "months_fresh": [
@@ -7738,6 +7865,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 45,
   "calorie": 450,
   "months_fresh": [
@@ -7813,6 +7941,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 45,
   "calorie": 445,
   "months_fresh": [
@@ -7888,6 +8017,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 45,
   "calorie": 445,
   "months_fresh": [
@@ -7973,6 +8103,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 45,
   "calorie": 400,
   "months_fresh": [
@@ -8038,6 +8169,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 45,
   "calorie": 445,
   "months_fresh": [
@@ -8118,6 +8250,7 @@
   ],
   "ele": 1,
   "route": 0,
+  "auto": true,
   "time_min": 90,
   "calorie": 470,
   "months_fresh": [
@@ -8185,10 +8318,11 @@
    "PIZZA",
    "FORMAGGIO",
    "CEREALI",
-   "VERDURE"
+   "VERDURA"
   ],
   "ele": 1,
   "route": 0,
+  "auto": true,
   "time_min": 90,
   "calorie": 490,
   "months_fresh": [
@@ -8275,6 +8409,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 45,
   "calorie": 420,
   "months_fresh": [
@@ -8345,6 +8480,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 45,
   "calorie": 485,
   "months_fresh": [
@@ -8420,6 +8556,7 @@
   ],
   "ele": 0,
   "route": 0,
+  "auto": true,
   "time_min": 90,
   "calorie": 475,
   "months_fresh": [
@@ -8489,6 +8626,7 @@
   ],
   "ele": 0,
   "route": 0,
+  "auto": true,
   "time_min": 90,
   "calorie": 480,
   "months_fresh": [
@@ -8568,6 +8706,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 90,
   "calorie": 450,
   "months_fresh": [
@@ -8633,6 +8772,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 45,
   "calorie": 410,
   "months_fresh": [
@@ -8699,6 +8839,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 45,
   "calorie": 415,
   "months_fresh": [
@@ -8763,6 +8904,7 @@
   ],
   "ele": 1,
   "route": 0,
+  "auto": true,
   "time_min": 60,
   "calorie": 0,
   "months_fresh": [
@@ -8839,6 +8981,7 @@
   ],
   "ele": 0,
   "route": 0,
+  "auto": true,
   "time_min": 45,
   "calorie": 0,
   "months_fresh": [
@@ -8907,6 +9050,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": false,
   "time_min": 0,
   "calorie": null,
   "months_fresh": [
@@ -8934,6 +9078,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 0,
   "calorie": null,
   "months_fresh": [
@@ -8958,6 +9103,7 @@
   ],
   "ele": 0,
   "route": 0,
+  "auto": true,
   "time_min": 15,
   "calorie": null,
   "months_fresh": [
@@ -8982,6 +9128,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 0,
   "calorie": null,
   "months_fresh": [
@@ -9010,6 +9157,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 0,
   "calorie": null,
   "months_fresh": [
@@ -9036,6 +9184,7 @@
   ],
   "ele": 0,
   "route": 0,
+  "auto": true,
   "time_min": 0,
   "calorie": null,
   "months_fresh": [
@@ -9065,6 +9214,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 0,
   "calorie": null,
   "months_fresh": [
@@ -9091,6 +9241,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 0,
   "calorie": null,
   "months_fresh": [
@@ -9124,6 +9275,7 @@
   ],
   "ele": 0,
   "route": 0,
+  "auto": true,
   "time_min": 15,
   "calorie": null,
   "months_fresh": [
@@ -9149,6 +9301,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 0,
   "calorie": null,
   "months_fresh": [
@@ -9178,6 +9331,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 0,
   "calorie": null,
   "months_fresh": [
@@ -9203,6 +9357,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 0,
   "calorie": null,
   "months_fresh": [
@@ -9228,6 +9383,7 @@
   ],
   "ele": 0,
   "route": 0,
+  "auto": true,
   "time_min": 0,
   "calorie": null,
   "months_fresh": [
@@ -9253,6 +9409,7 @@
   ],
   "ele": 0,
   "route": 0,
+  "auto": false,
   "time_min": 0,
   "calorie": null,
   "months_fresh": [
@@ -9277,6 +9434,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": false,
   "time_min": 0,
   "calorie": null,
   "months_fresh": [
@@ -9301,6 +9459,7 @@
   ],
   "ele": 0,
   "route": 0,
+  "auto": false,
   "time_min": 0,
   "calorie": null,
   "months_fresh": [
@@ -9326,6 +9485,7 @@
   ],
   "ele": 0,
   "route": 0,
+  "auto": false,
   "time_min": 0,
   "calorie": null,
   "months_fresh": [
@@ -9350,6 +9510,7 @@
   ],
   "ele": 0,
   "route": 0,
+  "auto": false,
   "time_min": 0,
   "calorie": null,
   "months_fresh": [
@@ -9377,6 +9538,7 @@
   ],
   "ele": 0,
   "route": 0,
+  "auto": false,
   "time_min": 0,
   "calorie": null,
   "months_fresh": [
@@ -9401,6 +9563,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": false,
   "time_min": 0,
   "calorie": null,
   "months_fresh": [
@@ -9424,6 +9587,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": false,
   "time_min": 0,
   "calorie": null,
   "months_fresh": [
@@ -9452,6 +9616,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": false,
   "time_min": 0,
   "calorie": null,
   "months_fresh": [
@@ -9480,6 +9645,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 0,
   "calorie": null,
   "months_fresh": [
@@ -9514,6 +9680,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 0,
   "calorie": null,
   "months_fresh": [
@@ -9548,6 +9715,7 @@
   ],
   "ele": 1,
   "route": 0,
+  "auto": true,
   "time_min": 0,
   "calorie": null,
   "months_fresh": [
@@ -9602,6 +9770,7 @@
   ],
   "ele": 1,
   "route": 0,
+  "auto": true,
   "time_min": 0,
   "calorie": null,
   "months_fresh": [
@@ -9656,6 +9825,7 @@
   ],
   "ele": 1,
   "route": 0,
+  "auto": true,
   "time_min": 0,
   "calorie": null,
   "months_fresh": [
@@ -9709,6 +9879,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": false,
   "time_min": 0,
   "calorie": null,
   "months_fresh": [
@@ -9736,6 +9907,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 0,
   "calorie": null,
   "months_fresh": [
@@ -9760,6 +9932,7 @@
   ],
   "ele": 0,
   "route": 0,
+  "auto": true,
   "time_min": 15,
   "calorie": null,
   "months_fresh": [
@@ -9784,6 +9957,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 0,
   "calorie": null,
   "months_fresh": [
@@ -9812,6 +9986,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 45,
   "calorie": null,
   "months_fresh": [
@@ -9838,6 +10013,7 @@
   ],
   "ele": 1,
   "route": 0,
+  "auto": true,
   "time_min": 45,
   "calorie": null,
   "months_fresh": [
@@ -9894,6 +10070,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 30,
   "calorie": null,
   "months_fresh": [
@@ -9935,6 +10112,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 0,
   "calorie": null,
   "months_fresh": [
@@ -9961,6 +10139,7 @@
   ],
   "ele": 1,
   "route": 0,
+  "auto": true,
   "time_min": 45,
   "calorie": null,
   "months_fresh": [
@@ -10010,6 +10189,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 15,
   "calorie": null,
   "months_fresh": [
@@ -10063,6 +10243,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 0,
   "calorie": null,
   "months_fresh": [
@@ -10106,6 +10287,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 30,
   "calorie": null,
   "months_fresh": [
@@ -10150,6 +10332,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 30,
   "calorie": null,
   "months_fresh": [
@@ -10199,6 +10382,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 0,
   "calorie": null,
   "months_fresh": [
@@ -10232,6 +10416,7 @@
   ],
   "ele": 0,
   "route": 0,
+  "auto": true,
   "time_min": 15,
   "calorie": null,
   "months_fresh": [
@@ -10257,6 +10442,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 0,
   "calorie": null,
   "months_fresh": [
@@ -10283,6 +10469,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 0,
   "calorie": null,
   "months_fresh": [
@@ -10322,6 +10509,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 30,
   "calorie": null,
   "months_fresh": [
@@ -10370,6 +10558,7 @@
   ],
   "ele": 0,
   "route": 0,
+  "auto": true,
   "time_min": 30,
   "calorie": null,
   "months_fresh": [
@@ -10423,6 +10612,7 @@
   ],
   "ele": 1,
   "route": 0,
+  "auto": true,
   "time_min": 60,
   "calorie": null,
   "months_fresh": [
@@ -10505,6 +10695,7 @@
   ],
   "ele": 0,
   "route": 1,
+  "auto": true,
   "time_min": 30,
   "calorie": null,
   "months_fresh": [
@@ -10564,6 +10755,7 @@
   ],
   "ele": 0,
   "route": 0,
+  "auto": true,
   "time_min": 15,
   "calorie": null,
   "months_fresh": [
@@ -10607,6 +10799,7 @@
   ],
   "ele": 0,
   "route": 0,
+  "auto": true,
   "time_min": 15,
   "calorie": null,
   "months_fresh": [

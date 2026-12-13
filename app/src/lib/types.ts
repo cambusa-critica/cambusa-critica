@@ -18,6 +18,8 @@ export interface Recipe {
   ele: number
   /** 1 = adatta alla route (cucina da campo minimale) */
   route: number
+  /** false = mai proposta dal generatore automatico (pranzi al sacco, trapper, frutta delicata) */
+  auto: boolean
   time_min: number
   calorie: number | null
   months_fresh: number[]
