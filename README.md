@@ -5,13 +5,30 @@ per campi e uscite: crea il menù, lo valuta, calcola le dosi e la lista della s
 
 > 🚧 Nuova versione in sviluppo (web app + Android). La vecchia app Qt (2014–2019) è in `legacy/`.
 
+**Prova la web app:** https://cambusa-critica.github.io/cambusa-critica/
+
 ## Struttura
 
 | Cartella | Contenuto |
 |---|---|
+| `app/` | Web app (Vite + React + TypeScript, PWA offline) |
 | `data/` | Ricette, ingredienti, listino e menù modello in JSON (generati da `tools/extract_qml_data.py`) |
 | `legacy/qt-app/` | Sorgenti della vecchia app Qt 5 (solo riferimento) |
 | `tools/` | Script di supporto |
+
+## Sviluppo in locale
+
+Serve [Node.js](https://nodejs.org) 22 o superiore.
+
+```
+cd app
+npm install
+npm run dev      # apre l'app su http://localhost:5173 (anche dal telefono sulla stessa rete)
+npm test         # test automatici
+npm run build    # versione di produzione in app/dist
+```
+
+Ogni push su `main` esegue test e controllo dati e pubblica il sito su GitHub Pages.
 
 ## Dati
 
