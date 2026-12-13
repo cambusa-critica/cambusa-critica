@@ -34,7 +34,9 @@ nella direzione opposta.
 ⚠️ Le frequenze CREA sono riportate a memoria: vanno **verificate sul testo ufficiale** prima di applicarle.
 Con le nuove soglie i menù modello prenderebbero voti un po' più bassi (soprattutto per il pesce).
 
-- [ ] **Decisione**: tenere le soglie della 3.1 / applicare la proposta / altro
+- [x] **Deciso (14/12/2026)**: applicata la proposta. Dove serviva un gradino intermedio: pesce ≥ 1 → 3 punti, formaggio ≤ 5 → 3 punti, uova ≤ 5 → 5 punti.
+  Voti dei menù modello con le nuove soglie: 70-95. Il generatore ora sceglie il migliore tra 30 menù candidati (voti tipici 85-95).
+- [ ] Da fare: verificare le frequenze sul testo ufficiale CREA 2018.
 
 ### 1.2 Stagionalità nel voto
 Oggi frutta e verdura fuori stagione generano solo un avviso, senza togliere punti.
@@ -61,6 +63,7 @@ e route. I coefficienti sono del 2014.
 | Pane bianco, Pane integrale | nessuna descrizione | aggiungere una riga ("pane fresco del fornaio, 50 g a testa") |
 | Cous cous con verdure | zucca 20 g (in altre ricette 165 g) | da verificare |
 
+- [x] **Applicate** (14/12/2026) tutte le proposte tranne il cous cous, ancora da verificare. Il purè ora è tra i contorni; la minestra di legumi ha 60+60 g di legumi e 40 g di pasta.
 - [ ] Ci sono altre ricette che vuoi togliere, aggiungere o correggere?
 
 ---
@@ -80,7 +83,7 @@ Nella lista della spesa compaiono su righe separate:
 | Pane · Pane bianco | Pane bianco |
 | Ceci (cous cous) | Ceci in scatola |
 
-- [ ] **Proposta**: unificare come in tabella.
+- [x] **Unificati** (14/12/2026): 54 sostituzioni nelle ricette.
 
 ---
 
@@ -101,20 +104,22 @@ Nella lista della spesa compaiono su righe separate:
 
 | Contenuto | Stato | Proposta |
 |---|---|---|
-| Concorso Cambusa Critica App (2016) | concluso | togliere; tenere i due menù vincitori, già tra i modelli |
-| Calcolatore BMI | delicato sui minori | togliere |
-| Listino prodotti IRIS Bio (prezzi 2016) | prezzi superati | togliere i prezzi e tenere i consigli per una spesa critica, oppure togliere del tutto |
+| Concorso Cambusa Critica App (2016) | concluso | ✅ **tolto** (i menù vincitori restano tra i modelli) |
+| Calcolatore BMI | delicato sui minori | ✅ **tolto** |
+| Listino prodotti IRIS Bio (prezzi 2016) | prezzi superati | ✅ **prezzi tolti** da `data/listino.json` |
 | Le 10 raccomandazioni WCRF | testo del 2007 | aggiornare al *Third Expert Report* WCRF 2018 |
 | Codice europeo contro il cancro | — | verificare che sia l'edizione in vigore |
 | Cibo sano e scoutismo, Spesa critica, Junk food | testi validi | rileggere e portare nella sezione Strumenti |
 | Frutta e verdura di stagione | tabelle | portare nella sezione Strumenti (calendario interattivo) |
 | Manuale | riferito alla vecchia app | riscrivere per la nuova |
-| Link a issuu e Facebook | da verificare | tenere solo quelli ancora attivi; c'è anche un profilo Instagram? |
+| Link a issuu e Facebook | da verificare | ✅ **tolti**; da aggiungere eventuali canali attuali |
 | "Autore: Cambusa Critica App" nei modelli | — | va bene così? |
 
 ---
 
 ## 6. Nuove funzioni proposte
+
+Tutte approvate il 14/12/2026: da sviluppare.
 
 - [ ] **Vegetariani e celiaci**: la 3.1 l'aveva previsto, ma non l'ha mai completato. Le ricette già
   vegetariane sono molte (30 primi su 31, 19 secondi su 33, 21 piatti unici su 28). Proposta: indicare

@@ -255,19 +255,9 @@
   "sezione": "Fresco"
  },
  {
-  "name": "Cavolfiore bianco",
-  "kcal": 23,
-  "sezione": "Fresco"
- },
- {
   "name": "Cavolini di Bruxelles",
   "kcal": 38,
   "sezione": "Fresco"
- },
- {
-  "name": "Ceci",
-  "kcal": 275,
-  "sezione": "Secco"
  },
  {
   "name": "Ceci in scatola",
@@ -303,11 +293,6 @@
   "name": "Cioccolato fondente",
   "kcal": 515,
   "sezione": "Secco"
- },
- {
-  "name": "Cipolla",
-  "kcal": 28,
-  "sezione": "Fresco"
  },
  {
   "name": "Cipolla bianca",
@@ -471,11 +456,6 @@
   "sezione": "Secco"
  },
  {
-  "name": "Fave",
-  "kcal": 305,
-  "sezione": "Fresco"
- },
- {
   "name": "Fave fresche",
   "kcal": 49,
   "sezione": "Fresco"
@@ -632,11 +612,6 @@
  },
  {
   "name": "Latte",
-  "kcal": 47,
-  "sezione": "Frigo"
- },
- {
-  "name": "Latte intero",
   "kcal": 47,
   "sezione": "Frigo"
  },
@@ -901,11 +876,6 @@
   "sezione": "Altro"
  },
  {
-  "name": "Pane",
-  "kcal": 238,
-  "sezione": "Pane"
- },
- {
   "name": "Pane bianco",
   "kcal": 238,
   "sezione": "Pane"
@@ -1048,11 +1018,6 @@
  {
   "name": "Pomodori",
   "kcal": 17,
-  "sezione": "Fresco"
- },
- {
-  "name": "Pomodori freschi",
-  "kcal": 18,
   "sezione": "Fresco"
  },
  {
@@ -1436,11 +1401,6 @@
  },
  {
   "name": "Verza",
-  "kcal": 25,
-  "sezione": "Fresco"
- },
- {
-  "name": "Verza bianca",
   "kcal": 25,
   "sezione": "Fresco"
  },

@@ -138,7 +138,7 @@
     "unit": "gr"
    },
    {
-    "name": "pane",
+    "name": "pane bianco",
     "dose": 50,
     "unit": "gr"
    },
@@ -183,7 +183,7 @@
     "unit": "ml"
    },
    {
-    "name": "pane",
+    "name": "pane bianco",
     "dose": 50,
     "unit": "gr"
    },
@@ -367,7 +367,7 @@
    },
    {
     "name": "fiocchi d'avena",
-    "dose": 100,
+    "dose": 40,
     "unit": "gr"
    },
    {
@@ -377,22 +377,22 @@
    },
    {
     "name": "noci",
-    "dose": 10,
+    "dose": 5,
     "unit": "gr"
    },
    {
     "name": "nocciole",
-    "dose": 10,
+    "dose": 5,
     "unit": "gr"
    },
    {
     "name": "mandorle",
-    "dose": 10,
+    "dose": 5,
     "unit": "gr"
    },
    {
     "name": "cioccolato fondente",
-    "dose": 15,
+    "dose": 5,
     "unit": "gr"
    },
    {
@@ -492,7 +492,7 @@
     "unit": "gr"
    },
    {
-    "name": "Pomodori freschi",
+    "name": "pomodori",
     "dose": 1,
     "unit": "unità"
    },
@@ -633,7 +633,7 @@
     "unit": "gr"
    },
    {
-    "name": "pane",
+    "name": "pane bianco",
     "dose": 50,
     "unit": "gr"
    },
@@ -643,7 +643,7 @@
     "unit": "ml"
    },
    {
-    "name": "cipolla",
+    "name": "cipolla bianca",
     "dose": 30,
     "unit": "gr"
    },
@@ -700,7 +700,7 @@
   ],
   "ingredients": [
    {
-    "name": "pomodori freschi",
+    "name": "pomodori",
     "dose": 250,
     "unit": "gr"
    },
@@ -715,7 +715,7 @@
     "unit": "gr"
    },
    {
-    "name": "cipolla",
+    "name": "cipolla bianca",
     "dose": 30,
     "unit": "gr"
    },
@@ -868,7 +868,7 @@
     "unit": "gr"
    },
    {
-    "name": "cipolla",
+    "name": "cipolla bianca",
     "dose": 20,
     "unit": "gr"
    },
@@ -951,12 +951,12 @@
     "unit": "gr"
    },
    {
-    "name": "pane",
+    "name": "pane bianco",
     "dose": 50,
     "unit": "gr"
    },
    {
-    "name": "cipolla",
+    "name": "cipolla bianca",
     "dose": 20,
     "unit": "gr"
    },
@@ -1583,7 +1583,7 @@
     "unit": "ml"
    },
    {
-    "name": "cipolla",
+    "name": "cipolla bianca",
     "dose": 20,
     "unit": "gr"
    },
@@ -1629,7 +1629,7 @@
     "unit": "gr"
    },
    {
-    "name": "cipolla",
+    "name": "cipolla bianca",
     "dose": 10,
     "unit": "gr"
    },
@@ -1786,7 +1786,7 @@
     "unit": "gr"
    },
    {
-    "name": "cipolla",
+    "name": "cipolla bianca",
     "dose": 10,
     "unit": "gr"
    },
@@ -1859,7 +1859,7 @@
     "unit": "gr"
    },
    {
-    "name": "cipolla",
+    "name": "cipolla bianca",
     "dose": 20,
     "unit": "gr"
    },
@@ -1940,7 +1940,7 @@
     "unit": "ml"
    },
    {
-    "name": "cipolla",
+    "name": "cipolla bianca",
     "dose": 15,
     "unit": "gr"
    },
@@ -2000,12 +2000,12 @@
     "unit": "gr"
    },
    {
-    "name": "pane",
+    "name": "pane bianco",
     "dose": 50,
     "unit": "gr"
    },
    {
-    "name": "cipolla",
+    "name": "cipolla bianca",
     "dose": 20,
     "unit": "gr"
    },
@@ -2314,7 +2314,7 @@
     "unit": "gr"
    },
    {
-    "name": "cipolla",
+    "name": "cipolla bianca",
     "dose": 20,
     "unit": "gr"
    },
@@ -2376,7 +2376,7 @@
     "unit": "gr"
    },
    {
-    "name": "cipolla",
+    "name": "cipolla bianca",
     "dose": 20,
     "unit": "gr"
    },
@@ -2450,7 +2450,7 @@
     "unit": "gr"
    },
    {
-    "name": "cipolla",
+    "name": "cipolla bianca",
     "dose": 30,
     "unit": "gr"
    },
@@ -2525,7 +2525,7 @@
     "unit": "bustina"
    },
    {
-    "name": "cipolla",
+    "name": "cipolla bianca",
     "dose": 20,
     "unit": "gr"
    },
@@ -2595,7 +2595,7 @@
     "unit": "gr"
    },
    {
-    "name": "cipolla",
+    "name": "cipolla bianca",
     "dose": 20,
     "unit": "gr"
    },
@@ -2783,7 +2783,7 @@
     "unit": "ml"
    },
    {
-    "name": "cipolla",
+    "name": "cipolla bianca",
     "dose": 40,
     "unit": "gr"
    }
@@ -2925,7 +2925,7 @@
     "unit": "gr"
    },
    {
-    "name": "cipolla",
+    "name": "cipolla bianca",
     "dose": 30,
     "unit": "gr"
    },
@@ -3215,7 +3215,7 @@
     "unit": "gr"
    },
    {
-    "name": "cipolla",
+    "name": "cipolla bianca",
     "dose": 20,
     "unit": "gr"
    },
@@ -3289,7 +3289,7 @@
     "unit": "gr"
    },
    {
-    "name": "cipolla",
+    "name": "cipolla bianca",
     "dose": 30,
     "unit": "gr"
    },
@@ -3806,7 +3806,7 @@
     "unit": "gr"
    },
    {
-    "name": "fave",
+    "name": "fave fresche",
     "dose": 50,
     "unit": "gr"
    },
@@ -4207,7 +4207,7 @@
     "unit": "gr"
    },
    {
-    "name": "cipolla",
+    "name": "cipolla bianca",
     "dose": 30,
     "unit": "gr"
    },
@@ -4379,7 +4379,7 @@
   ],
   "ingredients": [
    {
-    "name": "fave",
+    "name": "fave fresche",
     "dose": 80,
     "unit": "gr"
    },
@@ -4433,7 +4433,7 @@
  },
  {
   "name": "Purè di patate",
-  "category": "secondo",
+  "category": "contorno",
   "flags": [
    "PATATE"
   ],
@@ -4770,11 +4770,11 @@
    },
    {
     "name": "uova",
-    "dose": 0.1,
+    "dose": 0.5,
     "unit": "unità"
    },
    {
-    "name": "pane",
+    "name": "pane bianco",
     "dose": 40,
     "unit": "gr"
    },
@@ -4941,7 +4941,7 @@
     "unit": "gr"
    },
    {
-    "name": "cipolla",
+    "name": "cipolla bianca",
     "dose": 30,
     "unit": "gr"
    },
@@ -5118,7 +5118,7 @@
     "unit": "ml"
    },
    {
-    "name": "cipolla",
+    "name": "cipolla bianca",
     "dose": 20,
     "unit": "gr"
    },
@@ -5204,7 +5204,7 @@
     "unit": "gr"
    },
    {
-    "name": "cipolla",
+    "name": "cipolla bianca",
     "dose": 20,
     "unit": "gr"
    },
@@ -5410,7 +5410,7 @@
   ],
   "ingredients": [
    {
-    "name": "cavolfiore bianco",
+    "name": "cavolfiore",
     "dose": 130,
     "unit": "gr"
    },
@@ -5640,7 +5640,7 @@
     "unit": "gr"
    },
    {
-    "name": "cipolla",
+    "name": "cipolla bianca",
     "dose": 10,
     "unit": "gr"
    },
@@ -5907,7 +5907,7 @@
   ],
   "ingredients": [
    {
-    "name": "verza bianca",
+    "name": "verza",
     "dose": 80,
     "unit": "gr"
    },
@@ -6310,7 +6310,7 @@
     "unit": "ml"
    },
    {
-    "name": "cipolla",
+    "name": "cipolla bianca",
     "dose": 40,
     "unit": "gr"
    }
@@ -6577,7 +6577,7 @@
     "unit": "gr"
    },
    {
-    "name": "cipolla",
+    "name": "cipolla bianca",
     "dose": 20,
     "unit": "gr"
    },
@@ -6746,7 +6746,7 @@
     "unit": "gr"
    },
    {
-    "name": "cipolla",
+    "name": "cipolla bianca",
     "dose": 30,
     "unit": "gr"
    },
@@ -6989,7 +6989,7 @@
     "unit": "ml"
    },
    {
-    "name": "cipolla",
+    "name": "cipolla bianca",
     "dose": 20,
     "unit": "gr"
    },
@@ -6999,7 +6999,7 @@
     "unit": "gr"
    },
    {
-    "name": "ceci",
+    "name": "ceci in scatola",
     "dose": 20,
     "unit": "gr"
    },
@@ -7122,7 +7122,7 @@
     "unit": "gr"
    },
    {
-    "name": "pomodori freschi",
+    "name": "pomodori",
     "dose": 35,
     "unit": "gr"
    },
@@ -7287,7 +7287,7 @@
     "unit": "qb"
    },
    {
-    "name": "latte intero",
+    "name": "latte",
     "dose": 130,
     "unit": "ml"
    },
@@ -7335,12 +7335,17 @@
   "ingredients": [
    {
     "name": "ceci in scatola",
-    "dose": 30,
+    "dose": 60,
     "unit": "gr"
    },
    {
     "name": "fagioli in scatola",
-    "dose": 30,
+    "dose": 60,
+    "unit": "gr"
+   },
+   {
+    "name": "pasta",
+    "dose": 40,
     "unit": "gr"
    },
    {
@@ -7354,7 +7359,7 @@
     "unit": "gr"
    },
    {
-    "name": "cipolla",
+    "name": "cipolla bianca",
     "dose": 20,
     "unit": "gr"
    },
@@ -7389,7 +7394,7 @@
     "unit": "gr"
    }
   ],
-  "recipe": "Preparare un trito di cipolla e carote e farlo appassire in poco olio. Aggiungere prima i pelati, poi quando si sono ben insaporiti, acqua a sufficienza per la cottura dei legumi. Quando bolle, aggiungere i legumi e portare a cottura aggiustando di sale e pepe. Servire il minestrone con un giro d'olio e il parmigiano. Nel caso di legumi secchi bisogna porli in acqua fredda per almeno 12 ore."
+  "recipe": "Preparare un trito di cipolla e carote e farlo appassire in poco olio. Aggiungere prima i pelati, poi quando si sono ben insaporiti, acqua a sufficienza per la cottura dei legumi. Quando bolle, aggiungere i legumi e portare a cottura aggiustando di sale e pepe. A metà cottura dei legumi aggiungere la pasta corta (ditalini o simili) e cuocere per il tempo indicato sulla confezione. Servire il minestrone con un giro d'olio e il parmigiano. Nel caso di legumi secchi bisogna porli in acqua fredda per almeno 12 ore."
  },
  {
   "name": "Pasta ai 3 formaggi",
@@ -7496,17 +7501,17 @@
    },
    {
     "name": "fagiolini",
-    "dose": 20,
+    "dose": 50,
     "unit": "gr"
    },
    {
     "name": "patate",
-    "dose": 20,
+    "dose": 50,
     "unit": "gr"
    },
    {
     "name": "basilico",
-    "dose": 30,
+    "dose": 6,
     "unit": "gr"
    },
    {
@@ -7589,7 +7594,7 @@
     "unit": "gr"
    },
    {
-    "name": "cipolla",
+    "name": "cipolla bianca",
     "dose": 20,
     "unit": "gr"
    },
@@ -7645,7 +7650,7 @@
     "unit": "gr"
    },
    {
-    "name": "cipolla",
+    "name": "cipolla bianca",
     "dose": 10,
     "unit": "gr"
    },
@@ -7894,7 +7899,7 @@
     "unit": "gr"
    },
    {
-    "name": "cipolla",
+    "name": "cipolla bianca",
     "dose": 10,
     "unit": "gr"
    },
@@ -8051,7 +8056,7 @@
     "unit": "gr"
    },
    {
-    "name": "cipolla",
+    "name": "cipolla bianca",
     "dose": 20,
     "unit": "gr"
    },
@@ -8137,7 +8142,7 @@
     "unit": "ml"
    },
    {
-    "name": "cipolla",
+    "name": "cipolla bianca",
     "dose": 20,
     "unit": "gr"
    },
@@ -8595,7 +8600,7 @@
     "unit": "ml"
    },
    {
-    "name": "cipolla",
+    "name": "cipolla bianca",
     "dose": 40,
     "unit": "gr"
    },
@@ -8660,7 +8665,7 @@
     "unit": "gr"
    },
    {
-    "name": "cipolla",
+    "name": "cipolla bianca",
     "dose": 20,
     "unit": "gr"
    },
@@ -8792,7 +8797,7 @@
     "unit": "gr"
    },
    {
-    "name": "cipolla",
+    "name": "cipolla bianca",
     "dose": 20,
     "unit": "gr"
    },
@@ -9669,7 +9674,7 @@
     "unit": "gr"
    }
   ],
-  "recipe": ""
+  "recipe": "Pane fresco del fornaio, da acquistare in giornata."
  },
  {
   "name": "Pane integrale",
@@ -9704,7 +9709,7 @@
     "unit": "gr"
    }
   ],
-  "recipe": ""
+  "recipe": "Pane integrale fresco del fornaio, da acquistare in giornata."
  },
  {
   "name": "Pane bianco fatto in casa",
@@ -10082,7 +10087,7 @@
   ],
   "ingredients": [
    {
-    "name": "latte intero",
+    "name": "latte",
     "dose": 200,
     "unit": "ml"
    },
@@ -10592,7 +10597,7 @@
     "unit": "gr"
    },
    {
-    "name": "pane",
+    "name": "pane bianco",
     "dose": 50,
     "unit": "gr"
    },
