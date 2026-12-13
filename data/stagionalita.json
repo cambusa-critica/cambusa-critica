@@ -1,0 +1,596 @@
+{
+ "_nota": "Mesi di stagione (1 = gennaio). Trascritti dai calendari della versione 3.1.",
+ "frutta": [
+  {
+   "name": "Albicocche",
+   "mesi": [
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "name": "Anguria",
+   "mesi": [
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "name": "Arance",
+   "mesi": [
+    1,
+    2,
+    3,
+    4,
+    10,
+    11,
+    12
+   ]
+  },
+  {
+   "name": "Cachi",
+   "mesi": [
+    10,
+    11,
+    12
+   ]
+  },
+  {
+   "name": "Castagne",
+   "mesi": [
+    1,
+    2,
+    10,
+    11,
+    12
+   ]
+  },
+  {
+   "name": "Ciliegie",
+   "mesi": [
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "name": "Clementine",
+   "mesi": [
+    1,
+    2,
+    10,
+    11,
+    12
+   ]
+  },
+  {
+   "name": "Fichi",
+   "mesi": [
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "name": "Fragole",
+   "mesi": [
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "name": "Kiwi",
+   "mesi": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    10,
+    11,
+    12
+   ]
+  },
+  {
+   "name": "Lamponi",
+   "mesi": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "name": "Limoni",
+   "mesi": [
+    1,
+    2,
+    3,
+    4,
+    10,
+    11,
+    12
+   ]
+  },
+  {
+   "name": "Mandarini",
+   "mesi": [
+    1,
+    2,
+    3,
+    11,
+    12
+   ]
+  },
+  {
+   "name": "Mele",
+   "mesi": [
+    1,
+    2,
+    3,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  {
+   "name": "Meloni",
+   "mesi": [
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "name": "Mirtilli",
+   "mesi": [
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "name": "Nespole",
+   "mesi": [
+    4,
+    5
+   ]
+  },
+  {
+   "name": "Noci",
+   "mesi": [
+    10,
+    11,
+    12
+   ]
+  },
+  {
+   "name": "Pere",
+   "mesi": [
+    1,
+    2,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  {
+   "name": "Pesche",
+   "mesi": [
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "name": "Pompelmo",
+   "mesi": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    11,
+    12
+   ]
+  },
+  {
+   "name": "Susine",
+   "mesi": [
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "name": "Uva",
+   "mesi": [
+    8,
+    9,
+    10,
+    11
+   ]
+  }
+ ],
+ "verdura": [
+  {
+   "name": "Aglio",
+   "mesi": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "name": "Asparagi",
+   "mesi": [
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "name": "Barbabietole",
+   "mesi": [
+    1,
+    2,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  {
+   "name": "Bietola da costa",
+   "mesi": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  {
+   "name": "Carciofi",
+   "mesi": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    11,
+    12
+   ]
+  },
+  {
+   "name": "Carote",
+   "mesi": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  {
+   "name": "Cavolfiore",
+   "mesi": [
+    1,
+    2,
+    3,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  {
+   "name": "Cavolo broccolo",
+   "mesi": [
+    1,
+    2,
+    3,
+    4,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  {
+   "name": "Cavolo cappuccio",
+   "mesi": [
+    1,
+    2,
+    3,
+    10,
+    11,
+    12
+   ]
+  },
+  {
+   "name": "Cavolini di Bruxelles",
+   "mesi": [
+    1,
+    2,
+    3,
+    10,
+    11,
+    12
+   ]
+  },
+  {
+   "name": "Cavolo verza",
+   "mesi": [
+    1,
+    2,
+    3,
+    4,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  {
+   "name": "Cetrioli",
+   "mesi": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "name": "Cipolle",
+   "mesi": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  {
+   "name": "Fagioli freschi",
+   "mesi": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "name": "Fagiolini",
+   "mesi": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "name": "Fave",
+   "mesi": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "name": "Finocchi",
+   "mesi": [
+    1,
+    2,
+    3,
+    4,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  {
+   "name": "Insalata",
+   "mesi": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  {
+   "name": "Melanzane",
+   "mesi": [
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "name": "Peperoni",
+   "mesi": [
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "name": "Piselli",
+   "mesi": [
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "name": "Pomodori",
+   "mesi": [
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "name": "Porri",
+   "mesi": [
+    1,
+    2,
+    3,
+    4,
+    10,
+    11,
+    12
+   ]
+  },
+  {
+   "name": "Prezzemolo",
+   "mesi": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  {
+   "name": "Radicchio",
+   "mesi": [
+    1,
+    2,
+    3,
+    10,
+    11,
+    12
+   ]
+  },
+  {
+   "name": "Ravanelli",
+   "mesi": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  {
+   "name": "Sedano",
+   "mesi": [
+    1,
+    2,
+    3,
+    4,
+    10,
+    11,
+    12
+   ]
+  },
+  {
+   "name": "Spinaci",
+   "mesi": [
+    1,
+    2,
+    3,
+    11,
+    12
+   ]
+  },
+  {
+   "name": "Zucca",
+   "mesi": [
+    7,
+    8,
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "name": "Zucchine",
+   "mesi": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ]
+  }
+ ]
+}

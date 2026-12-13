@@ -5,12 +5,16 @@ import CreaMenu from './pages/CreaMenu'
 import Home from './pages/Home'
 import InArrivo from './pages/InArrivo'
 import Info from './pages/Info'
+import MangiareSano from './pages/MangiareSano'
 import MieiMenu from './pages/MieiMenu'
 import MioMenu from './pages/MioMenu'
 import Modelli from './pages/Modelli'
 import Modello from './pages/Modello'
 import Ricetta from './pages/Ricetta'
 import Ricette from './pages/Ricette'
+import SpesaCritica from './pages/SpesaCritica'
+import Stagione from './pages/Stagione'
+import Strumenti from './pages/Strumenti'
 
 const NAV = [
   { to: '/', label: 'Home', short: 'Home', icon: 'home', end: true },
@@ -18,6 +22,7 @@ const NAV = [
   { to: '/menu', label: 'I miei menù', short: 'I miei', icon: 'menu' },
   { to: '/modelli', label: 'Menù modello', short: 'Modelli', icon: 'modelli' },
   { to: '/ricette', label: 'Ricette', short: 'Ricette', icon: 'ricette' },
+  { to: '/strumenti', label: 'Strumenti', short: 'Strumenti', icon: 'strumenti' },
   { to: '/info', label: 'Info', short: 'Info', icon: 'info' },
 ]
 
@@ -56,12 +61,16 @@ export default function App() {
           <Route path="/modelli/:id" element={<Modello />} />
           <Route path="/ricette" element={<Ricette />} />
           <Route path="/ricette/:id" element={<Ricetta />} />
+          <Route path="/strumenti" element={<Strumenti />} />
+          <Route path="/strumenti/stagione" element={<Stagione />} />
+          <Route path="/strumenti/mangiare-sano" element={<MangiareSano />} />
+          <Route path="/strumenti/spesa-critica" element={<SpesaCritica />} />
           <Route path="/info" element={<Info />} />
           <Route path="*" element={<InArrivo />} />
         </Routes>
       </main>
       <nav className="nav-bottom" aria-label="Navigazione">
-        {NAV.filter((n) => n.icon !== 'info').map((n) => (
+        {NAV.filter((n) => n.icon !== 'info' && n.icon !== 'strumenti').map((n) => (
           <NavLink key={n.to} to={n.to} end={n.end}>
             <Icon name={n.icon} />
             <span>{n.short}</span>

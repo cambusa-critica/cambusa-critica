@@ -6,7 +6,7 @@ const CARDS = [
   { to: '/crea', title: 'Crea un menù', text: 'Scegli branca, giorni e partecipanti: ti proponiamo un menù equilibrato, con valutazione e lista della spesa.' },
   { to: '/ricette', title: 'Ricette', text: `${RECIPES.length} ricette da campo con dosi calcolate per il tuo gruppo.` },
   { to: '/modelli', title: 'Menù modello', text: `${TEMPLATES.length} menù completi per campi estivi e invernali, con la lista della spesa già pronta.` },
-  { to: '/strumenti', title: 'Strumenti', text: 'Frutta e verdura di stagione, consigli per una spesa critica e le raccomandazioni per una sana alimentazione.', soon: true },
+  { to: '/strumenti', title: 'Strumenti', text: 'Frutta e verdura di stagione, consigli per una spesa critica e le raccomandazioni per una sana alimentazione.' },
 ]
 
 export default function Home() {
@@ -23,7 +23,7 @@ export default function Home() {
         {CARDS.map((c) => (
           <Link key={c.to} to={c.to} className="card">
             <h2>
-              {c.title} {c.soon && <span className="badge">in arrivo</span>}
+              {c.title}
             </h2>
             <p>{c.text}</p>
           </Link>
