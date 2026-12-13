@@ -28,6 +28,11 @@
   "kcal": 260
  },
  {
+  "name": "Alloro",
+  "kcal": 313,
+  "note": "valore indicativo aggiunto nel 2026, da verificare"
+ },
+ {
   "name": "Ananas",
   "kcal": 40
  },
@@ -56,12 +61,12 @@
   "kcal": 193
  },
  {
-  "name": "Arrosto (carne di vitello)",
-  "kcal": 112
- },
- {
   "name": "Arrosto (carne bovina)",
   "kcal": 161
+ },
+ {
+  "name": "Arrosto (carne di vitello)",
+  "kcal": 112
  },
  {
   "name": "Asparagi",
@@ -74,6 +79,11 @@
  {
   "name": "Avocado",
   "kcal": 231
+ },
+ {
+  "name": "Baccalà ammollato",
+  "kcal": 95,
+  "note": "valore indicativo aggiunto nel 2026, da verificare"
  },
  {
   "name": "Baguette",
@@ -116,12 +126,12 @@
   "kcal": 315
  },
  {
-  "name": "Broccoli",
-  "kcal": 27
- },
- {
   "name": "Broccoletti",
   "kcal": 25
+ },
+ {
+  "name": "Broccoli",
+  "kcal": 27
  },
  {
   "name": "Brodo vegetale",
@@ -172,6 +182,12 @@
   "kcal": 121
  },
  {
+  "name": "Carta stagnola",
+  "kcal": 0,
+  "note": "materiale non alimentare",
+  "tipo": "materiale"
+ },
+ {
   "name": "Casera",
   "kcal": 253
  },
@@ -196,12 +212,12 @@
   "kcal": 38
  },
  {
-  "name": "Ceci in scatola",
-  "kcal": 99
- },
- {
   "name": "Ceci",
   "kcal": 275
+ },
+ {
+  "name": "Ceci in scatola",
+  "kcal": 99
  },
  {
   "name": "Ceci secchi",
@@ -232,11 +248,11 @@
   "kcal": 28
  },
  {
-  "name": "Cipolla rossa",
+  "name": "Cipolla bianca",
   "kcal": 28
  },
  {
-  "name": "Cipolla bianca",
+  "name": "Cipolla rossa",
   "kcal": 28
  },
  {
@@ -252,12 +268,12 @@
   "kcal": 152
  },
  {
-  "name": "Coscia di pollo con pelle",
-  "kcal": 174
- },
- {
   "name": "Coscia di pollo",
   "kcal": 114
+ },
+ {
+  "name": "Coscia di pollo con pelle",
+  "kcal": 174
  },
  {
   "name": "Coste",
@@ -304,20 +320,20 @@
   "kcal": 100
  },
  {
-  "name": "Fagioli rossi",
+  "name": "Fagioli borlotti",
   "kcal": 100
  },
  {
-  "name": "Fagioli borlotti",
-  "kcal": 100
+  "name": "Fagioli cannellini in scatola",
+  "kcal": 85
  },
  {
   "name": "Fagioli in scatola",
   "kcal": 100
  },
  {
-  "name": "Fagioli cannellini in scatola",
-  "kcal": 85
+  "name": "Fagioli rossi",
+  "kcal": 100
  },
  {
   "name": "Fagiolini",
@@ -350,6 +366,11 @@
  {
   "name": "Farina tipo 1",
   "kcal": 265
+ },
+ {
+  "name": "Farina tipo 2",
+  "kcal": 340,
+  "note": "valore indicativo aggiunto nel 2026, da verificare"
  },
  {
   "name": "Farro",
@@ -436,6 +457,14 @@
   "kcal": 65
  },
  {
+  "name": "Gnocchetti sardi",
+  "kcal": 350
+ },
+ {
+  "name": "Gnocchi di patate",
+  "kcal": 160
+ },
+ {
   "name": "Gorgonzola",
   "kcal": 358
  },
@@ -444,20 +473,12 @@
   "kcal": 410
  },
  {
-  "name": "Gnocchi di patate",
-  "kcal": 160
- },
- {
-  "name": "Gnocchetti sardi",
-  "kcal": 350
+  "name": "Impasto lievitato per pizza",
+  "kcal": 210
  },
  {
   "name": "Indivia belga",
   "kcal": 16
- },
- {
-  "name": "Involtino",
-  "kcal": 116
  },
  {
   "name": "Insalata mista",
@@ -468,8 +489,8 @@
   "kcal": 20
  },
  {
-  "name": "Impasto lievitato per pizza",
-  "kcal": 210
+  "name": "Involtino",
+  "kcal": 116
  },
  {
   "name": "Kiwi",
@@ -508,12 +529,12 @@
   "kcal": 15
  },
  {
-  "name": "Lenticchie in scatola",
-  "kcal": 96
- },
- {
   "name": "Lenticchie",
   "kcal": 310
+ },
+ {
+  "name": "Lenticchie in scatola",
+  "kcal": 96
  },
  {
   "name": "Lepre",
@@ -628,12 +649,12 @@
   "kcal": 643
  },
  {
-  "name": "Noci",
-  "kcal": 667
- },
- {
   "name": "Noce moscata",
   "kcal": 395
+ },
+ {
+  "name": "Noci",
+  "kcal": 667
  },
  {
   "name": "Oca",
@@ -648,11 +669,11 @@
   "kcal": 894
  },
  {
-  "name": "Olio vegetale",
+  "name": "Olio EVO",
   "kcal": 900
  },
  {
-  "name": "Olio EVO",
+  "name": "Olio vegetale",
   "kcal": 900
  },
  {
@@ -688,8 +709,8 @@
   "kcal": 66
  },
  {
-  "name": "Tranci di palombo surgelato",
-  "kcal": 80
+  "name": "Pan grattato",
+  "kcal": 238
  },
  {
   "name": "Pancetta",
@@ -708,12 +729,13 @@
   "kcal": 238
  },
  {
-  "name": "Pane integrale",
-  "kcal": 200
+  "name": "Pane grattugiato",
+  "kcal": 351,
+  "note": "valore indicativo aggiunto nel 2026, da verificare"
  },
  {
-  "name": "Pan grattato",
-  "kcal": 238
+  "name": "Pane integrale",
+  "kcal": 200
  },
  {
   "name": "Panini",
@@ -756,32 +778,32 @@
   "kcal": 255
  },
  {
-  "name": "Peperone",
-  "kcal": 20
- },
- {
   "name": "Peperoncino",
   "kcal": 26
+ },
+ {
+  "name": "Peperone",
+  "kcal": 20
  },
  {
   "name": "Pera",
   "kcal": 55
  },
  {
-  "name": "Pesche",
-  "kcal": 47
- },
- {
   "name": "Pesce spada",
   "kcal": 117
  },
  {
-  "name": "Petto di tacchino macinato",
-  "kcal": 212
+  "name": "Pesche",
+  "kcal": 47
  },
  {
   "name": "Petto di pollo",
   "kcal": 110
+ },
+ {
+  "name": "Petto di tacchino macinato",
+  "kcal": 212
  },
  {
   "name": "Pinoli",
@@ -824,20 +846,20 @@
   "kcal": 17
  },
  {
-  "name": "Pomodorini",
-  "kcal": 17
- },
- {
   "name": "Pomodori freschi",
   "kcal": 18
  },
  {
-  "name": "Pomodorini secchi",
-  "kcal": 257
- },
- {
   "name": "Pomodori pelati",
   "kcal": 20
+ },
+ {
+  "name": "Pomodorini",
+  "kcal": 17
+ },
+ {
+  "name": "Pomodorini secchi",
+  "kcal": 257
  },
  {
   "name": "Pompelmo",
@@ -872,12 +894,12 @@
   "kcal": 365
  },
  {
-  "name": "Prugne",
-  "kcal": 51
- },
- {
   "name": "Prugna secca",
   "kcal": 236
+ },
+ {
+  "name": "Prugne",
+  "kcal": 51
  },
  {
   "name": "Radicchio",
@@ -912,6 +934,11 @@
   "kcal": 156
  },
  {
+  "name": "Ricotta salata",
+  "kcal": 290,
+  "note": "valore indicativo aggiunto nel 2026, da verificare"
+ },
+ {
   "name": "Riso",
   "kcal": 300
  },
@@ -928,12 +955,12 @@
   "kcal": 15
  },
  {
-  "name": "Sale marino",
-  "kcal": 0
- },
- {
   "name": "Salami di manzo",
   "kcal": 232
+ },
+ {
+  "name": "Sale marino",
+  "kcal": 0
  },
  {
   "name": "Salmone",
@@ -972,16 +999,21 @@
   "kcal": 100
  },
  {
-  "name": "Scaloppina (carne suina)",
-  "kcal": 106
- },
- {
   "name": "Scaloppina (carne ovina)",
   "kcal": 131
  },
  {
+  "name": "Scaloppina (carne suina)",
+  "kcal": 106
+ },
+ {
   "name": "Sciroppo d'acero",
   "kcal": 270
+ },
+ {
+  "name": "Scorza limone",
+  "kcal": 47,
+  "note": "valore indicativo aggiunto nel 2026, da verificare"
  },
  {
   "name": "Sedano",
@@ -1048,6 +1080,12 @@
   "kcal": 186
  },
  {
+  "name": "Stuzzicadenti",
+  "kcal": 0,
+  "note": "materiale non alimentare",
+  "tipo": "materiale"
+ },
+ {
   "name": "Succo di frutta 100%",
   "kcal": 40
  },
@@ -1068,16 +1106,16 @@
   "kcal": 56
  },
  {
-  "name": "Tè in bustine",
-  "kcal": 10
- },
- {
   "name": "Timo",
   "kcal": 112
  },
  {
   "name": "Tonno",
   "kcal": 226
+ },
+ {
+  "name": "Tranci di palombo surgelato",
+  "kcal": 80
  },
  {
   "name": "Trota affumicata",
@@ -1090,6 +1128,10 @@
  {
   "name": "Tuorlo",
   "kcal": 68
+ },
+ {
+  "name": "Tè in bustine",
+  "kcal": 10
  },
  {
   "name": "Uova",
@@ -1128,11 +1170,11 @@
   "kcal": 69
  },
  {
-  "name": "Vitellone magro tritato",
+  "name": "Vitellone in pezzo unico",
   "kcal": 266
  },
  {
-  "name": "Vitellone in pezzo unico",
+  "name": "Vitellone magro tritato",
   "kcal": 266
  },
  {
