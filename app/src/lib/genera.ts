@@ -1,6 +1,7 @@
 import { RECIPES } from './data'
 import { SLOTS, type MenuDay } from './menu'
 import type { Category, Group, Recipe } from './types'
+import { evaluate } from './valuta'
 
 export interface MenuOptions {
   group: Group
@@ -75,12 +76,20 @@ function conflicts(day: Record<string, Recipe | undefined>): boolean {
  * - E/G (se richiesto): pranzo trapper il 5° giorno;
  * - lo stesso piatto non si ripete nei due giorni precedenti né nella stessa giornata;
  * - niente legumi, pesce o riso due volte nello stesso giorno (tranne in route).
+ * Tra `candidates` menù generati restituisce quello con la valutazione più alta.
  */
-export function generateMenu(o: MenuOptions, seed = Date.now()): MenuDay[] {
+export function generateMenu(o: MenuOptions, seed = Date.now(), candidates = 30): MenuDay[] {
+  // si generano più menù e si tiene quello con il voto migliore
   const random = rng(seed)
-  const days: MenuDay[] = []
-  for (let i = 0; i < o.days; i++) days.push(generateDay(o, i, days, random))
-  return days
+  let best: MenuDay[] = []
+  let bestScore = -1
+  for (let c = 0; c < candidates; c++) {
+    const days: MenuDay[] = []
+    for (let i = 0; i < o.days; i++) days.push(generateDay(o, i, days, random))
+    const score = evaluate(days)?.score ?? 0
+    if (score > bestScore) [best, bestScore] = [days, score]
+  }
+  return best
 }
 
 export function generateDay(o: MenuOptions, i: number, previous: MenuDay[], random: () => number): MenuDay {
