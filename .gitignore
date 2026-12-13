@@ -1,0 +1,29 @@
+# --- MAI nel repository: chiavi di firma e credenziali ---
+*.keystore
+*.jks
+*.p12
+*.pem
+keystore.properties
+*.env
+.env*
+
+# --- build e dipendenze ---
+node_modules/
+dist/
+build/
+*.apk
+*.aab
+*.o
+Makefile
+*.pro.user*
+
+# --- Android / Capacitor (generati) ---
+android/.gradle/
+android/app/build/
+android/local.properties
+
+# --- editor / sistema ---
+.vscode/
+.idea/
+.DS_Store
+*.swp

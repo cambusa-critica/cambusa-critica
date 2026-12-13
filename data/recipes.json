@@ -1,0 +1,10650 @@
+[
+ {
+  "name": "NIENTE",
+  "category": "colazione",
+  "flags": [
+   "NIENTE"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 0,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [],
+  "recipe": ""
+ },
+ {
+  "name": "Latte/tè con biscotti",
+  "category": "colazione",
+  "flags": [
+   "BISCOTTI"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 30,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "latte",
+    "dose": 125,
+    "unit": "ml"
+   },
+   {
+    "name": "tè in bustine",
+    "dose": 0.5,
+    "unit": "bustine"
+   },
+   {
+    "name": "miele",
+    "dose": 5,
+    "unit": "gr"
+   },
+   {
+    "name": "biscotti",
+    "dose": 35,
+    "unit": "gr"
+   },
+   {
+    "name": "acqua",
+    "dose": 150,
+    "unit": "ml"
+   },
+   {
+    "name": "cacao amaro",
+    "dose": 5,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Scaldare il latte e aggiungervi il cacao quando ha raggiunto la temperatura desiderata. Fare bollire l'acqua, immergere la bustina di tè e lasciarla in infusione un paio di minuti; quindi aggiungervi un cucchiaino di miele e mescolare bene. I biscotti sono più buoni se li intingono! "
+ },
+ {
+  "name": "Latte/tè con pane e marmellata",
+  "category": "colazione",
+  "flags": [
+   "MARMELLATA"
+  ],
+  "ele": 0,
+  "route": 0,
+  "time_min": 30,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "latte",
+    "dose": 125,
+    "unit": "ml"
+   },
+   {
+    "name": "tè in bustine",
+    "dose": 0.5,
+    "unit": "bustine"
+   },
+   {
+    "name": "acqua",
+    "dose": 150,
+    "unit": "ml"
+   },
+   {
+    "name": "miele",
+    "dose": 5,
+    "unit": "gr"
+   },
+   {
+    "name": "cacao amaro",
+    "dose": 3,
+    "unit": "gr"
+   },
+   {
+    "name": "pane",
+    "dose": 50,
+    "unit": "gr"
+   },
+   {
+    "name": "marmellata",
+    "dose": 20,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Scaldare il latte e aggiungervi il cacao quando ha raggiunto la temperatura desiderata. Fare bollire l'acqua, immergere la bustina di tè e lasciarla in infusione un paio di minuti; quindi aggiungervi un cucchiaino di miele e mescolare bene. Tagliare il pane a fette e spalmarle con la marmellata, calcolare circa due fette a testa."
+ },
+ {
+  "name": "Spremuta con pane e marmellata",
+  "category": "colazione",
+  "flags": [
+   "SPREMUTA",
+   "MARMELLATA"
+  ],
+  "ele": 0,
+  "route": 0,
+  "time_min": 30,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "spremuta d'arancia",
+    "dose": 150,
+    "unit": "ml"
+   },
+   {
+    "name": "pane",
+    "dose": 50,
+    "unit": "gr"
+   },
+   {
+    "name": "marmellata",
+    "dose": 20,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Spremere un'arancia a testa. Tagliare il pane a fette e spalmarle con la marmellata, calcolare circa due fette a testa."
+ },
+ {
+  "name": "Succo di frutta con biscotti",
+  "category": "colazione",
+  "flags": [
+   "BISCOTTI"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 15,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "succo di frutta 100%",
+    "dose": 150,
+    "unit": "ml"
+   },
+   {
+    "name": "biscotti",
+    "dose": 35,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Assicurarsi che il succo sia di 100% frutta e senza conservanti o zuccheri aggiunti!"
+ },
+ {
+  "name": "Yogurt e biscotti",
+  "category": "colazione",
+  "flags": [
+   "YOGURT",
+   "BISCOTTI"
+  ],
+  "ele": 0,
+  "route": 0,
+  "time_min": 15,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "yogurt naturale",
+    "dose": 125,
+    "unit": "gr"
+   },
+   {
+    "name": "biscotti",
+    "dose": 35,
+    "unit": "gr"
+   },
+   {
+    "name": "miele",
+    "dose": 5,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Versare lo yogurt in una tazza, aggiungervi un cucchiaino di miele e mescolare bene. Spezzettare i biscotti e mangiarli insieme allo yogurt."
+ },
+ {
+  "name": "Yogurt/tè e biscotti",
+  "category": "colazione",
+  "flags": [
+   "YOGURT",
+   "BISCOTTI"
+  ],
+  "ele": 0,
+  "route": 0,
+  "time_min": 15,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "yogurt naturale",
+    "dose": 125,
+    "unit": "gr"
+   },
+   {
+    "name": "biscotti",
+    "dose": 35,
+    "unit": "gr"
+   },
+   {
+    "name": "tè in bustine",
+    "dose": 0.5,
+    "unit": "bustine"
+   },
+   {
+    "name": "acqua",
+    "dose": 150,
+    "unit": "ml"
+   },
+   {
+    "name": "miele",
+    "dose": 5,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Versare lo yogurt in una tazza, aggiungervi un cucchiaino di miele e mescolare bene. Spezzettare i biscotti e mangiarli insieme allo yogurt. Fare bollire l'acqua, immergere la bustina di tè e lasciarla in infusione un paio di minuti; quindi aggiungervi un cucchiaino di miele e mescolare bene."
+ },
+ {
+  "name": "Yogurt e muesli",
+  "category": "colazione",
+  "flags": [
+   "YOGURT"
+  ],
+  "ele": 0,
+  "route": 0,
+  "time_min": 15,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "yogurt naturale",
+    "dose": 125,
+    "unit": "gr"
+   },
+   {
+    "name": "fiocchi d'avena",
+    "dose": 100,
+    "unit": "gr"
+   },
+   {
+    "name": "uvetta",
+    "dose": 25,
+    "unit": "gr"
+   },
+   {
+    "name": "noci",
+    "dose": 10,
+    "unit": "gr"
+   },
+   {
+    "name": "nocciole",
+    "dose": 10,
+    "unit": "gr"
+   },
+   {
+    "name": "mandorle",
+    "dose": 10,
+    "unit": "gr"
+   },
+   {
+    "name": "cioccolato fondente",
+    "dose": 15,
+    "unit": "gr"
+   },
+   {
+    "name": "miele",
+    "dose": 5,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Tagliare grossolanamente la frutta secca e il cioccolato, unire tutti gli ingredienti e mescolare. Per un sapore più gustoso e croccante, fiocchi d'avena, noci, nocciole e mandorle possono essere tostati in padella mescolando di continuo, o in forno a 160°C per 15 minuti. Tagliare grossolanamente la frutta secca e il cioccolato, unire tutti gli ingredienti e mescolare. Il muesli si accompagna allo yogurt o al latte: 160 ml con 45-50g di muesli. Versare lo yogurt in una tazza, aggiungervi un cucchiaino di miele e mescolare bene."
+ },
+ {
+  "name": "NIENTE",
+  "category": "primo",
+  "flags": [
+   "NIENTE"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 0,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [],
+  "recipe": ""
+ },
+ {
+  "name": "Pranzo al sacco da casa",
+  "category": "primo",
+  "flags": [
+   "AFFETTATO"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 0,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [],
+  "recipe": "Si assume che i ragazzi portino i panini (solitamente con affettato), da casa."
+ },
+ {
+  "name": "Pranzo al sacco",
+  "category": "primo",
+  "flags": [
+   "AFFETTATO",
+   "FORMAGGIO"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 15,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "mozzarella",
+    "dose": 70,
+    "unit": "gr"
+   },
+   {
+    "name": "pomodoro",
+    "dose": 1,
+    "unit": "unità"
+   },
+   {
+    "name": "panini",
+    "dose": 2,
+    "unit": "unità"
+   },
+   {
+    "name": "affettato",
+    "dose": 60,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Un panino a testa con mozzarella e pomodoro, e un panino con affettato e mozzarella."
+ },
+ {
+  "name": "Pranzo Trapper",
+  "category": "primo",
+  "flags": [
+   "AFFETTATO",
+   "PATATE",
+   "CARNEROSSA",
+   "VERDURA"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 90,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "patate",
+    "dose": 150,
+    "unit": "gr"
+   },
+   {
+    "name": "farina",
+    "dose": 50,
+    "unit": "gr"
+   },
+   {
+    "name": "acqua",
+    "dose": 30,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.3,
+    "unit": "gr"
+   },
+   {
+    "name": "zucchine",
+    "dose": 20,
+    "unit": "gr"
+   },
+   {
+    "name": "melanzana",
+    "dose": 20,
+    "unit": "gr"
+   },
+   {
+    "name": "peperone",
+    "dose": 20,
+    "unit": "gr"
+   },
+   {
+    "name": "orata",
+    "dose": 50,
+    "unit": "gr"
+   },
+   {
+    "name": "coscia di pollo",
+    "dose": 25,
+    "unit": "gr"
+   },
+   {
+    "name": "salsiccia",
+    "dose": 25,
+    "unit": "gr"
+   },
+   {
+    "name": "carta stagnola",
+    "dose": 0,
+    "unit": "qb"
+   },
+   {
+    "name": "limone",
+    "dose": 0.5,
+    "unit": "unità"
+   }
+  ],
+  "recipe": "Avvolgere la patata nella carta stagnola e seppellirla nella brace per circa 30 minuti. Preparare l'impasto per il pane miscelando la farina e il sale con acqua (quanto basta) fino a ottenere un impasto di consistenza appropriata. Avvolgere la pasta di pane intorno a spiedini e cuocerla sulla brace. Tagliare le verdure e la salsiccia in modo da creare degli spiedini. Realizzare una griglia per cuocere il pesce e il pollo."
+ },
+ {
+  "name": "Crema di zucca",
+  "category": "primo",
+  "flags": [
+   "MINESTRA",
+   "PATATE",
+   "CEREALI"
+  ],
+  "ele": 0,
+  "route": 0,
+  "time_min": 45,
+  "calorie": null,
+  "months_fresh": [
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "ingredients": [
+   {
+    "name": "zucca",
+    "dose": 200,
+    "unit": "gr"
+   },
+   {
+    "name": "patate",
+    "dose": 50,
+    "unit": "gr"
+   },
+   {
+    "name": "pane",
+    "dose": 50,
+    "unit": "gr"
+   },
+   {
+    "name": "latte",
+    "dose": 30,
+    "unit": "ml"
+   },
+   {
+    "name": "cipolla",
+    "dose": 30,
+    "unit": "gr"
+   },
+   {
+    "name": "pepe",
+    "dose": 0,
+    "unit": "qb"
+   },
+   {
+    "name": "brodo vegetale",
+    "dose": 0,
+    "unit": "qb"
+   },
+   {
+    "name": "parmigiano",
+    "dose": 5,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 5,
+    "unit": "ml"
+   },
+   {
+    "name": "acqua",
+    "dose": 50,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.3,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Mondare e tagliare la zucca e le patate. Far soffriggere la cipolla tritata e aggiungere le verdure. Coprirle con il brodo vegetale, tanto quanto basta per cuocerle. Una volta pronte, passare il tutto con il frullatore a immersione o al passaverdura. Unire il latte scaldato precedentemente, aggiustare di sale e condire con pepe, olio e parmigiano. Servire la crema di zucca con i crostini di pane passati al forno o in padella."
+ },
+ {
+  "name": "Gazpacho",
+  "category": "primo",
+  "flags": [
+   "VERDURA"
+  ],
+  "ele": 1,
+  "route": 0,
+  "time_min": 30,
+  "calorie": null,
+  "months_fresh": [
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "ingredients": [
+   {
+    "name": "pomodori freschi",
+    "dose": 250,
+    "unit": "gr"
+   },
+   {
+    "name": "cetrioli",
+    "dose": 30,
+    "unit": "gr"
+   },
+   {
+    "name": "peperone verde",
+    "dose": 150,
+    "unit": "gr"
+   },
+   {
+    "name": "cipolla",
+    "dose": 30,
+    "unit": "gr"
+   },
+   {
+    "name": "pane raffermo",
+    "dose": 13,
+    "unit": "gr"
+   },
+   {
+    "name": "aglio",
+    "dose": 0.2,
+    "unit": "spicchio"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.75,
+    "unit": "gr"
+   },
+   {
+    "name": "pepe",
+    "dose": 0,
+    "unit": "qb"
+   },
+   {
+    "name": "aceto",
+    "dose": 1,
+    "unit": "ml"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 5,
+    "unit": "ml"
+   }
+  ],
+  "recipe": "Mettere tutto nel frullatore, poi in frigo per almeno mezz'ora. Servire bello fresco."
+ },
+ {
+  "name": "Gnocchi al pomodoro",
+  "category": "primo",
+  "flags": [
+   "PATATE"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 45,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "gnocchi di patate",
+    "dose": 170,
+    "unit": "gr"
+   },
+   {
+    "name": "pomodori pelati",
+    "dose": 70,
+    "unit": "gr"
+   },
+   {
+    "name": "aglio",
+    "dose": 0.2,
+    "unit": "spicchio"
+   },
+   {
+    "name": "basilico",
+    "dose": 0.8,
+    "unit": "gr"
+   },
+   {
+    "name": "parmigiano",
+    "dose": 3,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 5,
+    "unit": "ml"
+   },
+   {
+    "name": "acqua",
+    "dose": 600,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.3,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Preparare il sugo facendo aromatizzare l'olio con aglio, quindi toglierlo e aggiungere i pomodori pelati e aggiustare di sale. Separatamente, cuocere gli gnocchi: quando affiorano in superficie sono pronti da scolare. Condirli con il sugo, una fogliolina di basilico e il parmigiano."
+ },
+ {
+  "name": "Minestra d'orzo",
+  "category": "primo",
+  "flags": [
+   "MINESTRA",
+   "CEREALI"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 60,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "ingredients": [
+   {
+    "name": "orzo",
+    "dose": 60,
+    "unit": "gr"
+   },
+   {
+    "name": "patate",
+    "dose": 50,
+    "unit": "gr"
+   },
+   {
+    "name": "sedano",
+    "dose": 10,
+    "unit": "gr"
+   },
+   {
+    "name": "carote",
+    "dose": 30,
+    "unit": "gr"
+   },
+   {
+    "name": "cipolla",
+    "dose": 20,
+    "unit": "gr"
+   },
+   {
+    "name": "erba cipollina",
+    "dose": 0.7,
+    "unit": "gr"
+   },
+   {
+    "name": "pepe",
+    "dose": 0,
+    "unit": "qb"
+   },
+   {
+    "name": "brodo vegetale",
+    "dose": 0,
+    "unit": "qb"
+   },
+   {
+    "name": "parmigiano",
+    "dose": 5,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 3,
+    "unit": "ml"
+   },
+   {
+    "name": "acqua",
+    "dose": 380,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.3,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Mondare e tagliare le verdure a dadini. Far soffriggere la cipolla tritata con il sedano e le carote in poco olio; quando insaporiti aggiungere e tostare l'orzo dopo averlo lavato accuratamente. Portare a cottura aggiungendo il brodo vegetale a necessità, dopo una mezz'oretta unire le patate. La minestra deve andare almeno un'ora sul fuoco, controllare che sia giusta di sale prima di mantecarla fuori dal fuoco con l'erba cipollina, il pepe, l’olio e il parmigiano."
+ },
+ {
+  "name": "Minestrone invernale",
+  "category": "primo",
+  "flags": [
+   "MINESTRA",
+   "VERDURA"
+  ],
+  "ele": 0,
+  "route": 0,
+  "time_min": 60,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "patate",
+    "dose": 50,
+    "unit": "gr"
+   },
+   {
+    "name": "carote",
+    "dose": 30,
+    "unit": "gr"
+   },
+   {
+    "name": "spinaci",
+    "dose": 30,
+    "unit": "gr"
+   },
+   {
+    "name": "cavolfiore",
+    "dose": 30,
+    "unit": "gr"
+   },
+   {
+    "name": "pane",
+    "dose": 50,
+    "unit": "gr"
+   },
+   {
+    "name": "cipolla",
+    "dose": 20,
+    "unit": "gr"
+   },
+   {
+    "name": "pepe",
+    "dose": 0,
+    "unit": "qb"
+   },
+   {
+    "name": "brodo vegetale",
+    "dose": 0,
+    "unit": "qb"
+   },
+   {
+    "name": "parmigiano",
+    "dose": 5,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 3,
+    "unit": "ml"
+   },
+   {
+    "name": "acqua",
+    "dose": 380,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.3,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Mondare e tagliare le verdure; quindi coprirle con il brodo vegetale. Una volta pronte, passare il tutto con il frullatore a immersione. Aggiustare di sale e condire con pepe, olio e parmigiano. Servire il passato di verdura con i crostini di pane passati al forno o in padella."
+ },
+ {
+  "name": "Pasta in bianco",
+  "category": "primo",
+  "flags": [
+   "PASTA",
+   "CEREALI"
+  ],
+  "ele": 1,
+  "route": 1,
+  "time_min": 45,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "pasta",
+    "dose": 70,
+    "unit": "gr"
+   },
+   {
+    "name": "parmigiano",
+    "dose": 3,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 5,
+    "unit": "ml"
+   },
+   {
+    "name": "acqua",
+    "dose": 700,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.3,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Cuocere la pasta in abbondante acqua bollente e salata per circa 8 minuti (controllare sulla confezione, cambia a seconda del tipo di pasta). Scolare e condire con il parmigiano e l’olio extravergine d’oliva."
+ },
+ {
+  "name": "Pasta agli aromi",
+  "category": "primo",
+  "flags": [
+   "PASTA",
+   "CEREALI",
+   "FORMAGGIO"
+  ],
+  "ele": 1,
+  "route": 1,
+  "time_min": 45,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "pasta",
+    "dose": 70,
+    "unit": "gr"
+   },
+   {
+    "name": "porri",
+    "dose": 20,
+    "unit": "gr"
+   },
+   {
+    "name": "ricotta",
+    "dose": 20,
+    "unit": "gr"
+   },
+   {
+    "name": "timo",
+    "dose": 0,
+    "unit": "qb"
+   },
+   {
+    "name": "zafferano",
+    "dose": 0.25,
+    "unit": "bustina"
+   },
+   {
+    "name": "brodo vegetale",
+    "dose": 0,
+    "unit": "qb"
+   },
+   {
+    "name": "parmigiano",
+    "dose": 3,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 5,
+    "unit": "ml"
+   },
+   {
+    "name": "acqua",
+    "dose": 700,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.3,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Mondare e affettare i porri, stufarli in una pentola antiaderente con il timo e qualche cucchiaio di brodo vegetale; infine ridurli al passaverdura. Quindi mescolarli insieme alla ricotta, un pizzico di sale e lo zafferano sciolto in un po' di acqua tiepida fino a ottenere una salsina cremosa e fluida. Nel frattempo cuocere la pasta, scolarla al dente e condirla con la salsa di porri, il parmigiano e l’olio extravergine d’oliva."
+ },
+ {
+  "name": "Pasta aglio, olio, peperoncino",
+  "category": "primo",
+  "flags": [
+   "PASTA",
+   "CEREALI"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 30,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "pasta",
+    "dose": 70,
+    "unit": "gr"
+   },
+   {
+    "name": "aglio",
+    "dose": 0.2,
+    "unit": "spicchio"
+   },
+   {
+    "name": "peperoncino",
+    "dose": 0,
+    "unit": "qb"
+   },
+   {
+    "name": "prezzemolo",
+    "dose": 0.7,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 6,
+    "unit": "ml"
+   },
+   {
+    "name": "acqua",
+    "dose": 700,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.4,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Insaporire l'olio con l'aglio e il peperoncino (per i più piccoli è possibile sostituirlo con il prezzemolo). Scolare la pasta al dente quindi farla saltare nell'olio aromatizzato."
+ },
+ {
+  "name": "Pasta ai broccoli",
+  "category": "primo",
+  "flags": [
+   "PASTA",
+   "CEREALI",
+   "VERDURA"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 45,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "pasta",
+    "dose": 70,
+    "unit": "gr"
+   },
+   {
+    "name": "broccoli",
+    "dose": 60,
+    "unit": "gr"
+   },
+   {
+    "name": "acciughe",
+    "dose": 10,
+    "unit": "gr"
+   },
+   {
+    "name": "aglio",
+    "dose": 0.2,
+    "unit": "spicchio"
+   },
+   {
+    "name": "parmigiano",
+    "dose": 3,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 5,
+    "unit": "ml"
+   },
+   {
+    "name": "acqua",
+    "dose": 700,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.4,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Lavare accuratamente i broccoli, e scottarli nell'acqua dove poi cuocerà la pasta. Insaporire poco olio con l'aglio intero; toglierlo e aggiungere l’acciuga e, non appena sciolta, i broccoli. Aggiungere un po' di acqua di cottura per ammorbidirli. Scolare la pasta e condirla con il sugo di broccoli, il restante olio e il parmigiano. "
+ },
+ {
+  "name": "Pasta ai carciofi",
+  "category": "primo",
+  "flags": [
+   "PASTA",
+   "VERDURA",
+   "CEREALI"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 45,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "pasta",
+    "dose": 70,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 5,
+    "unit": "ml"
+   },
+   {
+    "name": "aglio",
+    "dose": 0.2,
+    "unit": "spicchio"
+   },
+   {
+    "name": "pepe",
+    "dose": 0,
+    "unit": "qb"
+   },
+   {
+    "name": "carciofi",
+    "dose": 60,
+    "unit": "gr"
+   },
+   {
+    "name": "acqua",
+    "dose": 700,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.4,
+    "unit": "gr"
+   },
+   {
+    "name": "parmigiano",
+    "dose": 3,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Pulire i carciofi dalle spine e dalle foglie dure. Anche le parti più morbide dei gambi possono essere pulite e utilizzate. Soffriggere nell'olio l'aglio e i carciofi tagliati a spicchi. Aggiungere un po' di acqua, coprire con un coperchio e cuocere a fuoco basso per 20 minuti. Nel frattempo cuocere la pasta al dente, scolarla e saltarla in padella con i carciofi. Servire calda con un po' di pepe e parmigiano."
+ },
+ {
+  "name": "Pasta alla norma",
+  "category": "primo",
+  "flags": [
+   "PASTA",
+   "CEREALI"
+  ],
+  "ele": 0,
+  "route": 0,
+  "time_min": 45,
+  "calorie": null,
+  "months_fresh": [
+   4,
+   6,
+   7,
+   8,
+   9
+  ],
+  "ingredients": [
+   {
+    "name": "pasta",
+    "dose": 70,
+    "unit": "gr"
+   },
+   {
+    "name": "melanzana",
+    "dose": 50,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 5,
+    "unit": "ml"
+   },
+   {
+    "name": "ricotta",
+    "dose": 5,
+    "unit": "gr"
+   },
+   {
+    "name": "basilico",
+    "dose": 0.8,
+    "unit": "gr"
+   },
+   {
+    "name": "pomodori pelati",
+    "dose": 50,
+    "unit": "gr"
+   },
+   {
+    "name": "acqua",
+    "dose": 700,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.4,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Cuoci la pasta in abbondante acqua salata. Lavare le melanzane e tagliale a rondelle. Scottarle su una griglia oppure in padella con poco olio. Metterle da parte. Ora cuoci i pelati per un normale sugo al pomodoro. Scolare la pasta e condirla col sugo, aggiungiendo le melanzane, l'olio, le foglie di basilico e grattandoci sopra la ricotta salata."
+ },
+ {
+  "name": "Pasta alla vesuviana",
+  "category": "primo",
+  "flags": [
+   "PASTA",
+   "CEREALI"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 45,
+  "calorie": null,
+  "months_fresh": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "ingredients": [
+   {
+    "name": "pasta",
+    "dose": 70,
+    "unit": "gr"
+   },
+   {
+    "name": "pomodori pelati",
+    "dose": 50,
+    "unit": "gr"
+   },
+   {
+    "name": "olive nere snocciolate",
+    "dose": 20,
+    "unit": "gr"
+   },
+   {
+    "name": "capperi",
+    "dose": 5,
+    "unit": "gr"
+   },
+   {
+    "name": "aglio",
+    "dose": 0.2,
+    "unit": "spicchio"
+   },
+   {
+    "name": "origano",
+    "dose": 0.35,
+    "unit": "gr"
+   },
+   {
+    "name": "parmigiano",
+    "dose": 3,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 5,
+    "unit": "ml"
+   },
+   {
+    "name": "acqua",
+    "dose": 700,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.4,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Preparare il sugo facendo aromatizzare l'olio con l'aglio, quindi toglierlo e aggiungere i pomodori pelati, i capperi, le olive snocciolate, l’origano e il sale. Separatamente, cuocere la pasta e condirla con il sugo e il parmigiano.VARIANTE: è possibile sostituire i capperi con rosmarino e salvia."
+ },
+ {
+  "name": "Pasta al pesto di rughetta",
+  "category": "primo",
+  "flags": [
+   "PASTA",
+   "CEREALI"
+  ],
+  "ele": 1,
+  "route": 0,
+  "time_min": 60,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "pasta",
+    "dose": 70,
+    "unit": "gr"
+   },
+   {
+    "name": "rughetta",
+    "dose": 25,
+    "unit": "gr"
+   },
+   {
+    "name": "parmigiano",
+    "dose": 5,
+    "unit": "gr"
+   },
+   {
+    "name": "pecorino",
+    "dose": 5,
+    "unit": "gr"
+   },
+   {
+    "name": "semi di girasole",
+    "dose": 2,
+    "unit": "gr"
+   },
+   {
+    "name": "semi di zucca",
+    "dose": 2,
+    "unit": "gr"
+   },
+   {
+    "name": "aglio",
+    "dose": 0.2,
+    "unit": "spicchio"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 10,
+    "unit": "ml"
+   },
+   {
+    "name": "acqua",
+    "dose": 700,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.4,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Per il pesto: macinare assieme i semi di zucca e girasole con parmigiano, pecorino e foglie di rughetta; aggiungere olio a filo e sale. Cuocere la pasta in abbondante acqua salata. Scolarla e condire con il pesto."
+ },
+ {
+  "name": "Pasta al pomodoro",
+  "category": "primo",
+  "flags": [
+   "PASTA",
+   "CEREALI"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 45,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "pasta",
+    "dose": 70,
+    "unit": "gr"
+   },
+   {
+    "name": "pomodori pelati",
+    "dose": 70,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 5,
+    "unit": "ml"
+   },
+   {
+    "name": "cipolla",
+    "dose": 20,
+    "unit": "gr"
+   },
+   {
+    "name": "acqua",
+    "dose": 700,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.4,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Preparare il sugo per prima cosa: mondare la cipolla e sminuzzarla; fare il soffritto con poco olio quindi aggiungere i pelati. Lasciare cuocere per 30 minuti a fuoco basso, aggiungendo acqua se necessario. Cuocere la pasta in abbondante acqua salata. Scolare e condire con il sugo."
+ },
+ {
+  "name": "Pasta al ragù di verdure",
+  "category": "primo",
+  "flags": [
+   "PASTA",
+   "VERDURA",
+   "CEREALI"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 60,
+  "calorie": null,
+  "months_fresh": [
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "ingredients": [
+   {
+    "name": "pasta",
+    "dose": 70,
+    "unit": "gr"
+   },
+   {
+    "name": "cipolla",
+    "dose": 10,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 5,
+    "unit": "ml"
+   },
+   {
+    "name": "zucchine",
+    "dose": 30,
+    "unit": "gr"
+   },
+   {
+    "name": "pomodori pelati",
+    "dose": 50,
+    "unit": "gr"
+   },
+   {
+    "name": "sedano",
+    "dose": 10,
+    "unit": "gr"
+   },
+   {
+    "name": "carote",
+    "dose": 15,
+    "unit": "gr"
+   },
+   {
+    "name": "basilico",
+    "dose": 0.8,
+    "unit": "gr"
+   },
+   {
+    "name": "parmigiano",
+    "dose": 3,
+    "unit": "gr"
+   },
+   {
+    "name": "acqua",
+    "dose": 700,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.4,
+    "unit": "gr"
+   }
+  ],
+  "recipe": " Pulire e lavare le verdure. Tagliare cipolla,  carote,  zucchine e sedano a cubetti. Soffriggere le verdure in padella e aggiungere il pomodoro. Cuocere per almeno 30 minuti. Cuocere la pasta in abbondante acqua salata. Scolare e condire con il ragù e il basilico fresco e il parmigiano."
+ },
+ {
+  "name": "Pasta con zucchine",
+  "category": "primo",
+  "flags": [
+   "PASTA",
+   "CEREALI",
+   "VERDURA"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 45,
+  "calorie": null,
+  "months_fresh": [
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "ingredients": [
+   {
+    "name": "pasta",
+    "dose": 70,
+    "unit": "gr"
+   },
+   {
+    "name": "zucchine",
+    "dose": 60,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 3,
+    "unit": "ml"
+   },
+   {
+    "name": "parmigiano",
+    "dose": 3,
+    "unit": "gr"
+   },
+   {
+    "name": "prezzemolo",
+    "dose": 1,
+    "unit": "gr"
+   },
+   {
+    "name": "aglio",
+    "dose": 0.2,
+    "unit": "spicchio"
+   },
+   {
+    "name": "acqua",
+    "dose": 700,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.4,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Cuoci la pasta normalmente in abbondante acqua salata. Lava le zucchine senza sbucciarle. Con l'aiuto di una grattugia sminuzza le zucchine in scaglie. A parte in un tegame soffriggi ľ aglio e aggiungi le scaglie di zucchina. Fai saltare in padella finché sono un pò rosolate. Scola la pasta e condisci con le zucchine, l'olio, il prezzemolo tritato e il parmigiano."
+ },
+ {
+  "name": "Pasta e patate",
+  "category": "primo",
+  "flags": [
+   "PASTA",
+   "CEREALI",
+   "PATATE"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 45,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "pasta",
+    "dose": 65,
+    "unit": "gr"
+   },
+   {
+    "name": "patate",
+    "dose": 50,
+    "unit": "gr"
+   },
+   {
+    "name": "cipolla",
+    "dose": 10,
+    "unit": "gr"
+   },
+   {
+    "name": "carote",
+    "dose": 10,
+    "unit": "gr"
+   },
+   {
+    "name": "sedano",
+    "dose": 5,
+    "unit": "gr"
+   },
+   {
+    "name": "parmigiano",
+    "dose": 3,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 3,
+    "unit": "ml"
+   },
+   {
+    "name": "acqua",
+    "dose": 650,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.3,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Preparare un soffritto con cipolla, carote e sedano e unire dopo poco le patate pulite e tagliate a dadini, aggiungere acqua sufficiente a coprirle di almeno un palmo. A metà cottura aggiungere la pasta. Una volta servita si può condire con parmigiano o pepe nero."
+ },
+ {
+  "name": "Pasta in crema",
+  "category": "primo",
+  "flags": [
+   "PASTA",
+   "CEREALI"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 45,
+  "calorie": null,
+  "months_fresh": [
+   4,
+   6,
+   7,
+   8,
+   9
+  ],
+  "ingredients": [
+   {
+    "name": "pasta",
+    "dose": 70,
+    "unit": "gr"
+   },
+   {
+    "name": "melanzana",
+    "dose": 20,
+    "unit": "gr"
+   },
+   {
+    "name": "peperone",
+    "dose": 20,
+    "unit": "gr"
+   },
+   {
+    "name": "cipolla",
+    "dose": 20,
+    "unit": "gr"
+   },
+   {
+    "name": "aglio",
+    "dose": 0.2,
+    "unit": "spicchio"
+   },
+   {
+    "name": "prezzemolo",
+    "dose": 0.7,
+    "unit": "gr"
+   },
+   {
+    "name": "parmigiano",
+    "dose": 3,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 5,
+    "unit": "ml"
+   },
+   {
+    "name": "acqua",
+    "dose": 700,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.4,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Stufare il trito di cipolla e aglio con le melanzane e i peperoni tagliati a pezzetti in una pentola antiaderente. Aggiungere un po' di acqua della pasta per portare a cottura. Lasciate stufare per qualche minuto e successivamente frullare il tutto con il passaverdura. Cuocete la pasta e conditela con la salsa ottenuta, aggiungendo parmigiano, olio extravergine d’oliva e prezzemolo a crudo prima di servire."
+ },
+ {
+  "name": "Pasta ricotta e zucchine",
+  "category": "primo",
+  "flags": [
+   "PASTA",
+   "FORMAGGIO",
+   "VERDURA"
+  ],
+  "ele": 0,
+  "route": 0,
+  "time_min": 45,
+  "calorie": null,
+  "months_fresh": [
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "ingredients": [
+   {
+    "name": "pasta",
+    "dose": 70,
+    "unit": "gr"
+   },
+   {
+    "name": "ricotta",
+    "dose": 7,
+    "unit": "gr"
+   },
+   {
+    "name": "zucchine",
+    "dose": 50,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 5,
+    "unit": "ml"
+   },
+   {
+    "name": "cipolla",
+    "dose": 15,
+    "unit": "gr"
+   },
+   {
+    "name": "acqua",
+    "dose": 700,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.3,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Cuoci la pasta normalmente in abbondante acqua salata. Lava le zucchine senza sbucciarle. Con l'aiuto di una grattugia sminuzza le zucchine in scaglie. A parte in un tegame soffriggi la cipolla e aggiungi le scaglie di zucchina. Fai saltare in padella finché sono un pò rosolate. Scola la pasta e condisci con le zucchine, l'olio e la ricotta fresca."
+ },
+ {
+  "name": "Passato di verdure",
+  "category": "primo",
+  "flags": [
+   "MINESTRA",
+   "VERDURA"
+  ],
+  "ele": 1,
+  "route": 0,
+  "time_min": 60,
+  "calorie": null,
+  "months_fresh": [
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "ingredients": [
+   {
+    "name": "patate",
+    "dose": 50,
+    "unit": "gr"
+   },
+   {
+    "name": "carote",
+    "dose": 30,
+    "unit": "gr"
+   },
+   {
+    "name": "zucchine",
+    "dose": 50,
+    "unit": "gr"
+   },
+   {
+    "name": "fagiolini",
+    "dose": 30,
+    "unit": "gr"
+   },
+   {
+    "name": "pane",
+    "dose": 50,
+    "unit": "gr"
+   },
+   {
+    "name": "cipolla",
+    "dose": 20,
+    "unit": "gr"
+   },
+   {
+    "name": "pepe",
+    "dose": 0,
+    "unit": "qb"
+   },
+   {
+    "name": "brodo vegetale",
+    "dose": 0,
+    "unit": "qb"
+   },
+   {
+    "name": "parmigiano",
+    "dose": 5,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 5,
+    "unit": "ml"
+   },
+   {
+    "name": "acqua",
+    "dose": 380,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.3,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Mondare e tagliare le verdure; quindi coprirle con il brodo vegetale. Una volta pronte, passare il tutto con il frullatore a immersione o al passaverdura. Aggiustare di sale e condire con pepe, olio e parmigiano. Servire il passato di verdura con i crostini di pane passati al forno o in padella."
+ },
+ {
+  "name": "Polenta semplice",
+  "category": "primo",
+  "flags": [
+   "CEREALI"
+  ],
+  "ele": 0,
+  "route": 0,
+  "time_min": 90,
+  "calorie": 475,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "farina di mais",
+    "dose": 80,
+    "unit": "gr"
+   },
+   {
+    "name": "carote",
+    "dose": 50,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 3,
+    "unit": "ml"
+   },
+   {
+    "name": "acqua",
+    "dose": 410,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.8,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Cuocere la polenta secondo le indicazioni sulla confezione. (L’acqua, in genere, è 4 volte il peso della farina). Cuocere a fuoco basso per 40-50 minuti."
+ },
+ {
+  "name": "Ravioli di magro",
+  "category": "primo",
+  "flags": [
+   "PASTA",
+   "CEREALI"
+  ],
+  "ele": 0,
+  "route": 0,
+  "time_min": 45,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "ravioli spinaci e ricotta",
+    "dose": 130,
+    "unit": "gr"
+   },
+   {
+    "name": "salvia",
+    "dose": 0.35,
+    "unit": "gr"
+   },
+   {
+    "name": "parmigiano",
+    "dose": 3,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 3,
+    "unit": "ml"
+   },
+   {
+    "name": "acqua",
+    "dose": 500,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.3,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Aromatizzare l'olio scaldandolo con la salvia. Separatamente, cuocere i ravioli in abbondante acqua salata, scolarli e condirli con olio profumato alla salvia e il parmigiano."
+ },
+ {
+  "name": "Riso in bianco",
+  "category": "primo",
+  "flags": [
+   "RISO",
+   "CEREALI"
+  ],
+  "ele": 0,
+  "route": 0,
+  "time_min": 45,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "riso",
+    "dose": 70,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 5,
+    "unit": "ml"
+   },
+   {
+    "name": "parmigiano",
+    "dose": 15,
+    "unit": "gr"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.3,
+    "unit": "gr"
+   },
+   {
+    "name": "acqua",
+    "dose": 700,
+    "unit": "ml"
+   },
+   {
+    "name": "pepe",
+    "dose": 0,
+    "unit": "qb"
+   }
+  ],
+  "recipe": "Cuocere il riso in acqua bollente e salata per circa 12 minuti (controllare sulla confezione). Scolare il riso e condire con olio, parmigiano e pepe."
+ },
+ {
+  "name": "Riso e coste",
+  "category": "primo",
+  "flags": [
+   "RISO",
+   "VERDURA",
+   "CEREALI"
+  ],
+  "ele": 0,
+  "route": 0,
+  "time_min": 45,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "riso",
+    "dose": 70,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 5,
+    "unit": "ml"
+   },
+   {
+    "name": "coste",
+    "dose": 100,
+    "unit": "gr"
+   },
+   {
+    "name": "aglio",
+    "dose": 0.1,
+    "unit": "spicchio"
+   },
+   {
+    "name": "parmigiano",
+    "dose": 15,
+    "unit": "gr"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.3,
+    "unit": "gr"
+   },
+   {
+    "name": "salvia",
+    "dose": 0.3,
+    "unit": "gr"
+   },
+   {
+    "name": "acqua",
+    "dose": 700,
+    "unit": "ml"
+   },
+   {
+    "name": "pepe",
+    "dose": 0,
+    "unit": "qb"
+   }
+  ],
+  "recipe": "Pulire le coste e tagliare i gambi a strisce. Mettere a lessare riso e gambi. Rosolare a parte l'olio con l'aglio e la salvia. Unire le foglie verdi nel soffritto e cuocere. Scolare il riso e i gambi e versare tutto in una terrina con il resto delle coste soffritte. Condire con parmigiano e pepe."
+ },
+ {
+  "name": "Risotto al radicchio",
+  "category": "primo",
+  "flags": [
+   "RISO",
+   "CEREALI"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 45,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "riso",
+    "dose": 70,
+    "unit": "gr"
+   },
+   {
+    "name": "radicchio",
+    "dose": 30,
+    "unit": "gr"
+   },
+   {
+    "name": "cipolla",
+    "dose": 20,
+    "unit": "gr"
+   },
+   {
+    "name": "brodo vegetale",
+    "dose": 0,
+    "unit": "qb"
+   },
+   {
+    "name": "parmigiano",
+    "dose": 5,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 3,
+    "unit": "ml"
+   },
+   {
+    "name": "acqua",
+    "dose": 200,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.3,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Lavare e tagliare sottilmente il radicchio e dividerlo in tre parti. Tritare finemente la cipolla e farla appassire in poco olio, aggiungere 1/3 di radicchio e il riso per la tostatura (deve diventare trasparente!). Portare a cottura aggiungendo il brodo vegetale a necessità. A metà cottura aggiungere il secondo 1/3 di radicchio. Quando il riso è pronto, mantecarlo fuori dal fuoco con l’ultimo terzo di radicchio, l’olio e il parmigiano."
+ },
+ {
+  "name": "Risotto ai funghi",
+  "category": "primo",
+  "flags": [
+   "RISO",
+   "CEREALI"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 45,
+  "calorie": null,
+  "months_fresh": [
+   8,
+   9,
+   10,
+   11
+  ],
+  "ingredients": [
+   {
+    "name": "riso",
+    "dose": 70,
+    "unit": "gr"
+   },
+   {
+    "name": "funghi freschi",
+    "dose": 30,
+    "unit": "gr"
+   },
+   {
+    "name": "cipolla",
+    "dose": 20,
+    "unit": "gr"
+   },
+   {
+    "name": "prezzemolo",
+    "dose": 0.7,
+    "unit": "gr"
+   },
+   {
+    "name": "brodo vegetale",
+    "dose": 0,
+    "unit": "qb"
+   },
+   {
+    "name": "parmigiano",
+    "dose": 5,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 3,
+    "unit": "ml"
+   },
+   {
+    "name": "acqua",
+    "dose": 200,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.3,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Sciacquare i funghi sotto l'acqua corrente e raschiargli via la terra, quindi tagliarli a fettine non troppo sottili. Far soffriggere la cipolla in poco olio insieme ai funghi; quando insaporiti aggiungere il riso per la tostatura (deve diventare trasparente!). Portare a cottura aggiungendo il brodo vegetale a necessità. Quando il riso è pronto, mantecarlo fuori dal fuoco con il prezzemolo, l’olio e il parmigiano."
+ },
+ {
+  "name": "Risotto alla zucca",
+  "category": "primo",
+  "flags": [
+   "RISO",
+   "VERDURA",
+   "CEREALI"
+  ],
+  "ele": 0,
+  "route": 0,
+  "time_min": 45,
+  "calorie": null,
+  "months_fresh": [
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "ingredients": [
+   {
+    "name": "riso",
+    "dose": 70,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 5,
+    "unit": "ml"
+   },
+   {
+    "name": "zucca",
+    "dose": 200,
+    "unit": "gr"
+   },
+   {
+    "name": "cipolla",
+    "dose": 30,
+    "unit": "gr"
+   },
+   {
+    "name": "emmenthal",
+    "dose": 15,
+    "unit": "gr"
+   },
+   {
+    "name": "pan grattato",
+    "dose": 10,
+    "unit": "gr"
+   },
+   {
+    "name": "pepe",
+    "dose": 0,
+    "unit": "qb"
+   },
+   {
+    "name": "noce moscata",
+    "dose": 0,
+    "unit": "qb"
+   },
+   {
+    "name": "acqua",
+    "dose": 200,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.3,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Pulire la zucca togliendo buccia e semi. Tagliare la zucca a fettine sottili e passarla in forno fino a cottura. Passare la zucca nello schiacciapatate per ottenere un puré di zucca. Nel frattempo tritare la cipolla e soffriggerla con un po d'olio. Unire il riso e lasciare insaporire. Salare, unire poi la noce moscata, il puré di zucca. Mescolare e unire il brodo di verdure fino a cottura completa. Prima di scodellare unire dell'emmenthal grattugiato. Il risotto può essere servito subito o versato in una profila. Nel secondo caso, cospargere del pane grattugiato sul risotto e gratinare in forno per 16 minuti."
+ },
+ {
+  "name": "Risotto giallo",
+  "category": "primo",
+  "flags": [
+   "RISO",
+   "CEREALI"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 45,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "riso",
+    "dose": 70,
+    "unit": "gr"
+   },
+   {
+    "name": "zafferano",
+    "dose": 0.25,
+    "unit": "bustina"
+   },
+   {
+    "name": "cipolla",
+    "dose": 20,
+    "unit": "gr"
+   },
+   {
+    "name": "brodo vegetale",
+    "dose": 0,
+    "unit": "qb"
+   },
+   {
+    "name": "parmigiano",
+    "dose": 5,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 3,
+    "unit": "ml"
+   },
+   {
+    "name": "acqua",
+    "dose": 200,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.4,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Mondare e tritale la cipolla finemente, quindi soffriggetela in poco olio. Tostare bene il riso (i chicchi devono diventare trasparenti!), poi portarlo a cottura aggiungendo man mano il brodo. A circa metà aggiungere lo zafferano in polvere, se si usano i pistilli (circa 10 a testa) è necessario stemperarli in un po’ di acqua tiepida prima di incorporarli al riso. Mantecare fuori dal fuoco con il parmigiano e il restante olio. "
+ },
+ {
+  "name": "Risotto verde",
+  "category": "primo",
+  "flags": [
+   "RISO",
+   "CEREALI"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 45,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "riso",
+    "dose": 70,
+    "unit": "gr"
+   },
+   {
+    "name": "bietole",
+    "dose": 30,
+    "unit": "gr"
+   },
+   {
+    "name": "cipolla",
+    "dose": 20,
+    "unit": "gr"
+   },
+   {
+    "name": "brodo vegetale",
+    "dose": 0,
+    "unit": "qb"
+   },
+   {
+    "name": "parmigiano",
+    "dose": 3,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 5,
+    "unit": "ml"
+   },
+   {
+    "name": "acqua",
+    "dose": 200,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.3,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Lessare leggermente le bietole, tagliarle e insieme alla cipolla tritata e a poco olio formare il fondo per il riso. Prima di aggiungere il brodo per la cottura far tostare bene il riso (deve diventare trasparente!). Mantecare fuori dal fuoco con il parmigiano e il restante olio. "
+ },
+ {
+  "name": "Risotto ai cuori di carciofo",
+  "category": "primo",
+  "flags": [
+   "RISO",
+   "VERDURA",
+   "CEREALI"
+  ],
+  "ele": 0,
+  "route": 0,
+  "time_min": 45,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "riso",
+    "dose": 70,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 5,
+    "unit": "ml"
+   },
+   {
+    "name": "carciofi",
+    "dose": 60,
+    "unit": "gr"
+   },
+   {
+    "name": "aglio",
+    "dose": 0.1,
+    "unit": "spicchio"
+   },
+   {
+    "name": "prezzemolo",
+    "dose": 0.7,
+    "unit": "gr"
+   },
+   {
+    "name": "limone",
+    "dose": 0.1,
+    "unit": "unità"
+   },
+   {
+    "name": "pepe",
+    "dose": 0,
+    "unit": "qb"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.3,
+    "unit": "gr"
+   },
+   {
+    "name": "acqua",
+    "dose": 200,
+    "unit": "ml"
+   },
+   {
+    "name": "parmigiano",
+    "dose": 5,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Pulire i carciofi togliendo le foglie più dure e le spine. Tenerli a bagno in acqua acidulata con limone per evitare che diventino scuri. Soffriggere con l'olio e l'aglio, i carciofi tagliati a spicchi e il prezzemolo lavato e tritato. Salare e pepare. Quando i carciofi sono appassiti aggiungere il riso: farlo insaporire e aggiungere il brodo vegetale. Mescolare fino a cottura completa. Servire con un po di parmigiano."
+ },
+ {
+  "name": "Risotto con la verza",
+  "category": "primo",
+  "flags": [
+   "RISO",
+   "VERDURA",
+   "CEREALI"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 45,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "riso",
+    "dose": 70,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 5,
+    "unit": "ml"
+   },
+   {
+    "name": "verza",
+    "dose": 150,
+    "unit": "gr"
+   },
+   {
+    "name": "aglio",
+    "dose": 0.1,
+    "unit": "spicchio"
+   },
+   {
+    "name": "prezzemolo",
+    "dose": 0.7,
+    "unit": "gr"
+   },
+   {
+    "name": "pomodori pelati",
+    "dose": 70,
+    "unit": "gr"
+   },
+   {
+    "name": "pepe",
+    "dose": 0,
+    "unit": "qb"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.3,
+    "unit": "gr"
+   },
+   {
+    "name": "parmigiano",
+    "dose": 5,
+    "unit": "gr"
+   },
+   {
+    "name": "brodo vegetale",
+    "dose": 0,
+    "unit": "qb"
+   },
+   {
+    "name": "acqua",
+    "dose": 200,
+    "unit": "ml"
+   },
+   {
+    "name": "cipolla",
+    "dose": 40,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Pulire la verza e togliere le foglie dure. Lavare e tagliare le foglie grossolanamente. Soffriggere in olio, l'aglio, la cipolla tritata e aggiungere, quando la cipolla è appassita, la verza a pezzi. Salare e cuocere per 10 minuti. Aggiungere i pelati tagliati a pezzi. Cuocere per altri 20 minuti a fiamma bassa. Unire il riso e il brodo. Cuocere e aggiungere brodo fino a cottura completa. Alla fine aggiungere parmigiano e prezzemolo tritato."
+ },
+ {
+  "name": "NIENTE",
+  "category": "secondo",
+  "flags": [
+   "NIENTE"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 0,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [],
+  "recipe": ""
+ },
+ {
+  "name": "Arrosto di tacchino",
+  "category": "secondo",
+  "flags": [
+   "CARNEBIANCA"
+  ],
+  "ele": 0,
+  "route": 0,
+  "time_min": 90,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "tacchino in fetta unica",
+    "dose": 80,
+    "unit": "gr"
+   },
+   {
+    "name": "rosmarino",
+    "dose": 0.35,
+    "unit": "gr"
+   },
+   {
+    "name": "salvia",
+    "dose": 0.35,
+    "unit": "gr"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.75,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 3,
+    "unit": "ml"
+   },
+   {
+    "name": "acqua",
+    "dose": 50,
+    "unit": "ml"
+   },
+   {
+    "name": "aglio",
+    "dose": 0.1,
+    "unit": "spicchio"
+   }
+  ],
+  "recipe": "Arrotolare la fetta di tacchino con all'interno uno spicchio d'aglio e alcune foglie di salvia e rosmarino. Rosolare con un pò d'olio l'arrosto girandolo finché non si colorisce un pò dappertutto. Coprire col coperchio e cuocere a fuoco basso per 30-40 minuti. Se si asciuga troppo aggiungere un po d'acqua."
+ },
+ {
+  "name": "Baccalà con ceci",
+  "category": "secondo",
+  "flags": [
+   "PESCE",
+   "LEGUMI"
+  ],
+  "ele": 0,
+  "route": 0,
+  "time_min": 60,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "baccalà ammollato",
+    "dose": 80,
+    "unit": "gr"
+   },
+   {
+    "name": "ceci in scatola",
+    "dose": 200,
+    "unit": "gr"
+   },
+   {
+    "name": "pomodori pelati",
+    "dose": 30,
+    "unit": "gr"
+   },
+   {
+    "name": "cipolla",
+    "dose": 30,
+    "unit": "gr"
+   },
+   {
+    "name": "prezzemolo",
+    "dose": 0.7,
+    "unit": "gr"
+   },
+   {
+    "name": "alloro",
+    "dose": 0.7,
+    "unit": "gr"
+   },
+   {
+    "name": "aglio",
+    "dose": 0.2,
+    "unit": "spicchio"
+   },
+   {
+    "name": "pepe",
+    "dose": 0,
+    "unit": "qb"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 5,
+    "unit": "ml"
+   }
+  ],
+  "recipe": "Lasciare ammolare i ceci per almeno 12 ore e dopo averli ben lavati farli cuocere in acqua abbondante con uno spicchio d'aglio ed una foglia d'alloro. Salate a cottura quasi terminata. (Naturalmente potete usare anche i ceci secchi, ma dimezzate la dose e metteteli ammolo il giorno prima). Lessare il baccalà in modo blando in acqua per circa 20 minuti. Sminuzzare il baccalà. Soffriggere la cipolla e aggiungere mezzo bicchiere di sugo di pomodoro ottenuto dai pomodori pelati. Aggiungere i ceci e il baccalà, guarnite con il prezzemolo tritato. Irrorare con olio extra vergine di oliva. Buoni anche il giorno dopo se riuscite a conservarli in frigorifero."
+ },
+ {
+  "name": "Caprese",
+  "category": "secondo",
+  "flags": [
+   "VERDURA",
+   "INSALATA",
+   "FORMAGGIO"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 30,
+  "calorie": null,
+  "months_fresh": [
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "ingredients": [
+   {
+    "name": "pomodori",
+    "dose": 100,
+    "unit": "gr"
+   },
+   {
+    "name": "mozzarella",
+    "dose": 50,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 10,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.75,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Lava bene i pomodori tagliali a pezzetti. Tagliare a fette la mozzarella. Mescolare pomodori e mozzarella e condire con olio e limone. "
+ },
+ {
+  "name": "Cotoletta di sogliola",
+  "category": "secondo",
+  "flags": [
+   "PESCE"
+  ],
+  "ele": 0,
+  "route": 0,
+  "time_min": 45,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "sogliola",
+    "dose": 140,
+    "unit": "gr"
+   },
+   {
+    "name": "uova",
+    "dose": 0.1,
+    "unit": "unità"
+   },
+   {
+    "name": "parmigiano",
+    "dose": 5,
+    "unit": "gr"
+   },
+   {
+    "name": "pan grattato",
+    "dose": 5,
+    "unit": "gr"
+   },
+   {
+    "name": "limone",
+    "dose": 0.5,
+    "unit": "unità"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 3,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.75,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Passare la sogliola prima nell’uovo sbattuto e poi nel pan grattato misto al parmigiano. Far rosolare il pesce impanato in poco olio e servire con una spruzzata di limone. "
+ },
+ {
+  "name": "Crocchette estive",
+  "category": "secondo",
+  "flags": [
+   "LEGUMI"
+  ],
+  "ele": 0,
+  "route": 0,
+  "time_min": 45,
+  "calorie": null,
+  "months_fresh": [
+   4,
+   5,
+   6
+  ],
+  "ingredients": [
+   {
+    "name": "piselli",
+    "dose": 60,
+    "unit": "gr"
+   },
+   {
+    "name": "carote",
+    "dose": 30,
+    "unit": "gr"
+   },
+   {
+    "name": "patate",
+    "dose": 30,
+    "unit": "gr"
+   },
+   {
+    "name": "uova",
+    "dose": 0.2,
+    "unit": "unità"
+   },
+   {
+    "name": "parmigiano",
+    "dose": 5,
+    "unit": "gr"
+   },
+   {
+    "name": "pan grattato",
+    "dose": 5,
+    "unit": "gr"
+   },
+   {
+    "name": "prezzemolo",
+    "dose": 0.7,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 3,
+    "unit": "ml"
+   },
+   {
+    "name": "acqua",
+    "dose": 200,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.75,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Lessare le patate, passarle fino a ottenere una purea con qualche cucchiaio d’acqua. Nel frattempo, cuocere separatamente le carote e i piselli; poi ridurre al passaverdura le carote con circa metà dei piselli. Unire quanto ottenuto con la purea di patate e incorporarvi le uova, il parmigiano, il sale, il prezzemolo tritato e i piselli ancora interi. Formare le polpette e rivestirle di pan grattato. Adagiarle in una teglia antiaderente e infornare a 220°C per circa 10 minuti."
+ },
+ {
+  "name": "Fagioli e cipolle",
+  "category": "secondo",
+  "flags": [
+   "LEGUMI"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 15,
+  "calorie": null,
+  "months_fresh": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "fagioli in scatola",
+    "dose": 130,
+    "unit": "gr"
+   },
+   {
+    "name": "cipolla bianca",
+    "dose": 25,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 3,
+    "unit": "ml"
+   }
+  ],
+  "recipe": "Lessare i fagioli (se freschi). Tagliare la cipolla bianca in strisce molto sottili e saltare in padella. Unire fagioli e cipolla e aggiustare di sale."
+ },
+ {
+  "name": "Falafel",
+  "category": "secondo",
+  "flags": [
+   "LEGUMI",
+   "PATATE"
+  ],
+  "ele": 1,
+  "route": 0,
+  "time_min": 45,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "ceci secchi",
+    "dose": 50,
+    "unit": "gr"
+   },
+   {
+    "name": "patate",
+    "dose": 50,
+    "unit": "gr"
+   },
+   {
+    "name": "cipolla",
+    "dose": 20,
+    "unit": "gr"
+   },
+   {
+    "name": "farina",
+    "dose": 5,
+    "unit": "gr"
+   },
+   {
+    "name": "prezzemolo",
+    "dose": 1,
+    "unit": "gr"
+   },
+   {
+    "name": "origano",
+    "dose": 0.35,
+    "unit": "gr"
+   },
+   {
+    "name": "curry",
+    "dose": 0.35,
+    "unit": "gr"
+   },
+   {
+    "name": "cumino",
+    "dose": 0.35,
+    "unit": "gr"
+   },
+   {
+    "name": "semi di finocchio",
+    "dose": 1,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 10,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.75,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Ammollare i ceci il giorno prima, pelare le patate e la cipolla; quindi frullare insieme tutti gli ingredienti a crudo. Lasciare riposare in frigorifero almeno 15 minuti. Scaldare l'olio e friggervi le polpettine ottenute dal composto. Per eliminare l'olio in eccesso, asciugarle su carta assorbente. "
+ },
+ {
+  "name": "Fave in umido",
+  "category": "secondo",
+  "flags": [
+   "LEGUMI"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 45,
+  "calorie": null,
+  "months_fresh": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "ingredients": [
+   {
+    "name": "fave fresche",
+    "dose": 150,
+    "unit": "gr"
+   },
+   {
+    "name": "cipolla",
+    "dose": 30,
+    "unit": "gr"
+   },
+   {
+    "name": "pomodori pelati",
+    "dose": 20,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 5,
+    "unit": "ml"
+   },
+   {
+    "name": "acqua",
+    "dose": 50,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.75,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Soffriggere la cipolla tagliata finemente nell'olio, poi aggiungere le fave fresche (anche surgelate vanno bene) e lasciare cuocere. Quando sono quasi pronti colorare con i pomodori pelati e aggiustare di sale."
+ },
+ {
+  "name": "Filetti di pesce impanato",
+  "category": "secondo",
+  "flags": [
+   "PESCE"
+  ],
+  "ele": 1,
+  "route": 0,
+  "time_min": 45,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "filetti di pesce",
+    "dose": 140,
+    "unit": "gr"
+   },
+   {
+    "name": "pan grattato",
+    "dose": 5,
+    "unit": "gr"
+   },
+   {
+    "name": "menta",
+    "dose": 0.35,
+    "unit": "gr"
+   },
+   {
+    "name": "arancia",
+    "dose": 0.5,
+    "unit": "unità"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 3,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.75,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Mettere a marinare per qualche ora il pesce nel succo di arancia, olio d’oliva e menta ridotta pezzettini. Impanarlo con il pan grattato e disporlo su una teglia antiaderente. Condirlo un po’ del sughero usato per la marinatura e infornarlo a 180° per mezz’ora. "
+ },
+ {
+  "name": "Frittata",
+  "category": "secondo",
+  "flags": [
+   "UOVA"
+  ],
+  "ele": 0,
+  "route": 0,
+  "time_min": 45,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "uova",
+    "dose": 1,
+    "unit": "unità"
+   },
+   {
+    "name": "parmigiano",
+    "dose": 5,
+    "unit": "gr"
+   },
+   {
+    "name": "latte",
+    "dose": 4,
+    "unit": "ml"
+   },
+   {
+    "name": "prezzemolo",
+    "dose": 0.7,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 4,
+    "unit": "ml"
+   },
+   {
+    "name": "acqua",
+    "dose": 50,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.75,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Sbattere le uova con il latte, il parmigiano e un pizzico di sale. Versare il composto in una padella con un filo d'olio e cuocere con coperchio finché non rapprende. Poi girare la frittata e cuocere dall’altro lato."
+ },
+ {
+  "name": "Frittata di asparagi",
+  "category": "secondo",
+  "flags": [
+   "UOVA"
+  ],
+  "ele": 0,
+  "route": 0,
+  "time_min": 45,
+  "calorie": null,
+  "months_fresh": [
+   3,
+   4,
+   5
+  ],
+  "ingredients": [
+   {
+    "name": "asparagi",
+    "dose": 40,
+    "unit": "gr"
+   },
+   {
+    "name": "uova",
+    "dose": 1,
+    "unit": "unità"
+   },
+   {
+    "name": "parmigiano",
+    "dose": 5,
+    "unit": "gr"
+   },
+   {
+    "name": "latte",
+    "dose": 4,
+    "unit": "ml"
+   },
+   {
+    "name": "prezzemolo",
+    "dose": 0.7,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 4,
+    "unit": "ml"
+   },
+   {
+    "name": "acqua",
+    "dose": 50,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.75,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Lavare e lessare gli asparagi in acqua salata, quindi ripassarli in padella con un filo d’olio e il prezzemolo. Nel frattempo sbattere le uova con il latte, il parmigiano e un pizzico di sale. Versare il composto sugli asparagi e farlo rapprendere; poi girare la frittata e cuocere dall’altro lato."
+ },
+ {
+  "name": "Frittata di ricotta",
+  "category": "secondo",
+  "flags": [
+   "UOVA",
+   "FORMAGGIO"
+  ],
+  "ele": 0,
+  "route": 0,
+  "time_min": 30,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "ricotta",
+    "dose": 30,
+    "unit": "gr"
+   },
+   {
+    "name": "uova",
+    "dose": 1,
+    "unit": "unità"
+   },
+   {
+    "name": "parmigiano",
+    "dose": 5,
+    "unit": "gr"
+   },
+   {
+    "name": "latte",
+    "dose": 4,
+    "unit": "ml"
+   },
+   {
+    "name": "pepe",
+    "dose": 0,
+    "unit": "qb"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 4,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.75,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Sbattere le uova con il latte, il parmigiano e un pizzico di sale; quindi unire la ricotta. Versare il composto in una padella antiaderente con un filo d’olio caldo e farlo rapprendere; poi girare la frittata e cuocere dall’altro lato."
+ },
+ {
+  "name": "Frittata di zucchine",
+  "category": "secondo",
+  "flags": [
+   "UOVA"
+  ],
+  "ele": 0,
+  "route": 0,
+  "time_min": 45,
+  "calorie": null,
+  "months_fresh": [
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "ingredients": [
+   {
+    "name": "zucchine",
+    "dose": 50,
+    "unit": "gr"
+   },
+   {
+    "name": "uova",
+    "dose": 1,
+    "unit": "unità"
+   },
+   {
+    "name": "parmigiano",
+    "dose": 5,
+    "unit": "gr"
+   },
+   {
+    "name": "latte",
+    "dose": 4,
+    "unit": "ml"
+   },
+   {
+    "name": "pepe",
+    "dose": 0,
+    "unit": "qb"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 4,
+    "unit": "ml"
+   },
+   {
+    "name": "acqua",
+    "dose": 50,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.75,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Lavare e tagliare a rondelle le zucchine, quindi cuocerle in padella con un filo d’olio e acqua se necessario; salare e pepare. Nel frattempo sbattere le uova con il latte, il parmigiano e un pizzico di sale. Versare il composto sulle zucchine e farlo rapprendere; poi girare la frittata e cuocere dall’altro lato."
+ },
+ {
+  "name": "Involtini di tacchino",
+  "category": "secondo",
+  "flags": [
+   "CARNEBIANCA"
+  ],
+  "ele": 0,
+  "route": 0,
+  "time_min": 60,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "fettine di tacchino",
+    "dose": 80,
+    "unit": "gr"
+   },
+   {
+    "name": "spinaci",
+    "dose": 30,
+    "unit": "gr"
+   },
+   {
+    "name": "parmigiano",
+    "dose": 5,
+    "unit": "gr"
+   },
+   {
+    "name": "farina",
+    "dose": 10,
+    "unit": "gr"
+   },
+   {
+    "name": "latte",
+    "dose": 10,
+    "unit": "ml"
+   },
+   {
+    "name": "stuzzicadenti",
+    "dose": 0,
+    "unit": "qb"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 3,
+    "unit": "ml"
+   },
+   {
+    "name": "acqua",
+    "dose": 200,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.75,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Lessare gli spinaci, quindi sminuzzarli con il parmigiano. Porre il ripieno al centro delle fettine di tacchino, chiudere e fermare con degli stuzzicadenti. Passare gli involtini nella farina e poi rosolarli in poco olio; infine, versare il latte. La carne sarà pronta quando si sarà rappreso il sughetto. Servire circa due-tre involtini a testa."
+ },
+ {
+  "name": "Hamburger",
+  "category": "secondo",
+  "flags": [
+   "CARNEROSSA"
+  ],
+  "ele": 0,
+  "route": 0,
+  "time_min": 45,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "carne trita di manzo",
+    "dose": 90,
+    "unit": "gr"
+   },
+   {
+    "name": "uova",
+    "dose": 0.1,
+    "unit": "unità"
+   },
+   {
+    "name": "parmigiano",
+    "dose": 5,
+    "unit": "gr"
+   },
+   {
+    "name": "pan grattato",
+    "dose": 5,
+    "unit": "gr"
+   },
+   {
+    "name": "latte",
+    "dose": 10,
+    "unit": "ml"
+   },
+   {
+    "name": "pepe",
+    "dose": 0,
+    "unit": "qb"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 3,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.75,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Lavorare la carne trita con l’uovo, il latte, il pan grattato, il parmigiano; aggiustare di sale e pepe; quindi formare degli hamburger, per dargli la giusta forma aiutati con il fondo di un piatto. Cuocere in padella o sulla griglia."
+ },
+ {
+  "name": "Hamburger vegetariano",
+  "category": "secondo",
+  "flags": [
+   "LEGUMI"
+  ],
+  "ele": 0,
+  "route": 0,
+  "time_min": 45,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "fagioli rossi",
+    "dose": 20,
+    "unit": "gr"
+   },
+   {
+    "name": "fagioli cannellini in scatola",
+    "dose": 20,
+    "unit": "gr"
+   },
+   {
+    "name": "fagioli borlotti",
+    "dose": 20,
+    "unit": "gr"
+   },
+   {
+    "name": "fave",
+    "dose": 50,
+    "unit": "gr"
+   },
+   {
+    "name": "cumino",
+    "dose": 0.35,
+    "unit": "gr"
+   },
+   {
+    "name": "pepe",
+    "dose": 0,
+    "unit": "qb"
+   },
+   {
+    "name": "farina",
+    "dose": 10,
+    "unit": "gr"
+   },
+   {
+    "name": "scorza limone",
+    "dose": 0,
+    "unit": "qb"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.75,
+    "unit": "gr"
+   },
+   {
+    "name": "prezzemolo",
+    "dose": 0.7,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Scolare e sciacquare i fagioli. Frullare nel mixer fagioli e le fave ancora congelate, le spezie, il sale, la scorza di limone e gli aromi. Unire la farina fino ad ottenere un comparto pastoso e omogeneo. Lavorare il composto su una spianatoia con della farina in aggiunta. Dividere l'impasto formando delle palline da ping pong e schiacciarle come un hamburger. cuocere in padella con un filo d'olio per qualche minuto da entrambe le parti. Servire in un panino con insalata e pomodori.\n[Ricetta inventata da un gruppo di ragazzi delle scuole superiori."
+ },
+ {
+  "name": "Lenticchie al pomodoro",
+  "category": "secondo",
+  "flags": [
+   "LEGUMI"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 30,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "lenticchie in scatola",
+    "dose": 50,
+    "unit": "gr"
+   },
+   {
+    "name": "rosmarino",
+    "dose": 0.35,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 3,
+    "unit": "ml"
+   },
+   {
+    "name": "aglio",
+    "dose": 0.2,
+    "unit": "spicchio"
+   },
+   {
+    "name": "acqua",
+    "dose": 100,
+    "unit": "ml"
+   },
+   {
+    "name": "pomodori pelati",
+    "dose": 70,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Sciacquare le lenticchie secche e metterle a cuocere in una pentola per mezz'ora o finché non sono cotte, aggiungendo acqua se necessario. A parte soffriggere l'aglio, il rosmarino e il pomodoro. Quando le lenticchie sono cotte unire il soffritto e mescolare. Lasciar riposare qualche minuto."
+ },
+ {
+  "name": "Melanzane alla pizzaiola",
+  "category": "secondo",
+  "flags": [
+   "VERDURA",
+   "FORMAGGIO"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 30,
+  "calorie": null,
+  "months_fresh": [
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "ingredients": [
+   {
+    "name": "pomodori",
+    "dose": 50,
+    "unit": "gr"
+   },
+   {
+    "name": "melanzana",
+    "dose": 60,
+    "unit": "gr"
+   },
+   {
+    "name": "mozzarella",
+    "dose": 60,
+    "unit": "gr"
+   },
+   {
+    "name": "basilico",
+    "dose": 0.35,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 10,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.75,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Cuocere le melanzane tagliate a fette large in una padella con un filo d'olio. Dopo averle cotte, sistemarle su una teglia e disporgli sopra una fetta di pomodoro ed una fetta di mozzarella. Ripassare in forno per un quarto d'ora. Servire con la foglia di basilico sopra."
+ },
+ {
+  "name": "Merluzzo alla pizzaiola",
+  "category": "secondo",
+  "flags": [
+   "PESCE"
+  ],
+  "ele": 0,
+  "route": 0,
+  "time_min": 45,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "filetti di merluzzo",
+    "dose": 140,
+    "unit": "gr"
+   },
+   {
+    "name": "pomodori pelati",
+    "dose": 30,
+    "unit": "gr"
+   },
+   {
+    "name": "olive nere snocciolate",
+    "dose": 20,
+    "unit": "gr"
+   },
+   {
+    "name": "capperi",
+    "dose": 2,
+    "unit": "gr"
+   },
+   {
+    "name": "aglio",
+    "dose": 0.2,
+    "unit": "spicchio"
+   },
+   {
+    "name": "origano",
+    "dose": 0.35,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 3,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.75,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Preparare il sugo: aromatizzare l’olio con l’aglio, quindi toglierlo e aggiungere i pelati con le olive e i capperi. Dopo circa dieci minuti, unire il merluzzo e cuocerlo per altri 15/20 minuti. Prima di servire, aggiustare di sale e origano."
+ },
+ {
+  "name": "Mozzarella",
+  "category": "secondo",
+  "flags": [
+   "FORMAGGIO"
+  ],
+  "ele": 0,
+  "route": 0,
+  "time_min": 15,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "mozzarella",
+    "dose": 70,
+    "unit": "gr"
+   },
+   {
+    "name": "pepe",
+    "dose": 0,
+    "unit": "qb"
+   },
+   {
+    "name": "origano",
+    "dose": 0.35,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 3,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.75,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Scolare e tagliare a fette la mozzarella, quindi condirla con sale, olio, pepe o origano a preferenza. Per i più raffinati è possibile fare un’emulsione di olio e basilico."
+ },
+ {
+  "name": "Mozzarella in carrozza",
+  "category": "secondo",
+  "flags": [
+   "FORMAGGIO"
+  ],
+  "ele": 0,
+  "route": 0,
+  "time_min": 30,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "mozzarella",
+    "dose": 60,
+    "unit": "gr"
+   },
+   {
+    "name": "uova",
+    "dose": 0.3,
+    "unit": "unità"
+   },
+   {
+    "name": "pan grattato",
+    "dose": 30,
+    "unit": "gr"
+   },
+   {
+    "name": "latte",
+    "dose": 10,
+    "unit": "ml"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 5,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.75,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Scolare e tagliare a fette la mozzarella, quindi passarla prima nell’uovo sbattuto con latte, sale e pepe poi nel pan grattato. Infine, friggere con poco olio in una padella antiaderente. Asciugare l’olio in eccesso con carta assorbente prima di servire."
+ },
+ {
+  "name": "Palombo alla livornese",
+  "category": "secondo",
+  "flags": [
+   "PESCE"
+  ],
+  "ele": 0,
+  "route": 0,
+  "time_min": 45,
+  "calorie": null,
+  "months_fresh": [
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "ingredients": [
+   {
+    "name": "tranci di palombo surgelato",
+    "dose": 80,
+    "unit": "gr"
+   },
+   {
+    "name": "pomodorini",
+    "dose": 20,
+    "unit": "gr"
+   },
+   {
+    "name": "aglio",
+    "dose": 0.1,
+    "unit": "spicchio"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 5,
+    "unit": "ml"
+   },
+   {
+    "name": "prezzemolo",
+    "dose": 0.2,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Scongelare il pesce nel frigo il giorno prima. Soffriggere l'aglio nell'olio,  aggiungere il pesce ei pomodorini lavati e tagliati. Cuocere a fuoco vivace per 20 minuti. Salare e aggiungere il prezzemolo."
+ },
+ {
+  "name": "Piselli alla salvia",
+  "category": "secondo",
+  "flags": [
+   "LEGUMI"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 45,
+  "calorie": null,
+  "months_fresh": [
+   4,
+   5,
+   6
+  ],
+  "ingredients": [
+   {
+    "name": "piselli in scatola",
+    "dose": 150,
+    "unit": "gr"
+   },
+   {
+    "name": "cipolla",
+    "dose": 30,
+    "unit": "gr"
+   },
+   {
+    "name": "salvia",
+    "dose": 0.35,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 5,
+    "unit": "ml"
+   },
+   {
+    "name": "acqua",
+    "dose": 50,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.75,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Soffriggere la cipolla tagliata finemente nell'olio, poi aggiungere i piselli freschi (anche surgelati vanno bene) e lasciare cuocere. Quando sono quasi pronti aggiungere la salvia per insaporire e aggiustare di sale. "
+ },
+ {
+  "name": "Pollo alla brace",
+  "category": "secondo",
+  "flags": [
+   "CARNEBIANCA"
+  ],
+  "ele": 0,
+  "route": 0,
+  "time_min": 45,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "coscia di pollo",
+    "dose": 130,
+    "unit": "gr"
+   },
+   {
+    "name": "limone",
+    "dose": 0.5,
+    "unit": "unità"
+   },
+   {
+    "name": "timo",
+    "dose": 0,
+    "unit": "qb"
+   },
+   {
+    "name": "rosmarino",
+    "dose": 0.35,
+    "unit": "gr"
+   },
+   {
+    "name": "salvia",
+    "dose": 0.35,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 3,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.75,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Disossare le cosce di pollo e metterle a marinare in olio, limone, rosmarino, timo e salvia. Quindi cuocerle sulla brace."
+ },
+ {
+  "name": "Pollo caratterizzato",
+  "category": "secondo",
+  "flags": [
+   "CARNEBIANCA"
+  ],
+  "ele": 0,
+  "route": 0,
+  "time_min": 45,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "petto di pollo",
+    "dose": 80,
+    "unit": "gr"
+   },
+   {
+    "name": "cipolla rossa",
+    "dose": 40,
+    "unit": "gr"
+   },
+   {
+    "name": "farina",
+    "dose": 10,
+    "unit": "gr"
+   },
+   {
+    "name": "brodo vegetale",
+    "dose": 0,
+    "unit": "qb"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 3,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.75,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Stufare le cipolle tagliate fini con il brodo vegetale, quindi ridurle in crema con il passaverdura. A parte far saltare i bocconcini di pollo infarinati con poco olio; quando ben rosolati unire la crema di cipolle e aggiustare di sale."
+ },
+ {
+  "name": "Polpettine di fave",
+  "category": "secondo",
+  "flags": [
+   "LEGUMI"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 45,
+  "calorie": null,
+  "months_fresh": [
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "ingredients": [
+   {
+    "name": "fave",
+    "dose": 80,
+    "unit": "gr"
+   },
+   {
+    "name": "carote",
+    "dose": 30,
+    "unit": "gr"
+   },
+   {
+    "name": "zucchine",
+    "dose": 30,
+    "unit": "gr"
+   },
+   {
+    "name": "uova",
+    "dose": 0.3,
+    "unit": "unità"
+   },
+   {
+    "name": "parmigiano",
+    "dose": 5,
+    "unit": "gr"
+   },
+   {
+    "name": "pan grattato",
+    "dose": 5,
+    "unit": "gr"
+   },
+   {
+    "name": "semi di sesamo",
+    "dose": 2,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 3,
+    "unit": "ml"
+   },
+   {
+    "name": "acqua",
+    "dose": 600,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.75,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Lessare le fave in acqua salata e ridurle al passaverdura. Grattugiare zucchine e carote, quindi sbollentarle per meno di 1 minuto in acqua salata, scolarle e unirle ai legumi. Aggiungere il parmigiano, metà dell’uovo, un pizzico di sale e amalgamare il composto. Formare le polpette, passarle nell'uovo rimasto già sbattuto con un pizzico di sale, quindi nel pangrattato misto ai semi di sesamo. Adagiarle in una teglia antiaderente e infornare a 220°C per circa 10 minuti."
+ },
+ {
+  "name": "Purè di patate",
+  "category": "secondo",
+  "flags": [
+   "PATATE"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 45,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "patate",
+    "dose": 110,
+    "unit": "gr"
+   },
+   {
+    "name": "latte",
+    "dose": 30,
+    "unit": "ml"
+   },
+   {
+    "name": "parmigiano",
+    "dose": 3,
+    "unit": "gr"
+   },
+   {
+    "name": "noce moscata",
+    "dose": 0,
+    "unit": "qb"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 3,
+    "unit": "ml"
+   },
+   {
+    "name": "acqua",
+    "dose": 600,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.75,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Sbollentare le patate, pelarle e passarle allo schiaccia patate. Scaldare il latte, quindi aggiungerlo alle patate. Mescolare fino a rendere cremoso il puré, nel caso sia troppo duro aggiungere dell'acqua. Insaporire con sale e noce moscata. Mantecare fuori dal fuoco con il parmigiano e un filo d'olio."
+ },
+ {
+  "name": "Scaloppine alla pizzaiola ",
+  "category": "secondo",
+  "flags": [
+   "CARNEBIANCA"
+  ],
+  "ele": 0,
+  "route": 0,
+  "time_min": 45,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "pollo",
+    "dose": 80,
+    "unit": "gr"
+   },
+   {
+    "name": "pomodori pelati",
+    "dose": 30,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 3,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.75,
+    "unit": "gr"
+   },
+   {
+    "name": "origano",
+    "dose": 0.35,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Salta le fettine di carne in padella, aggiungi i pelati e l'origano. Lascia addensare un pò il sugo e servi."
+ },
+ {
+  "name": "Scaloppine al prezzemolo",
+  "category": "secondo",
+  "flags": [
+   "CARNEBIANCA"
+  ],
+  "ele": 0,
+  "route": 0,
+  "time_min": 45,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "fettine di tacchino",
+    "dose": 80,
+    "unit": "gr"
+   },
+   {
+    "name": "farina tipo 0",
+    "dose": 10,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 3,
+    "unit": "ml"
+   },
+   {
+    "name": "prezzemolo",
+    "dose": 0.7,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Infarina le fettine di carne e cuocile in padella con un po di olio. A cottura completata aggiungi il prezzemolo tritato e aggiusta di sale."
+ },
+ {
+  "name": "Sformato di ceci",
+  "category": "secondo",
+  "flags": [
+   "LEGUMI",
+   "PATATE"
+  ],
+  "ele": 0,
+  "route": 0,
+  "time_min": 60,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "ceci in scatola",
+    "dose": 100,
+    "unit": "gr"
+   },
+   {
+    "name": "patate",
+    "dose": 50,
+    "unit": "gr"
+   },
+   {
+    "name": "uova",
+    "dose": 0.1,
+    "unit": "unità"
+   },
+   {
+    "name": "parmigiano",
+    "dose": 5,
+    "unit": "gr"
+   },
+   {
+    "name": "pan grattato",
+    "dose": 5,
+    "unit": "gr"
+   },
+   {
+    "name": "rosmarino",
+    "dose": 0.35,
+    "unit": "gr"
+   },
+   {
+    "name": "aglio",
+    "dose": 0.1,
+    "unit": "spicchio"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 3,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.75,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Scolare e sciacquare i ceci. Ridurli al passaverdura e aggiungere le uova e il parmigiano. In una pentola antiaderente fare aromatizzare l'olio con il rosmarino e l’aglio, poi aggiungere la purea di ceci, se necessario unire un po' di acqua. Sbucciare e tagliare le patate a fettine sottili, quindi utilizzarle per rivestire una teglia. Versare la purea di ceci sopra lo strato di patate, livellare bene e ricoprirla con uno strato di fette di patate. Spolverizzare la superficie con il pan grattato e il parmigiano, poi infornare."
+ },
+ {
+  "name": "Straccetti di pollo agli aromi",
+  "category": "secondo",
+  "flags": [
+   "CARNEBIANCA"
+  ],
+  "ele": 0,
+  "route": 0,
+  "time_min": 45,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "pollo",
+    "dose": 80,
+    "unit": "gr"
+   },
+   {
+    "name": "salvia",
+    "dose": 0.35,
+    "unit": "gr"
+   },
+   {
+    "name": "rosmarino",
+    "dose": 0.35,
+    "unit": "gr"
+   },
+   {
+    "name": "pepe",
+    "dose": 0,
+    "unit": "qb"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 3,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.75,
+    "unit": "gr"
+   },
+   {
+    "name": "aglio",
+    "dose": 0.2,
+    "unit": "spicchio"
+   }
+  ],
+  "recipe": "Taglia il pollo a striscioline e soffriggilo con le erbe aromatiche."
+ },
+ {
+  "name": "Torta di formaggio",
+  "category": "secondo",
+  "flags": [
+   "FORMAGGIO"
+  ],
+  "ele": 1,
+  "route": 0,
+  "time_min": 60,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "groviera",
+    "dose": 50,
+    "unit": "gr"
+   },
+   {
+    "name": "uova",
+    "dose": 0.1,
+    "unit": "unità"
+   },
+   {
+    "name": "pane",
+    "dose": 40,
+    "unit": "gr"
+   },
+   {
+    "name": "latte",
+    "dose": 15,
+    "unit": "ml"
+   },
+   {
+    "name": "pepe",
+    "dose": 0,
+    "unit": "qb"
+   },
+   {
+    "name": "noce moscata",
+    "dose": 0,
+    "unit": "qb"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 3,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.75,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Tagliare il formaggio e il pane a fette; quindi disporli in una teglia antiaderente a strati alterni, la lasagna deve concludersi con il formaggio. In una terrina sbattere le uova con latte, sale, pepe e noce moscata. Versare il composto sul pane e il formaggio; dunque porre in forno preriscaldato a 220°C per circa mezz’ora. Lasciare raffreddare prima di servire."
+ },
+ {
+  "name": "Tortino di Nasello",
+  "category": "secondo",
+  "flags": [
+   "PESCE"
+  ],
+  "ele": 1,
+  "route": 0,
+  "time_min": 90,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "nasello",
+    "dose": 100,
+    "unit": "gr"
+   },
+   {
+    "name": "patate",
+    "dose": 40,
+    "unit": "gr"
+   },
+   {
+    "name": "pan grattato",
+    "dose": 10,
+    "unit": "gr"
+   },
+   {
+    "name": "farina",
+    "dose": 30,
+    "unit": "gr"
+   },
+   {
+    "name": "latte",
+    "dose": 30,
+    "unit": "ml"
+   },
+   {
+    "name": "burro",
+    "dose": 8,
+    "unit": "gr"
+   },
+   {
+    "name": "uova",
+    "dose": 0.1,
+    "unit": "unità"
+   },
+   {
+    "name": "noce moscata",
+    "dose": 0,
+    "unit": "qb"
+   },
+   {
+    "name": "acqua",
+    "dose": 600,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.75,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Bollire il nasello e le patate tagliate a dadini, poi ridurli al passaverdura. Preparare la besciamella: sciogliere il burro con la farina, quindi aggiungere poco alla volta il latte già caldo; portare a ebollizione, insaporire con noce moscata e sale e cuocere per 5 minuti, finché non si è ben addensata e all’assaggio non si sente più il gusto della farina. Unire al composto di pesce e patate le uova e la besciamella. Versare il tutto in una teglia antiaderente, cospargere con il pan grattato e infornare a 180° fino a doratura. "
+ },
+ {
+  "name": "NIENTE",
+  "category": "contorno",
+  "flags": [
+   "NIENTE"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 0,
+  "calorie": 0,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [],
+  "recipe": ""
+ },
+ {
+  "name": "Broccoli e cipolla saltati",
+  "category": "contorno",
+  "flags": [
+   "VERDURA"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 30,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "broccoli",
+    "dose": 100,
+    "unit": "gr"
+   },
+   {
+    "name": "cipolla",
+    "dose": 30,
+    "unit": "gr"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.75,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 5,
+    "unit": "ml"
+   }
+  ],
+  "recipe": "Pulire e lavare i broccoli e tagliarli in fioretti piccoli. Tagliare le cipolle in spicchi. Saltare le verdure in padella e poi coprire con il coperchio finché i broccoli si saranno ammorbiditi. Aggiustare di sale."
+ },
+ {
+  "name": "Cavoletti di Bruxelles e mele",
+  "category": "contorno",
+  "flags": [
+   "VERDURA"
+  ],
+  "ele": 1,
+  "route": 1,
+  "time_min": 45,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "cavolini di Bruxelles",
+    "dose": 90,
+    "unit": "gr"
+   },
+   {
+    "name": "mela",
+    "dose": 0.5,
+    "unit": "unità"
+   },
+   {
+    "name": "timo",
+    "dose": 0,
+    "unit": "qb"
+   },
+   {
+    "name": "pepe",
+    "dose": 0,
+    "unit": "qb"
+   },
+   {
+    "name": "aceto",
+    "dose": 3,
+    "unit": "ml"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 5,
+    "unit": "ml"
+   },
+   {
+    "name": "acqua",
+    "dose": 100,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.75,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Mondare i cavolini di Bruxelles e tagliarli in quattro; sbucciare e fare a quadretti le mele. Insaporire gli ingredienti con un'emulsione di olio, aceto, sale, timo. Infornare a 180° per circa 25 minuti. Dare un giro di pepe prima di servire."
+ },
+ {
+  "name": "Cavoletti di Bruxelles e uvetta",
+  "category": "contorno",
+  "flags": [
+   "VERDURA"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 30,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "cavolini di Bruxelles",
+    "dose": 130,
+    "unit": "gr"
+   },
+   {
+    "name": "uvetta",
+    "dose": 10,
+    "unit": "gr"
+   },
+   {
+    "name": "timo",
+    "dose": 0,
+    "unit": "qb"
+   },
+   {
+    "name": "pepe",
+    "dose": 0,
+    "unit": "qb"
+   },
+   {
+    "name": "aglio",
+    "dose": 0.2,
+    "unit": "spicchio"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 5,
+    "unit": "ml"
+   },
+   {
+    "name": "acqua",
+    "dose": 100,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.75,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Mondare i cavolini di Bruxelles e tagliarli in quattro; poi saltarli in padella con un filo d’olio. Mettere in ammollo l’uvetta in acqua tiepida per 10 minuti circa quindi strizzarla e aggiungerla ai cavolini di Bruxelles. Insaporire gli ingredienti con timo fresco, pepe e sale."
+ },
+ {
+  "name": "Caponata",
+  "category": "contorno",
+  "flags": [
+   "VERDURA"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 60,
+  "calorie": null,
+  "months_fresh": [
+   6,
+   7,
+   8,
+   9
+  ],
+  "ingredients": [
+   {
+    "name": "melanzana",
+    "dose": 40,
+    "unit": "gr"
+   },
+   {
+    "name": "peperone",
+    "dose": 40,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 5,
+    "unit": "ml"
+   },
+   {
+    "name": "cipolla",
+    "dose": 20,
+    "unit": "gr"
+   },
+   {
+    "name": "sedano",
+    "dose": 5,
+    "unit": "gr"
+   },
+   {
+    "name": "basilico",
+    "dose": 0.35,
+    "unit": "gr"
+   },
+   {
+    "name": "pomodori",
+    "dose": 20,
+    "unit": "gr"
+   },
+   {
+    "name": "olive nere snocciolate",
+    "dose": 10,
+    "unit": "gr"
+   },
+   {
+    "name": "capperi",
+    "dose": 10,
+    "unit": "gr"
+   },
+   {
+    "name": "pinoli",
+    "dose": 5,
+    "unit": "gr"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.75,
+    "unit": "gr"
+   },
+   {
+    "name": "acqua",
+    "dose": 50,
+    "unit": "ml"
+   },
+   {
+    "name": "aceto",
+    "dose": 3,
+    "unit": "ml"
+   }
+  ],
+  "recipe": "Pulire tutte le verdure e lavarle. Tagliarle a cubetti. Prima saltare le cipolle, i peperoni e il sedano in padella per 15-20 minuti con 4 cucchiai d'acqua. Tagliare i pomodori freschi e lasciarli scolare a parte. Aggiungere nella padella i capperi, le olive e i pinoli per pochi minuti, poi trasferire tutto in una insalatiera. Ora mettere nella padella le melanzane e rosolare con un po d'olio per qualche minuto Trasferirle nella insalatiera. Aggiungere i pomodori e un goccio di aceto. Lasciare riposare tutto."
+ },
+ {
+  "name": "Caponata semplice con carote",
+  "category": "contorno",
+  "flags": [
+   "VERDURA"
+  ],
+  "ele": 0,
+  "route": 0,
+  "time_min": 60,
+  "calorie": null,
+  "months_fresh": [
+   6,
+   7,
+   8,
+   9
+  ],
+  "ingredients": [
+   {
+    "name": "melanzana",
+    "dose": 30,
+    "unit": "gr"
+   },
+   {
+    "name": "peperone",
+    "dose": 30,
+    "unit": "gr"
+   },
+   {
+    "name": "carote",
+    "dose": 20,
+    "unit": "gr"
+   },
+   {
+    "name": "cipolla",
+    "dose": 20,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 5,
+    "unit": "ml"
+   },
+   {
+    "name": "acqua",
+    "dose": 50,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.75,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Lavare bene e mondare tutte le verdure, quindi tagliarle a dadini. Iniziare la cottura facendo soffriggere le carote e le cipolle (non troppo sottili, altrimenti bruciano!); poi proseguire con ordine: peperoni, melanzane e infine le zucchine. Aggiungere un po' di acqua per evitare che le verdure brucino fino a quando sono ormai cotte."
+ },
+ {
+  "name": "Carciofi in padella",
+  "category": "contorno",
+  "flags": [
+   "VERDURA"
+  ],
+  "ele": 0,
+  "route": 0,
+  "time_min": 30,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "carciofi",
+    "dose": 130,
+    "unit": "gr"
+   },
+   {
+    "name": "limone",
+    "dose": 0.3,
+    "unit": "unità"
+   },
+   {
+    "name": "menta",
+    "dose": 0.35,
+    "unit": "gr"
+   },
+   {
+    "name": "aglio",
+    "dose": 0.2,
+    "unit": "spicchio"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 5,
+    "unit": "ml"
+   },
+   {
+    "name": "acqua",
+    "dose": 200,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.75,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Pulire i carciofi, semplicemente togliendo la parte di gambo più dura, le foglie esterne ed eliminando la barba interna. Sciacquarli bene, quindi tagliarli a fettine (più sono sottili più cuociono prima). Nell'attesa lasciarli in una ciotola con acqua fredda e succo di limone per evitare che anneriscano. Insaporire l'olio con uno spicchio d'aglio, che sarà poi eliminato, le foglie di menta fresca e un po' della scorza di limone. Aggiungere i carciofi scolati e lasciare cuocere aggiungendo acqua se necessario. Sono pronti quando sono morbidi al taglio e il sughetto si è ristretto."
+ },
+ {
+  "name": "Carote al prezzemolo",
+  "category": "contorno",
+  "flags": [
+   "VERDURA"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 30,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "carote",
+    "dose": 130,
+    "unit": "gr"
+   },
+   {
+    "name": "aglio",
+    "dose": 0.2,
+    "unit": "spicchio"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 5,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.75,
+    "unit": "gr"
+   },
+   {
+    "name": "prezzemolo",
+    "dose": 0.7,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Pulisci e lava le carote e il prezzemolo. Lessa le carote al dente. Taglia le carote a rondelle e saltale in padella insieme all'aglio. Alla fine aggiungi il prezzemolo tritato e aggiusta di sale.  "
+ },
+ {
+  "name": "Carote julienne",
+  "category": "contorno",
+  "flags": [
+   "VERDURA"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 30,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "carote",
+    "dose": 130,
+    "unit": "gr"
+   },
+   {
+    "name": "limone",
+    "dose": 0.3,
+    "unit": "unità"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.75,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 5,
+    "unit": "ml"
+   }
+  ],
+  "recipe": "Pulisci e lava le carote. Con l'aiuto di una grattugia sminuzza le carote in scaglie. Condisci con olio e limone."
+ },
+ {
+  "name": "Cavolfiore in insalata",
+  "category": "contorno",
+  "flags": [
+   "VERDURA"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 15,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "cavolfiore bianco",
+    "dose": 130,
+    "unit": "gr"
+   },
+   {
+    "name": "pepe",
+    "dose": 0,
+    "unit": "qb"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.75,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 5,
+    "unit": "ml"
+   }
+  ],
+  "recipe": "Pulire il cavolo e lavarlo. Tagliare i singoli fiori del cavolo e lessare. Controllare la cottura che deve essere al dente. Scolare e condire con olio e pepe e aggiustare di sale.  "
+ },
+ {
+  "name": "Cipolle agli aromi",
+  "category": "contorno",
+  "flags": [
+   "VERDURA"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 30,
+  "calorie": null,
+  "months_fresh": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "cipolla bianca",
+    "dose": 130,
+    "unit": "gr"
+   },
+   {
+    "name": "rosmarino",
+    "dose": 0.35,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 5,
+    "unit": "ml"
+   },
+   {
+    "name": "timo",
+    "dose": 0,
+    "unit": "qb"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.75,
+    "unit": "gr"
+   },
+   {
+    "name": "aceto",
+    "dose": 1,
+    "unit": "ml"
+   }
+  ],
+  "recipe": "Pulire e lavare le cipolle. Tagliarle in spicchi. Saltare in padella con l'olio e cuocere per 10-15 minuti. Amalgamare 1 cucchiaino a persona di timo e rosmarino. Cuocere ancora per un minuto. Spruzzare con un cucchiaio di aceto e servire.  "
+ },
+ {
+  "name": "Coste in padella",
+  "category": "contorno",
+  "flags": [
+   "VERDURA"
+  ],
+  "ele": 0,
+  "route": 0,
+  "time_min": 30,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "coste",
+    "dose": 130,
+    "unit": "gr"
+   },
+   {
+    "name": "aglio",
+    "dose": 0.1,
+    "unit": "spicchio"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.75,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 5,
+    "unit": "ml"
+   },
+   {
+    "name": "parmigiano",
+    "dose": 5,
+    "unit": "gr"
+   },
+   {
+    "name": "pepe",
+    "dose": 0,
+    "unit": "qb"
+   },
+   {
+    "name": "acqua",
+    "dose": 350,
+    "unit": "ml"
+   },
+   {
+    "name": "peperoncino",
+    "dose": 0,
+    "unit": "qb"
+   }
+  ],
+  "recipe": "Pulire le coste togliendo le foglie esterne, tagliare la parte finale del gambo e separare tutte le foglie tagliandole in due o tre parti. Lavare bene le coste. Mettere a bollire in una capiente pentola dell’acqua salata e quando ha raggiunto il bollore mettere le coste a cuocere per 10 minuti. Strizzare bene le coste e metterle in un piatto. Prendere una padella e fare soffriggere l'olio con l'aglio e il peperoncino ed aggiungere le coste. Regolare di sale e pepe per insaporirle bene. Prima di portare in tavola grattuggiarci sopra un po' di parmigiano. Servire caldo."
+ },
+ {
+  "name": "Fagiolini alla menta",
+  "category": "contorno",
+  "flags": [
+   "VERDURA"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 45,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "fagiolini",
+    "dose": 130,
+    "unit": "gr"
+   },
+   {
+    "name": "aglio",
+    "dose": 0.2,
+    "unit": "spicchio"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 5,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.75,
+    "unit": "gr"
+   },
+   {
+    "name": "acqua",
+    "dose": 200,
+    "unit": "ml"
+   },
+   {
+    "name": "menta",
+    "dose": 0.35,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Prima lessare i fagiolini. Poi in padella soffriggere l'aglio e saltare i fagiolini. Alla fine aggiungere le foglioline di menta."
+ },
+ {
+  "name": "Fagiolini ripassati",
+  "category": "contorno",
+  "flags": [
+   "VERDURA"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 45,
+  "calorie": null,
+  "months_fresh": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "ingredients": [
+   {
+    "name": "fagiolini",
+    "dose": 100,
+    "unit": "gr"
+   },
+   {
+    "name": "cipolla",
+    "dose": 10,
+    "unit": "gr"
+   },
+   {
+    "name": "pomodori pelati",
+    "dose": 20,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 5,
+    "unit": "ml"
+   },
+   {
+    "name": "acqua",
+    "dose": 500,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.75,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Sbollentare i fagiolini in acqua salata. A parte soffriggere la cipolla tagliata finemente nell'olio e aggiungervi i pomodori pelati. Scolare i fagiolini a cottura quasi ultimata e poi ripassarli nel sugo."
+ },
+ {
+  "name": "Finocchi al forno",
+  "category": "contorno",
+  "flags": [
+   "VERDURA"
+  ],
+  "ele": 1,
+  "route": 0,
+  "time_min": 45,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "finocchi",
+    "dose": 130,
+    "unit": "gr"
+   },
+   {
+    "name": "pepe",
+    "dose": 0,
+    "unit": "qb"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 5,
+    "unit": "ml"
+   },
+   {
+    "name": "pan grattato",
+    "dose": 8,
+    "unit": "gr"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.75,
+    "unit": "gr"
+   },
+   {
+    "name": "acqua",
+    "dose": 500,
+    "unit": "ml"
+   },
+   {
+    "name": "parmigiano",
+    "dose": 3,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Pulire e lavare i finocchi. Lessare i finocchi. Tagliare i finocchi in quarti e disporli in una teglia con l'olio. Ricoprire con pane grattugiato e parmigiano. Mettere a rosolare in forno. Aggiustare di sale e pepe."
+ },
+ {
+  "name": "Finocchi all'arancia",
+  "category": "contorno",
+  "flags": [
+   "VERDURA"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 30,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "finocchi",
+    "dose": 130,
+    "unit": "gr"
+   },
+   {
+    "name": "arancia",
+    "dose": 0.5,
+    "unit": "unità"
+   },
+   {
+    "name": "pepe",
+    "dose": 0,
+    "unit": "qb"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 5,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.75,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Lavare bene i finocchi rimuovendo le foglie esterne e le foglie, quindi tagliarli per il lungo finemente. A parte pelare a vivo l'arancia, ovvero eliminare anche la pellicina bianca che riveste gli spicchi, poi farla a pezzettini. Unire arancia e finocchio e condirli con olio, sale e abbondante pepe."
+ },
+ {
+  "name": "Finocchi al pomodoro",
+  "category": "contorno",
+  "flags": [
+   "VERDURA"
+  ],
+  "ele": 0,
+  "route": 0,
+  "time_min": 30,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "finocchi",
+    "dose": 70,
+    "unit": "gr"
+   },
+   {
+    "name": "pomodori pelati",
+    "dose": 60,
+    "unit": "gr"
+   },
+   {
+    "name": "latte",
+    "dose": 30,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.75,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 5,
+    "unit": "ml"
+   },
+   {
+    "name": "prezzemolo",
+    "dose": 0.3,
+    "unit": "gr"
+   },
+   {
+    "name": "acqua",
+    "dose": 250,
+    "unit": "ml"
+   },
+   {
+    "name": "pepe",
+    "dose": 0,
+    "unit": "qb"
+   }
+  ],
+  "recipe": "Pulire e lavare i finocchi, tagliarli a spicchi. Sistemarli in un tegame, salare e bagnare con un bicchiere d’acqua e cuocerli a fuoco moderato per 10 minuti. In un altro tegame mettere i pomodori già pelati con l’olio e cuocere per 10 minuti a fuoco molto basso. Unire i finocchi al pomodoro, aggiungengo sale e pepe. Fare insaporire tutto insieme per altri 5 minuti, versare il latte e cuocere per altri 5 minuti. Unire metà del prezzemolo tritato e mescolare. Aggiungere il resto del prezzemolo prima di servire."
+ },
+ {
+  "name": "Indivia al forno",
+  "category": "contorno",
+  "flags": [
+   "VERDURA"
+  ],
+  "ele": 1,
+  "route": 0,
+  "time_min": 30,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   4,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "indivia belga",
+    "dose": 130,
+    "unit": "gr"
+   },
+   {
+    "name": "pepe",
+    "dose": 0,
+    "unit": "qb"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.75,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 5,
+    "unit": "ml"
+   }
+  ],
+  "recipe": "Lavare bene i cespi di indivia Belga, eliminare le foglie più esterne e tagliarla in quarti per il lungo. Disporre gli spicchi su una teglia in modo che non siano ben aperti e distanziati tra loro; salare, pepare in abbondanza e fare un giro d'olio. Infornare a 180 gradi per almeno mezz'ora, quando è le foglie di indivia sono ben dorate il vostro contorno è pronto per essere servito. "
+ },
+ {
+  "name": "Insalata di verza",
+  "category": "contorno",
+  "flags": [
+   "VERDURA",
+   "INSALATA"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 30,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "verza bianca",
+    "dose": 80,
+    "unit": "gr"
+   },
+   {
+    "name": "acciughe",
+    "dose": 20,
+    "unit": "gr"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.75,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 5,
+    "unit": "ml"
+   },
+   {
+    "name": "limone",
+    "dose": 0.3,
+    "unit": "unità"
+   },
+   {
+    "name": "pepe",
+    "dose": 0,
+    "unit": "qb"
+   }
+  ],
+  "recipe": "Pulire la verza togliendo le foglie più dure e le nervature più grosse. Dividere la verza in due parti e tagliarla a listarelle sottili. Lavarla bene sotto l’acqua e sgocciolarla. Porre in una zuppiera. Tagliare le acciughe a pezzettini e metterle in una scodella. Aggiungere l’olio d’oliva. Cospargere la verza con sale e pepe. Versare il succo di limone, aggiungere le acciughe con l’olio e servire."
+ },
+ {
+  "name": "Insalata e olive",
+  "category": "contorno",
+  "flags": [
+   "VERDURA",
+   "INSALATA"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 15,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "insalata verde",
+    "dose": 80,
+    "unit": "gr"
+   },
+   {
+    "name": "olive",
+    "dose": 10,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 10,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.75,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Lavare bene l'insalata. Quindi condire l'insalata con olio, sale e aggiungere le olive."
+ },
+ {
+  "name": "Insalata mista",
+  "category": "contorno",
+  "flags": [
+   "VERDURA",
+   "INSALATA"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 30,
+  "calorie": null,
+  "months_fresh": [
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "ingredients": [
+   {
+    "name": "insalata verde",
+    "dose": 30,
+    "unit": "gr"
+   },
+   {
+    "name": "pomodori",
+    "dose": 30,
+    "unit": "gr"
+   },
+   {
+    "name": "cetrioli",
+    "dose": 30,
+    "unit": "gr"
+   },
+   {
+    "name": "carote",
+    "dose": 30,
+    "unit": "gr"
+   },
+   {
+    "name": "ravanelli",
+    "dose": 5,
+    "unit": "gr"
+   },
+   {
+    "name": "limone",
+    "dose": 0.3,
+    "unit": "unità"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 10,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.75,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Lavare bene tutte le verdure e tagliarle. Quindi condire l'insalata con olio, sale e succo di limone."
+ },
+ {
+  "name": "Insalata mista con cetrioli",
+  "category": "contorno",
+  "flags": [
+   "VERDURA",
+   "INSALATA"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 30,
+  "calorie": null,
+  "months_fresh": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "ingredients": [
+   {
+    "name": "lattuga",
+    "dose": 60,
+    "unit": "gr"
+   },
+   {
+    "name": "olive",
+    "dose": 10,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 10,
+    "unit": "ml"
+   },
+   {
+    "name": "cetrioli",
+    "dose": 50,
+    "unit": "gr"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.75,
+    "unit": "gr"
+   },
+   {
+    "name": "ravanelli",
+    "dose": 10,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Pulire e lavare bene tutta la verdura. L'insalata va spezzata con le mani anziché tagliata. Pelare il cetriolo e affettarlo. Affettare i rapanelli. Unire le verdure, condire con olio e olive."
+ },
+ {
+  "name": "Insalata mista con peperoni",
+  "category": "contorno",
+  "flags": [
+   "VERDURA",
+   "INSALATA"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 30,
+  "calorie": null,
+  "months_fresh": [
+   4,
+   6,
+   7,
+   8,
+   9
+  ],
+  "ingredients": [
+   {
+    "name": "lattuga",
+    "dose": 60,
+    "unit": "gr"
+   },
+   {
+    "name": "olive",
+    "dose": 10,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 10,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.75,
+    "unit": "gr"
+   },
+   {
+    "name": "peperone",
+    "dose": 60,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Pulisci e lava bene la lattuga e i peperoni (meglio se gialli). Taglia i peperoni a strisce sottili. Condisci lattuga e peperoni con olio e olive."
+ },
+ {
+  "name": "Lattuga e carote julienne",
+  "category": "contorno",
+  "flags": [
+   "VERDURA",
+   "INSALATA"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 30,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "lattuga",
+    "dose": 60,
+    "unit": "gr"
+   },
+   {
+    "name": "carote",
+    "dose": 70,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 10,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.75,
+    "unit": "gr"
+   },
+   {
+    "name": "limone",
+    "dose": 0.3,
+    "unit": "unità"
+   }
+  ],
+  "recipe": "Lava bene la lattuga e asciugala con uno strofinaccio pulito. Pulisci le carote e lavale. Con l'aiuto di una grattugia sminuzzale in scaglie. Mescola l'insalata e le carote e condisci con olio e limone. "
+ },
+ {
+  "name": "Lattuga e pomodori",
+  "category": "contorno",
+  "flags": [
+   "VERDURA",
+   "INSALATA"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 30,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "lattuga",
+    "dose": 60,
+    "unit": "gr"
+   },
+   {
+    "name": "pomodori",
+    "dose": 70,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 10,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.75,
+    "unit": "gr"
+   },
+   {
+    "name": "limone",
+    "dose": 0.3,
+    "unit": "unità"
+   }
+  ],
+  "recipe": "Lava bene la lattuga e asciugala con uno strofinaccio pulito. Pulisci i pomodori, lavali e tagliali a pezzetti. Mescola l'insalata e i pomodori e condisci con olio e limone. "
+ },
+ {
+  "name": "Peperonata con patate",
+  "category": "contorno",
+  "flags": [
+   "VERDURA",
+   "PATATE"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 60,
+  "calorie": null,
+  "months_fresh": [
+   4,
+   6,
+   7,
+   8,
+   9
+  ],
+  "ingredients": [
+   {
+    "name": "peperone",
+    "dose": 80,
+    "unit": "gr"
+   },
+   {
+    "name": "patate",
+    "dose": 40,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 5,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.75,
+    "unit": "gr"
+   },
+   {
+    "name": "acqua",
+    "dose": 50,
+    "unit": "ml"
+   },
+   {
+    "name": "cipolla",
+    "dose": 40,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Pulisci i peperoni e le cipolle, e taglia a pezzetti. Pela le patate e taglia a cubetti. Soffriggi prima le cipolle, aggiungi poi i peperoni e le patate. Cuoci finché peperoni e patate si sono ammorbiditi. Aggiusta di sale. "
+ },
+ {
+  "name": "Peperoni trifolati",
+  "category": "contorno",
+  "flags": [
+   "VERDURA"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 60,
+  "calorie": null,
+  "months_fresh": [
+   4,
+   6,
+   7,
+   8,
+   9
+  ],
+  "ingredients": [
+   {
+    "name": "peperone",
+    "dose": 130,
+    "unit": "gr"
+   },
+   {
+    "name": "aglio",
+    "dose": 0.3,
+    "unit": "spicchio"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 5,
+    "unit": "ml"
+   },
+   {
+    "name": "acqua",
+    "dose": 50,
+    "unit": "ml"
+   },
+   {
+    "name": "prezzemolo",
+    "dose": 0.7,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Pulire i peperoni togliendo il picciolo e i semi. Lavare e tagliare a strisce. In una padella rosolare l'aglio nell'olio, aggiungere i peperoni e cuocere fino a che non sono appassiti. Alla fine aggiungere il prezzemolo tritato e aggiustare di sale."
+ },
+ {
+  "name": "Pinzimonio di verdure",
+  "category": "contorno",
+  "flags": [
+   "VERDURA"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 30,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "finocchi",
+    "dose": 50,
+    "unit": "gr"
+   },
+   {
+    "name": "carote",
+    "dose": 50,
+    "unit": "gr"
+   },
+   {
+    "name": "cetrioli",
+    "dose": 30,
+    "unit": "gr"
+   },
+   {
+    "name": "limone",
+    "dose": 0.3,
+    "unit": "unità"
+   },
+   {
+    "name": "origano",
+    "dose": 0.35,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 10,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.75,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Lavare bene i finocchi rimuovendo le foglie esterne e le foglie, quindi tagliarli per il lungo. Pelare carote e cetrioli e farli a striscioline. Preparare il pinzimonio con olio, sale, succo di limone e origano. Gustare le verdure crude nell'intingolo."
+ },
+ {
+  "name": "Pomodori in insalata",
+  "category": "contorno",
+  "flags": [
+   "VERDURA"
+  ],
+  "ele": 0,
+  "route": 0,
+  "time_min": 30,
+  "calorie": null,
+  "months_fresh": [
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "ingredients": [
+   {
+    "name": "pomodori",
+    "dose": 130,
+    "unit": "gr"
+   },
+   {
+    "name": "basilico",
+    "dose": 0.35,
+    "unit": "gr"
+   },
+   {
+    "name": "origano",
+    "dose": 0.35,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 10,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.75,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Lavare bene i pomodori tagliarli e infine condirli con sale, olio e qualche erba aromatica, si consiglia basilico o origano."
+ },
+ {
+  "name": "Radicchio alla mentuccia",
+  "category": "contorno",
+  "flags": [
+   "VERDURA"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 30,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "radicchio veronese",
+    "dose": 130,
+    "unit": "gr"
+   },
+   {
+    "name": "acciughe",
+    "dose": 20,
+    "unit": "gr"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.75,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 5,
+    "unit": "ml"
+   },
+   {
+    "name": "mentuccia",
+    "dose": 0,
+    "unit": "qb"
+   },
+   {
+    "name": "pepe",
+    "dose": 0,
+    "unit": "qb"
+   },
+   {
+    "name": "acqua",
+    "dose": 100,
+    "unit": "ml"
+   },
+   {
+    "name": "aglio",
+    "dose": 0.1,
+    "unit": "spicchio"
+   }
+  ],
+  "recipe": "Lavare bene l’insalata e togliere le foglie più esterne. Fare cuocere le foglie per 7 minuti in una pentola con poca acqua bollente salata. Scolare e lasciare raffreddare. Tagliare ogni cespo in 4 parti. Tritare i filetti di acciuga. In un tegame soffriggere l’aglio nell’olio, aggiungere i filetti di acciuga e mescolare finchè non saranno sciolti. Disporre nel tegame l’insalata, cospargere di sale e pepe e lasciare insaporire sul fuoco per 5 minuti. Servire aggiungendo la mentuccia tritata."
+ },
+ {
+  "name": "Ratatouille di verdure",
+  "category": "contorno",
+  "flags": [
+   "VERDURA"
+  ],
+  "ele": 0,
+  "route": 0,
+  "time_min": 60,
+  "calorie": null,
+  "months_fresh": [
+   6,
+   7,
+   8,
+   9
+  ],
+  "ingredients": [
+   {
+    "name": "melanzana",
+    "dose": 30,
+    "unit": "gr"
+   },
+   {
+    "name": "peperone",
+    "dose": 30,
+    "unit": "gr"
+   },
+   {
+    "name": "zucchine",
+    "dose": 30,
+    "unit": "gr"
+   },
+   {
+    "name": "carote",
+    "dose": 20,
+    "unit": "gr"
+   },
+   {
+    "name": "cipolla",
+    "dose": 20,
+    "unit": "gr"
+   },
+   {
+    "name": "pomodori pelati",
+    "dose": 20,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 5,
+    "unit": "ml"
+   },
+   {
+    "name": "acqua",
+    "dose": 50,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.75,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Lavare bene e mondare tutte le verdure, quindi tagliarle a dadini. Iniziare la cottura facendo soffriggere le carote e le cipolle (non troppo sottili, altrimenti bruciano!); poi proseguire con ordine: peperoni, melanzane e infine le zucchine. Aggiungere un po' di acqua per evitare che le verdure brucino, e quando sono ormai cotte, aggiungere i pomodori pelati (non è un sugo, servono solo per dare un po' di colore, quindi non esagerare!)."
+ },
+ {
+  "name": "Spaghetti di carote",
+  "category": "contorno",
+  "flags": [
+   "VERDURA"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 30,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "carote",
+    "dose": 130,
+    "unit": "gr"
+   },
+   {
+    "name": "prezzemolo",
+    "dose": 0.7,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 5,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.75,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Mondare le carote con il pela patate. Con lo stesso strumento creare delle chips molto sottili e lunghe di carote, in mancanza del pela patate usare il coltello ma procedere nella stessa maniera per ottenere delle fettine le più sottili possibile. Scaldare in una padella antiaderente l’olio, quindi aggiungere le carote e farle saltare per qualche minuto insieme al prezzemolo. Aggiustare di sale e servire. "
+ },
+ {
+  "name": "Spinaci saltati",
+  "category": "contorno",
+  "flags": [
+   "VERDURA"
+  ],
+  "ele": 0,
+  "route": 0,
+  "time_min": 45,
+  "calorie": null,
+  "months_fresh": [
+   6,
+   7,
+   8
+  ],
+  "ingredients": [
+   {
+    "name": "spinaci",
+    "dose": 130,
+    "unit": "gr"
+   },
+   {
+    "name": "pinoli",
+    "dose": 5,
+    "unit": "gr"
+   },
+   {
+    "name": "uvetta",
+    "dose": 5,
+    "unit": "gr"
+   },
+   {
+    "name": "parmigiano",
+    "dose": 3,
+    "unit": "gr"
+   },
+   {
+    "name": "aglio",
+    "dose": 0.2,
+    "unit": "spicchio"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 5,
+    "unit": "ml"
+   },
+   {
+    "name": "acqua",
+    "dose": 50,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.75,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Far insaporire l'olio con un spicchio d'aglio, quindi eliminarlo. Quando è ben caldo aggiungere gli spinaci freschi (se usate quelli surgelati, prima di saltarli in padella dovete scongelarli in un po' di acqua) e saltarli. A parte tostare i pinoli e ammollare l'uvetta in acqua tiepida. Quando gli spinaci sono ormai appassiti aggiungervi l'uvetta ben strizzata e i pinoli. Servire ben caldi con una spolverata di parmigiano."
+ },
+ {
+  "name": "Tortino di porri e patate",
+  "category": "contorno",
+  "flags": [
+   "VERDURA",
+   "PATATE"
+  ],
+  "ele": 1,
+  "route": 0,
+  "time_min": 60,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "porri",
+    "dose": 50,
+    "unit": "gr"
+   },
+   {
+    "name": "patate",
+    "dose": 50,
+    "unit": "gr"
+   },
+   {
+    "name": "cipolla",
+    "dose": 30,
+    "unit": "gr"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.75,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 5,
+    "unit": "ml"
+   },
+   {
+    "name": "brodo vegetale",
+    "dose": 0,
+    "unit": "qb"
+   },
+   {
+    "name": "pepe",
+    "dose": 0,
+    "unit": "qb"
+   },
+   {
+    "name": "timo",
+    "dose": 0,
+    "unit": "qb"
+   }
+  ],
+  "recipe": "Accendere il forno a 180°C e attendere che raggiunga la temperatura. Pulire i porri e tagliarli a pezzettini. Pulire anche le patate e tagliarle a rondelle. In una padella soffriggere la cipolla (tagliata a pezzettini) nell’olio. Aggiungere nella padella anche i porri e cuocerli per qualche minuto (lasciarli comunque al dente perché poi la loro cottura proseguirà nel forno). Mettere i porri sul fondo di una terrina, aggiungere le patate tagliate a rondelle (sottili). Dopo aver salato e pepato, aggiungere il brodo, qualche fogliolina di timo e infornare. Cuocere per un'ora, fin quando non si saranno ben gratinati sulla superficie, e servire ben caldo."
+ },
+ {
+  "name": "Verdure alla griglia",
+  "category": "contorno",
+  "flags": [
+   "VERDURA"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 45,
+  "calorie": null,
+  "months_fresh": [
+   6,
+   7,
+   8,
+   9
+  ],
+  "ingredients": [
+   {
+    "name": "melanzana",
+    "dose": 40,
+    "unit": "gr"
+   },
+   {
+    "name": "peperone",
+    "dose": 40,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 5,
+    "unit": "ml"
+   },
+   {
+    "name": "zucchine",
+    "dose": 50,
+    "unit": "gr"
+   },
+   {
+    "name": "aglio",
+    "dose": 0.1,
+    "unit": "spicchio"
+   },
+   {
+    "name": "basilico",
+    "dose": 0.35,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Pulire e lavare la verdura. Tagliare le melanzane a fette, le zucchine e i peperoni per la lunghezza. Rosolare su una griglia. Condire in un piatto con l'aglio, l'olio e il basilico. Aggiustare di sale."
+ },
+ {
+  "name": "Zucca al forno",
+  "category": "contorno",
+  "flags": [
+   "VERDURA"
+  ],
+  "ele": 1,
+  "route": 0,
+  "time_min": 45,
+  "calorie": null,
+  "months_fresh": [
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "ingredients": [
+   {
+    "name": "zucca",
+    "dose": 130,
+    "unit": "gr"
+   },
+   {
+    "name": "pepe",
+    "dose": 0,
+    "unit": "qb"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 5,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 75,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Lavare bene la zucca, togliere le estremità e aprirla in due. Eliminare i semi e tagliarla a fettine seguendo la sua forma naturale a U. Disporle su una teglia in modo che non si accavallino troppo, salare, pepare e fare un giro d'olio. Infornare a 180 gradi per almeno mezz'ora, quando è asciutta e ben dorata è pronta per essere servita. "
+ },
+ {
+  "name": "Zucchine alla menta",
+  "category": "contorno",
+  "flags": [
+   "VERDURA"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 45,
+  "calorie": null,
+  "months_fresh": [
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "ingredients": [
+   {
+    "name": "zucchine",
+    "dose": 130,
+    "unit": "gr"
+   },
+   {
+    "name": "aglio",
+    "dose": 0.3,
+    "unit": "spicchio"
+   },
+   {
+    "name": "menta",
+    "dose": 0.35,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 5,
+    "unit": "ml"
+   },
+   {
+    "name": "acqua",
+    "dose": 50,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.75,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Scaldare l'olio con uno spicchio d’aglio intero, poi toglierlo e aggiungere le zucchine precedentemente tagliate a rondelle. Se dovessero cominciare ad attaccarsi alla pentola aggiungere un po' d'acqua. Quando sono quasi pronte, unire le foglioline di menta ben lavate e asciugate. Fare insaporire e aggiustare di sale. "
+ },
+ {
+  "name": "NIENTE",
+  "category": "piatto_unico",
+  "flags": [
+   "NIENTE"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 0,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [],
+  "recipe": ""
+ },
+ {
+  "name": "Cous cous con verdure",
+  "category": "piatto_unico",
+  "flags": [
+   "CEREALI",
+   "LEGUMI"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 60,
+  "calorie": 435,
+  "months_fresh": [
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "ingredients": [
+   {
+    "name": "cous cous",
+    "dose": 80,
+    "unit": "gr"
+   },
+   {
+    "name": "piselli",
+    "dose": 50,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 5,
+    "unit": "ml"
+   },
+   {
+    "name": "cipolla",
+    "dose": 20,
+    "unit": "gr"
+   },
+   {
+    "name": "zucchine",
+    "dose": 20,
+    "unit": "gr"
+   },
+   {
+    "name": "ceci",
+    "dose": 20,
+    "unit": "gr"
+   },
+   {
+    "name": "carote",
+    "dose": 20,
+    "unit": "gr"
+   },
+   {
+    "name": "fave fresche",
+    "dose": 20,
+    "unit": "gr"
+   },
+   {
+    "name": "zucca",
+    "dose": 20,
+    "unit": "gr"
+   },
+   {
+    "name": "acqua",
+    "dose": 80,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.5,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Cuoci il cous cous come descritto sulla confezione. Pulisci la verdura e cuoci al vapore o lesse o in padella quelle fresche o surgelate. Al termine aggiungi i ceci e piselli (se erano in scatola). Condisci con l'olio e il sale.  Aggiungi le verdure delicatamente al cous cosa e servi caldo."
+ },
+ {
+  "name": "Gnocchetti sardi, pomodoro e ricotta",
+  "category": "piatto_unico",
+  "flags": [
+   "CEREALI",
+   "FORMAGGIO"
+  ],
+  "ele": 0,
+  "route": 0,
+  "time_min": 45,
+  "calorie": 0,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "gnocchetti sardi",
+    "dose": 80,
+    "unit": "gr"
+   },
+   {
+    "name": "pomodori pelati",
+    "dose": 70,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 5,
+    "unit": "ml"
+   },
+   {
+    "name": "ricotta di pecora",
+    "dose": 35,
+    "unit": "gr"
+   },
+   {
+    "name": "acqua",
+    "dose": 800,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.4,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Cuoci la pasta in abbondante acqua salata. Cuoci i pelati come per un normale sugo. Aggiungi un pò di acqua di cottura alla ricotta in una ciotola, per stemperarla. Scola la pasta e condiscila col sugo e la ricotta e l'olio a crudo."
+ },
+ {
+  "name": "Insalata di farro",
+  "category": "piatto_unico",
+  "flags": [
+   "CEREALI",
+   "FORMAGGIO"
+  ],
+  "ele": 0,
+  "route": 0,
+  "time_min": 45,
+  "calorie": 484,
+  "months_fresh": [
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "ingredients": [
+   {
+    "name": "farro",
+    "dose": 80,
+    "unit": "gr"
+   },
+   {
+    "name": "mozzarella",
+    "dose": 35,
+    "unit": "gr"
+   },
+   {
+    "name": "pomodori freschi",
+    "dose": 35,
+    "unit": "gr"
+   },
+   {
+    "name": "basilico",
+    "dose": 0.8,
+    "unit": "gr"
+   },
+   {
+    "name": "acqua",
+    "dose": 800,
+    "unit": "ml"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 10,
+    "unit": "ml"
+   }
+  ],
+  "recipe": " Cuoci il farro nell'acqua bollente come per il riso e la pasta. Assaggia per la cottura al dente. Scola il farro e condisci con olio, mozzarella e pomodori a pezzetti e foglie di basilico tritato. "
+ },
+ {
+  "name": "Insalata di riso",
+  "category": "piatto_unico",
+  "flags": [
+   "CEREALI",
+   "FORMAGGIO",
+   "RISO"
+  ],
+  "ele": 0,
+  "route": 0,
+  "time_min": 45,
+  "calorie": 0,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "riso parboiled",
+    "dose": 80,
+    "unit": "gr"
+   },
+   {
+    "name": "olive",
+    "dose": 15,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 10,
+    "unit": "ml"
+   },
+   {
+    "name": "piselli in scatola",
+    "dose": 25,
+    "unit": "gr"
+   },
+   {
+    "name": "mozzarella",
+    "dose": 35,
+    "unit": "gr"
+   },
+   {
+    "name": "acqua",
+    "dose": 800,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.4,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Cuocere il riso in abbondante acqua salata insieme ai piselli (se sono surgelati). Scolare e unire le olive e la mozzarella tagliata a pezzetti. Condire con l'olio."
+ },
+ {
+  "name": "Lasagne di ragù con carni bianche",
+  "category": "piatto_unico",
+  "flags": [
+   "CARNEBIANCA"
+  ],
+  "ele": 0,
+  "route": 0,
+  "time_min": 60,
+  "calorie": 553,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "lasagne verdi",
+    "dose": 80,
+    "unit": "gr"
+   },
+   {
+    "name": "petto di tacchino macinato",
+    "dose": 80,
+    "unit": "gr"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.75,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 3,
+    "unit": "ml"
+   },
+   {
+    "name": "scalogno",
+    "dose": 0.1,
+    "unit": "unità"
+   },
+   {
+    "name": "parmigiano",
+    "dose": 6,
+    "unit": "gr"
+   },
+   {
+    "name": "pepe",
+    "dose": 0,
+    "unit": "qb"
+   },
+   {
+    "name": "salvia",
+    "dose": 0.3,
+    "unit": "gr"
+   },
+   {
+    "name": "rosmarino",
+    "dose": 0.3,
+    "unit": "gr"
+   },
+   {
+    "name": "timo",
+    "dose": 0,
+    "unit": "qb"
+   },
+   {
+    "name": "latte intero",
+    "dose": 130,
+    "unit": "ml"
+   },
+   {
+    "name": "farina",
+    "dose": 15,
+    "unit": "gr"
+   },
+   {
+    "name": "acqua",
+    "dose": 500,
+    "unit": "ml"
+   },
+   {
+    "name": "noce moscata",
+    "dose": 0,
+    "unit": "qb"
+   }
+  ],
+  "recipe": "Soffriggere in metà dell’olio le erbe aromatiche tritate con lo scalogno, aggiungere la carne macinata e farla rosolare per una decina di minuti, con sale e pepe. A parte preparare la besciamella: stemperare la farina con il latte, aggiungere metà olio e la noce moscata, cuocere adagio mescolando fino al bollore. In una pentola fare bollire l’acqua e cuocere le lasagne una alla volta. Adagiare le lasagne cotte sul fondo di una teglia unta e coprire con il ragù, la besciamella e del parmigiano. Cuocere in forno a 180°C per 40 minuti."
+ },
+ {
+  "name": "Minestra di legumi",
+  "category": "piatto_unico",
+  "flags": [
+   "MINESTRA",
+   "LEGUMI"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 60,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "ceci in scatola",
+    "dose": 30,
+    "unit": "gr"
+   },
+   {
+    "name": "fagioli in scatola",
+    "dose": 30,
+    "unit": "gr"
+   },
+   {
+    "name": "pomodori pelati",
+    "dose": 10,
+    "unit": "gr"
+   },
+   {
+    "name": "carote",
+    "dose": 30,
+    "unit": "gr"
+   },
+   {
+    "name": "cipolla",
+    "dose": 20,
+    "unit": "gr"
+   },
+   {
+    "name": "pepe",
+    "dose": 0,
+    "unit": "qb"
+   },
+   {
+    "name": "brodo vegetale",
+    "dose": 0,
+    "unit": "qb"
+   },
+   {
+    "name": "parmigiano",
+    "dose": 5,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 3,
+    "unit": "ml"
+   },
+   {
+    "name": "acqua",
+    "dose": 380,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.3,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Preparare un trito di cipolla e carote e farlo appassire in poco olio. Aggiungere prima i pelati, poi quando si sono ben insaporiti, acqua a sufficienza per la cottura dei legumi. Quando bolle, aggiungere i legumi e portare a cottura aggiustando di sale e pepe. Servire il minestrone con un giro d'olio e il parmigiano. Nel caso di legumi secchi bisogna porli in acqua fredda per almeno 12 ore."
+ },
+ {
+  "name": "Pasta ai 3 formaggi",
+  "category": "piatto_unico",
+  "flags": [
+   "PASTA",
+   "FORMAGGIO",
+   "CEREALI"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 45,
+  "calorie": 480,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "pasta",
+    "dose": 80,
+    "unit": "gr"
+   },
+   {
+    "name": "provolone dolce",
+    "dose": 10,
+    "unit": "gr"
+   },
+   {
+    "name": "crescenza",
+    "dose": 20,
+    "unit": "gr"
+   },
+   {
+    "name": "parmigiano",
+    "dose": 6,
+    "unit": "gr"
+   },
+   {
+    "name": "latte",
+    "dose": 16,
+    "unit": "ml"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 3,
+    "unit": "ml"
+   },
+   {
+    "name": "pepe",
+    "dose": 0,
+    "unit": "qb"
+   },
+   {
+    "name": "acqua",
+    "dose": 800,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.3,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Fondere la crescenza e il provolone dolce in poco latte. Cuocere la pasta e condirla con il sugo preparato, il parmigiano, l’olio e abbondante pepe."
+ },
+ {
+  "name": "Pasta al pesto, fagiolini e patate",
+  "category": "piatto_unico",
+  "flags": [
+   "PASTA",
+   "CEREALI"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 45,
+  "calorie": 460,
+  "months_fresh": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "ingredients": [
+   {
+    "name": "pasta",
+    "dose": 80,
+    "unit": "gr"
+   },
+   {
+    "name": "fagiolini",
+    "dose": 20,
+    "unit": "gr"
+   },
+   {
+    "name": "patate",
+    "dose": 20,
+    "unit": "gr"
+   },
+   {
+    "name": "basilico",
+    "dose": 30,
+    "unit": "gr"
+   },
+   {
+    "name": "parmigiano",
+    "dose": 6,
+    "unit": "gr"
+   },
+   {
+    "name": "pinoli",
+    "dose": 6,
+    "unit": "gr"
+   },
+   {
+    "name": "aglio",
+    "dose": 0.2,
+    "unit": "spicchio"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 6,
+    "unit": "ml"
+   },
+   {
+    "name": "acqua",
+    "dose": 800,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.4,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Frullare nel mixer (o pestare nel mortaio) le foglie di basilico con i pinoli, l’aglio e l’olio extravergine d’oliva, solo alla fine incorporare il parmigiano. Mondare patate e fagiolini, tagliarli e cuocerli insieme alla pasta in abbondante acqua salata. Scolare il tutto e condire con il pesto."
+ },
+ {
+  "name": "Pasta al ragù",
+  "category": "piatto_unico",
+  "flags": [
+   "CEREALI",
+   "CARNEROSSA"
+  ],
+  "ele": 0,
+  "route": 0,
+  "time_min": 60,
+  "calorie": 480,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "ingredients": [
+   {
+    "name": "pasta",
+    "dose": 80,
+    "unit": "gr"
+   },
+   {
+    "name": "pomodori pelati",
+    "dose": 80,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 3,
+    "unit": "ml"
+   },
+   {
+    "name": "vitellone magro tritato",
+    "dose": 80,
+    "unit": "gr"
+   },
+   {
+    "name": "cipolla",
+    "dose": 20,
+    "unit": "gr"
+   },
+   {
+    "name": "sedano",
+    "dose": 10,
+    "unit": "gr"
+   },
+   {
+    "name": "carote",
+    "dose": 20,
+    "unit": "gr"
+   },
+   {
+    "name": "acqua",
+    "dose": 800,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.4,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Preparare il ragù per prima cosa: pulire e lavare le verdure; tagliarle a cubetti. Metterle in padella con un pò d'olio e soffriggere. Aggiungere la carne trita e soffriggere. Unire i pomodori e cuocere per 30-40 minuti a fuoco basso. Cuocere la pasta in abbondante acqua salata. Scolare e condire con il ragù."
+ },
+ {
+  "name": "Pasta al ragù bianco",
+  "category": "piatto_unico",
+  "flags": [
+   "PASTA",
+   "CARNEROSSA",
+   "CEREALI"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 60,
+  "calorie": null,
+  "months_fresh": [
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "ingredients": [
+   {
+    "name": "pasta",
+    "dose": 80,
+    "unit": "gr"
+   },
+   {
+    "name": "cipolla",
+    "dose": 10,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 5,
+    "unit": "ml"
+   },
+   {
+    "name": "sedano",
+    "dose": 10,
+    "unit": "gr"
+   },
+   {
+    "name": "peperoncino",
+    "dose": 1,
+    "unit": "gr"
+   },
+   {
+    "name": "carote",
+    "dose": 15,
+    "unit": "gr"
+   },
+   {
+    "name": "acqua",
+    "dose": 700,
+    "unit": "ml"
+   },
+   {
+    "name": "vitellone magro tritato",
+    "dose": 80,
+    "unit": "gr"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.4,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Soffrigere in un filo d'olio la cipolla tagliata fine, il sedano e le carote. Mettere in padella il macinato di carne, aggiungere il sale e se si vuole un po' di peperoncino. Cuocere la pasta separatamente e una volta scolata ripassarla in pentola insieme al macinato."
+ },
+ {
+  "name": "Pasta ceci e broccoletti",
+  "category": "piatto_unico",
+  "flags": [
+   "PASTA",
+   "LEGUMI",
+   "VERDURA",
+   "CEREALI"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 45,
+  "calorie": 420,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "pasta",
+    "dose": 70,
+    "unit": "gr"
+   },
+   {
+    "name": "ceci in scatola",
+    "dose": 80,
+    "unit": "gr"
+   },
+   {
+    "name": "broccoletti",
+    "dose": 80,
+    "unit": "gr"
+   },
+   {
+    "name": "pomodori pelati",
+    "dose": 20,
+    "unit": "gr"
+   },
+   {
+    "name": "aglio",
+    "dose": 0.2,
+    "unit": "spicchio"
+   },
+   {
+    "name": "prezzemolo",
+    "dose": 0.7,
+    "unit": "gr"
+   },
+   {
+    "name": "basilico",
+    "dose": 0.8,
+    "unit": "gr"
+   },
+   {
+    "name": "brodo vegetale",
+    "dose": 0,
+    "unit": "qb"
+   },
+   {
+    "name": "parmigiano",
+    "dose": 3,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 5,
+    "unit": "ml"
+   },
+   {
+    "name": "acqua",
+    "dose": 800,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.4,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Scolare e sciacquare i ceci in scatola. Fare stufare in una pentola antiaderente con l’aglio, l’alloro e i pomodori per circa 30 minuti. A parte, sbollentare i broccoletti in abbondante acqua salata, scolarli e unirli ai ceci in padella. Nella stessa acqua dove si sono cotti i broccoletti, lessare la pasta e infine condirla con il sugo di ceci e broccoletti, parmigiano e un filo d’olio extravergine d’oliva."
+ },
+ {
+  "name": "Pasta con cime di rapa e acciughe",
+  "category": "piatto_unico",
+  "flags": [
+   "PASTA",
+   "CEREALI",
+   "PESCE"
+  ],
+  "ele": 0,
+  "route": 0,
+  "time_min": 30,
+  "calorie": 420,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "pasta",
+    "dose": 80,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 5,
+    "unit": "ml"
+   },
+   {
+    "name": "cime di rapa",
+    "dose": 110,
+    "unit": "gr"
+   },
+   {
+    "name": "aglio",
+    "dose": 0.2,
+    "unit": "spicchio"
+   },
+   {
+    "name": "acciughe",
+    "dose": 10,
+    "unit": "gr"
+   },
+   {
+    "name": "pomodorini secchi",
+    "dose": 5,
+    "unit": "gr"
+   },
+   {
+    "name": "pepe",
+    "dose": 0,
+    "unit": "qb"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.3,
+    "unit": "gr"
+   },
+   {
+    "name": "acqua",
+    "dose": 800,
+    "unit": "ml"
+   },
+   {
+    "name": "pane grattugiato",
+    "dose": 5,
+    "unit": "gr"
+   },
+   {
+    "name": "ricotta salata",
+    "dose": 5,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Pulire le cime di rapa, togliendo le foglie più grosse e i gambi più duri. Lavare e lessare le cime e saltarle in padella con le acciughe e i pomodorini spezzettati, un pó di olio e aglio. A parte tostare in padella il pane grattugiato finché non prende un po di colore bruno. Cuocere la pasta al dente e unire il soffritto.  Servire con una spruzzata di ricotta grattugiata e pepe."
+ },
+ {
+  "name": "Pasta e ceci",
+  "category": "piatto_unico",
+  "flags": [
+   "LEGUMI",
+   "PASTA",
+   "CEREALI"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 45,
+  "calorie": 450,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "pasta",
+    "dose": 80,
+    "unit": "gr"
+   },
+   {
+    "name": "ceci in scatola",
+    "dose": 100,
+    "unit": "gr"
+   },
+   {
+    "name": "cipolla",
+    "dose": 10,
+    "unit": "gr"
+   },
+   {
+    "name": "brodo vegetale",
+    "dose": 0,
+    "unit": "qb"
+   },
+   {
+    "name": "rosmarino",
+    "dose": 0.35,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 5,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.4,
+    "unit": "gr"
+   },
+   {
+    "name": "acqua",
+    "dose": 800,
+    "unit": "ml"
+   },
+   {
+    "name": "parmigiano",
+    "dose": 5,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Tritare finemente la cipolla e farla appassire in poco olio, unire i ceci e un rametto di rosmarino. Aggiungere il brodo vegetale e portare a ebollizione. Unire la pasta, farla cuocere e a fine cottura condire con il restante olio e il parmigiano. Se si ha il tempo di usare ceci secchi (calcolare 30g a persona) è necessario metterli in ammollo i ceci 12/24 ore prima e prima di buttare la pasta bisogna assicurarsi che siano ben cotti. VARIANTE: la pasta si può sostituire con crostini di pane."
+ },
+ {
+  "name": "Pasta e fagioli",
+  "category": "piatto_unico",
+  "flags": [
+   "LEGUMI",
+   "PASTA",
+   "CEREALI"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 45,
+  "calorie": 445,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "pasta",
+    "dose": 80,
+    "unit": "gr"
+   },
+   {
+    "name": "fagioli in scatola",
+    "dose": 65,
+    "unit": "gr"
+   },
+   {
+    "name": "pomodori pelati",
+    "dose": 20,
+    "unit": "gr"
+   },
+   {
+    "name": "aglio",
+    "dose": 0.2,
+    "unit": "spicchio"
+   },
+   {
+    "name": "prezzemolo",
+    "dose": 0.7,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 5,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.4,
+    "unit": "gr"
+   },
+   {
+    "name": "acqua",
+    "dose": 800,
+    "unit": "ml"
+   },
+   {
+    "name": "parmigiano",
+    "dose": 3,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Tritare il prezzemolo e l’aglio. Passare al setaccio metà dei fagioli precedentemente scaldati in un po’ di acqua (non utilizzare MAI quella in cui sono conservati). Far scaldare poco olio con l’aglio, i pelati, i fagioli interi e quelli passati. Unire l’acqua in cui avete scaldato i fagioli e far cuocere per pochi minuti. Aggiungere la pasta e a fine cottura unire il prezzemolo tritato, il parmigiano e il restante olio. Se usate fagioli secchi è necessario metterli in ammollo per almeno 12 ore e cuocerli in abbondante acqua (da conservare per cuocere poi la pasta) prima di poterli passare e procedere con la ricetta. VARIANTE: la pasta si può sostituire con crostini di pane."
+ },
+ {
+  "name": "Pasta e lenticchie",
+  "category": "piatto_unico",
+  "flags": [
+   "LEGUMI",
+   "PASTA",
+   "CEREALI"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 45,
+  "calorie": 445,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "pasta",
+    "dose": 80,
+    "unit": "gr"
+   },
+   {
+    "name": "lenticchie in scatola",
+    "dose": 65,
+    "unit": "gr"
+   },
+   {
+    "name": "pomodori pelati",
+    "dose": 20,
+    "unit": "gr"
+   },
+   {
+    "name": "cipolla",
+    "dose": 20,
+    "unit": "gr"
+   },
+   {
+    "name": "carote",
+    "dose": 10,
+    "unit": "gr"
+   },
+   {
+    "name": "sedano",
+    "dose": 10,
+    "unit": "gr"
+   },
+   {
+    "name": "prezzemolo",
+    "dose": 0.7,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 5,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.4,
+    "unit": "gr"
+   },
+   {
+    "name": "acqua",
+    "dose": 800,
+    "unit": "ml"
+   },
+   {
+    "name": "parmigiano",
+    "dose": 3,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Preparare un soffritto di carote, sedano e cipolla a cui unire le lenticchie ben scolate. Quando sono bene insaporite aggiungere la quantità d’acqua sufficiente per cuocere la pasta. Quando è pronta condirla con un filo d’olio, del prezzemolo e il parmigiano. VARIANTE: la pasta si può sostituire con crostini di pane."
+ },
+ {
+  "name": "Pasta e piselli",
+  "category": "piatto_unico",
+  "flags": [
+   "PASTA",
+   "CEREALI",
+   "LEGUMI"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 45,
+  "calorie": 400,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "pasta",
+    "dose": 80,
+    "unit": "gr"
+   },
+   {
+    "name": "piselli in scatola",
+    "dose": 100,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 5,
+    "unit": "ml"
+   },
+   {
+    "name": "cipolla",
+    "dose": 20,
+    "unit": "gr"
+   },
+   {
+    "name": "parmigiano",
+    "dose": 3,
+    "unit": "gr"
+   },
+   {
+    "name": "acqua",
+    "dose": 800,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.4,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Cuoci la pasta in abbondante acqua salata. In un tegame rosola la cipolla e aggiungi i piselli. Quando tutto è cotto unire la pasta ai piselli e condire col parmigiano."
+ },
+ {
+  "name": "Pasta zucchine e cannellini",
+  "category": "piatto_unico",
+  "flags": [
+   "PASTA",
+   "LEGUMI",
+   "CEREALI"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 45,
+  "calorie": 445,
+  "months_fresh": [
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "ingredients": [
+   {
+    "name": "pasta",
+    "dose": 80,
+    "unit": "gr"
+   },
+   {
+    "name": "fagioli cannellini in scatola",
+    "dose": 65,
+    "unit": "gr"
+   },
+   {
+    "name": "zucchine",
+    "dose": 35,
+    "unit": "gr"
+   },
+   {
+    "name": "aglio",
+    "dose": 0.2,
+    "unit": "spicchio"
+   },
+   {
+    "name": "prezzemolo",
+    "dose": 0.7,
+    "unit": "gr"
+   },
+   {
+    "name": "basilico",
+    "dose": 0.8,
+    "unit": "gr"
+   },
+   {
+    "name": "brodo vegetale",
+    "dose": 0,
+    "unit": "qb"
+   },
+   {
+    "name": "parmigiano",
+    "dose": 3,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 5,
+    "unit": "ml"
+   },
+   {
+    "name": "acqua",
+    "dose": 800,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.4,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Stufare l’aglio con del brodo vegetale, aggiungere le zucchine tagliate a dadini, salare e portare a cottura. Una volta pronte frullare finemente con ¾ dei fagioli, precedentemente scaldati, il prezzemolo, il basilico e l’olio extravergine d’oliva. Lessate la pasta e conditela con la salsa preparata, il parmigiano e i restanti fagioli ancora interi. Se avete il tempo di utilizzare fagioli secchi è necessario metterli in ammollo 12 ore prima di cuocerli in abbondante acqua salata."
+ },
+ {
+  "name": "Pizza Margherita",
+  "category": "piatto_unico",
+  "flags": [
+   "PIZZA",
+   "FORMAGGIO",
+   "CEREALI"
+  ],
+  "ele": 1,
+  "route": 0,
+  "time_min": 90,
+  "calorie": 470,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "impasto lievitato per pizza",
+    "dose": 165,
+    "unit": "gr"
+   },
+   {
+    "name": "mozzarella",
+    "dose": 30,
+    "unit": "gr"
+   },
+   {
+    "name": "pomodori pelati",
+    "dose": 35,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 3,
+    "unit": "ml"
+   },
+   {
+    "name": "origano",
+    "dose": 0.35,
+    "unit": "gr"
+   },
+   {
+    "name": "basilico",
+    "dose": 0.8,
+    "unit": "gr"
+   },
+   {
+    "name": "pepe",
+    "dose": 0,
+    "unit": "qb"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.2,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Stendere l’impasto per la pizza in una teglia oliata, coprirlo con il pomodoro condito con sale e pepe, quindi infornare. A metà cottura aggiungere la mozzarella tagliata a fettine sottili, insaporire con origano o basilico prima di servire."
+ },
+ {
+  "name": "Pizza alle verdure",
+  "category": "piatto_unico",
+  "flags": [
+   "PIZZA",
+   "FORMAGGIO",
+   "CEREALI",
+   "VERDURE"
+  ],
+  "ele": 1,
+  "route": 0,
+  "time_min": 90,
+  "calorie": 490,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "impasto lievitato per pizza",
+    "dose": 165,
+    "unit": "gr"
+   },
+   {
+    "name": "mozzarella",
+    "dose": 30,
+    "unit": "gr"
+   },
+   {
+    "name": "pomodori pelati",
+    "dose": 35,
+    "unit": "gr"
+   },
+   {
+    "name": "melanzana",
+    "dose": 30,
+    "unit": "gr"
+   },
+   {
+    "name": "zucchine",
+    "dose": 30,
+    "unit": "gr"
+   },
+   {
+    "name": "peperone",
+    "dose": 30,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 3,
+    "unit": "ml"
+   },
+   {
+    "name": "origano",
+    "dose": 0.35,
+    "unit": "gr"
+   },
+   {
+    "name": "basilico",
+    "dose": 0.8,
+    "unit": "gr"
+   },
+   {
+    "name": "pepe",
+    "dose": 0,
+    "unit": "qb"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.2,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Stendere l’impasto per la pizza in una teglia oliata, coprirlo con il pomodoro condito con sale e pepe, quindi infornare. A metà cottura aggiungere la mozzarella tagliata a fettine sottili, insaporire con origano o basilico prima di servire."
+ },
+ {
+  "name": "Pizzoccheri classici",
+  "category": "piatto_unico",
+  "flags": [
+   "PASTA",
+   "FORMAGGIO",
+   "CEREALI",
+   "PATATE"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 45,
+  "calorie": 420,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "pizzoccheri",
+    "dose": 80,
+    "unit": "gr"
+   },
+   {
+    "name": "verza",
+    "dose": 60,
+    "unit": "gr"
+   },
+   {
+    "name": "patate",
+    "dose": 50,
+    "unit": "gr"
+   },
+   {
+    "name": "casera",
+    "dose": 20,
+    "unit": "gr"
+   },
+   {
+    "name": "aglio",
+    "dose": 0.2,
+    "unit": "spicchio"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 5,
+    "unit": "ml"
+   },
+   {
+    "name": "salvia",
+    "dose": 0.4,
+    "unit": "gr"
+   },
+   {
+    "name": "acqua",
+    "dose": 800,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.4,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Portare a ebollizione abbondante acqua salata, quindi versarci verze e patate mondate e tagliate grossolanamente; ripreso il bollore, calare i pizzoccheri. Raggiunta la cottura, scolare il tutto e condire con l’olio aromatizzato con salvia e aglio. Unire il parmigiano grattugiato e il casera fatto a dadini. Si può sostituire la verza con le coste che sono di stagione tutto l’anno. VARIANTE: i pizzoccheri si possono condire con un sugo di pomodoro e parmigiano."
+ },
+ {
+  "name": "Pizzoccheri con broccoli e acciughe",
+  "category": "piatto_unico",
+  "flags": [
+   "VERDURA",
+   "CEREALI"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 45,
+  "calorie": 485,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "pizzoccheri",
+    "dose": 80,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 5,
+    "unit": "ml"
+   },
+   {
+    "name": "broccoli",
+    "dose": 110,
+    "unit": "gr"
+   },
+   {
+    "name": "aglio",
+    "dose": 0.2,
+    "unit": "spicchio"
+   },
+   {
+    "name": "acciughe",
+    "dose": 20,
+    "unit": "gr"
+   },
+   {
+    "name": "pomodorini secchi",
+    "dose": 5,
+    "unit": "gr"
+   },
+   {
+    "name": "pepe",
+    "dose": 0,
+    "unit": "qb"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.3,
+    "unit": "gr"
+   },
+   {
+    "name": "acqua",
+    "dose": 800,
+    "unit": "ml"
+   },
+   {
+    "name": "parmigiano",
+    "dose": 6,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Pulire i broccoli e togliere le parti dure. Lavarli e lessarli in acqua salata bollente, tagliarli a pezzi. Tagliare a pezzi i pomodorini e tritare le acciughe. In un tegame scaldare l'olio e soffriggere l'aglio, i broccoli e le acciughe. Aggiungere i pomodorini e saltare in padella. Cuocere i pizzoccheri. Scolare la pasta e unirla ai broccoli e al resto. Amalgamare con il parmigiano e servire caldo."
+ },
+ {
+  "name": "Polenta e brasato",
+  "category": "piatto_unico",
+  "flags": [
+   "CEREALI",
+   "CARNEROSSA"
+  ],
+  "ele": 0,
+  "route": 0,
+  "time_min": 90,
+  "calorie": 475,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "farina di mais",
+    "dose": 80,
+    "unit": "gr"
+   },
+   {
+    "name": "vitellone in pezzo unico",
+    "dose": 80,
+    "unit": "gr"
+   },
+   {
+    "name": "carote",
+    "dose": 50,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 3,
+    "unit": "ml"
+   },
+   {
+    "name": "cipolla",
+    "dose": 40,
+    "unit": "gr"
+   },
+   {
+    "name": "sedano",
+    "dose": 10,
+    "unit": "gr"
+   },
+   {
+    "name": "acqua",
+    "dose": 410,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.8,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Cuocere la polenta secondo le indicazioni sulla confezione. (L’acqua, in genere, è 4 volte il peso della farina). Cuocere la carne in una pentola capiente e rosolare con un po d'olio. Pulire le verdure e tagliarle a pezzi. Aggiungerle alla carne nella pentola. Cuocere a fuoco basso per 40-50 minuti. Togliere la carne dal fuoco, lasciar raffreddare un pò e tagliare a fette. Rimettere le fette nella pentola e insaporire ancora per 10 minuti. Servire con la polenta."
+ },
+ {
+  "name": "Polenta e spezzatino",
+  "category": "piatto_unico",
+  "flags": [
+   "CEREALI",
+   "CARNEROSSA"
+  ],
+  "ele": 0,
+  "route": 0,
+  "time_min": 90,
+  "calorie": 480,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "farina di mais",
+    "dose": 80,
+    "unit": "gr"
+   },
+   {
+    "name": "vitellone in pezzo unico",
+    "dose": 80,
+    "unit": "gr"
+   },
+   {
+    "name": "pomodori pelati",
+    "dose": 80,
+    "unit": "gr"
+   },
+   {
+    "name": "cipolla",
+    "dose": 20,
+    "unit": "gr"
+   },
+   {
+    "name": "carote",
+    "dose": 20,
+    "unit": "gr"
+   },
+   {
+    "name": "sedano",
+    "dose": 10,
+    "unit": "gr"
+   },
+   {
+    "name": "farina tipo 0",
+    "dose": 4,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 3,
+    "unit": "ml"
+   },
+   {
+    "name": "acqua",
+    "dose": 40,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.75,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Preparare un soffritto di carote, sedano e cipolla; quindi far rosolare per bene il manzo tagliato a cubetti e infarinato. Quando ha cambiato colore (non deve essere più rosa!) aggiungere i pelati e lasciare cuocere per un’oretta; nel caso in cui il sugo si stia asciugando troppo aggiungere dell’acqua. Nel frattempo portare a ebollizione l’acqua, per la quantità controllate le indicazioni scritte sulla confezione della polenta. (L’acqua, in genere, è 4 volte il peso della farina). Quando si cominciano a vedere le prime bollicine, versare a pioggia la farina e mescolare con una frusta. Far cuocere a fuoco lento per 40 minuti. Servire la polenta con accanto il sugo e lo spezzatino."
+ },
+ {
+  "name": "Polenta infagiolata",
+  "category": "piatto_unico",
+  "flags": [
+   "CEREALI",
+   "LEGUMI"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 90,
+  "calorie": 450,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "farina di mais",
+    "dose": 80,
+    "unit": "gr"
+   },
+   {
+    "name": "fagioli in scatola",
+    "dose": 65,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 5,
+    "unit": "ml"
+   },
+   {
+    "name": "pomodori pelati",
+    "dose": 80,
+    "unit": "gr"
+   },
+   {
+    "name": "rosmarino",
+    "dose": 0.35,
+    "unit": "gr"
+   },
+   {
+    "name": "acqua",
+    "dose": 320,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.4,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Cuocere la polenta come descritto sulla confezione, tenendo presente di non farla troppo morbida. (L’acqua, in genere, è 4 volte il peso della farina). Bollire i fagioli con un pò di rosmarino. A parte fare un sugo di pomodoro. A fine cottura incorporare i fagioli nella polenta. Rovesciare la polenta su un tagliere. Tagliare a fette e servire con il sugo di pomodoro."
+ },
+ {
+  "name": "Risi e Bisi",
+  "category": "piatto_unico",
+  "flags": [
+   "RISO",
+   "LEGUMI",
+   "CEREALI"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 45,
+  "calorie": 410,
+  "months_fresh": [
+   4,
+   5,
+   6
+  ],
+  "ingredients": [
+   {
+    "name": "riso",
+    "dose": 80,
+    "unit": "gr"
+   },
+   {
+    "name": "piselli in scatola",
+    "dose": 150,
+    "unit": "gr"
+   },
+   {
+    "name": "cipolla",
+    "dose": 20,
+    "unit": "gr"
+   },
+   {
+    "name": "brodo vegetale",
+    "dose": 0,
+    "unit": "qb"
+   },
+   {
+    "name": "parmigiano",
+    "dose": 3,
+    "unit": "gr"
+   },
+   {
+    "name": "prezzemolo",
+    "dose": 0.7,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 5,
+    "unit": "ml"
+   },
+   {
+    "name": "acqua",
+    "dose": 230,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.4,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Tritare la cipolla e farla appassire in poco olio, aggiungere i piselli e poco brodo vegetale; unire il riso e portarlo a cottura. A fine cottura aggiungere il prezzemolo tritato, l’olio e il parmigiano e lasciare mantecare qualche minuto prima di servire. Variante: RISOTTO CON LEGUMI sostituire ai piselli con altri legumi come fagioli, lenticchie o con un misti di essi."
+ },
+ {
+  "name": "Riso e lenticchie",
+  "category": "piatto_unico",
+  "flags": [
+   "RISO",
+   "CEREALI",
+   "LEGUMI"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 45,
+  "calorie": 415,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "riso parboiled",
+    "dose": 80,
+    "unit": "gr"
+   },
+   {
+    "name": "lenticchie in scatola",
+    "dose": 80,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 5,
+    "unit": "ml"
+   },
+   {
+    "name": "aglio",
+    "dose": 0.2,
+    "unit": "spicchio"
+   },
+   {
+    "name": "prezzemolo",
+    "dose": 0.7,
+    "unit": "gr"
+   },
+   {
+    "name": "acqua",
+    "dose": 800,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.4,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Bollire e scolare il riso. Unire le lenticchie saltate in padella con l'aglio. Aggiungere il prezzemolo fresco tritato."
+ },
+ {
+  "name": "Riso gratinato",
+  "category": "piatto_unico",
+  "flags": [
+   "RISO",
+   "CEREALI"
+  ],
+  "ele": 1,
+  "route": 0,
+  "time_min": 60,
+  "calorie": 0,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "riso parboiled",
+    "dose": 80,
+    "unit": "gr"
+   },
+   {
+    "name": "pomodori pelati",
+    "dose": 30,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 3,
+    "unit": "ml"
+   },
+   {
+    "name": "piselli",
+    "dose": 50,
+    "unit": "gr"
+   },
+   {
+    "name": "uova",
+    "dose": 0.2,
+    "unit": "unità"
+   },
+   {
+    "name": "mozzarella",
+    "dose": 25,
+    "unit": "gr"
+   },
+   {
+    "name": "parmigiano",
+    "dose": 6,
+    "unit": "gr"
+   },
+   {
+    "name": "acqua",
+    "dose": 800,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.4,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Cuocere il riso in abbondante acqua salata. Mescolare il riso con i pomodori, i piselli, l'uovo e la mozzarella tagliata a cubetti. Distribuire in una teglia larga, e cospargere di parmigiano e olio. Infornare per ottenere la gratinatura. "
+ },
+ {
+  "name": "Risotto crescenza e carote",
+  "category": "piatto_unico",
+  "flags": [
+   "RISO",
+   "FORMAGGIO",
+   "VERDURA",
+   "CEREALI"
+  ],
+  "ele": 0,
+  "route": 0,
+  "time_min": 45,
+  "calorie": 0,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "riso",
+    "dose": 80,
+    "unit": "gr"
+   },
+   {
+    "name": "carote",
+    "dose": 60,
+    "unit": "gr"
+   },
+   {
+    "name": "crescenza",
+    "dose": 30,
+    "unit": "gr"
+   },
+   {
+    "name": "parmigiano",
+    "dose": 6,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 3,
+    "unit": "ml"
+   },
+   {
+    "name": "pepe",
+    "dose": 0,
+    "unit": "qb"
+   },
+   {
+    "name": "acqua",
+    "dose": 230,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.4,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Appassire la cipolla tritata con poco brodo vegetale; versare il riso e mescolare fino a tostatura (il chicco deve diventare trasparente). Portate a cottura unendo il brodo vegetale poco per volta e aggiustando di sale. A metà cottura, aggiungere le carote. Quando il riso è al dente, procedere alla mantecatura con la crescenza, il parmigiano e un filo di olio extravergine di oliva. Coprire e lasciare riposare alcuni minuti fuori dal fuoco prima di servire. Eventualmente le carote possono essere cotte a parte, frullate ed incorporate al riso insieme alla crescenza in fase di mantecatura."
+ },
+ {
+  "name": "NIENTE",
+  "category": "frutta",
+  "flags": [
+   "NIENTE"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 0,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [],
+  "recipe": ""
+ },
+ {
+  "name": "Albicocche",
+  "category": "frutta",
+  "flags": [
+   "FRUTTA"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 0,
+  "calorie": null,
+  "months_fresh": [
+   6,
+   7,
+   8
+  ],
+  "ingredients": [
+   {
+    "name": "albicocche",
+    "dose": 2,
+    "unit": "unità"
+   }
+  ],
+  "recipe": "Lavare bene ogni albicocca prima di servirla!"
+ },
+ {
+  "name": "Anguria",
+  "category": "frutta",
+  "flags": [
+   "FRUTTA"
+  ],
+  "ele": 0,
+  "route": 0,
+  "time_min": 15,
+  "calorie": null,
+  "months_fresh": [
+   6,
+   7,
+   8
+  ],
+  "ingredients": [
+   {
+    "name": "anguria",
+    "dose": 150,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Mettere l'anguria al fresco per almeno un giorno prima di servirla a merenda. Tagliarla a fette e distribuirla."
+ },
+ {
+  "name": "Arancia",
+  "category": "frutta",
+  "flags": [
+   "FRUTTA"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 0,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "arancia",
+    "dose": 1,
+    "unit": "unità"
+   }
+  ],
+  "recipe": "Conviene sbucciare l’arancia prima di mangiarla!"
+ },
+ {
+  "name": "Clementine",
+  "category": "frutta",
+  "flags": [
+   "FRUTTA"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 0,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "clementine",
+    "dose": 2,
+    "unit": "unità"
+   }
+  ],
+  "recipe": "Conviene sbucciare le clementine prima di mangiarle!"
+ },
+ {
+  "name": "Kiwi",
+  "category": "frutta",
+  "flags": [
+   "FRUTTA"
+  ],
+  "ele": 0,
+  "route": 0,
+  "time_min": 0,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "kiwi",
+    "dose": 2,
+    "unit": "unità"
+   }
+  ],
+  "recipe": "Si possono sbucciare oppure mangiare con un cucchiaino scavando le due metà!"
+ },
+ {
+  "name": "Mandarini",
+  "category": "frutta",
+  "flags": [
+   "FRUTTA"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 0,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "mandarini",
+    "dose": 2,
+    "unit": "unità"
+   }
+  ],
+  "recipe": "Conviene sbucciare i mandarini prima di mangiarli! Per i semini, fate a gara a chi li sputa più lontano!"
+ },
+ {
+  "name": "Mela",
+  "category": "frutta",
+  "flags": [
+   "FRUTTA"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 0,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "mela",
+    "dose": 1,
+    "unit": "unità"
+   }
+  ],
+  "recipe": "Lavare bene la mela prima di addentarla! Solo i più viziati la vogliono sbucciata…"
+ },
+ {
+  "name": "Melone",
+  "category": "frutta",
+  "flags": [
+   "FRUTTA"
+  ],
+  "ele": 0,
+  "route": 0,
+  "time_min": 15,
+  "calorie": null,
+  "months_fresh": [
+   6,
+   7,
+   8,
+   9
+  ],
+  "ingredients": [
+   {
+    "name": "melone",
+    "dose": 150,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Mettere il melone al fresco per almeno un giorno prima di servirlo a merenda. Eliminare i semini dal centro con un cucchiaio, tagliarlo a fette e distribuirlo."
+ },
+ {
+  "name": "Pera",
+  "category": "frutta",
+  "flags": [
+   "FRUTTA"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 0,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "pera",
+    "dose": 1,
+    "unit": "unità"
+   }
+  ],
+  "recipe": "Lavare bene la pera prima di addentarla! Solo i più viziati la vogliono sbucciata…"
+ },
+ {
+  "name": "Pesca",
+  "category": "frutta",
+  "flags": [
+   "FRUTTA"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 0,
+  "calorie": null,
+  "months_fresh": [
+   6,
+   7,
+   8,
+   9
+  ],
+  "ingredients": [
+   {
+    "name": "pesche",
+    "dose": 1,
+    "unit": "unità"
+   }
+  ],
+  "recipe": "Lavare bene ogni pesca prima di servirla! Attenzione che l’interno del nocciolo è velenoso!"
+ },
+ {
+  "name": "Prugne",
+  "category": "frutta",
+  "flags": [
+   "FRUTTA"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 0,
+  "calorie": null,
+  "months_fresh": [
+   6,
+   7,
+   8,
+   9
+  ],
+  "ingredients": [
+   {
+    "name": "prugne",
+    "dose": 2,
+    "unit": "unità"
+   }
+  ],
+  "recipe": "Lavare bene ogni prugna prima di servirla! Sono ottime per chi ha problemi ad andare in bagno al campo…"
+ },
+ {
+  "name": "Uva",
+  "category": "frutta",
+  "flags": [
+   "FRUTTA"
+  ],
+  "ele": 0,
+  "route": 0,
+  "time_min": 0,
+  "calorie": null,
+  "months_fresh": [
+   8,
+   9,
+   10,
+   11
+  ],
+  "ingredients": [
+   {
+    "name": "uva",
+    "dose": 150,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Lavare bene ogni grappolo d’uva prima di servirlo!"
+ },
+ {
+  "name": "Caco",
+  "category": "frutta",
+  "flags": [
+   "FRUTTA"
+  ],
+  "ele": 0,
+  "route": 0,
+  "time_min": 0,
+  "calorie": null,
+  "months_fresh": [
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "caco",
+    "dose": 1,
+    "unit": "unità"
+   }
+  ],
+  "recipe": "Lavare bene ogni caco prima di servirlo. Per evitare di sporcarsi, si può usare un cucchiaino per mangiare il caco."
+ },
+ {
+  "name": "Ciliegie",
+  "category": "frutta",
+  "flags": [
+   "FRUTTA"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 0,
+  "calorie": null,
+  "months_fresh": [
+   5,
+   6,
+   7
+  ],
+  "ingredients": [
+   {
+    "name": "ciliegie",
+    "dose": 150,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Lavare bene le ciliegie prima di servirle!"
+ },
+ {
+  "name": "Fichi",
+  "category": "frutta",
+  "flags": [
+   "FRUTTA"
+  ],
+  "ele": 0,
+  "route": 0,
+  "time_min": 0,
+  "calorie": null,
+  "months_fresh": [
+   6,
+   7,
+   8,
+   9
+  ],
+  "ingredients": [
+   {
+    "name": "fichi",
+    "dose": 2,
+    "unit": "unità"
+   }
+  ],
+  "recipe": "Conviene sbucciare i fichi prima di mangiarli!"
+ },
+ {
+  "name": "Fragole",
+  "category": "frutta",
+  "flags": [
+   "FRUTTA"
+  ],
+  "ele": 0,
+  "route": 0,
+  "time_min": 0,
+  "calorie": null,
+  "months_fresh": [
+   4,
+   5,
+   6
+  ],
+  "ingredients": [
+   {
+    "name": "fragole",
+    "dose": 150,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Lavare bene le fragole prima di servirle!"
+ },
+ {
+  "name": "Lamponi",
+  "category": "frutta",
+  "flags": [
+   "FRUTTA"
+  ],
+  "ele": 0,
+  "route": 0,
+  "time_min": 0,
+  "calorie": null,
+  "months_fresh": [
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "ingredients": [
+   {
+    "name": "lamponi",
+    "dose": 150,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Lavare bene i lamponi prima di servirli! Per renderli più gustosi aggiungere un po’ di succo di limone. Quelli raccolti da voi nel bosco, sono più buoni!"
+ },
+ {
+  "name": "Mirtilli",
+  "category": "frutta",
+  "flags": [
+   "FRUTTA"
+  ],
+  "ele": 0,
+  "route": 0,
+  "time_min": 0,
+  "calorie": null,
+  "months_fresh": [
+   6,
+   7,
+   8
+  ],
+  "ingredients": [
+   {
+    "name": "mirtilli",
+    "dose": 150,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Lavare bene i mirtilli prima di servirli! Per renderli più gustosi aggiungere un po’ di succo di limone. Quelli raccolti da voi nel bosco, sono più buoni!"
+ },
+ {
+  "name": "Nespole",
+  "category": "frutta",
+  "flags": [
+   "FRUTTA"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 0,
+  "calorie": null,
+  "months_fresh": [
+   4,
+   5
+  ],
+  "ingredients": [
+   {
+    "name": "nespole",
+    "dose": 3,
+    "unit": "unità"
+   }
+  ],
+  "recipe": "Lavare bene ogni nespola prima di servirla!"
+ },
+ {
+  "name": "Pompelmo",
+  "category": "frutta",
+  "flags": [
+   "FRUTTA"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 0,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "pompelmo",
+    "dose": 1,
+    "unit": "unità"
+   }
+  ],
+  "recipe": "Conviene sbucciare il pompelmo prima di mangiarlo!"
+ },
+ {
+  "name": "NIENTE",
+  "category": "pane",
+  "flags": [
+   "NIENTE"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 0,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [],
+  "recipe": ""
+ },
+ {
+  "name": "Pane bianco",
+  "category": "pane",
+  "flags": [
+   "PANE",
+   "CEREALI"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 0,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "pane bianco",
+    "dose": 50,
+    "unit": "gr"
+   }
+  ],
+  "recipe": ""
+ },
+ {
+  "name": "Pane integrale",
+  "category": "pane",
+  "flags": [
+   "PANE",
+   "CEREALI"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 0,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "pane integrale",
+    "dose": 60,
+    "unit": "gr"
+   }
+  ],
+  "recipe": ""
+ },
+ {
+  "name": "Pane bianco fatto in casa",
+  "category": "pane",
+  "flags": [
+   "PANE",
+   "CEREALI"
+  ],
+  "ele": 1,
+  "route": 0,
+  "time_min": 0,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "farina tipo 0",
+    "dose": 31,
+    "unit": "gr"
+   },
+   {
+    "name": "acqua",
+    "dose": 21.5,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.65,
+    "unit": "gr"
+   },
+   {
+    "name": "lievito",
+    "dose": 0.45,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 1.25,
+    "unit": "ml"
+   }
+  ],
+  "recipe": "Idratare il lievito in un bicchiere con poca acqua. Aggiungere i lieviti idratati e la restante acqua alla farina lentamente e lasciando che questa venga assorbita dall'impasto. Aggiungere l'olio alla massa e una volta assorbito l'olio aggiungere il sale. Lasciare lievitare per almeno due ore. Formare la pagnotta, fare un profondo taglio sulla faccia superiore, e cuocere in forno pre-riscaldato a 200°C per circa mezz'ora."
+ },
+ {
+  "name": "Pane integrale fatto in casa",
+  "category": "pane",
+  "flags": [
+   "PANE",
+   "CEREALI"
+  ],
+  "ele": 1,
+  "route": 0,
+  "time_min": 0,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "farina tipo 2",
+    "dose": 31,
+    "unit": "gr"
+   },
+   {
+    "name": "acqua",
+    "dose": 25,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.65,
+    "unit": "gr"
+   },
+   {
+    "name": "lievito",
+    "dose": 0.45,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 1.25,
+    "unit": "ml"
+   }
+  ],
+  "recipe": "Idratare il lievito in un bicchiere con poca acqua. Aggiungere i lieviti idratati e la restante acqua alla farina lentamente e lasciando che questa venga assorbita dall'impasto. Aggiungere l'olio alla massa e una volta assorbito l'olio aggiungere il sale. Lasciare lievitare per almeno due ore. Formare la pagnotta in teglia e cuocere in forno a circa 200°C per mezz'ora. (NOTA: per il pane integrale rispetto al pane bianco, viene utilizzata più acqua e i tempi di lievitazione e cottura sono generalmente più lunghi!"
+ },
+ {
+  "name": "Focaccia rustica",
+  "category": "pane",
+  "flags": [
+   "PANE",
+   "CEREALI"
+  ],
+  "ele": 1,
+  "route": 0,
+  "time_min": 0,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "farina tipo 0",
+    "dose": 31,
+    "unit": "gr"
+   },
+   {
+    "name": "acqua",
+    "dose": 21.5,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.65,
+    "unit": "gr"
+   },
+   {
+    "name": "lievito",
+    "dose": 0.45,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 3,
+    "unit": "ml"
+   }
+  ],
+  "recipe": "Idratare il lievito in un bicchiere con poca acqua. Aggiungere i lieviti idratati e la restante acqua alla farina lentamente e lasciando che questa venga assorbita dall'impasto. Aggiungere l'olio alla massa e una volta assorbito l'olio aggiungere il sale. Lasciare lievitare per almeno due ore. Stendere la focaccia in teglia o terrina, fare dei piccoli buchi sulla sulla faccia superiore usando una forchetta o stuzzicadenti, e cuocere in forno pre-riscaldato a 200°C per circa mezz'ora."
+ },
+ {
+  "name": "NIENTE",
+  "category": "merenda",
+  "flags": [
+   "NIENTE"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 0,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [],
+  "recipe": ""
+ },
+ {
+  "name": "Albicocche",
+  "category": "merenda",
+  "flags": [
+   "FRUTTA"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 0,
+  "calorie": null,
+  "months_fresh": [
+   6,
+   7,
+   8
+  ],
+  "ingredients": [
+   {
+    "name": "albicocche",
+    "dose": 2,
+    "unit": "unità"
+   }
+  ],
+  "recipe": "Lavare bene ogni albicocca prima di servirla!"
+ },
+ {
+  "name": "Anguria",
+  "category": "merenda",
+  "flags": [
+   "FRUTTA"
+  ],
+  "ele": 0,
+  "route": 0,
+  "time_min": 15,
+  "calorie": null,
+  "months_fresh": [
+   6,
+   7,
+   8
+  ],
+  "ingredients": [
+   {
+    "name": "anguria",
+    "dose": 150,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Mettere l'anguria al fresco per almeno un giorno prima di servirla a merenda. Tagliarla a fette e distribuirla."
+ },
+ {
+  "name": "Arancia",
+  "category": "merenda",
+  "flags": [
+   "FRUTTA"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 0,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "arancia",
+    "dose": 1,
+    "unit": "unità"
+   }
+  ],
+  "recipe": "Conviene sbucciare l’arancia prima di mangiarla!"
+ },
+ {
+  "name": "Caldarroste",
+  "category": "merenda",
+  "flags": [
+   "FRUTTA"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 45,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "castagne",
+    "dose": 100,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Incidere la buccia delle castagne con un coltello, non serve andare in profondità. Eliminare quelle che presentano dei buchi, nascondono vermi! Cuocerle su una padella in ferro traforata sul fondo finché non si aprono facilmente."
+ },
+ {
+  "name": "Castagnaccio",
+  "category": "merenda",
+  "flags": [
+   "DESSERT"
+  ],
+  "ele": 1,
+  "route": 0,
+  "time_min": 45,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "farina di castagne",
+    "dose": 50,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 5,
+    "unit": "ml"
+   },
+   {
+    "name": "acqua",
+    "dose": 150,
+    "unit": "ml"
+   },
+   {
+    "name": "noci",
+    "dose": 5,
+    "unit": "gr"
+   },
+   {
+    "name": "uvetta",
+    "dose": 10,
+    "unit": "gr"
+   },
+   {
+    "name": "pinoli",
+    "dose": 5,
+    "unit": "gr"
+   },
+   {
+    "name": "rosmarino",
+    "dose": 0.3,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Sfarinare la farina di castagne con l'acqua fino ad ottenere una pastella omogenea. Versare in una teglia larga e unta la pastella che non dovrà essere più alta di 1 cm. Ricoprire la pastella con le noci, le uvette, i pinoli e le foglie di rosmarino spezzettate. Cuocere in forno a 200°C per 20 minuti."
+ },
+ {
+  "name": "Cioccolata calda",
+  "category": "merenda",
+  "flags": [
+   "DESSERT"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 30,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "latte intero",
+    "dose": 200,
+    "unit": "ml"
+   },
+   {
+    "name": "cacao amaro",
+    "dose": 20,
+    "unit": "gr"
+   },
+   {
+    "name": "zucchero integrale",
+    "dose": 10,
+    "unit": "gr"
+   },
+   {
+    "name": "fecola di patate",
+    "dose": 5,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Mescolare il cacao con lo zucchero e la fecola e stemperare con un po' di latte freddo. Nel frattempo scaldare il resto del latte e aggiungerlo caldo mescolando in continuazione. Porre sul fuoco e portare a ebollizione lenta, cuocere per 5 minuti fino a che diventa un po' densa."
+ },
+ {
+  "name": "Clementine",
+  "category": "merenda",
+  "flags": [
+   "FRUTTA"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 0,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "clementine",
+    "dose": 2,
+    "unit": "unità"
+   }
+  ],
+  "recipe": "Conviene sbucciare le clementine prima di mangiarle!"
+ },
+ {
+  "name": "Focaccia",
+  "category": "merenda",
+  "flags": [
+   "PIZZA"
+  ],
+  "ele": 1,
+  "route": 0,
+  "time_min": 45,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "impasto lievitato per pizza",
+    "dose": 85,
+    "unit": "gr"
+   },
+   {
+    "name": "rosmarino",
+    "dose": 0.35,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 5,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.5,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Stendere l'impasto in teglia. Creare un'emulsione di sale, olio e acqua calda con cui ungere la superficie e cospargerla di rosmarino, lavato e asciugato. Lasciare lievitare ancora mezz'oretta e poi informare a 200 gradi per circa 20 minuti."
+ },
+ {
+  "name": "Fresella condita",
+  "category": "merenda",
+  "flags": [
+   "CEREALI",
+   "VERDURA"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 15,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "fresella",
+    "dose": 50,
+    "unit": "gr"
+   },
+   {
+    "name": "pomodori",
+    "dose": 30,
+    "unit": "gr"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.3,
+    "unit": "gr"
+   },
+   {
+    "name": "origano",
+    "dose": 0.35,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 3,
+    "unit": "ml"
+   }
+  ],
+  "recipe": "Bagnare la fresella con un po' di acqua per ammorbidirla. Lavare e tagliare i pomodori, condirli con olio, sale e origano; quindi condirvi la fresella come una bruschetta. "
+ },
+ {
+  "name": "Frutta secca",
+  "category": "merenda",
+  "flags": [
+   "FRUTTASECCA"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 0,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "noci",
+    "dose": 20,
+    "unit": "gr"
+   },
+   {
+    "name": "mandorle",
+    "dose": 20,
+    "unit": "gr"
+   },
+   {
+    "name": "uvetta",
+    "dose": 10,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Sgranocchiare frutta secca nei momenti di fame fuori pasto è meglio di un'altra merenda zuccherata e tiene la fame lontana grazie a un basso indice glicemico."
+ },
+ {
+  "name": "Macedonia estiva",
+  "category": "merenda",
+  "flags": [
+   "FRUTTA"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 30,
+  "calorie": null,
+  "months_fresh": [
+   6,
+   7,
+   8
+  ],
+  "ingredients": [
+   {
+    "name": "anguria",
+    "dose": 25,
+    "unit": "gr"
+   },
+   {
+    "name": "prugne",
+    "dose": 0.5,
+    "unit": "unità"
+   },
+   {
+    "name": "pesche",
+    "dose": 0.25,
+    "unit": "unità"
+   },
+   {
+    "name": "melone",
+    "dose": 25,
+    "unit": "gr"
+   },
+   {
+    "name": "limone",
+    "dose": 0.3,
+    "unit": "unità"
+   }
+  ],
+  "recipe": "Lavare bene tutta la frutta e tagliarla a pezzettini. Mescolarla bene e aggiungervi un po' di succo di limone per evitare che ossidi. Lasciare macerare per almeno un'ora e servire fresca."
+ },
+ {
+  "name": "Macedonia invernale",
+  "category": "merenda",
+  "flags": [
+   "FRUTTA"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 30,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "mela",
+    "dose": 0.125,
+    "unit": "unità"
+   },
+   {
+    "name": "arancia",
+    "dose": 0.125,
+    "unit": "unità"
+   },
+   {
+    "name": "kiwi",
+    "dose": 0.3,
+    "unit": "unità"
+   },
+   {
+    "name": "pera",
+    "dose": 0.125,
+    "unit": "unità"
+   },
+   {
+    "name": "limone",
+    "dose": 0.5,
+    "unit": "unità"
+   }
+  ],
+  "recipe": "Lavare bene tutta la frutta e tagliarla a pezzettini. Mescolarla bene e aggiungervi un po' di succo di limone per evitare che ossidi. Lasciare macerare per almeno un'ora e servire fresca."
+ },
+ {
+  "name": "Mela",
+  "category": "merenda",
+  "flags": [
+   "FRUTTA"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 0,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "mela",
+    "dose": 1,
+    "unit": "unità"
+   }
+  ],
+  "recipe": "Lavare bene la mela prima di addentarla! Solo i più viziati la vogliono sbucciata…"
+ },
+ {
+  "name": "Melone",
+  "category": "merenda",
+  "flags": [
+   "FRUTTA"
+  ],
+  "ele": 0,
+  "route": 0,
+  "time_min": 15,
+  "calorie": null,
+  "months_fresh": [
+   6,
+   7,
+   8,
+   9
+  ],
+  "ingredients": [
+   {
+    "name": "melone",
+    "dose": 150,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Mettere il melone al fresco per almeno un giorno prima di servirlo a merenda. Dividerlo in due, eliminare i semini dal centro con un cucchiaio, tagliarlo a fette e distribuirlo."
+ },
+ {
+  "name": "Pesca",
+  "category": "merenda",
+  "flags": [
+   "FRUTTA"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 0,
+  "calorie": null,
+  "months_fresh": [
+   6,
+   7,
+   8,
+   9
+  ],
+  "ingredients": [
+   {
+    "name": "pesche",
+    "dose": 1,
+    "unit": "unità"
+   }
+  ],
+  "recipe": "Lavare bene ogni pesca prima di servirla! Attenzione che l’interno del nocciolo è velenoso!"
+ },
+ {
+  "name": "Spremuta e tarallini",
+  "category": "merenda",
+  "flags": [
+   "FRUTTA",
+   "CEREALI"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 0,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "spremuta d'arancia",
+    "dose": 200,
+    "unit": "ml"
+   },
+   {
+    "name": "taralli",
+    "dose": 15,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Spremere un'arancia a testa e servirla insieme alla razione di taralli prevista."
+ },
+ {
+  "name": "Succo e pop-corn",
+  "category": "merenda",
+  "flags": [
+   "FRUTTA",
+   "CEREALI"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 30,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "succo di mela 100% frutta",
+    "dose": 200,
+    "unit": "ml"
+   },
+   {
+    "name": "semi di mais",
+    "dose": 30,
+    "unit": "gr"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.2,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 5,
+    "unit": "ml"
+   }
+  ],
+  "recipe": "Far scaldare l'olio in una pentola piuttosto profonda, aggiungere i semi di mais e coprire con un coperchio. Appena si sentono i primi scoppiettii abbassare la fiamma. Quando non si sente più alcun rumore provenire dalla pentola, i pop-corn sono pronti! Salarli e servirli ancora tiepidi accompagnati da un bicchiere di succo di mela 100% frutta e senza zuccheri aggiunti. "
+ },
+ {
+  "name": "Tè con pane e marmellata",
+  "category": "merenda",
+  "flags": [
+   "MARMELLATA"
+  ],
+  "ele": 0,
+  "route": 0,
+  "time_min": 30,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "tè in bustine",
+    "dose": 0.5,
+    "unit": "bustine"
+   },
+   {
+    "name": "acqua",
+    "dose": 150,
+    "unit": "ml"
+   },
+   {
+    "name": "miele",
+    "dose": 5,
+    "unit": "gr"
+   },
+   {
+    "name": "pane",
+    "dose": 50,
+    "unit": "gr"
+   },
+   {
+    "name": "marmellata",
+    "dose": 20,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Scaldare il latte e aggiungervi il cacao quando ha raggiunto la temperatura desiderata. Fare bollire l'acqua, immergere la bustina di tè e lasciarla in infusione un paio di minuti; quindi aggiungervi un cucchiaino di miele e mescolare bene. Tagliare il pane a fette e spalmarle con la marmellata, calcolare circa due fette a testa."
+ },
+ {
+  "name": "Tè con torta",
+  "category": "merenda",
+  "flags": [
+   "DESSERT"
+  ],
+  "ele": 1,
+  "route": 0,
+  "time_min": 60,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "tè in bustine",
+    "dose": 0.5,
+    "unit": "bustine"
+   },
+   {
+    "name": "acqua",
+    "dose": 200,
+    "unit": "ml"
+   },
+   {
+    "name": "farina",
+    "dose": 30,
+    "unit": "gr"
+   },
+   {
+    "name": "zucchero",
+    "dose": 15,
+    "unit": "gr"
+   },
+   {
+    "name": "mela",
+    "dose": 0.3,
+    "unit": "unità"
+   },
+   {
+    "name": "uova",
+    "dose": 0.2,
+    "unit": "unità"
+   },
+   {
+    "name": "latte",
+    "dose": 50,
+    "unit": "ml"
+   },
+   {
+    "name": "vaniglia",
+    "dose": 0,
+    "unit": "qb"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 5,
+    "unit": "ml"
+   },
+   {
+    "name": "limone",
+    "dose": 0.5,
+    "unit": "unità"
+   },
+   {
+    "name": "lievito",
+    "dose": 0.2,
+    "unit": "unità"
+   }
+  ],
+  "recipe": "Se la torta è già fatta, servite una porzione di 65 grammi a testa. Se dovete fare la torta: In una terrina mescolare la farina e il lievito, quindi stemperare con il latte freddo facendo attenzione a non creare grumi. Aggiungere la scorza di limone, lo zucchero (tranne un cucchiaio), l’olio, l’uovo e le mele sbucciate e affettate, tenere da parte alcune fette per la guarnizione finale. Amalgamare delicatamente il composto e versarlo in una tortiera dai bordi alti precedentemente unta e infarinata. Guarnire la torta con la mela avanzata seguendo la circonferenza della torta. Mettere in forno già in temperatura a 150° per circa un’ora. Lasciare raffreddare prima di servirne una fetta a testa insieme al tè. Per la preparazione del tè: fare bollire l'acqua, immergere la bustina di tè e lasciarla in infusione un paio di minuti."
+ },
+ {
+  "name": "Tè freddo, pane e cioccolato",
+  "category": "merenda",
+  "flags": [
+   "DESSERT",
+   "CEREALI"
+  ],
+  "ele": 0,
+  "route": 1,
+  "time_min": 30,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "tè in bustine",
+    "dose": 0.5,
+    "unit": "bustine"
+   },
+   {
+    "name": "acqua",
+    "dose": 200,
+    "unit": "ml"
+   },
+   {
+    "name": "zucchero",
+    "dose": 5,
+    "unit": "gr"
+   },
+   {
+    "name": "limone",
+    "dose": 0.3,
+    "unit": "unità"
+   },
+   {
+    "name": "pane integrale",
+    "dose": 30,
+    "unit": "gr"
+   },
+   {
+    "name": "cioccolato fondente",
+    "dose": 35,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Fare bollire l'acqua, immergere la bustina di tè e lasciarla in infusione un paio di minuti; quindi aggiungervi un cucchiaino di zucchero, un po' di succo di limone e mescolare bene. Lasciare raffreddare un paio d'ore prima di servirlo insieme al pane e al cioccolato per merenda."
+ },
+ {
+  "name": "Yogurt e frutti di bosco",
+  "category": "merenda",
+  "flags": [
+   "YOGURT",
+   "FRUTTA"
+  ],
+  "ele": 0,
+  "route": 0,
+  "time_min": 15,
+  "calorie": null,
+  "months_fresh": [
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "ingredients": [
+   {
+    "name": "yogurt naturale",
+    "dose": 125,
+    "unit": "gr"
+   },
+   {
+    "name": "mirtilli",
+    "dose": 15,
+    "unit": "gr"
+   },
+   {
+    "name": "lamponi",
+    "dose": 15,
+    "unit": "gr"
+   },
+   {
+    "name": "miele",
+    "dose": 5,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Versare lo yogurt in una tazza, aggiungervi un cucchiaino di miele e mescolare bene. Lavare mirtilli e lamponi in acqua fredda e incorporarli allo yogurt."
+ },
+ {
+  "name": "Yogurt e frutta secca",
+  "category": "merenda",
+  "flags": [
+   "YOGURT",
+   "FRUTTASECCA"
+  ],
+  "ele": 0,
+  "route": 0,
+  "time_min": 15,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "yogurt naturale",
+    "dose": 125,
+    "unit": "gr"
+   },
+   {
+    "name": "noci",
+    "dose": 10,
+    "unit": "gr"
+   },
+   {
+    "name": "uvetta",
+    "dose": 10,
+    "unit": "gr"
+   },
+   {
+    "name": "miele",
+    "dose": 3,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Versare lo yogurt in una tazza, aggiungervi mezzo cucchiaino di miele e mescolare bene. Sbucciare le noci, spezzettarle e incorporare con l'uvetta allo yogurt. (le uvette dolcificano)"
+ }
+]
