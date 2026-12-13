@@ -9,6 +9,8 @@ const dataDir = fileURLToPath(new URL('../data', import.meta.url))
 
 // Su GitHub Pages il sito vive in /cambusa-critica/; in locale e in Capacitor alla radice.
 const base = process.env.BASE_PATH ?? '/'
+// Nell'app Android (Capacitor) i file sono già sul telefono: niente service worker.
+const native = process.env.CAPACITOR === '1'
 const { version } = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf-8'))
 
 export default defineConfig({
@@ -20,6 +22,7 @@ export default defineConfig({
   plugins: [
     react(),
     VitePWA({
+      disable: native,
       registerType: 'autoUpdate',
       includeAssets: ['icon-64.png', 'apple-touch-icon.png'],
       manifest: {

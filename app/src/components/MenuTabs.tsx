@@ -8,6 +8,7 @@ import { useStored } from '../lib/useStored'
 import ShoppingList from './ShoppingList'
 import ShareMenu from './ShareMenu'
 import { menuText, shoppingText } from '../lib/condividi'
+import { isNative } from '../lib/native'
 
 type Tab = 'menu' | 'spesa' | 'giorno'
 
@@ -58,7 +59,8 @@ export default function MenuTabs({ title, days, group, storageKey, dayLabel, veg
             getText={() => tab === 'menu'
               ? menuText(`Menù: ${title}`, days, dayLabel, { vegetarians: (group.vegetariani ?? 0) > 0, vegOk })
               : shoppingText(`Spesa per ${tab === 'giorno' ? dayLabel(day) : `${title} (${days.length} giorni)`} · ${people} persone`, items, checked)} />
-          <button className="tab print" onClick={() => window.print()}>Stampa</button>
+          {/* nella WebView di Android window.print() non fa nulla: lì si condivide */}
+        {!isNative && <button className="tab print" onClick={() => window.print()}>Stampa</button>}
         </div>
       </div>
 

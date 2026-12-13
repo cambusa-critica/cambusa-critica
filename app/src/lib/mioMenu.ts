@@ -127,6 +127,11 @@ export function fileName(m: Pick<SavedMenu, 'name'>): string {
 
 /** Condivide il file (telefono) o lo scarica (computer). */
 export async function shareOrDownload(m: SavedMenu) {
+  const { isNative, nativeShareFile } = await import('./native')
+  if (isNative) {
+    try { await nativeShareFile(fileName(m), exportMenu(m), m.name) } catch { /* annullato */ }
+    return
+  }
   const blob = new Blob([exportMenu(m)], { type: 'application/json' })
   const file = new File([blob], fileName(m), { type: 'application/json' })
   if (navigator.canShare?.({ files: [file] })) {
