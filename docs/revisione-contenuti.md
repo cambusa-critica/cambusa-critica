@@ -37,6 +37,10 @@ Con le nuove soglie i menù modello prenderebbero voti un po' più bassi (soprat
 - [x] **Deciso (14/12/2026)**: applicata la proposta. Dove serviva un gradino intermedio: pesce ≥ 1 → 3 punti, formaggio ≤ 5 → 3 punti, uova ≤ 5 → 5 punti.
   Voti dei menù modello con le nuove soglie: 70-95. Il generatore ora sceglie il migliore tra 30 menù candidati (voti tipici 85-95).
 - [ ] Da fare: verificare le frequenze sul testo ufficiale CREA 2018.
+- [ ] **Tolleranza per i campi** (14/12/2026, da pensare): al campo sono normali e a volte inevitabili i
+  panini con affettato per le gite. Conta soprattutto ridurre al minimo i *giorni* con affettato. Ancora
+  nessuna proposta: per esempio non contare l'affettato dei pranzi al sacco, oppure contare i giorni invece
+  delle porzioni.
 
 ### 1.2 Stagionalità nel voto
 Oggi frutta e verdura fuori stagione generano solo un avviso, senza togliere punti.

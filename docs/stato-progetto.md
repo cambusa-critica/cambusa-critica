@@ -1,0 +1,112 @@
+# Stato del progetto e decisioni (per riprendere il lavoro)
+
+Ultimo aggiornamento: 14 dicembre 2026.
+
+Questo documento riassume le decisioni prese durante il rilancio di Cambusa Critica (dicembre 2026), il
+lavoro fatto e ciò che resta da fare. Le decisioni sui **contenuti** (ricette, soglie, testi) sono in
+[`revisione-contenuti.md`](revisione-contenuti.md).
+
+## Obiettivi del rilancio
+
+1. Rivedere contenuti, grafica e funzionalità della vecchia app Qt (versione 3.1, 2014-2019).
+2. Tornare su Google Play (l'app era stata rimossa).
+3. Forse iOS, se non costa troppo: per ora basta la web app installabile (PWA) anche su iPhone.
+4. Codice pubblico su GitHub.
+5. Una web app per il computer.
+6. Poter sviluppare e provare tutto in locale.
+
+## Scelte tecniche
+
+- **Riscrittura** come web app (Vite + React + TypeScript, react-router con HashRouter) installabile e
+  offline (vite-plugin-pwa). Niente Qt 6.
+- **Android** con Capacitor 9, che impacchetta la stessa web app (`app/android/`).
+- **Dati** in JSON in `data/`: sono la fonte di verità. `tools/check_data.py` ne controlla la coerenza
+  (gira anche in CI). `tools/extract_qml_data.py` è servito una volta sola, per estrarli dalla 3.1.
+- **Algoritmi della 3.1 portati** e corretti dove erano sbagliati (`app/src/lib/`): dosi per branca, sesso
+  e attività (`dosi.ts`), lista della spesa (`spesa.ts`), generatore di menù (`genera.ts`), valutazione su
+  100 (`valuta.ts`).
+- **Nessun dato raccolto**: tutto resta nel `localStorage` del dispositivo (prefisso `cc:`). I menù si
+  esportano e importano come file `*.cambusa.json`.
+- **Licenze**: codice GPL-3.0 (`LICENSE`), contenuti CC BY-NC-SA 4.0 (`LICENSE-CONTENT.md`), titolare
+  "Cambusa Critica contributors".
+- **Pubblicazione**: GitHub Actions (`.github/workflows/ci.yml`) controlla i dati, lancia i test, pubblica
+  il sito su GitHub Pages (https://cambusa-critica.github.io/cambusa-critica/) e compila l'APK di prova.
+
+## Funzioni della nuova versione (4.0.0-dev)
+
+- Ricette con dosi per il gruppo, kcal (tabelle CREA), costo a porzione, allergeni, vegetariana e senza
+  glutine; filtri per categoria, forno, route, stagione, vegetariane, allergeni.
+- Menù modello (6) con valutazione e lista della spesa; "Personalizza" li copia tra i propri menù.
+- Crea menù: generatore che sceglie il migliore tra 30 candidati (voto tipico 85-95).
+- I miei menù: più menù salvati, modificabili piatto per piatto, rigenerabili, esportabili e importabili.
+- Gruppo: branca, attività, maschi/femmine, **di cui vegetariani e di cui celiaci**. Ci sono alternative
+  vegetariane per i piatti con carne o pesce, e prodotti senza glutine nella spesa.
+- Lista della spesa totale o del giorno, per reparto, con spunte, **costo stimato** (prezzi modificabili) e
+  **Condividi** su WhatsApp e Telegram.
+- Strumenti: calendario di frutta e verdura di stagione, Mangiare sano (WCRF 2018, Codice europeo contro il
+  cancro 5ª ed.), Spesa critica.
+- Proponi una ricetta: modulo che prepara la mail a cambusecritiche.ricette@gmail.com.
+
+## Come lavorare in locale
+
+Serve Node.js **24** (la riga di comando di Capacitor 9 lo richiede; per la sola web app basta il 22).
+
+```
+cd app
+npm install
+npm run dev            # http://localhost:5173, anche dal telefono sulla stessa rete Wi-Fi
+npm test               # test automatici (vitest)
+npm run build          # sito in app/dist
+python3 ../tools/check_data.py   # dopo ogni modifica a data/
+```
+
+App Android (serve anche Android Studio o l'SDK Android, con JDK 21):
+
+```
+npm run build:android  # build web per Capacitor + copia in app/android
+npm run android:apk    # APK di prova in app/android/app/build/outputs/apk/debug/
+npx cap open android   # apre il progetto in Android Studio (emulatore, telefono via USB)
+```
+
+Senza SDK in locale: ogni push su `main` produce l'APK di prova su GitHub Actions. Lo trovi nella
+pagina dell'esecuzione, sezione **Artifacts**, alla voce `cambusa-critica-debug-apk`.
+
+## Google Play: piano
+
+- **Stesso identificativo** della 3.1: `org.qtproject.example.CambusaCritica`. La 3.1 aveva versionCode 24.
+  La nuova ricava il versionCode dal `package.json` (4.0.0 → 40000).
+- **Firma**: per pubblicarla come aggiornamento della vecchia scheda serve la stessa chiave della 3.1,
+  oppure la "Play App Signing" con una nuova chiave di caricamento, se il profilo viene ripristinato. La
+  chiave non va **mai** nel repository (vedi `.gitignore`). Gradle la legge da `app/android/keystore.properties`
+  o dalle variabili `CC_KEYSTORE_FILE`, `CC_KEYSTORE_PASSWORD`, `CC_KEY_ALIAS`, `CC_KEY_PASSWORD`. Per
+  automatizzare il rilascio vanno messe nei *secrets* di GitHub.
+- **Da preparare per la scheda**:
+  - informativa privacy (l'app non raccoglie dati) e modulo "Sicurezza dei dati" con "nessun dato raccolto";
+  - pubblico di destinazione: adulti (capi scout);
+  - screenshot, descrizione e classificazione dei contenuti;
+  - target API: lo richiede Google (Capacitor 9 usa già targetSdk 37, minSdk 26 = Android 8).
+- **In attesa**: la verifica dell'identità dell'account sviluppatore da parte di Google.
+
+## Limiti noti dell'app Android (da verificare su telefono)
+
+- `window.print()` non funziona nella WebView: in Android il pulsante Stampa è nascosto e si usa
+  Condividi. Se serve la stampa, valutare un plugin nativo o la generazione di un PDF.
+- Da provare: i link esterni (mail, sito WCRF…), l'importazione di un menù da file, il tasto "indietro".
+
+## Da fare / in sospeso
+
+- **Contenuti**: vedi `revisione-contenuti.md`. In particolare:
+  - 4 ricette proposte dagli utenti da provare;
+  - varianti vegetariane dei pranzi al sacco e trapper, prezzi indicativi e abbinamenti CREA da rivedere;
+  - frequenze CREA 2018 da verificare sul testo ufficiale.
+- **Tolleranza nel voto per i campi** (da pensare, nessuna proposta ancora): le soglie CREA sono giuste in
+  generale, ma al campo sono normali e a volte inevitabili i panini con affettato per le gite. L'importante è
+  ridurli al minimo come numero di giorni. Possibili strade: non contare l'affettato del pranzo al sacco, o
+  contare i giorni con affettato invece delle porzioni.
+- **"Le mie ricette"**: decisione aperta (vedi `revisione-contenuti.md` §6.1). Va bene solo se le ricette
+  usano ingredienti dell'elenco e sono classificabili in termini di salute. Prerequisito utile in ogni caso:
+  assegnare i gruppi alimentari agli ingredienti.
+- **Tecnico**:
+  - aggiornare le GitHub Actions alle versioni per Node 24 (avvisi di deprecazione);
+  - 4 vulnerabilità "moderate" segnalate da `npm audit` nelle dipendenze di build (workbox): non
+    finiscono nell'app.
