@@ -3,7 +3,7 @@ import { RECIPES } from '../lib/data'
 import { TEMPLATES } from '../lib/menu'
 
 const CARDS = [
-  { to: '/crea', title: 'Crea un menù', text: 'Scegli branca, giorni e partecipanti: ti aiutiamo a comporre un menù equilibrato e la lista della spesa.', soon: true },
+  { to: '/crea', title: 'Crea un menù', text: 'Scegli branca, giorni e partecipanti: ti proponiamo un menù equilibrato, con valutazione e lista della spesa.' },
   { to: '/ricette', title: 'Ricette', text: `${RECIPES.length} ricette da campo con dosi calcolate per il tuo gruppo.` },
   { to: '/modelli', title: 'Menù modello', text: `${TEMPLATES.length} menù completi per campi estivi e invernali, con la lista della spesa già pronta.` },
   { to: '/strumenti', title: 'Strumenti', text: 'Frutta e verdura di stagione, consigli per una spesa critica e le raccomandazioni per una sana alimentazione.', soon: true },

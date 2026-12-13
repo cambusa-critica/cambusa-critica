@@ -1,0 +1,72 @@
+import { Link } from 'react-router'
+import { RECIPES } from '../lib/data'
+import { eligible, type MenuOptions } from '../lib/genera'
+import { MEALS, recipeById, SLOTS, type MenuDay, type Slot } from '../lib/menu'
+
+const NONE = ''
+
+/** Menù modificabile: ogni pasto è un menu a tendina con le ricette della sua categoria. */
+export default function EditableMenu({ days, opts, dayLabel, monthOf, onChange, onRegenerateDay }: {
+  days: MenuDay[]
+  opts: MenuOptions
+  dayLabel: (i: number) => string
+  monthOf: (i: number) => number
+  onChange: (i: number, slot: string, id: string | null) => void
+  onRegenerateDay: (i: number) => void
+}) {
+  // si mostrano i pasti previsti dalla struttura e quelli già presenti nel menù
+  const visible = (s: Slot, d: MenuDay) => opts.slots[s.key] || d[s.key] !== null
+
+  return (
+    <div className="days">
+      {days.map((day, i) => (
+        <section key={i} className="day panel">
+          <div className="day-head">
+            <h3>{dayLabel(i)}</h3>
+            <button className="mini no-print" onClick={() => onRegenerateDay(i)} title="Proponi altri piatti per questo giorno">
+              Rigenera
+            </button>
+          </div>
+          {MEALS.map((m) => {
+            const slots = SLOTS.filter((s) => s.meal === m.id && visible(s, day))
+            if (slots.length === 0) return null
+            return (
+              <div key={m.id} className="meal">
+                <h4>{m.label}</h4>
+                {slots.map((s) => {
+                  const current = recipeById(day[s.key])
+                  const all = RECIPES.filter((r) => r.category === s.category)
+                  const ok = all.filter((r) => eligible(r, opts, monthOf(i)))
+                  const other = all.filter((r) => !ok.includes(r))
+                  return (
+                    <div key={s.key} className="slot">
+                      {slots.length > 1 || s.label !== m.label
+                        ? <label className="slot-lbl" htmlFor={`d${i}-${s.key}`}>{s.label}</label>
+                        : null}
+                      <div className="slot-row">
+                        <select id={`d${i}-${s.key}`} aria-label={`${m.label}: ${s.label}`} value={day[s.key] ?? NONE}
+                          onChange={(e) => onChange(i, s.key, e.target.value || null)}>
+                          <option value={NONE}>—</option>
+                          <optgroup label="Adatte al tuo campo">
+                            {ok.map((r) => <option key={r.id} value={r.id}>{r.name}</option>)}
+                          </optgroup>
+                          {other.length > 0 && (
+                            <optgroup label="Altre">
+                              {other.map((r) => <option key={r.id} value={r.id}>{r.name}</option>)}
+                            </optgroup>
+                          )}
+                        </select>
+                        {current && <Link to={`/ricette/${current.id}`} className="go" title="Apri la ricetta">↗</Link>}
+                      </div>
+                      <span className="print-only">{current?.name}</span>
+                    </div>
+                  )
+                })}
+              </div>
+            )
+          })}
+        </section>
+      ))}
+    </div>
+  )
+}
