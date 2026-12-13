@@ -8,8 +8,7 @@ import sys
 from pathlib import Path
 
 DATA = Path(__file__).resolve().parent.parent / "data"
-MENU_KEYS = ["br", "pr1", "pr2", "prc", "pr3", "prf", "prp", "sn",
-             "ce1", "ce2", "cec", "ce3", "cef", "cep"]
+SECTIONS = {"Fresco", "Frigo", "Carne-Pesce", "Secco", "Conserve", "Condimenti", "Pane", "Altro"}
 
 
 def load(name):
@@ -20,6 +19,7 @@ def main():
     ingredients = load("ingredients.json")
     recipes = load("recipes.json")
     templates = load("menu_templates.json")
+    slots = load("meal_slots.json")
     errors = []
 
     def dupes(names):
@@ -28,6 +28,9 @@ def main():
             (out if n in seen else seen).add(n)
         return sorted(out)
 
+    for i in ingredients:
+        if i.get("sezione") not in SECTIONS:
+            errors.append(f"ingrediente '{i['name']}': sezione mancante o non valida ({i.get('sezione')})")
     for d in dupes([i["name"].lower() for i in ingredients]):
         errors.append(f"ingrediente duplicato: {d}")
     for d in dupes([(r["category"], r["name"]) for r in recipes]):
@@ -43,12 +46,18 @@ def main():
         if any(not 1 <= m <= 12 for m in r["months_fresh"]):
             errors.append(f"ricetta '{r['name']}': mese fuori intervallo")
 
-    recipe_names = {r["name"] for r in recipes}
+    # ogni piatto di un menu modello va cercato nella categoria del suo pasto
+    by_category = {}
+    for r in recipes:
+        by_category.setdefault(r["category"], set()).add(r["name"])
     for t in templates:
+        if len(t.get("ricette", [])) != t["durata"]:
+            errors.append(f"menu '{t['nome']}' ({t['branca']}): {len(t['ricette'])} giorni invece di {t['durata']}")
         for day, d in enumerate(t.get("ricette", []), 1):
-            for k in MENU_KEYS:
-                if k in d and d[k] not in recipe_names:
-                    errors.append(f"menu '{t['nome']}' giorno {day} ({k}): piatto '{d[k]}' non trovato")
+            for s in slots:
+                name = d.get(s["key"], "NIENTE")
+                if name not in by_category.get(s["category"], set()):
+                    errors.append(f"menu '{t['nome']}' giorno {day} ({s['key']}): '{name}' non è tra le ricette '{s['category']}'")
 
     to_check = [i["name"] for i in ingredients if "da verificare" in i.get("note", "")]
 

@@ -95,3 +95,36 @@ input[type=search] { width: 100%; font-size: 1.05rem; }
   :root { background: white; }
   .panel { border: none; }
 }
+
+.tags { display: flex; flex-wrap: wrap; gap: .3rem; margin: 0 0 .5rem; }
+.badge.soft { background: var(--green-light); color: var(--green-dark); text-transform: none; letter-spacing: 0; font-size: .75rem; }
+.card .meta { margin-top: .6rem; font-size: .85rem; }
+
+.tabs { display: flex; flex-wrap: wrap; gap: .4rem; margin: 1.25rem 0 1rem; }
+.tab { font: inherit; padding: .45rem 1rem; border-radius: 999px; border: 1px solid var(--green); background: var(--paper); color: var(--green-dark); cursor: pointer; }
+.tab.on { background: var(--green); color: white; }
+.tab.print { margin-left: auto; border-color: var(--line); }
+
+.days { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: .75rem; }
+.day h3 { margin: 0 0 .4rem; color: var(--green-dark); }
+.meal h4 { margin: .5rem 0 .1rem; font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--orange); }
+.meal ul { margin: 0; padding-left: 1.1rem; }
+.meal a { text-decoration: none; }
+.meal a:hover { text-decoration: underline; }
+
+.spesa-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; }
+.spesa { columns: 2 300px; column-gap: 2rem; }
+.reparto { break-inside: avoid; margin-bottom: 1rem; }
+.reparto h3 { margin: 0 0 .25rem; color: var(--orange); font-size: .95rem; text-transform: uppercase; letter-spacing: .04em; }
+.reparto ul { list-style: none; margin: 0; padding: 0; }
+.reparto li label { display: flex; align-items: center; gap: .5rem; padding: .3rem 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+.reparto input { accent-color: var(--green); }
+.reparto .name { flex: 1; }
+.reparto .qty { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.reparto li.done .name, .reparto li.done .qty { text-decoration: line-through; color: var(--muted); font-weight: normal; }
+
+@media print {
+  .no-print, .tabs { display: none !important; }
+  .day { break-inside: avoid; }
+  .reparto li.done .name, .reparto li.done .qty { text-decoration: none; color: inherit; }
+}

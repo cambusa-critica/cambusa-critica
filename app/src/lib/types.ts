@@ -30,7 +30,10 @@ export interface Ingredient {
   /** kcal per 100 g */
   kcal: number
   note?: string
+  /** 'materiale' = non alimentare; 'non_acquistare' = escluso dalla spesa (es. acqua) */
   tipo?: string
+  /** reparto della lista della spesa */
+  sezione: string
 }
 
 export type Branca = 'lc' | 'eg' | 'rs' | 'coca'
