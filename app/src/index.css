@@ -104,7 +104,8 @@ input[type=search] { width: 100%; font-size: 1.05rem; }
 .tabs { display: flex; flex-wrap: wrap; gap: .4rem; margin: 1.25rem 0 1rem; }
 .tab { font: inherit; padding: .45rem 1rem; border-radius: 999px; border: 1px solid var(--green); background: var(--paper); color: var(--green-dark); cursor: pointer; }
 .tab.on { background: var(--green); color: white; }
-.tab.print { margin-left: auto; border-color: var(--line); }
+.tabs-right { margin-left: auto; display: flex; gap: .4rem; }
+.tab.print, .share > .tab { border-color: var(--line); }
 
 .days { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: .75rem; }
 .day h3 { margin: 0 0 .4rem; color: var(--green-dark); }
@@ -296,3 +297,10 @@ button.link { background: none; border: none; padding: 0; color: var(--green-dar
 .proposal .checks label { display: flex; color: var(--ink); font-size: .95rem; }
 .proposal .actions { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
 .proposal .chips .chip { padding: .25rem .65rem; }
+.share { position: relative; }
+.share-menu { position: absolute; right: 0; top: calc(100% + .35rem); z-index: 20; min-width: 12rem; display: flex; flex-direction: column;
+  background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 8px 24px rgb(0 0 0 / .12); padding: .4rem; }
+.share-menu p { margin: .2rem .5rem .4rem; }
+.share-menu a, .share-menu button { font: inherit; text-align: left; padding: .5rem .6rem; border-radius: 8px; background: none; border: none;
+  color: var(--ink); text-decoration: none; cursor: pointer; }
+.share-menu a:hover, .share-menu button:hover { background: #efe9da; }

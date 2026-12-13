@@ -66,6 +66,22 @@ e route. I coefficienti sono del 2014.
 - [x] **Applicate** (14/12/2026) tutte le proposte tranne il cous cous, ancora da verificare. Il purè ora è tra i contorni; la minestra di legumi ha 60+60 g di legumi e 40 g di pasta.
 - [ ] Ci sono altre ricette che vuoi togliere, aggiungere o correggere?
 
+### 2.1 Ricette proposte dagli utenti (da provare prima di inserirle)
+
+Arrivate tra il 2019 e oggi. Tutte erano indicate "di stagione tutto l'anno": i mesi qui sotto sono quelli
+proposti in base agli ingredienti. Scartate: *Pasta con pesce spada* (pesce spada sconsigliato ai bambini
+per il mercurio, costoso) e *Avocado e salmone* (prodotti importati e affumicati, poco in linea con la spesa
+critica).
+
+| Ricetta | Categoria | Correzioni da fare | Mesi |
+|---|---|---|---|
+| Minestra con broccoli | primo | aggiungere l'olio (citato nel procedimento); aglio in spicchi; dosi originali per 2-3 persone (300 g broccolo romano, 120 g spaghetti spezzati, 100 g passata); completare la frase finale "ultimare la [cottura]" | ott-mar |
+| Bocconcini di pollo con burgul | piatto unico | togliere il vino bianco (al suo posto brodo vegetale); burgul da 40 a ~70 g a persona; olive taggiasche e pomodorini in grammi; capperi 1 cucchiaino; contiene glutine | mag-set (pomodorini) |
+| Crocchette di patate e cavolfiore | contorno (o secondo con più uova e parmigiano) | serve il forno; dosi per ~4 persone (500 g patate, 350 g cavolfiore, 2 uova, 30 g cipolla, 10 ml olio); valutare pan grattato per la panatura | set-mar |
+| Pennette al pesto di zucchine | primo | **manca la pasta** tra gli ingredienti (~80 g a persona); "Philadelphia" → formaggio fresco spalmabile; dosi per ~4 persone | mag-ott |
+
+- [ ] Provarle al campo o in sede e decidere quali inserire.
+
 ---
 
 ## 3. Ingredienti doppi da unificare
@@ -139,6 +155,29 @@ Approvate il 14/12/2026 e realizzate:
   correggerli con quelli dei propri fornitori, e restano salvati sul dispositivo.
 - [x] **Proponi una ricetta**: modulo che prepara la mail a cambusecritiche.ricette@gmail.com, con in fondo i
   dati già nel formato di `data/recipes.json`.
+
+- [x] **Condividi** menù e lista della spesa (anche di un solo giorno) come testo su WhatsApp, Telegram o
+  altre app, o copiandolo; della spesa si condividono solo le voci non ancora spuntate (richiesta utenti).
+
+### 6.1 Da decidere: "Le mie ricette"
+
+Richiesta di un utente: poter inserire nel menù una ricetta personale (piatti regionali o già sperimentati,
+torte e budini per le merende) e i relativi ingredienti nella spesa.
+
+Il rischio: ricette create in locale e non controllate potrebbero rendere i menù meno sani e allontanare
+l'app dalle sue finalità. Possibili paletti, se si decide di farlo:
+
+- **solo ingredienti già presenti** in `data/ingredients.json`, scelti da un elenco e non scritti a mano: così
+  la ricetta ha kcal, allergeni, prezzo e reparto della spesa;
+- **gruppi alimentari ricavati dagli ingredienti** (servirebbe assegnare a ogni ingrediente il suo gruppo:
+  frutta, verdura, legumi, carne rossa, dolci…), così la ricetta entra nella valutazione come le altre e un
+  menù pieno di dolci prende un voto basso;
+- le ricette personali **non vengono mai proposte dal generatore** automatico, sono contrassegnate nel menù
+  e nella stampa;
+- dosi controllate: avviso se una porzione supera di molto le kcal tipiche della sua categoria;
+- un pulsante per proporla a Cambusa Critica, così le migliori diventano ricette ufficiali dopo la revisione.
+
+- [ ] **Decisione**: farlo con questi paletti, in forma ridotta (solo "aggiunte alla spesa" libere), o non farlo.
 
 ## 7. Già corretto
 

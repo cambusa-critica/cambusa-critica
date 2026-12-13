@@ -72,7 +72,7 @@ export default function MioMenu() {
         ]} />
       </div>
 
-      <MenuTabs days={m.days} group={m.opts.group} storageKey={`menu-${m.id}`} dayLabel={dayLabel}
+      <MenuTabs title={m.name} days={m.days} group={m.opts.group} storageKey={`menu-${m.id}`} dayLabel={dayLabel}
         vegOk={(r, d) => eligible(r, m.opts, monthOf(d))}>
         <EditableMenu
           days={m.days}

@@ -6,11 +6,15 @@ import { euro, shoppingList, totalCost } from '../lib/spesa'
 import type { Group } from '../lib/types'
 import { useStored } from '../lib/useStored'
 import ShoppingList from './ShoppingList'
+import ShareMenu from './ShareMenu'
+import { menuText, shoppingText } from '../lib/condividi'
 
 type Tab = 'menu' | 'spesa' | 'giorno'
 
 /** Schede Menù / Spesa totale / Spesa del giorno, con la scheda scelta nell'indirizzo (?vista=…). */
-export default function MenuTabs({ days, group, storageKey, dayLabel, vegOk, children }: {
+export default function MenuTabs({ title, days, group, storageKey, dayLabel, vegOk, children }: {
+  /** nome del menù, per i testi da condividere */
+  title: string
   days: MenuDay[]
   group: Group
   /** prefisso per salvare le spunte della spesa */
@@ -48,7 +52,14 @@ export default function MenuTabs({ days, group, storageKey, dayLabel, vegOk, chi
             {label}
           </button>
         ))}
-        <button className="tab print" onClick={() => window.print()}>Stampa</button>
+        <div className="tabs-right">
+          <ShareMenu
+            label={tab === 'menu' ? 'Condividi il menù' : 'Condividi la lista della spesa'}
+            getText={() => tab === 'menu'
+              ? menuText(`Menù: ${title}`, days, dayLabel, { vegetarians: (group.vegetariani ?? 0) > 0, vegOk })
+              : shoppingText(`Spesa per ${tab === 'giorno' ? dayLabel(day) : `${title} (${days.length} giorni)`} · ${people} persone`, items, checked)} />
+          <button className="tab print" onClick={() => window.print()}>Stampa</button>
+        </div>
       </div>
 
       {tab === 'menu' && children}
