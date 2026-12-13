@@ -1,5 +1,6 @@
 import { Link } from 'react-router'
 import { RECIPES } from '../lib/data'
+import { vegAlternative, vegetarianOptions, vegKey } from '../lib/dieta'
 import { eligible, type MenuOptions } from '../lib/genera'
 import { MEALS, recipeById, SLOTS, type MenuDay, type Slot } from '../lib/menu'
 
@@ -16,6 +17,7 @@ export default function EditableMenu({ days, opts, dayLabel, monthOf, onChange, 
 }) {
   // si mostrano i pasti previsti dalla struttura e quelli già presenti nel menù
   const visible = (s: Slot, d: MenuDay) => opts.slots[s.key] || d[s.key] !== null
+  const veg = opts.group.vegetariani ?? 0
 
   return (
     <div className="days">
@@ -59,6 +61,22 @@ export default function EditableMenu({ days, opts, dayLabel, monthOf, onChange, 
                         {current && <Link to={`/ricette/${current.id}`} className="go" title="Apri la ricetta">↗</Link>}
                       </div>
                       <span className="print-only">{current?.name}</span>
+                      {veg > 0 && current && (() => {
+                        const alt = vegAlternative(days, i, s.key, (r, d) => eligible(r, opts, monthOf(d)))
+                        if (!alt && days[i][vegKey(s.key)] === undefined) return null
+                        return (
+                          <div className="slot-row veg-alt">
+                            <label htmlFor={`d${i}-${s.key}-veg`} title="Alternativa per i vegetariani">🌱</label>
+                            <select id={`d${i}-${s.key}-veg`} aria-label={`${s.label}: alternativa vegetariana`} value={alt?.id ?? NONE}
+                              onChange={(e) => onChange(i, vegKey(s.key), e.target.value || null)}>
+                              <option value={NONE}>— nessuna alternativa</option>
+                              {vegetarianOptions(s.category).map((r) => <option key={r.id} value={r.id}>{r.name}</option>)}
+                            </select>
+                            {alt && <Link to={`/ricette/${alt.id}`} className="go" title="Apri la ricetta">↗</Link>}
+                            <span className="print-only">🌱 {alt?.name}</span>
+                          </div>
+                        )
+                      })()}
                     </div>
                   )
                 })}

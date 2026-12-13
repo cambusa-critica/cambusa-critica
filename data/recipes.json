@@ -507,7 +507,8 @@
     "unit": "gr"
    }
   ],
-  "recipe": "Un panino a testa con mozzarella e pomodoro, e un panino con affettato e mozzarella."
+  "recipe": "Un panino a testa con mozzarella e pomodoro, e un panino con affettato e mozzarella.",
+  "alternativa_veg": "Pranzo al sacco vegetariano"
  },
  {
   "name": "Pranzo Trapper",
@@ -599,7 +600,8 @@
     "unit": "unità"
    }
   ],
-  "recipe": "Avvolgere la patata nella carta stagnola e seppellirla nella brace per circa 30 minuti. Preparare l'impasto per il pane miscelando la farina e il sale con acqua (quanto basta) fino a ottenere un impasto di consistenza appropriata. Avvolgere la pasta di pane intorno a spiedini e cuocerla sulla brace. Tagliare le verdure e la salsiccia in modo da creare degli spiedini. Realizzare una griglia per cuocere il pesce e il pollo."
+  "recipe": "Avvolgere la patata nella carta stagnola e seppellirla nella brace per circa 30 minuti. Preparare l'impasto per il pane miscelando la farina e il sale con acqua (quanto basta) fino a ottenere un impasto di consistenza appropriata. Avvolgere la pasta di pane intorno a spiedini e cuocerla sulla brace. Tagliare le verdure e la salsiccia in modo da creare degli spiedini. Realizzare una griglia per cuocere il pesce e il pollo.",
+  "alternativa_veg": "Pranzo Trapper vegetariano"
  },
  {
   "name": "Crema di zucca",
@@ -10844,5 +10846,136 @@
    }
   ],
   "recipe": "Versare lo yogurt in una tazza, aggiungervi mezzo cucchiaino di miele e mescolare bene. Sbucciare le noci, spezzettarle e incorporare con l'uvetta allo yogurt. (le uvette dolcificano)"
+ },
+ {
+  "name": "Pranzo al sacco vegetariano",
+  "category": "primo",
+  "flags": [
+   "FORMAGGIO",
+   "VERDURA"
+  ],
+  "ele": 0,
+  "route": 1,
+  "auto": false,
+  "time_min": 15,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "Mozzarella",
+    "dose": 70,
+    "unit": "gr"
+   },
+   {
+    "name": "Pomodori",
+    "dose": 120,
+    "unit": "gr"
+   },
+   {
+    "name": "Panini",
+    "dose": 2,
+    "unit": "unità"
+   },
+   {
+    "name": "Provolone dolce",
+    "dose": 40,
+    "unit": "gr"
+   },
+   {
+    "name": "Lattuga",
+    "dose": 20,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Un panino a testa con mozzarella e pomodoro, e un panino con provolone e insalata."
+ },
+ {
+  "name": "Pranzo Trapper vegetariano",
+  "category": "primo",
+  "flags": [
+   "FORMAGGIO",
+   "PATATE",
+   "VERDURA"
+  ],
+  "ele": 0,
+  "route": 1,
+  "auto": false,
+  "time_min": 90,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "Patate",
+    "dose": 150,
+    "unit": "gr"
+   },
+   {
+    "name": "Farina",
+    "dose": 50,
+    "unit": "gr"
+   },
+   {
+    "name": "Acqua",
+    "dose": 30,
+    "unit": "ml"
+   },
+   {
+    "name": "Sale marino",
+    "dose": 0.3,
+    "unit": "gr"
+   },
+   {
+    "name": "Zucchine",
+    "dose": 40,
+    "unit": "gr"
+   },
+   {
+    "name": "Melanzana",
+    "dose": 40,
+    "unit": "gr"
+   },
+   {
+    "name": "Peperone",
+    "dose": 40,
+    "unit": "gr"
+   },
+   {
+    "name": "Provolone dolce",
+    "dose": 50,
+    "unit": "gr"
+   },
+   {
+    "name": "Carta stagnola",
+    "dose": 0,
+    "unit": "qb"
+   }
+  ],
+  "recipe": "Avvolgere la patata nella carta stagnola e seppellirla nella brace per circa 30 minuti. Preparare l'impasto per il pane miscelando la farina e il sale con acqua (quanto basta) fino a ottenere un impasto di consistenza appropriata. Avvolgere la pasta di pane intorno a spiedini e cuocerla sulla brace. Tagliare le verdure e il provolone a cubetti e alternarli su spiedini da cuocere sulla brace (il provolone va messo sul fuoco solo per pochi minuti, finché non si ammorbidisce)."
  }
 ]

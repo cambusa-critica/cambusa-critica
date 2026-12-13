@@ -15,6 +15,7 @@ export default defineConfig({
   base,
   define: { __APP_VERSION__: JSON.stringify(version) },
   resolve: { alias: { '@data': dataDir } },
+  build: { chunkSizeWarningLimit: 800 }, // i dati (ricette, ingredienti) sono nel bundle per l'uso offline
   server: { fs: { allow: ['..'] }, host: true },
   plugins: [
     react(),

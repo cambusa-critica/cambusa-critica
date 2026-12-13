@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import { Link } from 'react-router'
 import { CATEGORIES, RECIPES } from '../lib/data'
+import { ALLERGENS, isVegetarian, recipeAllergens } from '../lib/dieta'
 import type { Category } from '../lib/types'
 import { useStored } from '../lib/useStored'
 
@@ -10,13 +11,18 @@ interface Filters {
   noOven: boolean
   route: boolean
   seasonNow: boolean
+  veg: boolean
+  /** allergeni da escludere */
+  senza: string[]
 }
+
+const EXCLUDABLE = ['glutine', 'latte', 'uova', 'pesce', 'frutta_guscio', 'sedano', 'sesamo']
 
 const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
 
 export default function Ricette() {
   const [f, setF] = useStored<Filters>('filtri-ricette', {
-    q: '', category: '', noOven: false, route: false, seasonNow: false,
+    q: '', category: '', noOven: false, route: false, seasonNow: false, veg: false, senza: [],
   })
   const month = new Date().getMonth() + 1
 
@@ -28,6 +34,8 @@ export default function Ricette() {
         (!f.noOven || r.ele !== 1) &&
         (!f.route || r.route === 1) &&
         (!f.seasonNow || r.months_fresh.includes(month)) &&
+        (!f.veg || isVegetarian(r)) &&
+        (f.senza.length === 0 || !recipeAllergens(r).some((a) => f.senza.includes(a))) &&
         (!q || norm(r.name).includes(q) || r.ingredients.some((i) => norm(i.name).includes(q))),
     ).sort((a, b) => a.name.localeCompare(b.name, 'it'))
   }, [f, month])
@@ -36,7 +44,10 @@ export default function Ricette() {
 
   return (
     <section>
-      <h1>Ricette</h1>
+      <div className="title-row">
+        <h1>Ricette</h1>
+        <Link className="mini" to="/proponi">Proponi una ricetta</Link>
+      </div>
       <div className="filters">
         <input
           type="search"
@@ -63,6 +74,16 @@ export default function Ricette() {
           <label><input type="checkbox" checked={f.noOven} onChange={(e) => set({ noOven: e.target.checked })} /> Senza forno/elettricità</label>
           <label><input type="checkbox" checked={f.route} onChange={(e) => set({ route: e.target.checked })} /> Adatte alla route</label>
           <label><input type="checkbox" checked={f.seasonNow} onChange={(e) => set({ seasonNow: e.target.checked })} /> Di stagione ora</label>
+          <label><input type="checkbox" checked={f.veg} onChange={(e) => set({ veg: e.target.checked })} /> Vegetariane</label>
+        </div>
+        <div className="chips" role="group" aria-label="Senza allergeni">
+          <span className="chips-label">Senza:</span>
+          {EXCLUDABLE.map((a) => (
+            <button key={a} className={f.senza.includes(a) ? 'chip on' : 'chip'} aria-pressed={f.senza.includes(a)}
+              onClick={() => set({ senza: f.senza.includes(a) ? f.senza.filter((x) => x !== a) : [...f.senza, a] })}>
+              {ALLERGENS[a]}
+            </button>
+          ))}
         </div>
       </div>
       <p className="muted">{list.length} ricette</p>

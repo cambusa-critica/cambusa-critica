@@ -3,7 +3,7 @@ import EditableMenu from '../components/EditableMenu'
 import GroupForm from '../components/GroupForm'
 import MenuTabs from '../components/MenuTabs'
 import Valutazione from '../components/Valutazione'
-import { dayDate, generateDay, generateMenu, rng } from '../lib/genera'
+import { dayDate, eligible, generateDay, generateMenu, rng } from '../lib/genera'
 import { shareOrDownload, type SavedMenu } from '../lib/mioMenu'
 import { useMenus } from '../lib/useMenus'
 import { daysWithoutWholegrain, outOfSeason } from '../lib/valuta'
@@ -72,7 +72,8 @@ export default function MioMenu() {
         ]} />
       </div>
 
-      <MenuTabs days={m.days} group={m.opts.group} storageKey={`menu-${m.id}`} dayLabel={dayLabel}>
+      <MenuTabs days={m.days} group={m.opts.group} storageKey={`menu-${m.id}`} dayLabel={dayLabel}
+        vegOk={(r, d) => eligible(r, m.opts, monthOf(d))}>
         <EditableMenu
           days={m.days}
           opts={m.opts}

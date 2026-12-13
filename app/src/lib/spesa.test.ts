@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { recipeById, SLOTS, TEMPLATES } from './menu'
-import { formatShopping, shoppingList } from './spesa'
+import { ingredientOf as info } from './data'
+import { formatShopping, shoppingList, totalCost } from './spesa'
 import type { Group } from './types'
 
 const group: Group = { branca: 'lc', male: 10, female: 10, activity: 1 }
@@ -38,5 +39,36 @@ describe('lista della spesa', () => {
     expect(formatShopping({ dose: 850, unit: 'ml' })).toBe('850 ml')
     expect(formatShopping({ dose: 0, unit: 'qb' })).toBe('q.b.')
     expect(formatShopping({ dose: 3, unit: 'spicchio' })).toBe('3 spicchi')
+  })
+})
+
+describe('vegetariani, celiaci e costi', () => {
+  const t = TEMPLATES[0]
+  const kg = (items: ReturnType<typeof shoppingList>, re: RegExp) =>
+    items.filter((x) => re.test(x.name)).reduce((s, x) => s + x.dose, 0)
+
+  it('con dei vegetariani si compra meno carne e pesce', () => {
+    const base = shoppingList(t.days, group)
+    const veg = shoppingList(t.days, { ...group, vegetariani: 5 })
+    const meat = /pollo|tacchino|vitellone|manzo|salsiccia|merluzzo|nasello|orata|palombo|sogliola|affettato/i
+    expect(kg(veg, meat)).toBeLessThan(kg(base, meat) * 0.8)
+  })
+  it('tutti vegetariani: niente carne né pesce in lista', () => {
+    const veg = shoppingList(t.days, { ...group, vegetariani: 20 })
+    for (const x of veg) expect(info(x.name)?.vegetariano).not.toBe(false)
+  })
+  it('per i celiaci la loro parte di pasta diventa senza glutine', () => {
+    const base = shoppingList(t.days, group)
+    const cel = shoppingList(t.days, { ...group, celiaci: 2 })
+    const pasta = kg(base, /^Pasta$/)
+    const sg = kg(cel, /^Pasta senza glutine$/)
+    expect(sg).toBeGreaterThan(pasta * 0.05)
+    expect(sg + kg(cel, /^Pasta$/)).toBeGreaterThan(pasta * 0.95)
+  })
+  it('stima un costo plausibile', () => {
+    const items = shoppingList(t.days, group)
+    const perPersonDay = totalCost(items) / 20 / t.days.length
+    expect(perPersonDay).toBeGreaterThan(2)
+    expect(perPersonDay).toBeLessThan(15)
   })
 })

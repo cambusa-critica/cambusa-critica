@@ -118,7 +118,8 @@ input[type=search] { width: 100%; font-size: 1.05rem; }
 .reparto { break-inside: avoid; margin-bottom: 1rem; }
 .reparto h3 { margin: 0 0 .25rem; color: var(--orange); font-size: .95rem; text-transform: uppercase; letter-spacing: .04em; }
 .reparto ul { list-style: none; margin: 0; padding: 0; }
-.reparto li label { display: flex; align-items: center; gap: .5rem; padding: .3rem 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+.reparto li { border-bottom: 1px solid var(--line); }
+.reparto li label { display: flex; align-items: center; gap: .5rem; padding: .3rem 0; cursor: pointer; }
 .reparto input { accent-color: var(--green); }
 .reparto .name { flex: 1; }
 .reparto .qty { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -241,7 +242,7 @@ a.primary { font-size: .95rem; padding: .45rem 1.1rem; }
 .text li { margin-bottom: .35rem; }
 .recs li::marker { color: var(--green); font-weight: 700; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.months { margin: .75rem 0 1rem; }
+.month-picker { margin: .75rem 0 1rem; }
 .season-now { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
 .season-now h2 { margin-top: 0; }
 .season-now p { margin: 0; }
@@ -255,4 +256,43 @@ a.primary { font-size: .95rem; padding: .45rem 1.1rem; }
 .season-table td { width: 2rem; height: 1.6rem; border: 2px solid var(--paper); background: #f1ede3; border-radius: 6px; }
 .season-table td.on { background: var(--green); }
 .season-table td.cur { box-shadow: inset 0 0 0 2px var(--orange); }
-@media print { .months { display: none; } }
+@media print { .month-picker { display: none; } }
+
+/* Diete, allergeni e costi */
+.diet-tags { display: flex; flex-wrap: wrap; gap: .4rem; margin: -.25rem 0 1rem; }
+.tag { font-size: .8rem; padding: .15rem .6rem; border-radius: 999px; }
+.tag.ok { background: #dcebd0; color: var(--green-dark); }
+.tag.warn { background: #f6e3d3; color: #7a4520; }
+.chips-label { align-self: center; font-size: .9rem; color: var(--muted); }
+.ingredients tr.sub td { font-size: .9rem; padding-top: 0; }
+.diet-note { margin: .75rem 0 0; }
+.small { font-size: .85rem; }
+.veg-alt { margin-top: .25rem; font-size: .9rem; }
+.veg-alt select { font-size: .9rem; }
+.veg-alt-line { display: block; font-size: .9rem; color: var(--muted); }
+.cost-head { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; justify-content: space-between; margin-bottom: .5rem; }
+.cost-head p { margin: 0; }
+.spesa li { display: flex; align-items: center; gap: .5rem; }
+.spesa li label { flex: 1; }
+.spesa .cost { font-size: .8rem; color: var(--muted); white-space: nowrap; min-width: 4.2rem; text-align: right; }
+.price-edit { font-size: .8rem; white-space: nowrap; }
+.price-edit input { width: 4.5rem; font-size: .85rem; padding: .1rem .3rem; }
+button.link { background: none; border: none; padding: 0; color: var(--green-dark); text-decoration: underline; cursor: pointer; font: inherit; }
+.proposal { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem 1rem; }
+.proposal .wide { grid-column: 1 / -1; }
+.proposal fieldset { border: 1px solid var(--line); border-radius: var(--radius); padding: .6rem .8rem .8rem; margin: 0; }
+.proposal legend { padding: 0 .3rem; font-weight: 600; }
+.proposal textarea { font: inherit; width: 100%; box-sizing: border-box; padding: .45rem .55rem; border: 1px solid var(--line); border-radius: 8px; }
+.ing-row { display: grid; grid-template-columns: 1fr 6rem 6.5rem auto; gap: .4rem; margin-bottom: .4rem; }
+.checks { display: flex; flex-direction: column; gap: .3rem; justify-content: center; }
+.checks label { flex-direction: row; align-items: center; gap: .4rem; }
+.errors { color: #9a3412; margin: 0; }
+@media (max-width: 560px) {
+  .proposal { grid-template-columns: 1fr; }
+  .ing-row { grid-template-columns: 1fr 5.5rem auto; }
+  .ing-row > :first-child { grid-column: 1 / -1; }
+}
+.proposal input:not([type=checkbox]), .proposal select, .proposal textarea { width: 100%; box-sizing: border-box; min-width: 0; }
+.proposal .checks label { display: flex; color: var(--ink); font-size: .95rem; }
+.proposal .actions { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.proposal .chips .chip { padding: .25rem .65rem; }

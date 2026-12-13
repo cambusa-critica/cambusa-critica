@@ -100,10 +100,8 @@ Nella lista della spesa compaiono su righe separate:
 - [ ] **Da controllare**: alcuni abbinamenti sono una scelta. Per esempio "Affettato" → prosciutto cotto,
   "Vitellone in pezzo unico" → taglio da spezzatino, "Vitellone magro tritato" → girello, "Latte" →
   parzialmente scremato, "Succo di frutta 100%" → succo di frutta generico.
-- [ ] **Senza fonte CREA** (32, per lo più spezie, prodotti pronti e semi): aceto, alloro, capperi, casera,
-  farina tipo 2, fresella, pizzoccheri, ricotta salata, semi vari, taralli… L'elenco completo lo stampa
-  `python3 tools/check_data.py`. Contano poco sul totale, ma si possono completare con i valori delle
-  etichette.
+- [x] **Senza voce CREA** (32, per lo più spezie, prodotti pronti e semi): completati con valori tipici da
+  etichetta (`fonte: "valore tipico da etichetta"`), per esempio casera 357, taralli 490, fresella 380.
 
 ---
 
@@ -124,21 +122,23 @@ Nella lista della spesa compaiono su righe separate:
 
 ---
 
-## 6. Nuove funzioni proposte
+## 6. Nuove funzioni
 
-Tutte approvate il 14/12/2026: da sviluppare.
+Approvate il 14/12/2026 e realizzate:
 
-- [ ] **Vegetariani e celiaci**: la 3.1 l'aveva previsto, ma non l'ha mai completato. Le ricette già
-  vegetariane sono molte (30 primi su 31, 19 secondi su 33, 21 piatti unici su 28). Proposta: indicare
-  quante persone sono vegetariane o celiache, e la lista della spesa aggiunge le porzioni alternative
-  (per esempio pasta senza glutine).
-- [ ] **Allergeni** (glutine, latte, uova, frutta a guscio…) sulla scheda di ogni ricetta, ricavati dagli
-  ingredienti.
-- [ ] **Costo stimato** del campo, con prezzi indicativi aggiornabili.
-- [ ] **Proponi una ricetta**: modulo che prepara una mail a cambusecritiche.ricette@gmail.com, come
-  "Contribuisci" nella 3.1.
-
----
+- [x] **Vegetariani e celiaci**: nel gruppo si indica quanti sono. Per ogni piatto con carne o pesce il
+  menù propone un'alternativa vegetariana (modificabile), e la spesa compra le porzioni giuste di entrambi.
+  Per i celiaci la loro parte degli ingredienti con glutine diventa l'equivalente senza glutine (campo
+  `senza_glutine` in `data/ingredients.json`; orzo e farro diventano riso).
+  Aggiunte le varianti *Pranzo al sacco vegetariano* e *Pranzo Trapper vegetariano* (**da rivedere**).
+- [x] **Allergeni** sulla scheda di ogni ricetta (14 allergeni del Reg. UE 1169/2011, ricavati dagli
+  ingredienti) e filtri "Vegetariane" e "Senza: glutine, latte, uova…" nelle ricette.
+  Da sapere: parmigiano e pecorino sono contati come vegetariani anche se fatti con caglio animale.
+- [x] **Costo stimato** della spesa, totale e a persona al giorno (i menù modello costano 4,80-6,40 € a
+  persona al giorno). I prezzi (campo `prezzo`, €/kg) sono **stime mie**, da verificare; ognuno può
+  correggerli con quelli dei propri fornitori, e restano salvati sul dispositivo.
+- [x] **Proponi una ricetta**: modulo che prepara la mail a cambusecritiche.ricette@gmail.com, con in fondo i
+  dati già nel formato di `data/recipes.json`.
 
 ## 7. Già corretto
 

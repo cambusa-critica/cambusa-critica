@@ -1,5 +1,8 @@
 import { Link, useParams } from 'react-router'
-import { CATEGORIES, MONTHS, RECIPES, recipeKcal } from '../lib/data'
+import { CATEGORIES, ingredientOf, MONTHS, RECIPES, recipeCost, recipeKcal } from '../lib/data'
+import { ALLERGENS, isGlutenFree, isVegetarian, recipeAllergens, vegAlternative } from '../lib/dieta'
+import { SLOTS } from '../lib/menu'
+import { euro } from '../lib/spesa'
 import { formatDose, totalDose } from '../lib/dosi'
 import GroupForm from '../components/GroupForm'
 import type { Group } from '../lib/types'
@@ -19,9 +22,17 @@ export default function Ricetta() {
     )
   }
 
-  const people = g.male + g.female
-
   const kcal = recipeKcal(r)
+  const allergens = recipeAllergens(r)
+  const veg = isVegetarian(r)
+  const total = g.male + g.female
+  // per i vegetariani si propone un'altra ricetta: qui le dosi sono per gli altri
+  const vegAlt = !veg && (g.vegetariani ?? 0) > 0
+    ? vegAlternative([{ [SLOTS.find((s) => s.category === r.category)!.key]: r.id }], 0, SLOTS.find((s) => s.category === r.category)!.key)
+    : undefined
+  const people = vegAlt ? total - (g.vegetariani ?? 0) : total
+  const share = total > 0 ? people / total : 0
+  const celiaci = Math.min(people, g.celiaci ?? 0)
 
   return (
     <article>
@@ -33,7 +44,15 @@ export default function Ricetta() {
         {kcal > 0 && ` · circa ${Math.round(kcal)} kcal a porzione (L/C)`}
         {r.ele === 1 && ' · serve forno/elettricità'}
         {r.route === 1 && ' · adatta alla route'}
+        {recipeCost(r) > 0 && ` · circa ${euro(recipeCost(r))} a porzione`}
       </p>
+      <div className="diet-tags">
+        {veg && <span className="tag ok">Vegetariana</span>}
+        {isGlutenFree(r) && <span className="tag ok">Senza glutine</span>}
+        {allergens.length > 0 && (
+          <span className="tag warn">Contiene: {allergens.map((a) => ALLERGENS[a]).join(', ')}</span>
+        )}
+      </div>
 
       <div className="grid2">
         <section className="panel">
@@ -46,14 +65,36 @@ export default function Ricetta() {
           ) : (
             <table className="ingredients">
               <tbody>
-                {r.ingredients.map((i) => (
-                  <tr key={i.name}>
-                    <td>{i.name}</td>
-                    <td className="qty">{people > 0 ? formatDose(totalDose(i.dose, i.unit, i.name, g), i.unit) : '–'}</td>
-                  </tr>
-                ))}
+                {r.ingredients.flatMap((i) => {
+                  const dose = people > 0 ? totalDose(i.dose, i.unit, i.name, g) * share : 0
+                  const sg = ingredientOf(i.name)?.senza_glutine
+                  const sgDose = sg && celiaci > 0 ? (dose * celiaci) / people : 0
+                  const rows = [
+                    <tr key={i.name}>
+                      <td>{i.name}</td>
+                      <td className="qty">{people > 0 ? formatDose(dose - sgDose, i.unit) : '–'}</td>
+                    </tr>,
+                  ]
+                  if (sgDose > 0) rows.push(
+                    <tr key={`${i.name}-sg`} className="sub">
+                      <td>↳ {sg} <span className="muted">(per {celiaci} {celiaci === 1 ? 'celiaco' : 'celiaci'})</span></td>
+                      <td className="qty">{formatDose(sgDose, i.unit)}</td>
+                    </tr>,
+                  )
+                  return rows
+                })}
               </tbody>
             </table>
+          )}
+          {vegAlt && (
+            <p className="diet-note">
+              🌱 Per i {g.vegetariani} vegetariani: <Link to={`/ricette/${vegAlt.id}`}>{vegAlt.name}</Link>
+            </p>
+          )}
+          {celiaci > 0 && !isGlutenFree(r) && (
+            <p className="muted small">
+              Per i celiaci: cuoci le loro porzioni in pentole separate e usa prodotti con la spiga barrata.
+            </p>
           )}
         </section>
 

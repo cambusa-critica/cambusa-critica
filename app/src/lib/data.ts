@@ -47,4 +47,14 @@ export function recipeKcal(r: Recipe): number {
   }, 0)
 }
 
+/** Costo indicativo di una porzione (dosi di base) con i prezzi degli ingredienti. */
+export function recipeCost(r: Recipe): number {
+  return r.ingredients.reduce((sum, i) => {
+    const ing = ingredientOf(i.name)
+    if (!ing?.prezzo) return sum
+    const grams = i.unit === 'gr' || i.unit === 'ml' ? i.dose : ing.peso_unita ? i.dose * ing.peso_unita : 0
+    return sum + (grams / 1000) * ing.prezzo
+  }, 0)
+}
+
 export const MONTHS = ['gen', 'feb', 'mar', 'apr', 'mag', 'giu', 'lug', 'ago', 'set', 'ott', 'nov', 'dic']

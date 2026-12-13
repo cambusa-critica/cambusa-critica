@@ -1,3 +1,5 @@
+import { Link } from 'react-router'
+
 export default function Info() {
   return (
     <section className="panel prose">
@@ -18,7 +20,8 @@ export default function Info() {
       </p>
       <h2>Contatti</h2>
       <p>
-        Hai una ricetta da proporre o hai trovato un errore? Scrivici a{' '}
+        Hai una ricetta da proporre? Usa il <Link to="/proponi">modulo per le proposte</Link>. Hai trovato un
+        errore o hai un suggerimento? Scrivici a{' '}
         <a href="mailto:cambusecritiche.ricette@gmail.com">cambusecritiche.ricette@gmail.com</a>.
       </p>
       <h2>Codice e licenze</h2>
