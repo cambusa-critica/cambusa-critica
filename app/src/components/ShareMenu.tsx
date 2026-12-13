@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { telegramLink, whatsappLink } from '../lib/condividi'
+import { isNative, nativeShareText } from '../lib/native'
 
 /** Pulsante "Condividi": WhatsApp, Telegram, altre app (se il dispositivo lo permette) o copia del testo. */
 export default function ShareMenu({ label, getText }: { label: string; getText: () => string }) {
@@ -27,9 +28,18 @@ export default function ShareMenu({ label, getText }: { label: string; getText: 
       {open && (
         <div className="share-menu" role="menu" aria-label={label}>
           <p className="muted small">{label}</p>
-          <a role="menuitem" href={whatsappLink(getText())} target="_blank" rel="noreferrer" onClick={() => setOpen(false)}>WhatsApp</a>
-          <a role="menuitem" href={telegramLink(getText())} target="_blank" rel="noreferrer" onClick={() => setOpen(false)}>Telegram</a>
-          {native && (
+          {isNative ? (
+            <button role="menuitem" onClick={() => {
+              nativeShareText(getText(), label).catch(() => {})
+              setOpen(false)
+            }}>WhatsApp, Telegram e altre app…</button>
+          ) : (
+            <>
+              <a role="menuitem" href={whatsappLink(getText())} target="_blank" rel="noreferrer" onClick={() => setOpen(false)}>WhatsApp</a>
+              <a role="menuitem" href={telegramLink(getText())} target="_blank" rel="noreferrer" onClick={() => setOpen(false)}>Telegram</a>
+            </>
+          )}
+          {native && !isNative && (
             <button role="menuitem" onClick={() => {
               navigator.share({ text: getText() }).catch(() => {})
               setOpen(false)
