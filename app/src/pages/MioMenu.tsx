@@ -1,29 +1,31 @@
-import { Link } from 'react-router'
+import { Link, useParams } from 'react-router'
 import EditableMenu from '../components/EditableMenu'
 import GroupForm from '../components/GroupForm'
 import MenuTabs from '../components/MenuTabs'
 import Valutazione from '../components/Valutazione'
 import { dayDate, generateDay, generateMenu, rng } from '../lib/genera'
-import { CURRENT_KEY, type SavedMenu } from '../lib/mioMenu'
-import { useStored } from '../lib/useStored'
+import { shareOrDownload, type SavedMenu } from '../lib/mioMenu'
+import { useMenus } from '../lib/useMenus'
 import { daysWithoutWholegrain, outOfSeason } from '../lib/valuta'
 
 const fmtDay = (d: Date) => d.toLocaleDateString('it-IT', { weekday: 'short', day: 'numeric', month: 'short' })
 
 export default function MioMenu() {
-  const [m, setM] = useStored<SavedMenu | null>(CURRENT_KEY, null)
+  const { id } = useParams()
+  const [list, setList] = useMenus()
+  const m = list.find((x) => x.id === id)
 
   if (!m) {
     return (
       <section className="panel">
-        <h1>Il mio menù</h1>
-        <p>Non hai ancora un menù.</p>
-        <p><Link to="/crea">Creane uno nuovo</Link> oppure parti da un <Link to="/modelli">menù modello</Link>.</p>
+        <h1>Menù non trovato</h1>
+        <p>Forse è stato eliminato. <Link to="/menu">Torna ai tuoi menù</Link>.</p>
       </section>
     )
   }
 
-  const update = (patch: Partial<SavedMenu>) => setM({ ...m, ...patch, updated: new Date().toISOString() })
+  const update = (patch: Partial<SavedMenu>) =>
+    setList(list.map((x) => (x.id === m.id ? { ...m, ...patch, updated: new Date().toISOString() } : x)))
   const dayLabel = (i: number) => `Giorno ${i + 1} · ${fmtDay(dayDate(m.opts.start, i))}`
   const monthOf = (i: number) => dayDate(m.opts.start, i).getMonth() + 1
   const people = m.opts.group.male + m.opts.group.female
@@ -42,7 +44,8 @@ export default function MioMenu() {
             if (confirm('Rigenerare tutto il menù? Le modifiche fatte a mano andranno perse.'))
               update({ days: generateMenu(m.opts) })
           }}>Rigenera tutto</button>
-          <Link className="mini" to="/crea">Nuovo menù</Link>
+          <button className="mini" onClick={() => shareOrDownload(m)}>Esporta</button>
+          <Link className="mini" to="/menu">I miei menù</Link>
         </div>
       </div>
       <p className="meta">
@@ -69,7 +72,7 @@ export default function MioMenu() {
         ]} />
       </div>
 
-      <MenuTabs days={m.days} group={m.opts.group} storageKey="mio-menu" dayLabel={dayLabel}>
+      <MenuTabs days={m.days} group={m.opts.group} storageKey={`menu-${m.id}`} dayLabel={dayLabel}>
         <EditableMenu
           days={m.days}
           opts={m.opts}

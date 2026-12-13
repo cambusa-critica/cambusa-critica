@@ -69,6 +69,9 @@ describe('evaluate', () => {
   it('un giorno solo non si valuta', () => {
     expect(evaluate(generateMenu({ ...base, days: 1 }, 1))).toBeNull()
   })
+  it('un menù vuoto non si valuta', () => {
+    expect(evaluate([{}, {}, {}] as never)).toBeNull()
+  })
   it('punteggio tra 0 e 100, massimo 100', () => {
     for (const t of TEMPLATES) {
       const e = evaluate(t.days)!

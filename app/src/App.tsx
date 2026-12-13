@@ -1,52 +1,73 @@
-import { HashRouter, NavLink, Route, Routes } from 'react-router'
+import { useEffect } from 'react'
+import { HashRouter, NavLink, Route, Routes, useLocation } from 'react-router'
+import Icon from './components/Icon'
 import CreaMenu from './pages/CreaMenu'
 import Home from './pages/Home'
-import MioMenu from './pages/MioMenu'
+import InArrivo from './pages/InArrivo'
 import Info from './pages/Info'
+import MieiMenu from './pages/MieiMenu'
+import MioMenu from './pages/MioMenu'
 import Modelli from './pages/Modelli'
 import Modello from './pages/Modello'
-import InArrivo from './pages/InArrivo'
 import Ricetta from './pages/Ricetta'
 import Ricette from './pages/Ricette'
 
 const NAV = [
-  { to: '/', label: 'Home', end: true },
-  { to: '/crea', label: 'Crea menù' },
-  { to: '/menu', label: 'Il mio menù' },
-  { to: '/modelli', label: 'Menù modello' },
-  { to: '/ricette', label: 'Ricette' },
-  { to: '/info', label: 'Info' },
+  { to: '/', label: 'Home', short: 'Home', icon: 'home', end: true },
+  { to: '/crea', label: 'Crea menù', short: 'Crea', icon: 'crea' },
+  { to: '/menu', label: 'I miei menù', short: 'I miei', icon: 'menu' },
+  { to: '/modelli', label: 'Menù modello', short: 'Modelli', icon: 'modelli' },
+  { to: '/ricette', label: 'Ricette', short: 'Ricette', icon: 'ricette' },
+  { to: '/info', label: 'Info', short: 'Info', icon: 'info' },
 ]
+
+/** A ogni cambio di pagina si torna in cima (tranne quando cambia solo la scheda ?vista=…). */
+function ScrollToTop() {
+  const { pathname } = useLocation()
+  useEffect(() => window.scrollTo(0, 0), [pathname])
+  return null
+}
 
 export default function App() {
   return (
     <HashRouter>
+      <ScrollToTop />
       <header className="topbar">
         <NavLink to="/" className="brand">
           <img src="./icon-64.png" alt="" width={36} height={36} />
           <span>Cambusa Critica</span>
         </NavLink>
-        <nav>
+        <nav className="nav-top" aria-label="Navigazione principale">
           {NAV.map((n) => (
-            <NavLink key={n.to} to={n.to} end={n.end}>
-              {n.label}
-            </NavLink>
+            <NavLink key={n.to} to={n.to} end={n.end}>{n.label}</NavLink>
           ))}
         </nav>
+        <NavLink to="/info" className="info-link" aria-label="Info">
+          <Icon name="info" />
+        </NavLink>
       </header>
       <main>
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/ricette" element={<Ricette />} />
-          <Route path="/ricette/:id" element={<Ricetta />} />
           <Route path="/crea" element={<CreaMenu />} />
-          <Route path="/menu" element={<MioMenu />} />
+          <Route path="/menu" element={<MieiMenu />} />
+          <Route path="/menu/:id" element={<MioMenu />} />
           <Route path="/modelli" element={<Modelli />} />
           <Route path="/modelli/:id" element={<Modello />} />
+          <Route path="/ricette" element={<Ricette />} />
+          <Route path="/ricette/:id" element={<Ricetta />} />
           <Route path="/info" element={<Info />} />
           <Route path="*" element={<InArrivo />} />
         </Routes>
       </main>
+      <nav className="nav-bottom" aria-label="Navigazione">
+        {NAV.filter((n) => n.icon !== 'info').map((n) => (
+          <NavLink key={n.to} to={n.to} end={n.end}>
+            <Icon name={n.icon} />
+            <span>{n.short}</span>
+          </NavLink>
+        ))}
+      </nav>
     </HashRouter>
   )
 }
