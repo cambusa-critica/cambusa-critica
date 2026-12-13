@@ -114,10 +114,10 @@ Nella lista della spesa compaiono su righe separate:
 | Concorso Cambusa Critica App (2016) | concluso | ✅ **tolto** (i menù vincitori restano tra i modelli) |
 | Calcolatore BMI | delicato sui minori | ✅ **tolto** |
 | Listino prodotti IRIS Bio (prezzi 2016) | prezzi superati | ✅ **prezzi tolti** da `data/listino.json` |
-| Le 10 raccomandazioni WCRF | testo del 2007 | aggiornare al *Third Expert Report* WCRF 2018 |
-| Codice europeo contro il cancro | — | verificare che sia l'edizione in vigore |
-| Cibo sano e scoutismo, Spesa critica, Junk food | testi validi | rileggere e portare nella sezione Strumenti |
-| Frutta e verdura di stagione | tabelle | portare nella sezione Strumenti (calendario interattivo) |
+| Le 10 raccomandazioni WCRF | testo del 2007 | ✅ **aggiornate** al *Third Expert Report* 2018 (Strumenti → Mangiare sano) |
+| Codice europeo contro il cancro | 4ª edizione (12 regole) | ✅ **aggiornato** alla 5ª edizione (ottobre 2025): riportati i punti su alimentazione, peso, attività fisica e alcol, dal testo ufficiale italiano |
+| Cibo sano e scoutismo, Spesa critica, Junk food | testi validi | ✅ **portati** in Strumenti, riscritti in forma più breve; aggiunti "Leggere l'etichetta" e "Passi verso una cambusa critica". Tolte le statistiche sui bambini italiani, ormai datate. **Da rileggere** |
+| Frutta e verdura di stagione | immagini | ✅ **portate**: mesi trascritti in `data/stagionalita.json`, calendario interattivo per mese in Strumenti |
 | Manuale | riferito alla vecchia app | riscrivere per la nuova |
 | Link a issuu e Facebook | da verificare | ✅ **tolti**; da aggiungere eventuali canali attuali |
 | "Autore: Cambusa Critica App" nei modelli | — | va bene così? |

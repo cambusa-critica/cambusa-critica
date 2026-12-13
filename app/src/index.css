@@ -234,3 +234,25 @@ a.primary { font-size: .95rem; padding: .45rem 1.1rem; }
   .nav-bottom a.active svg { background: var(--green-light); border-radius: 999px; padding: 0 .9rem; width: 3.2rem; box-sizing: content-box; }
 }
 @media print { .nav-bottom, .info-link { display: none !important; } }
+
+/* Strumenti */
+.text { max-width: 46rem; }
+.text h2 { margin-top: 1.6rem; }
+.text li { margin-bottom: .35rem; }
+.recs li::marker { color: var(--green); font-weight: 700; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.months { margin: .75rem 0 1rem; }
+.season-now { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+.season-now h2 { margin-top: 0; }
+.season-now p { margin: 0; }
+.season-table-wrap { overflow-x: auto; }
+.season-table { border-collapse: collapse; font-size: .85rem; min-width: 34rem; }
+.season-table th { font-weight: 600; padding: .2rem .35rem; }
+.season-table thead th { text-transform: uppercase; font-size: .75rem; color: var(--muted); }
+.season-table thead th.cur { color: var(--green-dark); }
+.season-table tbody th { text-align: left; white-space: nowrap; padding-right: .75rem; width: 11rem; }
+.season-table { margin-bottom: 1rem; }
+.season-table td { width: 2rem; height: 1.6rem; border: 2px solid var(--paper); background: #f1ede3; border-radius: 6px; }
+.season-table td.on { background: var(--green); }
+.season-table td.cur { box-shadow: inset 0 0 0 2px var(--orange); }
+@media print { .months { display: none; } }
