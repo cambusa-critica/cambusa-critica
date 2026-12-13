@@ -1,0 +1,16 @@
+[
+ {"key": "br",  "meal": "colazione", "category": "colazione",    "label": "Colazione"},
+ {"key": "pr1", "meal": "pranzo",    "category": "primo",        "label": "Primo"},
+ {"key": "pr2", "meal": "pranzo",    "category": "secondo",      "label": "Secondo"},
+ {"key": "prc", "meal": "pranzo",    "category": "piatto_unico", "label": "Piatto unico"},
+ {"key": "pr3", "meal": "pranzo",    "category": "contorno",     "label": "Contorno"},
+ {"key": "prf", "meal": "pranzo",    "category": "frutta",       "label": "Frutta"},
+ {"key": "prp", "meal": "pranzo",    "category": "pane",         "label": "Pane"},
+ {"key": "sn",  "meal": "merenda",   "category": "merenda",      "label": "Merenda"},
+ {"key": "ce1", "meal": "cena",      "category": "primo",        "label": "Primo"},
+ {"key": "ce2", "meal": "cena",      "category": "secondo",      "label": "Secondo"},
+ {"key": "cec", "meal": "cena",      "category": "piatto_unico", "label": "Piatto unico"},
+ {"key": "ce3", "meal": "cena",      "category": "contorno",     "label": "Contorno"},
+ {"key": "cef", "meal": "cena",      "category": "frutta",       "label": "Frutta"},
+ {"key": "cep", "meal": "cena",      "category": "pane",         "label": "Pane"}
+]

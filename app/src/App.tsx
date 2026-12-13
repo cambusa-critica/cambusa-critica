@@ -1,6 +1,8 @@
 import { HashRouter, NavLink, Route, Routes } from 'react-router'
 import Home from './pages/Home'
 import Info from './pages/Info'
+import Modelli from './pages/Modelli'
+import Modello from './pages/Modello'
 import InArrivo from './pages/InArrivo'
 import Ricetta from './pages/Ricetta'
 import Ricette from './pages/Ricette'
@@ -8,6 +10,7 @@ import Ricette from './pages/Ricette'
 const NAV = [
   { to: '/', label: 'Home', end: true },
   { to: '/crea', label: 'Crea menù' },
+  { to: '/modelli', label: 'Menù modello' },
   { to: '/ricette', label: 'Ricette' },
   { to: '/info', label: 'Info' },
 ]
@@ -33,6 +36,8 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/ricette" element={<Ricette />} />
           <Route path="/ricette/:id" element={<Ricetta />} />
+          <Route path="/modelli" element={<Modelli />} />
+          <Route path="/modelli/:id" element={<Modello />} />
           <Route path="/info" element={<Info />} />
           <Route path="*" element={<InArrivo />} />
         </Routes>

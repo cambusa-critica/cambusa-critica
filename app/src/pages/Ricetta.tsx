@@ -1,17 +1,9 @@
 import { Link, useParams } from 'react-router'
 import { CATEGORIES, kcalOf, MONTHS, RECIPES } from '../lib/data'
 import { formatDose, totalDose } from '../lib/dosi'
-import type { Branca, Group } from '../lib/types'
+import GroupForm from '../components/GroupForm'
+import type { Group } from '../lib/types'
 import { useStored } from '../lib/useStored'
-
-const BRANCHE: { id: Branca; label: string }[] = [
-  { id: 'lc', label: 'L/C (8-11 anni)' },
-  { id: 'eg', label: 'E/G (12-16 anni)' },
-  { id: 'rs', label: 'R/S (16-21 anni)' },
-  { id: 'coca', label: 'Co.Ca. (adulti)' },
-]
-
-const ACTIVITIES = ['Sedentaria', 'Campo scout', 'Route (di cammino)']
 
 export default function Ricetta() {
   const { id } = useParams()
@@ -27,11 +19,6 @@ export default function Ricetta() {
     )
   }
 
-  const set = (patch: Partial<Group>) => {
-    const next = { ...g, ...patch }
-    if (next.branca !== 'rs' && next.activity === 2) next.activity = 1
-    setG(next)
-  }
   const people = g.male + g.female
 
   // kcal a porzione (dose di base), solo per ingredienti in grammi o ml con valore noto
@@ -55,30 +42,7 @@ export default function Ricetta() {
       <div className="grid2">
         <section className="panel">
           <h2>Per il tuo gruppo</h2>
-          <div className="form">
-            <label>
-              Branca
-              <select value={g.branca} onChange={(e) => set({ branca: e.target.value as Branca })}>
-                {BRANCHE.map((b) => <option key={b.id} value={b.id}>{b.label}</option>)}
-              </select>
-            </label>
-            <label>
-              Maschi
-              <input type="number" min={0} max={500} value={g.male}
-                onChange={(e) => set({ male: Math.max(0, Number(e.target.value) || 0) })} />
-            </label>
-            <label>
-              Femmine
-              <input type="number" min={0} max={500} value={g.female}
-                onChange={(e) => set({ female: Math.max(0, Number(e.target.value) || 0) })} />
-            </label>
-            <label>
-              Attività
-              <select value={g.activity} onChange={(e) => set({ activity: Number(e.target.value) as Group['activity'] })}>
-                {ACTIVITIES.map((a, i) => (i < 2 || g.branca === 'rs') && <option key={a} value={i}>{a}</option>)}
-              </select>
-            </label>
-          </div>
+          <GroupForm value={g} onChange={setG} />
 
           <h3>Ingredienti per {people} {people === 1 ? 'persona' : 'persone'}</h3>
           {r.ingredients.length === 0 ? (

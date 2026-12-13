@@ -11,7 +11,7 @@ const BRANCA = {
   coca: { coeff: 1.15, male: 1.2 }, // 30-59 anni
 } as const
 
-const UNIT_ITEMS = new Set(['unità', 'bustina', 'spicchio'])
+export const UNIT_ITEMS = new Set(['unità', 'bustina', 'spicchio'])
 
 /** Dose totale (non arrotondata) di un ingrediente per tutto il gruppo. */
 export function totalDose(baseDose: number, unit: string, ingredient: string, g: Group): number {
