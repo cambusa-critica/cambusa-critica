@@ -1,5 +1,5 @@
 import { Link, useParams } from 'react-router'
-import { CATEGORIES, kcalOf, MONTHS, RECIPES } from '../lib/data'
+import { CATEGORIES, MONTHS, RECIPES, recipeKcal } from '../lib/data'
 import { formatDose, totalDose } from '../lib/dosi'
 import GroupForm from '../components/GroupForm'
 import type { Group } from '../lib/types'
@@ -21,11 +21,7 @@ export default function Ricetta() {
 
   const people = g.male + g.female
 
-  // kcal a porzione (dose di base), solo per ingredienti in grammi o ml con valore noto
-  const kcal = r.ingredients.reduce((sum, i) => {
-    const k = kcalOf(i.name)
-    return (i.unit === 'gr' || i.unit === 'ml') && k !== undefined ? sum + (i.dose * k) / 100 : sum
-  }, 0)
+  const kcal = recipeKcal(r)
 
   return (
     <article>

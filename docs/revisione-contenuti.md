@@ -89,14 +89,21 @@ Nella lista della spesa compaiono su righe separate:
 
 ## 4. Valori nutrizionali
 
-- [ ] **kcal da verificare** (aggiunte nel 2026): alloro, baccalà ammollato, farina tipo 2, ricotta salata,
-  scorza di limone. Proposta: confrontarle con le Tabelle di composizione degli alimenti CREA.
-- [ ] **Peso degli ingredienti "a pezzi"**: uova, frutta e simili sono in "unità", quindi oggi non entrano nel
-  calcolo delle kcal (per esempio una frittata risulta ~60 kcal). Proposta: aggiungere un peso medio per
-  unità (uovo 50 g, mela 150 g, …).
-- [ ] **Fonte delle kcal**: i valori sono del 2014 e in parte non coincidono con il file
-  `Database_Ingredienti_Calorie.txt` della stessa epoca (per esempio l'aglio: 90 contro 135; per il CREA
-  l'aglio crudo ha 41 kcal). Proposta: riallineare tutto alle tabelle CREA.
+- [x] **Riallineati alle tabelle CREA** (14/12/2026): 146 ingredienti hanno ora le kcal delle
+  [Tabelle di composizione degli alimenti CREA](https://www.alimentinutrizione.it/tabelle-nutrizionali),
+  con il codice dell'alimento nel campo `fonte` di `data/ingredients.json`. Le differenze più grandi
+  rispetto ai valori del 2014 riguardano carni (vitellone 266 → 110-132, tacchino 212 → 107), affettato
+  (300 → 138, prosciutto cotto), lievito di birra (325 → 70), pan grattato (238 → 357) e alcune verdure.
+- [x] **Peso medio dei pezzi** (campo `peso_unita`, parte edibile): uovo 50 g, mela e pera 150 g, arancia
+  150 g, spicchio d'aglio 4 g, panino 60 g, ecc. Ora uova e frutta entrano nel calcolo delle kcal.
+- [x] "Lievito" separato in *Lievito di birra* (grammi) e *Lievito per dolci* (bustine).
+- [ ] **Da controllare**: alcuni abbinamenti sono una scelta. Per esempio "Affettato" → prosciutto cotto,
+  "Vitellone in pezzo unico" → taglio da spezzatino, "Vitellone magro tritato" → girello, "Latte" →
+  parzialmente scremato, "Succo di frutta 100%" → succo di frutta generico.
+- [ ] **Senza fonte CREA** (32, per lo più spezie, prodotti pronti e semi): aceto, alloro, capperi, casera,
+  farina tipo 2, fresella, pizzoccheri, ricotta salata, semi vari, taralli… L'elenco completo lo stampa
+  `python3 tools/check_data.py`. Contano poco sul totale, ma si possono completare con i valori delle
+  etichette.
 
 ---
 

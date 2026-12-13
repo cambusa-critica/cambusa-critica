@@ -29,9 +29,22 @@ export const RECIPES: Recipe[] = (recipesJson as Omit<Recipe, 'id'>[])
 
 export const INGREDIENTS: Ingredient[] = ingredientsJson as Ingredient[]
 
-const kcalByName = new Map(INGREDIENTS.map((i) => [i.name.toLowerCase(), i.kcal]))
-export function kcalOf(name: string): number | undefined {
-  return kcalByName.get(name.toLowerCase())
+const ingredientByName = new Map(INGREDIENTS.map((i) => [i.name.toLowerCase(), i]))
+export function ingredientOf(name: string): Ingredient | undefined {
+  return ingredientByName.get(name.toLowerCase())
+}
+
+/**
+ * kcal di una porzione di ricetta (dosi di base, L/C). Gli ingredienti a pezzi
+ * (unità, spicchi, bustine) si convertono in grammi con il loro peso medio.
+ */
+export function recipeKcal(r: Recipe): number {
+  return r.ingredients.reduce((sum, i) => {
+    const ing = ingredientOf(i.name)
+    if (!ing) return sum
+    const grams = i.unit === 'gr' || i.unit === 'ml' ? i.dose : ing.peso_unita ? i.dose * ing.peso_unita : 0
+    return sum + (grams * ing.kcal) / 100
+  }, 0)
 }
 
 export const MONTHS = ['gen', 'feb', 'mar', 'apr', 'mag', 'giu', 'lug', 'ago', 'set', 'ott', 'nov', 'dic']

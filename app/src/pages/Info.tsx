@@ -8,6 +8,14 @@ export default function Info() {
         <strong>sprechi</strong>. È gratuita, senza pubblicità e non raccoglie dati: tutto quello che inserisci
         resta sul tuo dispositivo.
       </p>
+      <h2>Fonti</h2>
+      <p>
+        Le calorie degli ingredienti vengono dalle{' '}
+        <a href="https://www.alimentinutrizione.it/tabelle-nutrizionali">Tabelle di composizione degli alimenti</a>{' '}
+        del CREA – Centro di ricerca Alimenti e Nutrizione. La valutazione dei menù segue le{' '}
+        <em>Linee guida per una sana alimentazione</em> (CREA, 2018). Le kcal indicate per le ricette sono una
+        stima per una porzione L/C.
+      </p>
       <h2>Contatti</h2>
       <p>
         Hai una ricetta da proporre o hai trovato un errore? Scrivici a{' '}

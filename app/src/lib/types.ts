@@ -31,6 +31,10 @@ export interface Ingredient {
   name: string
   /** kcal per 100 g */
   kcal: number
+  /** peso medio in grammi (parte edibile) di un pezzo, per gli ingredienti in unità/spicchi/bustine */
+  peso_unita?: number
+  /** origine del valore energetico, es. "CREA 005000 – Aglio" */
+  fonte?: string
   note?: string
   /** 'materiale' = non alimentare; 'non_acquistare' = escluso dalla spesa (es. acqua) */
   tipo?: string
