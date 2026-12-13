@@ -18,7 +18,8 @@ per campi e uscite: crea il menù, lo valuta, calcola le dosi e la lista della s
 
 ## Sviluppo in locale
 
-Serve [Node.js](https://nodejs.org) 22 o superiore.
+Serve [Node.js](https://nodejs.org) 24 (per la sola web app basta il 22). Per l'app Android vedi
+[`docs/stato-progetto.md`](docs/stato-progetto.md), che riassume anche decisioni e cose da fare.
 
 ```
 cd app
