@@ -8,6 +8,8 @@ import sys
 from pathlib import Path
 
 DATA = Path(__file__).resolve().parent.parent / "data"
+ALLERGENS = {"glutine", "crostacei", "uova", "pesce", "arachidi", "soia", "latte", "frutta_guscio",
+             "sedano", "senape", "sesamo", "solfiti", "lupini", "molluschi"}
 SECTIONS = {"Fresco", "Frigo", "Carne-Pesce", "Secco", "Conserve", "Condimenti", "Pane", "Altro"}
 
 
@@ -49,6 +51,25 @@ def main():
         if any(not 1 <= m <= 12 for m in r["months_fresh"]):
             errors.append(f"ricetta '{r['name']}': mese fuori intervallo")
 
+    by_name = {i["name"].lower(): i for i in ingredients}
+    for i in ingredients:
+        for a in i.get("allergeni", []):
+            if a not in ALLERGENS:
+                errors.append(f"ingrediente '{i['name']}': allergene sconosciuto '{a}'")
+        alt = i.get("senza_glutine")
+        if alt and (alt.lower() not in by_name or "glutine" in by_name[alt.lower()].get("allergeni", [])):
+            errors.append(f"ingrediente '{i['name']}': alternativa senza glutine '{alt}' assente o con glutine")
+        if alt is None and "glutine" in i.get("allergeni", []):
+            errors.append(f"ingrediente '{i['name']}': contiene glutine ma manca senza_glutine")
+    for r in recipes:
+        alt = r.get("alternativa_veg")
+        if alt:
+            alt_r = next((x for x in recipes if x["category"] == r["category"] and x["name"] == alt), None)
+            if alt_r is None:
+                errors.append(f"ricetta '{r['name']}': alternativa vegetariana '{alt}' non trovata")
+            elif any(by_name.get(i["name"].lower(), {}).get("vegetariano") is False for i in alt_r["ingredients"]):
+                errors.append(f"ricetta '{r['name']}': l'alternativa '{alt}' non è vegetariana")
+
     # ogni piatto di un menu modello va cercato nella categoria del suo pasto
     by_category = {}
     for r in recipes:
@@ -70,6 +91,10 @@ def main():
     print(f"{len(recipes)} ricette, {len(ingredients)} ingredienti, {len(templates)} menu modello")
     if to_check:
         print(f"kcal da verificare ({len(to_check)}): {', '.join(to_check)}")
+    no_price = sorted(i["name"] for i in ingredients
+                      if i["name"].lower() in used and "prezzo" not in i and i.get("tipo") is None)
+    if no_price:
+        print(f"senza prezzo ({len(no_price)}): {', '.join(no_price)}")
     if no_source:
         print(f"kcal senza fonte CREA ({len(no_source)}): {', '.join(no_source)}")
     if errors:

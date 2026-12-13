@@ -5,7 +5,7 @@ import MenuTabs from '../components/MenuTabs'
 import Valutazione from '../components/Valutazione'
 import { BRANCA_LABEL, SLOTS, TEMPLATES } from '../lib/menu'
 import { addMenu, seasonStart } from '../lib/mioMenu'
-import type { Group } from '../lib/types'
+import type { Group, Recipe } from '../lib/types'
 import { useStored } from '../lib/useStored'
 
 export default function Modello() {
@@ -24,6 +24,9 @@ export default function Modello() {
       </section>
     )
   }
+
+  // alternative vegetariane coerenti con il modello: niente forno se il modello non lo usa
+  const vegOk = (r: Recipe) => t.ele !== 1 || r.ele !== 1
 
   const personalizza = () => {
     const newId = addMenu({
@@ -47,7 +50,7 @@ export default function Modello() {
       </div>
       <p className="meta">
         {t.durata} giorni{t.stagione && ` · ${t.stagione}`} · a cura di {t.autore}
-        {t.ele === 1 && ' · pensato senza forno/elettricità'}
+        {t.ele === 1 && ' · nessun piatto richiede il forno'}
       </p>
       <p>{t.descrizione}</p>
 
@@ -59,8 +62,8 @@ export default function Modello() {
         <Valutazione days={t.days} />
       </div>
 
-      <MenuTabs days={t.days} group={g} storageKey={`modello-${t.id}`} dayLabel={(i) => `Giorno ${i + 1}`}>
-        <MenuTable days={t.days} />
+      <MenuTabs days={t.days} group={g} vegOk={vegOk} storageKey={`modello-${t.id}`} dayLabel={(i) => `Giorno ${i + 1}`}>
+        <MenuTable days={t.days} vegetarians={(g.vegetariani ?? 0) > 0} vegOk={vegOk} />
       </MenuTabs>
     </article>
   )

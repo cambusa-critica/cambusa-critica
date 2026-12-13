@@ -10,6 +10,7 @@ import MieiMenu from './pages/MieiMenu'
 import MioMenu from './pages/MioMenu'
 import Modelli from './pages/Modelli'
 import Modello from './pages/Modello'
+import Proponi from './pages/Proponi'
 import Ricetta from './pages/Ricetta'
 import Ricette from './pages/Ricette'
 import SpesaCritica from './pages/SpesaCritica'
@@ -29,7 +30,9 @@ const NAV = [
 /** A ogni cambio di pagina si torna in cima (tranne quando cambia solo la scheda ?vista=…). */
 function ScrollToTop() {
   const { pathname } = useLocation()
-  useEffect(() => window.scrollTo(0, 0), [pathname])
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [pathname])
   return null
 }
 
@@ -61,6 +64,7 @@ export default function App() {
           <Route path="/modelli/:id" element={<Modello />} />
           <Route path="/ricette" element={<Ricette />} />
           <Route path="/ricette/:id" element={<Ricetta />} />
+          <Route path="/proponi" element={<Proponi />} />
           <Route path="/strumenti" element={<Strumenti />} />
           <Route path="/strumenti/stagione" element={<Stagione />} />
           <Route path="/strumenti/mangiare-sano" element={<MangiareSano />} />

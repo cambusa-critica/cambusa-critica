@@ -21,7 +21,7 @@ export default function Stagione() {
         Frutta e verdura di stagione costano meno, hanno più sapore e non viaggiano per migliaia di chilometri.
         Scegli il mese del campo:
       </p>
-      <div className="chips months" role="group" aria-label="Mese">
+      <div className="chips month-picker" role="group" aria-label="Mese">
         {MONTHS.map((m, i) => (
           <button key={m} type="button" className={`chip${month === i + 1 ? ' on' : ''}`} onClick={() => setMonth(i + 1)}>
             {m}

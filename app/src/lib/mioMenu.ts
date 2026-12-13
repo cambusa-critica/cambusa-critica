@@ -1,6 +1,10 @@
 import { RECIPES } from './data'
 import type { MenuOptions } from './genera'
+import { vegKey } from './dieta'
 import { SLOTS, type MenuDay } from './menu'
+
+/** Tutte le chiavi di un giorno: gli slot e le relative alternative vegetariane. */
+const DAY_KEYS = SLOTS.flatMap((s) => [s.key, vegKey(s.key)])
 
 /** Un menù dell'utente, salvato sul dispositivo. */
 export interface SavedMenu {
@@ -89,9 +93,9 @@ export function exportMenu(m: SavedMenu): string {
   const byId = new Map(RECIPES.map((r) => [r.id, r]))
   const file: ExportFile = {
     format: FORMAT, version: 1, name: m.name, opts: m.opts,
-    days: m.days.map((d) => Object.fromEntries(SLOTS.map((s) => {
-      const r = d[s.key] ? byId.get(d[s.key]!) : undefined
-      return [s.key, r ? { category: r.category, name: r.name } : null]
+    days: m.days.map((d) => Object.fromEntries(DAY_KEYS.filter((k) => k in d).map((k) => {
+      const r = d[k] ? byId.get(d[k]!) : undefined
+      return [k, r ? { category: r.category, name: r.name } : null]
     }))),
   }
   return JSON.stringify(file, null, 1)
@@ -107,12 +111,12 @@ export function importMenu(text: string): ImportResult {
   if (f.version > 1) throw new Error("Il menù è stato creato con una versione più recente dell'app: aggiornala e riprova.")
   const byName = new Map(RECIPES.map((r) => [`${r.category}|${r.name.toLowerCase()}`, r]))
   const missing: string[] = []
-  const days: MenuDay[] = f.days.map((d) => Object.fromEntries(SLOTS.map((s) => {
-    const dish = d[s.key]
-    if (!dish) return [s.key, null]
+  const days: MenuDay[] = f.days.map((d) => Object.fromEntries(DAY_KEYS.filter((k) => k in d || !k.includes('~')).map((k) => {
+    const dish = d[k]
+    if (!dish) return [k, null]
     const r = byName.get(`${dish.category}|${dish.name.toLowerCase()}`)
     if (!r) missing.push(dish.name)
-    return [s.key, r?.id ?? null]
+    return [k, r?.id ?? null]
   })))
   return { menu: { name: f.name || 'Menù importato', opts: { ...f.opts, days: days.length }, days }, missing: [...new Set(missing)] }
 }

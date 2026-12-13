@@ -25,6 +25,8 @@ export interface Recipe {
   months_fresh: number[]
   ingredients: RecipeIngredient[]
   recipe: string
+  /** nome della ricetta vegetariana (stessa categoria) da proporre al suo posto */
+  alternativa_veg?: string
 }
 
 export interface Ingredient {
@@ -33,6 +35,14 @@ export interface Ingredient {
   kcal: number
   /** peso medio in grammi (parte edibile) di un pezzo, per gli ingredienti in unità/spicchi/bustine */
   peso_unita?: number
+  /** false per carne, pesce e salumi */
+  vegetariano?: boolean
+  /** allergeni del Reg. UE 1169/2011 (glutine, latte, uova, pesce, frutta_guscio, …) */
+  allergeni?: string[]
+  /** nome dell'ingrediente da usare al suo posto per i celiaci */
+  senza_glutine?: string
+  /** prezzo indicativo in € al kg (al litro per i liquidi) */
+  prezzo?: number
   /** origine del valore energetico, es. "CREA 005000 – Aglio" */
   fonte?: string
   note?: string
@@ -52,4 +62,8 @@ export interface Group {
   male: number
   female: number
   activity: Activity
+  /** quanti, tra i partecipanti, mangiano vegetariano */
+  vegetariani?: number
+  /** quanti, tra i partecipanti, sono celiaci */
+  celiaci?: number
 }

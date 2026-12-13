@@ -3,11 +3,21 @@
   "name": "Acciughe",
   "kcal": 206,
   "fonte": "CREA 120020 – Acciuga o alice, sott'olio",
+  "vegetariano": false,
+  "allergeni": [
+   "pesce"
+  ],
+  "prezzo": 30,
   "sezione": "Conserve"
  },
  {
   "name": "Aceto",
-  "kcal": 4,
+  "kcal": 20,
+  "fonte": "valore tipico da etichetta",
+  "allergeni": [
+   "solfiti"
+  ],
+  "prezzo": 2,
   "sezione": "Condimenti"
  },
  {
@@ -20,6 +30,8 @@
   "name": "Affettato",
   "kcal": 138,
   "fonte": "CREA 110400 – Prosciutto cotto",
+  "vegetariano": false,
+  "prezzo": 18,
   "sezione": "Frigo"
  },
  {
@@ -27,6 +39,7 @@
   "kcal": 53,
   "peso_unita": 4,
   "fonte": "CREA 005000 – Aglio",
+  "prezzo": 8,
   "sezione": "Fresco"
  },
  {
@@ -34,6 +47,7 @@
   "kcal": 42,
   "peso_unita": 40,
   "fonte": "CREA 007000 – Albicocche, fresche",
+  "prezzo": 3.5,
   "sezione": "Fresco"
  },
  {
@@ -44,8 +58,9 @@
  {
   "name": "Alloro",
   "kcal": 313,
-  "note": "non presente nelle tabelle CREA; valore indicativo",
-  "sezione": "Condimenti"
+  "fonte": "valore tipico da etichetta",
+  "sezione": "Condimenti",
+  "prezzo": 30
  },
  {
   "name": "Ananas",
@@ -61,6 +76,7 @@
   "name": "Anguria",
   "kcal": 16,
   "fonte": "CREA 007040 – Cocomero, fresco",
+  "prezzo": 1,
   "sezione": "Fresco"
  },
  {
@@ -78,6 +94,7 @@
   "kcal": 37,
   "peso_unita": 150,
   "fonte": "CREA 008000 – Arance, fresche",
+  "prezzo": 2,
   "sezione": "Fresco"
  },
  {
@@ -99,6 +116,7 @@
   "name": "Asparagi",
   "kcal": 28,
   "fonte": "CREA 005050 – Asparagi di serra, crudi",
+  "prezzo": 8,
   "sezione": "Fresco"
  },
  {
@@ -115,6 +133,11 @@
   "name": "Baccalà ammollato",
   "kcal": 95,
   "fonte": "CREA 121450 – Merluzzo o nasello, baccalà, ammollato",
+  "vegetariano": false,
+  "allergeni": [
+   "pesce"
+  ],
+  "prezzo": 16,
   "sezione": "Carne-Pesce"
  },
  {
@@ -136,12 +159,14 @@
   "name": "Basilico",
   "kcal": 42,
   "fonte": "CREA 006800 – Basilico, fresco",
+  "prezzo": 30,
   "sezione": "Fresco"
  },
  {
   "name": "Bietole",
   "kcal": 15,
   "fonte": "CREA 005080 – Bieta, cruda",
+  "prezzo": 3,
   "sezione": "Fresco"
  },
  {
@@ -153,6 +178,18 @@
   "name": "Biscotti",
   "kcal": 404,
   "fonte": "CREA 000950 – Biscotti, secchi",
+  "allergeni": [
+   "glutine"
+  ],
+  "senza_glutine": "Biscotti senza glutine",
+  "prezzo": 4,
+  "sezione": "Secco"
+ },
+ {
+  "name": "Biscotti senza glutine",
+  "kcal": 470,
+  "fonte": "valore tipico da etichetta",
+  "prezzo": 6,
   "sezione": "Secco"
  },
  {
@@ -174,23 +211,34 @@
   "name": "Broccoletti",
   "kcal": 28,
   "fonte": "CREA 005090 – Broccoletti di rapa, crudi",
+  "prezzo": 3.5,
   "sezione": "Fresco"
  },
  {
   "name": "Broccoli",
   "kcal": 33,
   "fonte": "CREA 005110 – Broccolo a testa, crudo",
+  "prezzo": 3,
   "sezione": "Fresco"
  },
  {
   "name": "Brodo vegetale",
   "kcal": 11,
-  "sezione": "Condimenti"
+  "fonte": "valore tipico da etichetta",
+  "allergeni": [
+   "sedano"
+  ],
+  "sezione": "Condimenti",
+  "prezzo": 10
  },
  {
   "name": "Burro",
   "kcal": 758,
   "fonte": "CREA 190010 – Burro",
+  "allergeni": [
+   "latte"
+  ],
+  "prezzo": 10,
   "sezione": "Frigo"
  },
  {
@@ -202,6 +250,7 @@
   "name": "Cacao amaro",
   "kcal": 355,
   "fonte": "CREA 508010 – Cacao amaro, in polvere",
+  "prezzo": 15,
   "sezione": "Secco"
  },
  {
@@ -209,6 +258,7 @@
   "kcal": 70,
   "peso_unita": 180,
   "fonte": "CREA 007090 – Loti o kaki, freschi",
+  "prezzo": 3,
   "sezione": "Fresco"
  },
  {
@@ -219,24 +269,30 @@
  {
   "name": "Capperi",
   "kcal": 25,
+  "fonte": "valore tipico da etichetta",
+  "prezzo": 15,
   "sezione": "Conserve"
  },
  {
   "name": "Carciofi",
   "kcal": 33,
   "fonte": "CREA 005120 – Carciofi, crudi",
+  "prezzo": 4,
   "sezione": "Fresco"
  },
  {
   "name": "Carne trita di manzo",
   "kcal": 132,
   "fonte": "CREA 101230 – Bovino adulto o vitellone, copertina di sotto, copertina di spalla, sottospalla e collo, crudo",
+  "vegetariano": false,
+  "prezzo": 11,
   "sezione": "Carne-Pesce"
  },
  {
   "name": "Carote",
   "kcal": 41,
   "fonte": "CREA 005150 – Carote, crude",
+  "prezzo": 1.5,
   "sezione": "Fresco"
  },
  {
@@ -258,13 +314,19 @@
  },
  {
   "name": "Casera",
-  "kcal": 253,
+  "kcal": 357,
+  "fonte": "valore tipico da etichetta",
+  "allergeni": [
+   "latte"
+  ],
+  "prezzo": 14,
   "sezione": "Frigo"
  },
  {
   "name": "Castagne",
   "kcal": 174,
   "fonte": "CREA 008520 – Castagne",
+  "prezzo": 6,
   "sezione": "Fresco"
  },
  {
@@ -276,30 +338,35 @@
   "name": "Cavolfiore",
   "kcal": 30,
   "fonte": "CREA 005160 – Cavolfiore, crudo",
+  "prezzo": 2.5,
   "sezione": "Fresco"
  },
  {
   "name": "Cavolini di Bruxelles",
   "kcal": 47,
   "fonte": "CREA 005170 – Cavoli di Bruxelles, crudi",
+  "prezzo": 4,
   "sezione": "Fresco"
  },
  {
   "name": "Ceci in scatola",
   "kcal": 111,
   "fonte": "CREA 004010 – Ceci, in scatola, scolati",
+  "prezzo": 2.5,
   "sezione": "Conserve"
  },
  {
   "name": "Ceci secchi",
   "kcal": 343,
   "fonte": "CREA 004000 – Ceci, secchi",
+  "prezzo": 3,
   "sezione": "Secco"
  },
  {
   "name": "Cetrioli",
   "kcal": 16,
   "fonte": "CREA 005220 – Cetrioli, freschi",
+  "prezzo": 2,
   "sezione": "Fresco"
  },
  {
@@ -311,30 +378,35 @@
   "name": "Ciliegie",
   "kcal": 48,
   "fonte": "CREA 007710 – Ciliege, fresche",
+  "prezzo": 8,
   "sezione": "Fresco"
  },
  {
   "name": "Cime di rapa",
   "kcal": 28,
   "fonte": "CREA 005090 – Broccoletti di rapa, crudi",
+  "prezzo": 3,
   "sezione": "Fresco"
  },
  {
   "name": "Cioccolato fondente",
   "kcal": 531,
   "fonte": "CREA 203020 – Cioccolato, fondente",
+  "prezzo": 12,
   "sezione": "Secco"
  },
  {
   "name": "Cipolla bianca",
   "kcal": 28,
   "fonte": "CREA 005300 – Cipolle, crude",
+  "prezzo": 1.5,
   "sezione": "Fresco"
  },
  {
   "name": "Cipolla rossa",
   "kcal": 28,
   "fonte": "CREA 005300 – Cipolle, crude",
+  "prezzo": 2.5,
   "sezione": "Fresco"
  },
  {
@@ -342,6 +414,7 @@
   "kcal": 40,
   "peso_unita": 60,
   "fonte": "CREA 008020 – Clementine, fresche",
+  "prezzo": 2.5,
   "sezione": "Fresco"
  },
  {
@@ -358,6 +431,8 @@
   "name": "Coscia di pollo",
   "kcal": 125,
   "fonte": "CREA 106400 – Pollo, fuso, con pelle, crudo",
+  "vegetariano": false,
+  "prezzo": 6,
   "sezione": "Carne-Pesce"
  },
  {
@@ -369,12 +444,25 @@
   "name": "Coste",
   "kcal": 15,
   "fonte": "CREA 005080 – Bieta, cruda",
+  "prezzo": 3,
   "sezione": "Fresco"
  },
  {
   "name": "Cous cous",
   "kcal": 361,
   "fonte": "CREA 000045 – Couscous, crudo",
+  "allergeni": [
+   "glutine"
+  ],
+  "senza_glutine": "Cous cous di mais senza glutine",
+  "prezzo": 3,
+  "sezione": "Secco"
+ },
+ {
+  "name": "Cous cous di mais senza glutine",
+  "kcal": 360,
+  "fonte": "valore tipico da etichetta",
+  "prezzo": 4,
   "sezione": "Secco"
  },
  {
@@ -386,6 +474,10 @@
   "name": "Crescenza",
   "kcal": 281,
   "fonte": "CREA 160890 – Crescenza",
+  "allergeni": [
+   "latte"
+  ],
+  "prezzo": 10,
   "sezione": "Frigo"
  },
  {
@@ -396,11 +488,15 @@
  {
   "name": "Cumino",
   "kcal": 375,
+  "fonte": "valore tipico da etichetta",
+  "prezzo": 30,
   "sezione": "Condimenti"
  },
  {
   "name": "Curry",
   "kcal": 325,
+  "fonte": "valore tipico da etichetta",
+  "prezzo": 30,
   "sezione": "Condimenti"
  },
  {
@@ -412,11 +508,17 @@
   "name": "Emmenthal",
   "kcal": 403,
   "fonte": "CREA 161610 – Emmenthal",
+  "allergeni": [
+   "latte"
+  ],
+  "prezzo": 13,
   "sezione": "Frigo"
  },
  {
   "name": "Erba cipollina",
-  "kcal": 60,
+  "kcal": 30,
+  "fonte": "valore tipico da etichetta",
+  "prezzo": 30,
   "sezione": "Fresco"
  },
  {
@@ -428,30 +530,35 @@
   "name": "Fagioli borlotti",
   "kcal": 102,
   "fonte": "CREA 004130 – Fagioli, Borlotti, in scatola, scolati",
+  "prezzo": 3.5,
   "sezione": "Secco"
  },
  {
   "name": "Fagioli cannellini in scatola",
   "kcal": 86,
   "fonte": "CREA 004210 – Fagioli, Cannellini in scatola, scolati",
+  "prezzo": 2.5,
   "sezione": "Conserve"
  },
  {
   "name": "Fagioli in scatola",
   "kcal": 86,
   "fonte": "CREA 004210 – Fagioli, Cannellini in scatola, scolati",
+  "prezzo": 2.5,
   "sezione": "Conserve"
  },
  {
   "name": "Fagioli rossi",
   "kcal": 102,
   "fonte": "CREA 004130 – Fagioli, Borlotti, in scatola, scolati",
+  "prezzo": 4,
   "sezione": "Secco"
  },
  {
   "name": "Fagiolini",
   "kcal": 24,
   "fonte": "CREA 004310 – Fagiolini, freschi",
+  "prezzo": 4,
   "sezione": "Fresco"
  },
  {
@@ -463,12 +570,18 @@
   "name": "Farina",
   "kcal": 323,
   "fonte": "CREA 000220 – Farina di frumento, tipo 00",
+  "allergeni": [
+   "glutine"
+  ],
+  "senza_glutine": "Farina senza glutine",
+  "prezzo": 0.9,
   "sezione": "Secco"
  },
  {
   "name": "Farina di castagne",
   "kcal": 318,
   "fonte": "CREA 504010 – Farina di castagne",
+  "prezzo": 12,
   "sezione": "Secco"
  },
  {
@@ -480,12 +593,25 @@
   "name": "Farina di mais",
   "kcal": 341,
   "fonte": "CREA 000260 – Farina di mais",
+  "prezzo": 2,
+  "sezione": "Secco"
+ },
+ {
+  "name": "Farina senza glutine",
+  "kcal": 350,
+  "fonte": "valore tipico da etichetta",
+  "prezzo": 4,
   "sezione": "Secco"
  },
  {
   "name": "Farina tipo 0",
   "kcal": 321,
   "fonte": "CREA 000230 – Farina di frumento, tipo 0",
+  "allergeni": [
+   "glutine"
+  ],
+  "senza_glutine": "Farina senza glutine",
+  "prezzo": 1,
   "sezione": "Secco"
  },
  {
@@ -496,19 +622,30 @@
  {
   "name": "Farina tipo 2",
   "kcal": 340,
-  "note": "non presente nelle tabelle CREA; valore indicativo",
+  "fonte": "valore tipico da etichetta",
+  "allergeni": [
+   "glutine"
+  ],
+  "senza_glutine": "Farina senza glutine",
+  "prezzo": 2,
   "sezione": "Secco"
  },
  {
   "name": "Farro",
   "kcal": 353,
   "fonte": "CREA 000020 – Farro perlato, crudo",
+  "allergeni": [
+   "glutine"
+  ],
+  "senza_glutine": "Riso",
+  "prezzo": 4,
   "sezione": "Secco"
  },
  {
   "name": "Fave fresche",
   "kcal": 51,
   "fonte": "CREA 004400 – Fave, fresche",
+  "prezzo": 4,
   "sezione": "Fresco"
  },
  {
@@ -520,12 +657,15 @@
   "name": "Fecola di patate",
   "kcal": 346,
   "fonte": "CREA 504100 – Fecola di patate",
+  "prezzo": 3,
   "sezione": "Secco"
  },
  {
   "name": "Fettine di tacchino",
   "kcal": 107,
   "fonte": "CREA 106850 – Tacchino, fesa, crudo",
+  "vegetariano": false,
+  "prezzo": 12,
   "sezione": "Carne-Pesce"
  },
  {
@@ -533,6 +673,7 @@
   "kcal": 63,
   "peso_unita": 40,
   "fonte": "CREA 007050 – Fichi, freschi",
+  "prezzo": 6,
   "sezione": "Fresco"
  },
  {
@@ -544,24 +685,47 @@
   "name": "Filetti di merluzzo",
   "kcal": 68,
   "fonte": "CREA 121430 – Merluzzo o nasello, surgelato, filetti",
+  "vegetariano": false,
+  "allergeni": [
+   "pesce"
+  ],
+  "prezzo": 12,
   "sezione": "Carne-Pesce"
  },
  {
   "name": "Filetti di pesce",
   "kcal": 68,
   "fonte": "CREA 121430 – Merluzzo o nasello, surgelato, filetti",
+  "vegetariano": false,
+  "allergeni": [
+   "pesce"
+  ],
+  "prezzo": 10,
   "sezione": "Carne-Pesce"
  },
  {
   "name": "Finocchi",
   "kcal": 15,
   "fonte": "CREA 005320 – Finocchi, crudi",
+  "prezzo": 2.2,
   "sezione": "Fresco"
  },
  {
   "name": "Fiocchi d'avena",
   "kcal": 367,
   "fonte": "CREA 003030 – Fiocchi d'avena",
+  "allergeni": [
+   "glutine"
+  ],
+  "senza_glutine": "Fiocchi d'avena senza glutine",
+  "prezzo": 3,
+  "sezione": "Secco"
+ },
+ {
+  "name": "Fiocchi d'avena senza glutine",
+  "kcal": 370,
+  "fonte": "valore tipico da etichetta",
+  "prezzo": 6,
   "sezione": "Secco"
  },
  {
@@ -583,11 +747,18 @@
   "name": "Fragole",
   "kcal": 30,
   "fonte": "CREA 007730 – Fragole, fresche",
+  "prezzo": 6,
   "sezione": "Fresco"
  },
  {
   "name": "Fresella",
-  "kcal": 375,
+  "kcal": 380,
+  "fonte": "valore tipico da etichetta",
+  "allergeni": [
+   "glutine"
+  ],
+  "senza_glutine": "Pane senza glutine",
+  "prezzo": 6,
   "sezione": "Secco"
  },
  {
@@ -599,6 +770,7 @@
   "name": "Funghi freschi",
   "kcal": 24,
   "fonte": "CREA 006000 – Funghi coltivati, prataioli, crudi",
+  "prezzo": 6,
   "sezione": "Fresco"
  },
  {
@@ -615,12 +787,29 @@
   "name": "Gnocchetti sardi",
   "kcal": 341,
   "fonte": "CREA 000800 – Pasta di semola",
+  "allergeni": [
+   "glutine"
+  ],
+  "senza_glutine": "Pasta senza glutine",
+  "prezzo": 2,
   "sezione": "Secco"
  },
  {
   "name": "Gnocchi di patate",
   "kcal": 164,
   "fonte": "CREA 006590 – Gnocchi di patate, crudi",
+  "allergeni": [
+   "glutine"
+  ],
+  "senza_glutine": "Gnocchi senza glutine",
+  "prezzo": 3,
+  "sezione": "Frigo"
+ },
+ {
+  "name": "Gnocchi senza glutine",
+  "kcal": 160,
+  "fonte": "valore tipico da etichetta",
+  "prezzo": 6,
   "sezione": "Frigo"
  },
  {
@@ -632,17 +821,35 @@
   "name": "Groviera",
   "kcal": 417,
   "fonte": "CREA 162420 – Groviera",
+  "allergeni": [
+   "latte"
+  ],
+  "prezzo": 16,
   "sezione": "Frigo"
  },
  {
   "name": "Impasto lievitato per pizza",
-  "kcal": 210,
+  "kcal": 250,
+  "fonte": "valore tipico da etichetta",
+  "allergeni": [
+   "glutine"
+  ],
+  "senza_glutine": "Impasto per pizza senza glutine",
+  "prezzo": 4,
+  "sezione": "Frigo"
+ },
+ {
+  "name": "Impasto per pizza senza glutine",
+  "kcal": 250,
+  "fonte": "valore tipico da etichetta",
+  "prezzo": 10,
   "sezione": "Frigo"
  },
  {
   "name": "Indivia belga",
   "kcal": 20,
   "fonte": "CREA 005250 – Cicoria, witloof o indivia belga, cruda",
+  "prezzo": 5,
   "sezione": "Fresco"
  },
  {
@@ -654,6 +861,7 @@
   "name": "Insalata verde",
   "kcal": 22,
   "fonte": "CREA 005410 – Lattuga, fresca",
+  "prezzo": 3.5,
   "sezione": "Fresco"
  },
  {
@@ -666,24 +874,43 @@
   "kcal": 48,
   "peso_unita": 70,
   "fonte": "CREA 007570 – Kiwi, freschi",
+  "prezzo": 3,
   "sezione": "Fresco"
  },
  {
   "name": "Lamponi",
   "kcal": 49,
   "fonte": "CREA 007740 – Lamponi, freschi",
+  "prezzo": 20,
   "sezione": "Fresco"
+ },
+ {
+  "name": "Lasagne senza glutine",
+  "kcal": 350,
+  "fonte": "valore tipico da etichetta",
+  "prezzo": 10,
+  "sezione": "Secco"
  },
  {
   "name": "Lasagne verdi",
   "kcal": 346,
   "fonte": "CREA 000870 – Pasta all'uovo, secca",
+  "allergeni": [
+   "glutine",
+   "uova"
+  ],
+  "senza_glutine": "Lasagne senza glutine",
+  "prezzo": 4,
   "sezione": "Secco"
  },
  {
   "name": "Latte",
   "kcal": 46,
   "fonte": "CREA 135020 – Latte di vacca, pastorizzato, parzialmente scremato",
+  "allergeni": [
+   "latte"
+  ],
+  "prezzo": 1.5,
   "sezione": "Frigo"
  },
  {
@@ -705,6 +932,7 @@
   "name": "Lattuga",
   "kcal": 22,
   "fonte": "CREA 005410 – Lattuga, fresca",
+  "prezzo": 3,
   "sezione": "Fresco"
  },
  {
@@ -716,6 +944,7 @@
   "name": "Lenticchie in scatola",
   "kcal": 91,
   "fonte": "CREA 004510 – Lenticchie, in scatola, scolate",
+  "prezzo": 3,
   "sezione": "Conserve"
  },
  {
@@ -727,13 +956,15 @@
   "name": "Lievito di birra",
   "kcal": 70,
   "fonte": "CREA 503100 – Lievito di birra, compresso",
+  "prezzo": 8,
   "sezione": "Frigo"
  },
  {
   "name": "Lievito per dolci",
-  "kcal": 80,
+  "kcal": 100,
   "peso_unita": 16,
-  "note": "non presente nelle tabelle CREA; valore indicativo",
+  "fonte": "valore tipico da etichetta",
+  "prezzo": 30,
   "sezione": "Secco"
  },
  {
@@ -741,6 +972,7 @@
   "kcal": 16,
   "peso_unita": 80,
   "fonte": "CREA 008030 – Limoni, freschi",
+  "prezzo": 2.5,
   "sezione": "Fresco"
  },
  {
@@ -753,12 +985,17 @@
   "kcal": 76,
   "peso_unita": 60,
   "fonte": "CREA 008060 – Mandarini, freschi",
+  "prezzo": 2.5,
   "sezione": "Fresco"
  },
  {
   "name": "Mandorle",
   "kcal": 628,
   "fonte": "CREA 008540 – Mandorle dolci, secche",
+  "allergeni": [
+   "frutta_guscio"
+  ],
+  "prezzo": 15,
   "sezione": "Secco"
  },
  {
@@ -780,6 +1017,7 @@
   "name": "Marmellata",
   "kcal": 227,
   "fonte": "CREA 204500 – Marmellata",
+  "prezzo": 6,
   "sezione": "Secco"
  },
  {
@@ -797,42 +1035,49 @@
   "kcal": 44,
   "peso_unita": 150,
   "fonte": "CREA 007120 – Mele, fresche, con buccia",
+  "prezzo": 2,
   "sezione": "Fresco"
  },
  {
   "name": "Melanzana",
   "kcal": 23,
   "fonte": "CREA 005500 – Melanzane, crude",
+  "prezzo": 2.5,
   "sezione": "Fresco"
  },
  {
   "name": "Melone",
   "kcal": 34,
   "fonte": "CREA 007230 – Melone, d'estate, fresco",
+  "prezzo": 2,
   "sezione": "Fresco"
  },
  {
   "name": "Menta",
   "kcal": 49,
   "fonte": "CREA 006810 – Menta, fresca",
+  "prezzo": 30,
   "sezione": "Fresco"
  },
  {
   "name": "Mentuccia",
   "kcal": 49,
   "fonte": "CREA 006810 – Menta, fresca",
+  "prezzo": 30,
   "sezione": "Fresco"
  },
  {
   "name": "Miele",
   "kcal": 304,
   "fonte": "CREA 210010 – Miele",
+  "prezzo": 10,
   "sezione": "Secco"
  },
  {
   "name": "Mirtilli",
   "kcal": 49,
   "fonte": "CREA 007760 – Mirtilli, freschi",
+  "prezzo": 18,
   "sezione": "Fresco"
  },
  {
@@ -849,6 +1094,10 @@
   "name": "Mozzarella",
   "kcal": 253,
   "fonte": "CREA 164820 – Mozzarella di vacca",
+  "allergeni": [
+   "latte"
+  ],
+  "prezzo": 9,
   "sezione": "Frigo"
  },
  {
@@ -870,6 +1119,11 @@
   "name": "Nasello",
   "kcal": 71,
   "fonte": "CREA 121410 – Merluzzo o nasello",
+  "vegetariano": false,
+  "allergeni": [
+   "pesce"
+  ],
+  "prezzo": 12,
   "sezione": "Carne-Pesce"
  },
  {
@@ -877,23 +1131,34 @@
   "kcal": 32,
   "peso_unita": 25,
   "fonte": "CREA 007250 – Nespole, fresche",
+  "prezzo": 5,
   "sezione": "Fresco"
  },
  {
   "name": "Nocciole",
   "kcal": 671,
   "fonte": "CREA 008550 – Nocciole, secche",
+  "allergeni": [
+   "frutta_guscio"
+  ],
+  "prezzo": 15,
   "sezione": "Secco"
  },
  {
   "name": "Noce moscata",
-  "kcal": 395,
-  "sezione": "Condimenti"
+  "kcal": 525,
+  "fonte": "valore tipico da etichetta",
+  "sezione": "Condimenti",
+  "prezzo": 40
  },
  {
   "name": "Noci",
   "kcal": 702,
   "fonte": "CREA 008570 – Noci, secche",
+  "allergeni": [
+   "frutta_guscio"
+  ],
+  "prezzo": 12,
   "sezione": "Secco"
  },
  {
@@ -915,6 +1180,7 @@
   "name": "Olio EVO",
   "kcal": 899,
   "fonte": "CREA 009210 – Olio di oliva extra vergine",
+  "prezzo": 9,
   "sezione": "Condimenti"
  },
  {
@@ -926,6 +1192,7 @@
   "name": "Olive",
   "kcal": 113,
   "fonte": "CREA 008830 – Olive, verdi, in salamoia",
+  "prezzo": 8,
   "sezione": "Conserve"
  },
  {
@@ -937,6 +1204,7 @@
   "name": "Olive nere snocciolate",
   "kcal": 243,
   "fonte": "CREA 008810 – Olive, nere",
+  "prezzo": 10,
   "sezione": "Conserve"
  },
  {
@@ -948,17 +1216,29 @@
   "name": "Orata",
   "kcal": 121,
   "fonte": "CREA 121720 – Orata, filetti",
+  "vegetariano": false,
+  "allergeni": [
+   "pesce"
+  ],
+  "prezzo": 14,
   "sezione": "Carne-Pesce"
  },
  {
   "name": "Origano",
   "kcal": 265,
+  "fonte": "valore tipico da etichetta",
+  "prezzo": 25,
   "sezione": "Condimenti"
  },
  {
   "name": "Orzo",
   "kcal": 346,
   "fonte": "CREA 000090 – Orzo perlato",
+  "allergeni": [
+   "glutine"
+  ],
+  "senza_glutine": "Riso",
+  "prezzo": 3,
   "sezione": "Secco"
  },
  {
@@ -970,6 +1250,18 @@
   "name": "Pan grattato",
   "kcal": 357,
   "fonte": "CREA 000570 – Pangrattato",
+  "allergeni": [
+   "glutine"
+  ],
+  "senza_glutine": "Pan grattato senza glutine",
+  "prezzo": 3,
+  "sezione": "Secco"
+ },
+ {
+  "name": "Pan grattato senza glutine",
+  "kcal": 370,
+  "fonte": "valore tipico da etichetta",
+  "prezzo": 8,
   "sezione": "Secco"
  },
  {
@@ -986,12 +1278,29 @@
   "name": "Pane bianco",
   "kcal": 268,
   "fonte": "CREA 000530 – Pane bianco",
+  "allergeni": [
+   "glutine"
+  ],
+  "senza_glutine": "Pane senza glutine",
+  "prezzo": 3.5,
   "sezione": "Pane"
  },
  {
   "name": "Pane integrale",
   "kcal": 224,
   "fonte": "CREA 000550 – Pane di tipo integrale",
+  "allergeni": [
+   "glutine"
+  ],
+  "senza_glutine": "Pane senza glutine",
+  "prezzo": 4.5,
+  "sezione": "Pane"
+ },
+ {
+  "name": "Pane senza glutine",
+  "kcal": 260,
+  "fonte": "valore tipico da etichetta",
+  "prezzo": 10,
   "sezione": "Pane"
  },
  {
@@ -999,6 +1308,19 @@
   "kcal": 275,
   "peso_unita": 60,
   "fonte": "CREA 000560 – Pane formato rosetta",
+  "allergeni": [
+   "glutine"
+  ],
+  "senza_glutine": "Panini senza glutine",
+  "prezzo": 4,
+  "sezione": "Pane"
+ },
+ {
+  "name": "Panini senza glutine",
+  "kcal": 260,
+  "peso_unita": 60,
+  "fonte": "valore tipico da etichetta",
+  "prezzo": 10,
   "sezione": "Pane"
  },
  {
@@ -1010,12 +1332,21 @@
   "name": "Parmigiano",
   "kcal": 397,
   "fonte": "CREA 166000 – Parmigiano Reggiano DOP",
+  "allergeni": [
+   "latte"
+  ],
+  "prezzo": 22,
   "sezione": "Frigo"
  },
  {
   "name": "Pasta",
   "kcal": 341,
   "fonte": "CREA 000800 – Pasta di semola",
+  "allergeni": [
+   "glutine"
+  ],
+  "senza_glutine": "Pasta senza glutine",
+  "prezzo": 1.8,
   "sezione": "Secco"
  },
  {
@@ -1029,15 +1360,27 @@
   "sezione": "Altro"
  },
  {
+  "name": "Pasta senza glutine",
+  "kcal": 355,
+  "fonte": "valore tipico da etichetta",
+  "prezzo": 4,
+  "sezione": "Secco"
+ },
+ {
   "name": "Patate",
   "kcal": 72,
   "fonte": "CREA 006500 – Patate, crude",
+  "prezzo": 1.5,
   "sezione": "Fresco"
  },
  {
   "name": "Pecorino",
   "kcal": 404,
   "fonte": "CREA 166050 – Pecorino",
+  "allergeni": [
+   "latte"
+  ],
+  "prezzo": 18,
   "sezione": "Frigo"
  },
  {
@@ -1049,18 +1392,21 @@
   "name": "Pepe",
   "kcal": 311,
   "fonte": "CREA 006820 – Pepe nero",
-  "sezione": "Condimenti"
+  "sezione": "Condimenti",
+  "prezzo": 25
  },
  {
   "name": "Peperoncino",
   "kcal": 30,
   "fonte": "CREA 006830 – Peperoncini piccanti, freschi",
-  "sezione": "Condimenti"
+  "sezione": "Condimenti",
+  "prezzo": 25
  },
  {
   "name": "Peperone",
   "kcal": 26,
   "fonte": "CREA 005600 – Peperoni, crudi",
+  "prezzo": 3.5,
   "sezione": "Fresco"
  },
  {
@@ -1068,6 +1414,7 @@
   "kcal": 43,
   "peso_unita": 150,
   "fonte": "CREA 007260 – Pere, fresche, senza buccia",
+  "prezzo": 2.5,
   "sezione": "Fresco"
  },
  {
@@ -1080,36 +1427,44 @@
   "kcal": 28,
   "peso_unita": 140,
   "fonte": "CREA 007290 – Pesche, fresche, con buccia",
+  "prezzo": 2.5,
   "sezione": "Fresco"
  },
  {
   "name": "Petto di pollo",
   "kcal": 100,
   "fonte": "CREA 106500 – Pollo, petto, crudo",
+  "vegetariano": false,
+  "prezzo": 10,
   "sezione": "Carne-Pesce"
  },
  {
   "name": "Petto di tacchino macinato",
   "kcal": 107,
   "fonte": "CREA 106850 – Tacchino, fesa, crudo",
+  "vegetariano": false,
+  "prezzo": 11,
   "sezione": "Frigo"
  },
  {
   "name": "Pinoli",
   "kcal": 604,
   "fonte": "CREA 008590 – Pinoli",
+  "prezzo": 60,
   "sezione": "Secco"
  },
  {
   "name": "Piselli",
   "kcal": 61,
   "fonte": "CREA 004730 – Piselli, surgelati",
+  "prezzo": 4,
   "sezione": "Fresco"
  },
  {
   "name": "Piselli in scatola",
   "kcal": 78,
   "fonte": "CREA 004720 – Piselli, in scatola, scolati",
+  "prezzo": 3,
   "sezione": "Conserve"
  },
  {
@@ -1120,12 +1475,20 @@
  {
   "name": "Pizzoccheri",
   "kcal": 340,
+  "fonte": "valore tipico da etichetta",
+  "allergeni": [
+   "glutine"
+  ],
+  "senza_glutine": "Pasta senza glutine",
+  "prezzo": 4,
   "sezione": "Secco"
  },
  {
   "name": "Pollo",
   "kcal": 110,
   "fonte": "CREA 106210 – Pollo, intero, senza pelle, crudo",
+  "vegetariano": false,
+  "prezzo": 6.5,
   "sezione": "Carne-Pesce"
  },
  {
@@ -1147,23 +1510,28 @@
   "name": "Pomodori",
   "kcal": 19,
   "fonte": "CREA 006600 – Pomodori, da insalata, freschi",
+  "prezzo": 2.5,
   "sezione": "Fresco"
  },
  {
   "name": "Pomodori pelati",
   "kcal": 22,
   "fonte": "CREA 006680 – Pomodori, pelati in scatola",
+  "prezzo": 1.5,
   "sezione": "Conserve"
  },
  {
   "name": "Pomodorini",
   "kcal": 37,
   "fonte": "CREA 006650 – Pomodorini ciliegino, freschi",
+  "prezzo": 4,
   "sezione": "Fresco"
  },
  {
   "name": "Pomodorini secchi",
-  "kcal": 257,
+  "kcal": 258,
+  "fonte": "valore tipico da etichetta",
+  "prezzo": 20,
   "sezione": "Secco"
  },
  {
@@ -1171,6 +1539,7 @@
   "kcal": 29,
   "peso_unita": 250,
   "fonte": "CREA 008070 – Pompelmo, fresco",
+  "prezzo": 2.5,
   "sezione": "Fresco"
  },
  {
@@ -1187,12 +1556,14 @@
   "name": "Porri",
   "kcal": 35,
   "fonte": "CREA 005650 – Porri, crudi",
+  "prezzo": 3,
   "sezione": "Fresco"
  },
  {
   "name": "Prezzemolo",
   "kcal": 30,
   "fonte": "CREA 006840 – Prezzemolo, fresco",
+  "prezzo": 15,
   "sezione": "Fresco"
  },
  {
@@ -1209,6 +1580,10 @@
   "name": "Provolone dolce",
   "kcal": 374,
   "fonte": "CREA 166100 – Provolone",
+  "allergeni": [
+   "latte"
+  ],
+  "prezzo": 12,
   "sezione": "Frigo"
  },
  {
@@ -1221,29 +1596,52 @@
   "kcal": 45,
   "peso_unita": 35,
   "fonte": "CREA 007360 – Prugne, rosse",
+  "prezzo": 3,
   "sezione": "Fresco"
  },
  {
   "name": "Radicchio",
   "kcal": 19,
   "fonte": "CREA 005440 – Radicchio, rosso, fresco",
+  "prezzo": 4,
   "sezione": "Fresco"
  },
  {
   "name": "Radicchio veronese",
   "kcal": 19,
   "fonte": "CREA 005440 – Radicchio, rosso, fresco",
+  "prezzo": 5,
   "sezione": "Fresco"
  },
  {
   "name": "Ravanelli",
   "kcal": 13,
   "fonte": "CREA 005670 – Ravanelli, freschi",
+  "prezzo": 4,
   "sezione": "Fresco"
  },
  {
+  "name": "Ravioli senza glutine",
+  "kcal": 280,
+  "fonte": "valore tipico da etichetta",
+  "allergeni": [
+   "uova",
+   "latte"
+  ],
+  "prezzo": 18,
+  "sezione": "Frigo"
+ },
+ {
   "name": "Ravioli spinaci e ricotta",
-  "kcal": 286,
+  "kcal": 280,
+  "fonte": "valore tipico da etichetta",
+  "allergeni": [
+   "glutine",
+   "uova",
+   "latte"
+  ],
+  "senza_glutine": "Ravioli senza glutine",
+  "prezzo": 9,
   "sezione": "Frigo"
  },
  {
@@ -1255,6 +1653,10 @@
   "name": "Ricotta",
   "kcal": 146,
   "fonte": "CREA 166820 – Ricotta di vacca",
+  "allergeni": [
+   "latte"
+  ],
+  "prezzo": 6,
   "sezione": "Frigo"
  },
  {
@@ -1266,36 +1668,48 @@
   "name": "Ricotta di pecora",
   "kcal": 157,
   "fonte": "CREA 166810 – Ricotta di pecora",
+  "allergeni": [
+   "latte"
+  ],
+  "prezzo": 10,
   "sezione": "Frigo"
  },
  {
   "name": "Ricotta salata",
   "kcal": 290,
-  "note": "non presente nelle tabelle CREA; valore indicativo",
+  "fonte": "valore tipico da etichetta",
+  "allergeni": [
+   "latte"
+  ],
+  "prezzo": 14,
   "sezione": "Frigo"
  },
  {
   "name": "Riso",
   "kcal": 334,
   "fonte": "CREA 000100 – Riso, brillato",
+  "prezzo": 2.5,
   "sezione": "Secco"
  },
  {
   "name": "Riso parboiled",
   "kcal": 338,
   "fonte": "CREA 000120 – Riso, parboiled",
+  "prezzo": 2.5,
   "sezione": "Secco"
  },
  {
   "name": "Rosmarino",
   "kcal": 110,
   "fonte": "CREA 006850 – Rosmarino, fresco",
+  "prezzo": 20,
   "sezione": "Condimenti"
  },
  {
   "name": "Rughetta",
   "kcal": 30,
   "fonte": "CREA 005460 – Rucola o Ruchetta, fresca",
+  "prezzo": 12,
   "sezione": "Fresco"
  },
  {
@@ -1306,6 +1720,8 @@
  {
   "name": "Sale marino",
   "kcal": 0,
+  "fonte": "valore tipico da etichetta",
+  "prezzo": 0.5,
   "sezione": "Condimenti"
  },
  {
@@ -1322,6 +1738,8 @@
   "name": "Salsiccia",
   "kcal": 304,
   "fonte": "CREA 110710 – Salsiccia di suino, fresca",
+  "vegetariano": false,
+  "prezzo": 9,
   "sezione": "Carne-Pesce"
  },
  {
@@ -1338,6 +1756,7 @@
   "name": "Salvia",
   "kcal": 132,
   "fonte": "CREA 006860 – Salvia, fresco",
+  "prezzo": 30,
   "sezione": "Fresco"
  },
  {
@@ -1347,8 +1766,10 @@
  },
  {
   "name": "Scalogno",
-  "kcal": 20,
+  "kcal": 72,
   "peso_unita": 20,
+  "fonte": "valore tipico da etichetta",
+  "prezzo": 6,
   "sezione": "Fresco"
  },
  {
@@ -1374,38 +1795,56 @@
  {
   "name": "Scorza limone",
   "kcal": 47,
-  "note": "non presente nelle tabelle CREA; valore indicativo",
-  "sezione": "Fresco"
+  "fonte": "valore tipico da etichetta",
+  "sezione": "Fresco",
+  "prezzo": 2.5
  },
  {
   "name": "Sedano",
   "kcal": 23,
   "fonte": "CREA 005680 – Sedano, crudo",
+  "allergeni": [
+   "sedano"
+  ],
+  "prezzo": 2,
   "sezione": "Fresco"
  },
  {
   "name": "Semi di finocchio",
   "kcal": 345,
+  "fonte": "valore tipico da etichetta",
+  "prezzo": 25,
   "sezione": "Condimenti"
  },
  {
   "name": "Semi di girasole",
-  "kcal": 557,
+  "kcal": 584,
+  "fonte": "valore tipico da etichetta",
+  "prezzo": 8,
   "sezione": "Secco"
  },
  {
   "name": "Semi di mais",
   "kcal": 375,
+  "fonte": "valore tipico da etichetta",
+  "prezzo": 3,
   "sezione": "Secco"
  },
  {
   "name": "Semi di sesamo",
   "kcal": 573,
+  "fonte": "valore tipico da etichetta",
+  "allergeni": [
+   "sesamo"
+  ],
+  "prezzo": 10,
   "sezione": "Secco"
  },
  {
   "name": "Semi di zucca",
   "kcal": 570,
+  "fonte": "valore tipico da etichetta",
+  "prezzo": 15,
   "sezione": "Secco"
  },
  {
@@ -1422,6 +1861,11 @@
   "name": "Sogliola",
   "kcal": 83,
   "fonte": "CREA 123100 – Sogliola",
+  "vegetariano": false,
+  "allergeni": [
+   "pesce"
+  ],
+  "prezzo": 18,
   "sezione": "Carne-Pesce"
  },
  {
@@ -1433,12 +1877,14 @@
   "name": "Spinaci",
   "kcal": 35,
   "fonte": "CREA 005700 – Spinaci, crudi",
+  "prezzo": 4.5,
   "sezione": "Fresco"
  },
  {
   "name": "Spremuta d'arancia",
   "kcal": 33,
   "fonte": "CREA 008010 – Arance succo, fresco",
+  "prezzo": 4,
   "sezione": "Fresco"
  },
  {
@@ -1472,23 +1918,40 @@
   "name": "Succo di frutta 100%",
   "kcal": 56,
   "fonte": "CREA 008930 – Succo di frutta",
+  "prezzo": 2,
   "sezione": "Conserve"
  },
  {
   "name": "Succo di mela 100% frutta",
   "kcal": 56,
   "fonte": "CREA 008930 – Succo di frutta",
+  "prezzo": 2,
   "sezione": "Conserve"
  },
  {
   "name": "Tacchino in fetta unica",
   "kcal": 107,
   "fonte": "CREA 106850 – Tacchino, fesa, crudo",
+  "vegetariano": false,
+  "prezzo": 12,
   "sezione": "Carne-Pesce"
  },
  {
   "name": "Taralli",
-  "kcal": 546,
+  "kcal": 490,
+  "fonte": "valore tipico da etichetta",
+  "allergeni": [
+   "glutine"
+  ],
+  "senza_glutine": "Taralli senza glutine",
+  "prezzo": 8,
+  "sezione": "Secco"
+ },
+ {
+  "name": "Taralli senza glutine",
+  "kcal": 480,
+  "fonte": "valore tipico da etichetta",
+  "prezzo": 16,
   "sezione": "Secco"
  },
  {
@@ -1498,8 +1961,10 @@
  },
  {
   "name": "Timo",
-  "kcal": 112,
-  "sezione": "Condimenti"
+  "kcal": 101,
+  "fonte": "valore tipico da etichetta",
+  "sezione": "Condimenti",
+  "prezzo": 30
  },
  {
   "name": "Tonno",
@@ -1510,6 +1975,11 @@
   "name": "Tranci di palombo surgelato",
   "kcal": 80,
   "fonte": "CREA 122000 – Palombo",
+  "vegetariano": false,
+  "allergeni": [
+   "pesce"
+  ],
+  "prezzo": 12,
   "sezione": "Carne-Pesce"
  },
  {
@@ -1529,8 +1999,10 @@
  },
  {
   "name": "Tè in bustine",
-  "kcal": 10,
+  "kcal": 1,
   "peso_unita": 2,
+  "fonte": "valore tipico da etichetta",
+  "prezzo": 40,
   "sezione": "Secco"
  },
  {
@@ -1538,12 +2010,17 @@
   "kcal": 128,
   "peso_unita": 50,
   "fonte": "CREA 181100 – Uova di gallina, intero",
+  "allergeni": [
+   "uova"
+  ],
+  "prezzo": 6,
   "sezione": "Frigo"
  },
  {
   "name": "Uva",
   "kcal": 64,
   "fonte": "CREA 007380 – Uva, fresca",
+  "prezzo": 3,
   "sezione": "Fresco"
  },
  {
@@ -1555,17 +2032,21 @@
   "name": "Uvetta",
   "kcal": 293,
   "fonte": "CREA 007410 – Uva, secca",
+  "prezzo": 8,
   "sezione": "Secco"
  },
  {
   "name": "Vaniglia",
   "kcal": 288,
-  "sezione": "Secco"
+  "fonte": "valore tipico da etichetta",
+  "sezione": "Secco",
+  "prezzo": 300
  },
  {
   "name": "Verza",
   "kcal": 29,
   "fonte": "CREA 005210 – Cavolo verza, cruda",
+  "prezzo": 2,
   "sezione": "Fresco"
  },
  {
@@ -1582,12 +2063,16 @@
   "name": "Vitellone in pezzo unico",
   "kcal": 132,
   "fonte": "CREA 101230 – Bovino adulto o vitellone, copertina di sotto, copertina di spalla, sottospalla e collo, crudo",
+  "vegetariano": false,
+  "prezzo": 14,
   "sezione": "Carne-Pesce"
  },
  {
   "name": "Vitellone magro tritato",
   "kcal": 110,
   "fonte": "CREA 101180 – Bovino adulto o vitellone, girello, crudo",
+  "vegetariano": false,
+  "prezzo": 12,
   "sezione": "Carne-Pesce"
  },
  {
@@ -1599,36 +2084,46 @@
   "name": "Yogurt naturale",
   "kcal": 43,
   "fonte": "CREA 151000 – Yogurt da latte, parzialmente scremato",
+  "allergeni": [
+   "latte"
+  ],
+  "prezzo": 3,
   "sezione": "Frigo"
  },
  {
   "name": "Zafferano",
   "kcal": 310,
   "peso_unita": 0.125,
+  "fonte": "valore tipico da etichetta",
+  "prezzo": 12000,
   "sezione": "Condimenti"
  },
  {
   "name": "Zucca",
   "kcal": 29,
   "fonte": "CREA 005720 – Zucca gialla, fresca",
+  "prezzo": 2,
   "sezione": "Fresco"
  },
  {
   "name": "Zucchero",
   "kcal": 392,
   "fonte": "CREA 201500 – Zucchero, saccarosio",
+  "prezzo": 1.2,
   "sezione": "Secco"
  },
  {
   "name": "Zucchero integrale",
   "kcal": 392,
   "fonte": "CREA 201500 – Zucchero, saccarosio",
+  "prezzo": 3,
   "sezione": "Secco"
  },
  {
   "name": "Zucchine",
   "kcal": 16,
   "fonte": "CREA 005730 – Zucchine, crude",
+  "prezzo": 2.5,
   "sezione": "Fresco"
  }
 ]
