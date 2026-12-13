@@ -1,0 +1,13 @@
+# Licenza dei contenuti
+
+Ricette, testi, dati in `data/`, immagini e materiali informativi di Cambusa Critica
+sono distribuiti con licenza
+**Creative Commons Attribuzione – Non commerciale – Condividi allo stesso modo 4.0 Internazionale**
+(CC BY-NC-SA 4.0): https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it
+
+Puoi condividerli e modificarli **citando "Cambusa Critica"**, **senza scopi commerciali**
+e **distribuendo i lavori derivati con la stessa licenza**.
+
+Sono esclusi i marchi e loghi di terzi (es. WCRF), che restano dei rispettivi titolari.
+
+© Cambusa Critica contributors
