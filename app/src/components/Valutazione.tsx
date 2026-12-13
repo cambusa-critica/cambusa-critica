@@ -4,7 +4,7 @@ import { evaluate } from '../lib/valuta'
 /** Pagella del menù: punteggio su 100 e dettaglio dei 12 criteri della 3.1. */
 export default function Valutazione({ days, notes = [] }: { days: MenuDay[]; notes?: { ok: boolean; text: string }[] }) {
   const e = evaluate(days)
-  if (!e) return <section className="panel"><h2>Valutazione</h2><p className="muted">Il menù è troppo breve per essere valutato.</p></section>
+  if (!e) return <section className="panel"><h2>Valutazione</h2><p className="muted">Servono almeno due giorni con dei piatti per valutare il menù.</p></section>
   const level = e.score >= 90 ? 'top' : e.score >= 80 ? 'ok' : 'low'
   return (
     <section className="panel valutazione">

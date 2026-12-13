@@ -1,24 +1,53 @@
+import { RECIPES } from './data'
 import type { MenuOptions } from './genera'
-import type { MenuDay } from './menu'
+import { SLOTS, type MenuDay } from './menu'
 
-/** Il menù su cui si sta lavorando, salvato sul dispositivo. */
+/** Un menù dell'utente, salvato sul dispositivo. */
 export interface SavedMenu {
+  id: string
   name: string
   opts: MenuOptions
   days: MenuDay[]
   /** id del menù modello da cui deriva, se c'è */
   from?: string
+  created: string
   updated: string
 }
 
-export const CURRENT_KEY = 'menu-corrente'
+const LIST_KEY = 'cc:miei-menu'
+const OLD_KEY = 'cc:menu-corrente' // versione precedente: un solo menù
 
-export function saveCurrent(m: SavedMenu) {
-  localStorage.setItem(`cc:${CURRENT_KEY}`, JSON.stringify(m))
+export function newId(): string {
+  return Date.now().toString(36) + Math.random().toString(36).slice(2, 6)
 }
 
-export function hasCurrent(): boolean {
-  return localStorage.getItem(`cc:${CURRENT_KEY}`) !== null
+export function loadMenus(): SavedMenu[] {
+  let list: SavedMenu[] = []
+  try {
+    list = JSON.parse(localStorage.getItem(LIST_KEY) ?? '[]')
+  } catch { /* dati illeggibili: si riparte da zero */ }
+  const old = localStorage.getItem(OLD_KEY)
+  if (old) {
+    try {
+      const m = JSON.parse(old)
+      list.unshift({ ...m, id: newId(), created: m.updated ?? new Date().toISOString() })
+      localStorage.setItem(LIST_KEY, JSON.stringify(list))
+    } catch { /* ignorato */ }
+    localStorage.removeItem(OLD_KEY)
+  }
+  return list
+}
+
+export function saveMenus(list: SavedMenu[]) {
+  localStorage.setItem(LIST_KEY, JSON.stringify(list))
+}
+
+/** Aggiunge un menù all'elenco e ne restituisce l'id. */
+export function addMenu(m: Omit<SavedMenu, 'id' | 'created' | 'updated'>): string {
+  const now = new Date().toISOString()
+  const id = newId()
+  saveMenus([{ ...m, id, created: now, updated: now }, ...loadMenus()])
+  return id
 }
 
 export function todayISO(offsetDays = 0): string {
@@ -40,4 +69,72 @@ export function seasonStart(meseMin?: number, meseMax?: number): string {
   const month = ((meseMin - 1) % 12) + 1
   const year = month > m ? now.getFullYear() : now.getFullYear() + 1
   return `${year}-${String(month).padStart(2, '0')}-01`
+}
+
+// --- esportazione / importazione ------------------------------------------
+
+const FORMAT = 'cambusa-critica/menu'
+
+interface ExportedDish { category: string; name: string }
+interface ExportFile {
+  format: typeof FORMAT
+  version: 1
+  name: string
+  opts: MenuOptions
+  /** per ogni giorno, i piatti per nome: così il file resta leggibile anche se gli id cambiano */
+  days: Record<string, ExportedDish | null>[]
+}
+
+export function exportMenu(m: SavedMenu): string {
+  const byId = new Map(RECIPES.map((r) => [r.id, r]))
+  const file: ExportFile = {
+    format: FORMAT, version: 1, name: m.name, opts: m.opts,
+    days: m.days.map((d) => Object.fromEntries(SLOTS.map((s) => {
+      const r = d[s.key] ? byId.get(d[s.key]!) : undefined
+      return [s.key, r ? { category: r.category, name: r.name } : null]
+    }))),
+  }
+  return JSON.stringify(file, null, 1)
+}
+
+export interface ImportResult { menu: Omit<SavedMenu, 'id' | 'created' | 'updated'>; missing: string[] }
+
+/** Legge un file esportato. Lancia un errore con un messaggio leggibile se il file non è valido. */
+export function importMenu(text: string): ImportResult {
+  let f: ExportFile
+  try { f = JSON.parse(text) } catch { throw new Error('Il file non è un menù di Cambusa Critica.') }
+  if (f?.format !== FORMAT || !Array.isArray(f.days) || !f.opts) throw new Error('Il file non è un menù di Cambusa Critica.')
+  if (f.version > 1) throw new Error("Il menù è stato creato con una versione più recente dell'app: aggiornala e riprova.")
+  const byName = new Map(RECIPES.map((r) => [`${r.category}|${r.name.toLowerCase()}`, r]))
+  const missing: string[] = []
+  const days: MenuDay[] = f.days.map((d) => Object.fromEntries(SLOTS.map((s) => {
+    const dish = d[s.key]
+    if (!dish) return [s.key, null]
+    const r = byName.get(`${dish.category}|${dish.name.toLowerCase()}`)
+    if (!r) missing.push(dish.name)
+    return [s.key, r?.id ?? null]
+  })))
+  return { menu: { name: f.name || 'Menù importato', opts: { ...f.opts, days: days.length }, days }, missing: [...new Set(missing)] }
+}
+
+export function fileName(m: Pick<SavedMenu, 'name'>): string {
+  return `${m.name.replace(/[^\p{L}\p{N}]+/gu, '-').replace(/(^-|-$)/g, '').toLowerCase() || 'menu'}.cambusa.json`
+}
+
+/** Condivide il file (telefono) o lo scarica (computer). */
+export async function shareOrDownload(m: SavedMenu) {
+  const blob = new Blob([exportMenu(m)], { type: 'application/json' })
+  const file = new File([blob], fileName(m), { type: 'application/json' })
+  if (navigator.canShare?.({ files: [file] })) {
+    try {
+      await navigator.share({ files: [file], title: m.name, text: `Menù "${m.name}" da Cambusa Critica` })
+      return
+    } catch (e) {
+      if ((e as Error).name === 'AbortError') return
+    }
+  }
+  const url = URL.createObjectURL(blob)
+  const a = Object.assign(document.createElement('a'), { href: url, download: file.name })
+  a.click()
+  setTimeout(() => URL.revokeObjectURL(url), 1000)
 }

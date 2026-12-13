@@ -30,15 +30,20 @@ export interface Evaluation {
   criteria: Criterion[]
 }
 
-/** Valuta un menù su 100 punti. Serve almeno un giorno intero (durata ≥ 2). */
+/** Valuta un menù su 100 punti. Servono almeno 2 giorni e in media almeno un piatto al giorno. */
 export function evaluate(days: MenuDay[]): Evaluation | null {
   if (days.length < 2) return null
   const counts = new Map<string, number>()
+  let dishes = 0
   for (const day of days)
     for (const s of SLOTS) {
       if (s.category === 'pane') continue
-      for (const f of new Set(recipeById(day[s.key])?.flags ?? [])) counts.set(f, (counts.get(f) ?? 0) + 1)
+      const r = recipeById(day[s.key])
+      if (r) dishes++
+      for (const f of new Set(r?.flags ?? [])) counts.set(f, (counts.get(f) ?? 0) + 1)
     }
+  // un menù (quasi) vuoto prenderebbe il massimo nei criteri "non troppo…": non si valuta
+  if (dishes < days.length) return null
   // il primo e l'ultimo giorno sono incompleti: come nella 3.1 si normalizza su (giorni - 1)
   const norm = 7 / (days.length - 1)
   const criteria = RULES.map((r) => {

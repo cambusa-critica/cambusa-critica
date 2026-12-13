@@ -1,0 +1,82 @@
+import { useRef, useState } from 'react'
+import { Link, useNavigate } from 'react-router'
+import { dayDate } from '../lib/genera'
+import { importMenu, newId, shareOrDownload } from '../lib/mioMenu'
+import { useMenus } from '../lib/useMenus'
+import { evaluate } from '../lib/valuta'
+
+const fmt = (d: Date) => d.toLocaleDateString('it-IT', { day: 'numeric', month: 'short', year: 'numeric' })
+
+export default function MieiMenu() {
+  const [list, setList] = useMenus()
+  const navigate = useNavigate()
+  const input = useRef<HTMLInputElement>(null)
+  const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null)
+
+  const importa = async (file: File) => {
+    try {
+      const { menu, missing } = importMenu(await file.text())
+      const now = new Date().toISOString()
+      const id = newId()
+      setList([{ ...menu, id, created: now, updated: now }, ...list])
+      if (missing.length) {
+        setMsg({ ok: false, text: `Menù importato, ma questi piatti non esistono più e sono stati tolti: ${missing.join(', ')}.` })
+      } else navigate(`/menu/${id}`)
+    } catch (e) {
+      setMsg({ ok: false, text: (e as Error).message })
+    }
+  }
+
+  return (
+    <section>
+      <div className="title-row">
+        <h1>I miei menù</h1>
+        <div className="actions">
+          <Link className="primary" to="/crea">Crea un menù</Link>
+          <button className="mini" onClick={() => input.current?.click()}>Importa da file</button>
+          <input ref={input} type="file" accept=".json,application/json" hidden
+            onChange={(e) => { const f = e.target.files?.[0]; if (f) importa(f); e.target.value = '' }} />
+        </div>
+      </div>
+      <p className="muted">I menù restano salvati su questo dispositivo. Per passarli a un altro capo o su un altro
+        dispositivo usa <strong>Esporta</strong> e poi <strong>Importa da file</strong>.</p>
+      {msg && <p className={msg.ok ? 'nota ok' : 'error'} role="alert">{msg.text}</p>}
+
+      {list.length === 0 ? (
+        <section className="panel">
+          <p>Non hai ancora nessun menù. <Link to="/crea">Creane uno</Link> oppure parti da un{' '}
+            <Link to="/modelli">menù modello</Link>.</p>
+        </section>
+      ) : (
+        <ul className="menu-list">
+          {list.map((m) => {
+            const score = evaluate(m.days)?.score
+            const people = m.opts.group.male + m.opts.group.female
+            return (
+              <li key={m.id} className="panel">
+                <Link to={`/menu/${m.id}`} className="menu-open">
+                  <h2>{m.name}</h2>
+                  <p className="meta">
+                    {fmt(dayDate(m.opts.start, 0))} → {fmt(dayDate(m.opts.start, m.days.length - 1))} ·{' '}
+                    {m.days.length} giorni · {people} persone
+                  </p>
+                </Link>
+                {score !== undefined && <span className={`voto-mini ${score >= 90 ? 'top' : score >= 80 ? 'ok' : 'low'}`}>{score}</span>}
+                <div className="actions">
+                  <button className="mini" onClick={() => shareOrDownload(m)}>Esporta</button>
+                  <button className="mini" onClick={() => {
+                    const now = new Date().toISOString()
+                    setList([{ ...m, id: newId(), name: `${m.name} (copia)`, created: now, updated: now }, ...list])
+                  }}>Duplica</button>
+                  <button className="mini danger" onClick={() => {
+                    if (confirm(`Eliminare il menù "${m.name}"? Non si può annullare.`)) setList(list.filter((x) => x.id !== m.id))
+                  }}>Elimina</button>
+                </div>
+              </li>
+            )
+          })}
+        </ul>
+      )}
+    </section>
+  )
+}

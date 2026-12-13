@@ -4,7 +4,7 @@ import MenuTable from '../components/MenuTable'
 import MenuTabs from '../components/MenuTabs'
 import Valutazione from '../components/Valutazione'
 import { BRANCA_LABEL, SLOTS, TEMPLATES } from '../lib/menu'
-import { hasCurrent, saveCurrent, seasonStart } from '../lib/mioMenu'
+import { addMenu, seasonStart } from '../lib/mioMenu'
 import type { Group } from '../lib/types'
 import { useStored } from '../lib/useStored'
 
@@ -26,8 +26,7 @@ export default function Modello() {
   }
 
   const personalizza = () => {
-    if (hasCurrent() && !confirm('Questo menù sostituirà quello su cui stavi lavorando. Continuare?')) return
-    saveCurrent({
+    const newId = addMenu({
       name: `${t.nome} ${BRANCA_LABEL[t.branca]}`,
       from: t.id,
       opts: {
@@ -35,9 +34,8 @@ export default function Modello() {
         trapper: false, slots: Object.fromEntries(SLOTS.map((s) => [s.key, t.days.some((d) => d[s.key])])),
       },
       days: t.days,
-      updated: new Date().toISOString(),
     })
-    navigate('/menu')
+    navigate(`/menu/${newId}`)
   }
 
   return (

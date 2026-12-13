@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router'
 import GroupForm from '../components/GroupForm'
 import { DEFAULT_SLOTS, generateMenu, type MenuOptions } from '../lib/genera'
 import { MEALS, SLOTS } from '../lib/menu'
-import { hasCurrent, saveCurrent, todayISO } from '../lib/mioMenu'
+import { addMenu, todayISO } from '../lib/mioMenu'
 import { useStored } from '../lib/useStored'
 
 const daysBetween = (a: string, b: string) =>
@@ -25,12 +25,11 @@ export default function CreaMenu() {
   const genera = () => {
     if (!(n >= 1 && n <= 30)) return setError('Controlla le date: il campo deve durare da 1 a 30 giorni.')
     if (o.group.male + o.group.female === 0) return setError('Indica quante persone partecipano.')
-    if (hasCurrent() && !confirm('Il nuovo menù sostituirà quello su cui stavi lavorando. Continuare?')) return
     const { end: _end, name, ...opts } = o
     void _end
     const menuOpts = { ...opts, days: n }
-    saveCurrent({ name, opts: menuOpts, days: generateMenu(menuOpts), updated: new Date().toISOString() })
-    navigate('/menu')
+    const id = addMenu({ name, opts: menuOpts, days: generateMenu(menuOpts) })
+    navigate(`/menu/${id}`)
   }
 
   return (
