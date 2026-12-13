@@ -493,8 +493,8 @@
    },
    {
     "name": "pomodori",
-    "dose": 1,
-    "unit": "unità"
+    "dose": 120,
+    "unit": "gr"
    },
    {
     "name": "panini",
@@ -9754,7 +9754,7 @@
     "unit": "gr"
    },
    {
-    "name": "lievito",
+    "name": "Lievito di birra",
     "dose": 0.45,
     "unit": "gr"
    },
@@ -9809,7 +9809,7 @@
     "unit": "gr"
    },
    {
-    "name": "lievito",
+    "name": "Lievito di birra",
     "dose": 0.45,
     "unit": "gr"
    },
@@ -9864,7 +9864,7 @@
     "unit": "gr"
    },
    {
-    "name": "lievito",
+    "name": "Lievito di birra",
     "dose": 0.45,
     "unit": "gr"
    },
@@ -10684,9 +10684,9 @@
     "unit": "unità"
    },
    {
-    "name": "lievito",
+    "name": "Lievito per dolci",
     "dose": 0.2,
-    "unit": "unità"
+    "unit": "bustina"
    }
   ],
   "recipe": "Se la torta è già fatta, servite una porzione di 65 grammi a testa. Se dovete fare la torta: In una terrina mescolare la farina e il lievito, quindi stemperare con il latte freddo facendo attenzione a non creare grumi. Aggiungere la scorza di limone, lo zucchero (tranne un cucchiaio), l’olio, l’uovo e le mele sbucciate e affettate, tenere da parte alcune fette per la guarnizione finale. Amalgamare delicatamente il composto e versarlo in una tortiera dai bordi alti precedentemente unta e infarinata. Guarnire la torta con la mela avanzata seguendo la circonferenza della torta. Mettere in forno già in temperatura a 150° per circa un’ora. Lasciare raffreddare prima di servirne una fetta a testa insieme al tè. Per la preparazione del tè: fare bollire l'acqua, immergere la bustina di tè e lasciarla in infusione un paio di minuti."

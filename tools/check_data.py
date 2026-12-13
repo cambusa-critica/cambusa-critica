@@ -37,12 +37,15 @@ def main():
         errors.append(f"ricetta duplicata: {d}")
 
     known = {i["name"].lower() for i in ingredients}
+    weighed = {i["name"].lower() for i in ingredients if i.get("peso_unita")}
     for r in recipes:
         for i in r["ingredients"]:
             if i["name"].lower() not in known:
                 errors.append(f"ricetta '{r['name']}': ingrediente '{i['name']}' assente da ingredients.json")
             if not isinstance(i["dose"], (int, float)) or i["dose"] < 0:
                 errors.append(f"ricetta '{r['name']}': dose non valida per '{i['name']}'")
+            if i["unit"] in ("unità", "spicchio", "bustina") and i["name"].lower() not in weighed:
+                errors.append(f"ricetta '{r['name']}': '{i['name']}' è a pezzi ma manca peso_unita in ingredients.json")
         if any(not 1 <= m <= 12 for m in r["months_fresh"]):
             errors.append(f"ricetta '{r['name']}': mese fuori intervallo")
 
@@ -60,10 +63,15 @@ def main():
                     errors.append(f"menu '{t['nome']}' giorno {day} ({s['key']}): '{name}' non è tra le ricette '{s['category']}'")
 
     to_check = [i["name"] for i in ingredients if "da verificare" in i.get("note", "")]
+    used = {i["name"].lower() for r in recipes for i in r["ingredients"]}
+    no_source = sorted(i["name"] for i in ingredients
+                       if i["name"].lower() in used and not i.get("fonte") and i.get("tipo") is None)
 
     print(f"{len(recipes)} ricette, {len(ingredients)} ingredienti, {len(templates)} menu modello")
     if to_check:
         print(f"kcal da verificare ({len(to_check)}): {', '.join(to_check)}")
+    if no_source:
+        print(f"kcal senza fonte CREA ({len(no_source)}): {', '.join(no_source)}")
     if errors:
         print(f"\n{len(errors)} ERRORI:")
         print("\n".join("  - " + e for e in errors))
