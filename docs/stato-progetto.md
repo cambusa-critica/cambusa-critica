@@ -57,6 +57,7 @@ npm install
 npm run dev            # http://localhost:5173, anche dal telefono sulla stessa rete Wi-Fi
 npm test               # test automatici (vitest)
 npm run build          # sito in app/dist
+node ../tools/smoke.mjs dist   # prova di fumo: visita tutte le pagine in Chrome headless (anche in CI)
 python3 ../tools/check_data.py   # dopo ogni modifica a data/
 ```
 
@@ -91,7 +92,8 @@ pagina dell'esecuzione, sezione **Artifacts**, alla voce `cambusa-critica-debug-
 
 - `window.print()` non funziona nella WebView: in Android il pulsante Stampa è nascosto e si usa
   Condividi. Se serve la stampa, valutare un plugin nativo o la generazione di un PDF.
-- Da provare: i link esterni (mail, sito WCRF…), l'importazione di un menù da file, il tasto "indietro".
+- Provato dall'utente su telefono (14/12/2026): l'APK si installa e Condividi funziona. Restano da provare
+  i link esterni (mail, sito WCRF…), l'importazione di un menù da file e il tasto "indietro".
 
 ## Da fare / in sospeso
 

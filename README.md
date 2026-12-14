@@ -27,6 +27,7 @@ npm install
 npm run dev      # apre l'app su http://localhost:5173 (anche dal telefono sulla stessa rete)
 npm test         # test automatici
 npm run build    # versione di produzione in app/dist
+node ../tools/smoke.mjs dist   # prova tutte le pagine in Chrome headless
 ```
 
 Ogni push su `main` esegue test e controllo dati e pubblica il sito su GitHub Pages.

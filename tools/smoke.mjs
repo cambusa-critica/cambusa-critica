@@ -1,0 +1,151 @@
+// Prova di fumo: apre l'app compilata in Chrome headless, visita tutte le pagine
+// (ogni ricetta e ogni menù modello), crea un menù con vegetariani e celiaci
+// e segnala eccezioni JavaScript, errori in console, pagine vuote o che sbordano su telefono.
+//
+// uso (dalla cartella app, dopo `npm run build`):
+//   node ../tools/smoke.mjs [cartella dist] [base path, es. /cambusa-critica/]
+// Serve Node ≥ 22 e Google Chrome (o CHROME=/percorso/del/browser).
+import { spawn } from 'node:child_process'
+import { createServer } from 'node:http'
+import { readFile, mkdtemp, rm } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join, extname, normalize } from 'node:path'
+
+const dist = process.argv[2] ?? 'dist'
+const basePath = (process.argv[3] ?? '/').replace(/\/?$/, '/')
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png',
+  '.svg': 'image/svg+xml', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2' }
+
+// --- server statico minimale ---
+const server = createServer(async (req, res) => {
+  let p = decodeURIComponent(new URL(req.url, 'http://x').pathname)
+  if (p.startsWith(basePath)) p = '/' + p.slice(basePath.length)
+  if (p.endsWith('/')) p += 'index.html'
+  try {
+    const body = await readFile(join(dist, normalize(p)))
+    res.writeHead(200, { 'content-type': TYPES[extname(p)] ?? 'application/octet-stream' }).end(body)
+  } catch { res.writeHead(404).end() }
+})
+await new Promise((r) => server.listen(0, '127.0.0.1', r))
+const base = `http://127.0.0.1:${server.address().port}${basePath}#`
+
+// --- Chrome headless via DevTools protocol ---
+const profile = await mkdtemp(join(tmpdir(), 'cc-smoke-'))
+const chrome = spawn(process.env.CHROME ?? 'google-chrome', ['--headless=new', '--disable-gpu', '--no-sandbox',
+  '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--window-size=1200,900', 'about:blank'],
+{ stdio: ['ignore', 'ignore', 'pipe'] })
+const wsUrl = await new Promise((resolve, reject) => {
+  let buf = ''
+  chrome.stderr.on('data', (d) => { buf += d; const m = buf.match(/ws:\/\/\S+/); if (m) resolve(m[0]) })
+  chrome.on('exit', () => reject(new Error('Chrome non è partito:\n' + buf)))
+})
+const browser = new WebSocket(wsUrl)
+await new Promise((r) => browser.addEventListener('open', r))
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
+let id = 0, sessionId
+const pending = new Map()
+const errors = []
+let where = ''
+browser.addEventListener('message', (e) => {
+  const m = JSON.parse(e.data)
+  if (m.id && pending.has(m.id)) { pending.get(m.id)(m); pending.delete(m.id); return }
+  if (m.method === 'Runtime.exceptionThrown') errors.push(`${where}: eccezione ${m.params.exceptionDetails.exception?.description?.split('\n')[0] ?? m.params.exceptionDetails.text}`)
+  if (m.method === 'Runtime.consoleAPICalled' && (m.params.type === 'error' || m.params.type === 'warning'))
+    errors.push(`${where}: console.${m.params.type} ${m.params.args.map((a) => a.value ?? a.description).join(' ').slice(0, 300)}`)
+  if (m.method === 'Log.entryAdded' && m.params.entry.level === 'error') errors.push(`${where}: ${m.params.entry.text} ${m.params.entry.url ?? ''}`)
+})
+const send = (method, params = {}, sid = sessionId) => new Promise((r) => {
+  const i = ++id; pending.set(i, r); browser.send(JSON.stringify({ id: i, method, params, ...(sid ? { sessionId: sid } : {}) }))
+})
+const { result: { targetId } } = await send('Target.createTarget', { url: 'about:blank' }, null)
+sessionId = (await send('Target.attachToTarget', { targetId, flatten: true }, null)).result.sessionId
+await send('Page.enable'); await send('Runtime.enable'); await send('Log.enable')
+await send('Page.addScriptToEvaluateOnNewDocument', { source: 'window.confirm = () => true; window.alert = () => {}' })
+
+const ev = async (expression) => {
+  const r = await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true })
+  if (r.result?.exceptionDetails) errors.push(`${where}: ${r.result.exceptionDetails.exception?.description?.split('\n')[0] ?? r.result.exceptionDetails.text}`)
+  return r.result?.result?.value
+}
+let visited = 0
+async function visit(path, wait = 300) {
+  where = path
+  await ev(`location.href = ${JSON.stringify(base + path)}`)
+  await sleep(wait)
+  visited++
+  const len = await ev(`document.querySelector('#root')?.innerText.length ?? 0`)
+  const h1 = await ev(`document.querySelector('h1')?.innerText ?? ''`)
+  if (!len || len < 40) errors.push(`${path}: pagina vuota`)
+  if (/non trovat|in arrivo/i.test(h1)) errors.push(`${path}: "${h1}"`)
+}
+const click = (text, sel = 'button') => ev(`(() => {
+  const b = [...document.querySelectorAll(${JSON.stringify(sel)})].find(x => x.innerText.trim().startsWith(${JSON.stringify(text)}));
+  if (!b) throw new Error('manca il pulsante "' + ${JSON.stringify(text)} + '"'); b.click(); return true })()`)
+const setInput = (labelText, value) => ev(`(() => {
+  const l = [...document.querySelectorAll('label')].find(x => x.innerText.toLowerCase().includes(${JSON.stringify(labelText)}));
+  if (!l) throw new Error('manca il campo "' + ${JSON.stringify(labelText)} + '"');
+  const i = l.querySelector('input') ?? document.getElementById(l.htmlFor);
+  Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(i, ${JSON.stringify(String(value))});
+  i.dispatchEvent(new Event('input', { bubbles: true })); return true })()`)
+const hrefs = (part) => ev(`[...new Set([...document.querySelectorAll('a[href*="${part}"]')].map(a => a.getAttribute('href').replace(/^.*#/, '')))]`)
+
+try {
+  await send('Page.navigate', { url: base + '/' }); await sleep(1000)
+
+  for (const p of ['/', '/crea', '/menu', '/modelli', '/ricette', '/proponi', '/strumenti', '/strumenti/stagione',
+    '/strumenti/mangiare-sano', '/strumenti/spesa-critica', '/info']) await visit(p)
+
+  await visit('/ricette')
+  const recipes = await hrefs('/ricette/')
+  for (const r of recipes) await visit(r, 120)
+
+  await visit('/modelli')
+  const models = await hrefs('/modelli/')
+  for (const m of models) {
+    await visit(m, 350)
+    for (const t of ['Spesa totale', 'Spesa del giorno', 'Menù']) { where = `${m} [${t}]`; await click(t, 'button[role=tab]'); await sleep(150) }
+    where = `${m} [prezzi]`; await click('Spesa totale', 'button[role=tab]'); await sleep(100)
+    await click('Modifica prezzi'); await sleep(100); await click('Fine'); await sleep(100)
+    where = `${m} [condividi]`; await click('Condividi'); await sleep(100)
+  }
+
+  // crea un menù, aggiunge vegetariani e celiaci, modifica un piatto e controlla che resti salvato
+  await visit('/crea')
+  where = '/crea'; await click('Genera il menù'); await sleep(700)
+  const menu = (await ev('location.hash')).replace(/^#/, ''); where = menu
+  if (!menu.startsWith('/menu/')) errors.push(`"Genera il menù" non apre il menù (${menu})`)
+  const selects0 = await ev(`document.querySelectorAll('select').length`)
+  await setInput('vegetarian', 3); await sleep(250)
+  await setInput('celiac', 1); await sleep(250)
+  if (!((await ev(`document.querySelectorAll('select').length`)) > selects0)) errors.push(`${menu}: con 3 vegetariani non compaiono le alternative 🌱`)
+  for (const t of ['Spesa totale', 'Spesa del giorno', 'Menù']) { where = `${menu} [${t}]`; await click(t, 'button[role=tab]'); await sleep(200) }
+  if (!(await ev(`document.body.innerText.includes('🌱')`))) errors.push(`${menu}: nessuna alternativa 🌱 nel menù`)
+  await click('Spesa totale', 'button[role=tab]'); await sleep(150)
+  if (!(await ev(`/senza glutine/i.test(document.body.innerText)`))) errors.push(`${menu}: con un celiaco la spesa non contiene prodotti senza glutine`)
+  await click('Menù', 'button[role=tab]'); await sleep(150)
+  const changed = await ev(`(() => { const s = document.querySelector('select'); const o = [...s.options].find(o => !o.selected && o.value);
+    s.value = o.value; s.dispatchEvent(new Event('change', { bubbles: true })); return o.value })()`)
+  await sleep(250)
+  await visit(menu, 500)
+  if ((await ev(`document.querySelector('select')?.value`)) !== changed) errors.push(`${menu}: la modifica del piatto non resta salvata`)
+  await visit('/menu')
+  if (!(await ev(`document.querySelectorAll('a[href*="/menu/"]').length`))) errors.push('/menu: il menù creato non è in elenco')
+
+  // telefono: nessuna pagina deve sbordare in larghezza
+  await send('Emulation.setDeviceMetricsOverride', { width: 380, height: 800, deviceScaleFactor: 1, mobile: true })
+  for (const p of ['/', '/crea', menu, '/ricette', recipes[0], models[0], '/proponi', '/strumenti/stagione', '/info']) {
+    await visit(p, 350)
+    const w = await ev(`document.documentElement.scrollWidth`)
+    if (w > 381) errors.push(`${p}: sul telefono la pagina è larga ${w}px e sborda`)
+  }
+
+  console.log(`Pagine visitate: ${visited} (ricette ${recipes.length}, menù modello ${models.length})`)
+} catch (e) {
+  errors.push(`${where}: ${e.message}`)
+} finally {
+  browser.close(); chrome.kill(); server.close()
+  await rm(profile, { recursive: true, force: true }).catch(() => {})
+}
+const uniq = [...new Set(errors)]
+if (uniq.length) { console.error(`${uniq.length} problemi:\n` + uniq.join('\n')); process.exit(1) }
+console.log('Nessun problema trovato')
