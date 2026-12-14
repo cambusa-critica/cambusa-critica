@@ -56,6 +56,8 @@ main { max-width: 1040px; margin: 0 auto; padding: 1.25rem 1rem 3rem; }
 .card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgb(0 0 0 / .08); }
 .card h2 { color: var(--green-dark); display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
 .card p { margin: 0; color: var(--muted); }
+.card-icon { display: inline-grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--green-light); color: var(--green-dark); flex: none; }
+.card:hover .card-icon { background: var(--green); color: white; }
 .badge { font-size: .7rem; font-weight: 600; text-transform: uppercase; letter-spacing: .03em; background: var(--olive); color: var(--ink); padding: .1rem .45rem; border-radius: 999px; }
 
 .panel { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem 1.25rem; }
@@ -247,7 +249,7 @@ a.primary { font-size: .95rem; padding: .45rem 1.1rem; }
 .season-now { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
 .season-now h2 { margin-top: 0; }
 .season-now p { margin: 0; }
-.season-table-wrap { overflow-x: auto; }
+.season-table-wrap { overflow-x: auto; position: relative; }
 .season-table { border-collapse: collapse; font-size: .85rem; min-width: 34rem; }
 .season-table th { font-weight: 600; padding: .2rem .35rem; }
 .season-table thead th { text-transform: uppercase; font-size: .75rem; color: var(--muted); }
