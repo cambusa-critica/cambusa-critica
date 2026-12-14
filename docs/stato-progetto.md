@@ -92,8 +92,10 @@ pagina dell'esecuzione, sezione **Artifacts**, alla voce `cambusa-critica-debug-
 
 - `window.print()` non funziona nella WebView: in Android il pulsante Stampa è nascosto e si usa
   Condividi. Se serve la stampa, valutare un plugin nativo o la generazione di un PDF.
-- Provato dall'utente su telefono (14/12/2026): l'APK si installa e Condividi funziona. Restano da provare
-  i link esterni (mail, sito WCRF…), l'importazione di un menù da file e il tasto "indietro".
+- Provato dall'utente su telefono (14-15/12/2026): l'APK si installa; Condividi, importa/esporta e i link
+  funzionano. Corretti dopo la prova: l'intestazione finiva sotto la barra di stato (ora padding con
+  `env(safe-area-inset-top)`, Capacitor 9 lascia la WebView a tutto schermo) e il tasto "indietro" chiudeva
+  l'app (ora `@capacitor/app` torna alla pagina precedente). Da riprovare sul telefono.
 
 ## Da fare / in sospeso
 

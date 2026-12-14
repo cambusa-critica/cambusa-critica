@@ -4,6 +4,7 @@ import { dayDate } from '../lib/genera'
 import { importMenu, newId, shareOrDownload } from '../lib/mioMenu'
 import { useMenus } from '../lib/useMenus'
 import { evaluate } from '../lib/valuta'
+import BrancaIcon from '../components/BrancaIcon'
 
 const fmt = (d: Date) => d.toLocaleDateString('it-IT', { day: 'numeric', month: 'short', year: 'numeric' })
 
@@ -55,7 +56,7 @@ export default function MieiMenu() {
             return (
               <li key={m.id} className="panel">
                 <Link to={`/menu/${m.id}`} className="menu-open">
-                  <h2>{m.name}</h2>
+                  <h2 className="with-icon"><BrancaIcon branca={m.opts.group.branca} size={40} />{m.name}</h2>
                   <p className="meta">
                     {fmt(dayDate(m.opts.start, 0))} → {fmt(dayDate(m.opts.start, m.days.length - 1))} ·{' '}
                     {m.days.length} giorni · {people} persone

@@ -7,6 +7,7 @@ import { BRANCA_LABEL, SLOTS, TEMPLATES } from '../lib/menu'
 import { addMenu, seasonStart } from '../lib/mioMenu'
 import type { Group, Recipe } from '../lib/types'
 import { useStored } from '../lib/useStored'
+import BrancaIcon from '../components/BrancaIcon'
 
 export default function Modello() {
   const { id } = useParams()
@@ -45,7 +46,7 @@ export default function Modello() {
     <article>
       <Link to="/modelli" className="back">← Menù modello</Link>
       <div className="title-row">
-        <h1>{t.nome} · {BRANCA_LABEL[t.branca]}</h1>
+        <h1 className="with-icon"><BrancaIcon branca={t.branca} size={56} />{t.nome} · {BRANCA_LABEL[t.branca]}</h1>
         <button className="primary no-print" onClick={personalizza}>Personalizza questo menù</button>
       </div>
       <p className="meta">

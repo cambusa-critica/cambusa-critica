@@ -1,5 +1,6 @@
 import { Link } from 'react-router'
 import { BRANCA_LABEL, TEMPLATES } from '../lib/menu'
+import BrancaIcon from '../components/BrancaIcon'
 
 export default function Modelli() {
   return (
@@ -12,7 +13,7 @@ export default function Modelli() {
       <div className="cards">
         {TEMPLATES.map((t) => (
           <Link key={t.id} to={`/modelli/${t.id}`} className="card">
-            <h2>{t.nome}</h2>
+            <h2><BrancaIcon branca={t.branca} />{t.nome}</h2>
             <p className="tags">
               <span className="badge">{BRANCA_LABEL[t.branca]}</span>
               <span className="badge soft">{t.durata} giorni</span>

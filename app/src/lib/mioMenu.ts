@@ -1,3 +1,4 @@
+import { isNative, nativeShareFile } from './native'
 import { RECIPES } from './data'
 import type { MenuOptions } from './genera'
 import { vegKey } from './dieta'
@@ -127,7 +128,6 @@ export function fileName(m: Pick<SavedMenu, 'name'>): string {
 
 /** Condivide il file (telefono) o lo scarica (computer). */
 export async function shareOrDownload(m: SavedMenu) {
-  const { isNative, nativeShareFile } = await import('./native')
   if (isNative) {
     try { await nativeShareFile(fileName(m), exportMenu(m), m.name) } catch { /* annullato */ }
     return
