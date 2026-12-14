@@ -76,7 +76,7 @@ export default function CreaMenu() {
           </div>
         </section>
 
-        <section className="panel">
+        <section className="panel full">
           <h2><span className="step">4</span> Quali pasti</h2>
           <div className="struttura">
             {MEALS.map((m) => (

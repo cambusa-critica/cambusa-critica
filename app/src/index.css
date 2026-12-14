@@ -28,7 +28,9 @@ h3 { font-size: 1.05rem; margin-top: 1.2em; }
 .topbar {
   position: sticky; top: 0; z-index: 10;
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem;
-  padding: .5rem 1rem;
+  padding: .5rem max(1rem, env(safe-area-inset-right)) .5rem max(1rem, env(safe-area-inset-left));
+  /* nell'app Android lo schermo arriva fin sotto la barra di stato (ora, batteria) */
+  padding-top: calc(.5rem + env(safe-area-inset-top, 0px));
   background: var(--green); color: white;
   box-shadow: 0 2px 6px rgb(0 0 0 / .15);
 }
@@ -54,9 +56,11 @@ main { max-width: 1040px; margin: 0 auto; padding: 1.25rem 1rem 3rem; }
   transition: transform .1s, box-shadow .1s;
 }
 .card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgb(0 0 0 / .08); }
-.card h2 { color: var(--green-dark); display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.card h2 { color: var(--green-dark); display: flex; align-items: center; gap: .6rem; }
 .card p { margin: 0; color: var(--muted); }
 .card-icon { display: inline-grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--green-light); color: var(--green-dark); flex: none; }
+.branca-icon { flex: none; border-radius: 50%; background: white; }
+h1.with-icon, h2.with-icon { display: flex; align-items: center; gap: .6rem; }
 .card:hover .card-icon { background: var(--green); color: white; }
 .badge { font-size: .7rem; font-weight: 600; text-transform: uppercase; letter-spacing: .03em; background: var(--olive); color: var(--ink); padding: .1rem .45rem; border-radius: 999px; }
 
@@ -84,7 +88,8 @@ input[type=search] { width: 100%; font-size: 1.05rem; }
 .recipe-list .meta { font-size: .85rem; }
 
 .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin-top: 1rem; align-items: start; }
-.form { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+.form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+.form input, .form select { width: 100%; min-width: 0; box-sizing: border-box; }
 .form label { display: grid; gap: .2rem; font-size: .88rem; color: var(--muted); }
 .ingredients { width: 100%; border-collapse: collapse; }
 .ingredients td { padding: .4rem .2rem; border-bottom: 1px solid var(--line); }
@@ -153,7 +158,9 @@ button.primary:hover { filter: brightness(1.08); }
 .title-input:hover, .title-input:focus { border-color: var(--line); background: var(--paper); outline: none; }
 .actions { display: flex; gap: .4rem; }
 
-.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1rem; margin: 1rem 0; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 1rem; margin: 1rem 0; }
+.steps > .panel { min-width: 0; }
+.steps > .panel.full { grid-column: 1 / -1; }
 .step { display: inline-grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--green); color: white; font-size: .95rem; margin-right: .3rem; }
 .form .wide { grid-column: 1 / -1; }
 input[type=text], input[type=date] { font: inherit; padding: .5rem .7rem; border: 1px solid var(--line); border-radius: 8px; background: white; color: var(--ink); }

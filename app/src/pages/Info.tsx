@@ -10,6 +10,19 @@ export default function Info() {
         <strong>sprechi</strong>. È gratuita, senza pubblicità e non raccoglie dati: tutto quello che inserisci
         resta sul tuo dispositivo.
       </p>
+      <h2>Chi siamo</h2>
+      <p>
+        Cambusa Critica è un progetto dell'<strong>Associazione Pace e Scoutismo Segrate (APES)</strong>.
+      </p>
+      <p>
+        L'app di Cambusa Critica si è classificata al <strong>terzo posto</strong> nel concorso nazionale{' '}
+        <strong>eHealth4All</strong> (2017), dedicato alle migliori soluzioni digitali per la salute e la
+        prevenzione.
+      </p>
+      <p>
+        ATS Milano ha sostenuto il progetto anche con la stampa del manuale <em>“Cambusa critica, manuale di
+        cucina equa e solidale, salutare e sostenibile”</em>, distribuito a tutti i gruppi scout della Lombardia.
+      </p>
       <h2>Fonti</h2>
       <p>
         Le calorie degli ingredienti vengono dalle{' '}
