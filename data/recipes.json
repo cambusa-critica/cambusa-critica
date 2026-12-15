@@ -7017,7 +7017,7 @@
    },
    {
     "name": "zucca",
-    "dose": 20,
+    "dose": 50,
     "unit": "gr"
    },
    {
@@ -7312,7 +7312,7 @@
   "recipe": "Soffriggere in metà dell’olio le erbe aromatiche tritate con lo scalogno, aggiungere la carne macinata e farla rosolare per una decina di minuti, con sale e pepe. A parte preparare la besciamella: stemperare la farina con il latte, aggiungere metà olio e la noce moscata, cuocere adagio mescolando fino al bollore. In una pentola fare bollire l’acqua e cuocere le lasagne una alla volta. Adagiare le lasagne cotte sul fondo di una teglia unta e coprire con il ragù, la besciamella e del parmigiano. Cuocere in forno a 180°C per 40 minuti."
  },
  {
-  "name": "Minestra di legumi",
+  "name": "Minestra di pasta e legumi",
   "category": "piatto_unico",
   "flags": [
    "MINESTRA",
@@ -7396,7 +7396,89 @@
     "unit": "gr"
    }
   ],
-  "recipe": "Preparare un trito di cipolla e carote e farlo appassire in poco olio. Aggiungere prima i pelati, poi quando si sono ben insaporiti, acqua a sufficienza per la cottura dei legumi. Quando bolle, aggiungere i legumi e portare a cottura aggiustando di sale e pepe. A metà cottura dei legumi aggiungere la pasta corta (ditalini o simili) e cuocere per il tempo indicato sulla confezione. Servire il minestrone con un giro d'olio e il parmigiano. Nel caso di legumi secchi bisogna porli in acqua fredda per almeno 12 ore."
+  "recipe": "Preparare un trito di cipolla e carote e farlo appassire in poco olio. Aggiungere prima i pelati, poi quando si sono ben insaporiti, acqua a sufficienza per la cottura dei legumi. Quando bolle, aggiungere i legumi e portare a cottura aggiustando di sale e pepe. A metà cottura dei legumi aggiungere la pasta corta (ditalini o simili) e cuocere per il tempo indicato sulla confezione. Servire la minestra con un giro d'olio e il parmigiano. Nel caso di legumi secchi bisogna porli in acqua fredda per almeno 12 ore."
+ },
+ {
+  "name": "Minestra di legumi",
+  "category": "primo",
+  "flags": [
+   "MINESTRA",
+   "LEGUMI"
+  ],
+  "ele": 0,
+  "route": 1,
+  "auto": true,
+  "time_min": 60,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "ceci in scatola",
+    "dose": 50,
+    "unit": "gr"
+   },
+   {
+    "name": "fagioli in scatola",
+    "dose": 50,
+    "unit": "gr"
+   },
+   {
+    "name": "pomodori pelati",
+    "dose": 10,
+    "unit": "gr"
+   },
+   {
+    "name": "carote",
+    "dose": 30,
+    "unit": "gr"
+   },
+   {
+    "name": "cipolla bianca",
+    "dose": 20,
+    "unit": "gr"
+   },
+   {
+    "name": "pepe",
+    "dose": 0,
+    "unit": "qb"
+   },
+   {
+    "name": "brodo vegetale",
+    "dose": 0,
+    "unit": "qb"
+   },
+   {
+    "name": "parmigiano",
+    "dose": 5,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 3,
+    "unit": "ml"
+   },
+   {
+    "name": "acqua",
+    "dose": 300,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.3,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Preparare un trito di cipolla e carote e farlo appassire in poco olio. Aggiungere prima i pelati, poi quando si sono ben insaporiti, acqua a sufficienza per la cottura dei legumi. Quando bolle, aggiungere i legumi e portare a cottura aggiustando di sale e pepe. Servire la minestra con un giro d'olio e il parmigiano. Nel caso di legumi secchi bisogna porli in acqua fredda per almeno 12 ore."
  },
  {
   "name": "Pasta ai 3 formaggi",
