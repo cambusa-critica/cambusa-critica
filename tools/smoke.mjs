@@ -87,6 +87,9 @@ const setInput = (labelText, value) => ev(`(() => {
   const i = l.querySelector('input') ?? document.getElementById(l.htmlFor);
   Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(i, ${JSON.stringify(String(value))});
   i.dispatchEvent(new Event('input', { bubbles: true })); return true })()`)
+// un elemento dell'intestazione di un giorno (titolo, kcal, Rigenera) che esce dalla sua scheda
+const dayOverflow = `[...document.querySelectorAll('.day')].some(d => { const r = d.getBoundingClientRect().right;
+  return [...d.querySelectorAll('.day-head *')].some(c => c.getBoundingClientRect().right > r + 1) })`
 const hrefs = (part) => ev(`[...new Set([...document.querySelectorAll('a[href*="${part}"]')].map(a => a.getAttribute('href').replace(/^.*#/, '')))]`)
 
 try {
@@ -152,6 +155,11 @@ try {
   if (await ev(`document.getElementById('d0-br')?.value`)) errors.push(`${where}: il primo giorno ha la colazione`)
   // kcal del giorno, nota sugli scarti, peso nella ricetta
   await visit(menu, 400)
+  for (const width of [1280, 1000, 800]) {
+    await send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: false }); await sleep(150)
+    if (await ev(dayOverflow)) errors.push(`${menu}: a ${width}px qualcosa esce dalla scheda del giorno`)
+  }
+  await send('Emulation.clearDeviceMetricsOverride')
   if (!(await ev(`/🔥 [\\d.]+ kcal/.test(document.querySelector('.day-kcal')?.innerText ?? '')`))) errors.push(`${menu}: mancano le kcal del giorno`)
   await click('Spesa totale', 'button[role=tab]'); await sleep(150)
   if (!(await ev(`!!document.querySelector('.nota-scarti')`))) errors.push(`${menu}: manca la nota sugli scarti`)
@@ -185,6 +193,7 @@ try {
   await send('Emulation.setDeviceMetricsOverride', { width: 380, height: 800, deviceScaleFactor: 1, mobile: true })
   for (const p of ['/', '/crea', menu, `${menu}/stampa`, '/ricette', recipes[0], models[0], '/proponi', '/strumenti/stagione', '/info']) {
     await visit(p, 350)
+    if (p === menu && await ev(dayOverflow)) errors.push(`${p}: sul telefono qualcosa esce dalla scheda del giorno`)
     const w = await ev(`document.documentElement.scrollWidth`)
     if (w > 381) errors.push(`${p}: sul telefono la pagina è larga ${w}px e sborda`)
   }

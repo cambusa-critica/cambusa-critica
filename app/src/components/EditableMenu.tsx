@@ -33,8 +33,10 @@ export default function EditableMenu({ name, days, opts, dayLabel, monthOf, onCh
       {days.map((day, i) => (
         <section key={i} className="day panel">
           <div className="day-head">
-            <h3>{dayLabel(i)}</h3>
-            <DayKcal day={day} group={opts.group} />
+            <div className="day-title">
+              <h3>{dayLabel(i)}</h3>
+              <DayKcal day={day} group={opts.group} />
+            </div>
             <button className="mini no-print" onClick={() => onRegenerateDay(i)} title="Proponi altri piatti per questo giorno">
               Rigenera
             </button>
