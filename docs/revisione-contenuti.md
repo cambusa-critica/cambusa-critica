@@ -50,6 +50,47 @@ Prima frutta e verdura fuori stagione generavano solo un avviso, senza togliere 
   Un piatto è fuori stagione solo se non lo è **nemmeno nel mese prima o in quello dopo**; −1 punto per
   piatto, al massimo −5. Gli avvisi restano quelli precisi, senza tolleranza.
 
+### 1.2.1 Revisione dei mesi di stagione (15/12/2026)
+Segnalazione: "Tè con torta" non risultava di stagione a giugno e luglio (era così anche nella 3.1, per la
+mela). Ho confrontato i mesi di ogni ricetta con il calendario di frutta e verdura dei suoi ingredienti:
+59 ricette su 188 non coincidevano.
+
+**Calendario** (`data/stagionalita.json`, si vede anche in Strumenti → Stagione), corretto dove era
+chiaramente sbagliato:
+
+| Voce | Prima | Ora | Perché |
+|---|---|---|---|
+| Fave | apr-ott | apr-giu | le fave fresche finiscono a giugno |
+| Peperoni, Melanzane | mag-ago | giu-set | coerente con le ricette della 3.1 (caponata, ratatouille… erano giu-set) |
+| Mele | gen-mar, set-dic | gen-mag, ago-dic | raccolta da agosto, si conservano fino a primavera |
+| Pere | gen-feb, ago-dic | gen-mar, lug-dic | varietà estive a luglio, conservazione fino a marzo |
+| Mirtilli | giu-ago | giu-set | |
+| Spinaci | gen-mar, nov-dic | gen-apr, ott-dic | |
+| Fagioli freschi | apr-set | giu-set | |
+
+**Ricette**: ora i mesi di una ricetta non possono comprendere mesi in cui un suo ingrediente fresco è
+fuori stagione. Lo controlla `tools/check_data.py` (anche in GitHub Actions) grazie al nuovo campo
+`calendario` degli ingredienti freschi. Gli aromi (sedano, cipolla, aglio, limone) non limitano la
+ricetta. Fanno eccezione le ricette con una **nota di stagione** (campo `nota_stagione`, mostrata sotto i
+mesi nella scheda della ricetta), che spiega come cucinarle fuori stagione:
+Tè con torta (tutto l'anno: la mela si sostituisce con altra frutta di stagione), Pranzo al sacco e
+Trapper (anche vegetariani), Pinzimonio, Cous cous con verdure, Hamburger vegetariano (fave surgelate),
+Filetti di pesce impanato (limone al posto dell'arancia), Fave in umido (surgelate fuori stagione).
+
+Correzioni principali: Spinaci saltati (erano giu-ago, cioè proprio fuori stagione → ott-apr); Lattuga e
+pomodori, Fresella condita, Pizza alle verdure, Fagiolini alla menta, Risotto verde, Spremute (erano tutto
+l'anno); piatti con peperoni e melanzane che avevano "aprile" (Pasta alla norma, Pasta in crema,
+Peperonata…) → giu-set; Mela → gen-mag, ago-dic; Yogurt e frutti di bosco → giu-set; Polpettine di fave →
+mag-giu; Riso gratinato (piselli freschi) → apr-giu; Minestra d'orzo e Pasta al ragù (mancava dicembre)
+→ tutto l'anno. Le ricette con mesi *più stretti* del calendario (es. Cioccolata calda solo d'inverno,
+Risotto ai funghi in autunno) restano come nella 3.1.
+
+**Effetto sui menù modello estivi** (con le date di giugno): Campo Estivo E/G 84 (−4: Spremuta con pane
+e marmellata, Spremuta e tarallini, Spinaci saltati), Campo Estivo L/C 93, Cologno 77. Senza date il voto
+non cambia.
+- [ ] **Da decidere**: sostituire nei modelli estivi le spremute e gli spinaci con piatti di stagione,
+  oppure lasciarli (il voto ne tiene conto).
+
 ### 1.3 Porzioni per età e sesso
 Le dosi delle ricette sono pensate per una bambina di 10 anni (L/C). Per le altre branche si moltiplica per
 1,19 (E/G), 1,22 (R/S) e 1,15 (Co.Ca.); per i maschi ×1,1 (L/C) o ×1,2 (altre branche); +10% per campo

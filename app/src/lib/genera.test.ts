@@ -127,7 +127,8 @@ describe('affettati e stagionalità nel voto', () => {
     const t = TEMPLATES.find((x) => x.id === 'campo-estivo-eg')!
     const senza = evaluate(t.days)!
     expect(senza.season).toBeUndefined()
-    expect(evaluate(t.days, () => 7)!.season!.points).toBe(0)
+    const inverno = TEMPLATES.find((x) => x.id === 'campo-invernale-eg')!
+    expect(evaluate(inverno.days, () => 1)!.season!.points).toBe(0)
     const dic = evaluate(t.days, () => 12)!
     expect(dic.season!.points).toBe(5)
     expect(dic.score).toBe(Math.max(0, senza.score - 5))

@@ -167,11 +167,6 @@
    2,
    3,
    4,
-   5,
-   6,
-   7,
-   8,
-   9,
    10,
    11,
    12
@@ -508,7 +503,8 @@
    }
   ],
   "recipe": "Un panino a testa con mozzarella e pomodoro, e un panino con affettato e mozzarella.",
-  "alternativa_veg": "Pranzo al sacco vegetariano"
+  "alternativa_veg": "Pranzo al sacco vegetariano",
+  "nota_stagione": "Fuori stagione sostituisci il pomodoro con insalata o carote."
  },
  {
   "name": "Pranzo Trapper",
@@ -601,7 +597,8 @@
    }
   ],
   "recipe": "Avvolgere la patata nella carta stagnola e seppellirla nella brace per circa 30 minuti. Preparare l'impasto per il pane miscelando la farina e il sale con acqua (quanto basta) fino a ottenere un impasto di consistenza appropriata. Avvolgere la pasta di pane intorno a spiedini e cuocerla sulla brace. Tagliare le verdure e la salsiccia in modo da creare degli spiedini. Realizzare una griglia per cuocere il pesce e il pollo.",
-  "alternativa_veg": "Pranzo Trapper vegetariano"
+  "alternativa_veg": "Pranzo Trapper vegetariano",
+  "nota_stagione": "Per gli spiedini usa le verdure di stagione che trovi."
  },
  {
   "name": "Crema di zucca",
@@ -694,7 +691,6 @@
   "time_min": 30,
   "calorie": null,
   "months_fresh": [
-   5,
    6,
    7,
    8,
@@ -846,7 +842,8 @@
    8,
    9,
    10,
-   11
+   11,
+   12
   ],
   "ingredients": [
    {
@@ -1337,7 +1334,6 @@
   "time_min": 45,
   "calorie": null,
   "months_fresh": [
-   4,
    6,
    7,
    8,
@@ -1838,7 +1834,6 @@
   "time_min": 45,
   "calorie": null,
   "months_fresh": [
-   4,
    6,
    7,
    8,
@@ -1977,8 +1972,7 @@
    7,
    8,
    9,
-   10,
-   11
+   10
   ],
   "ingredients": [
    {
@@ -2577,9 +2571,6 @@
    3,
    4,
    5,
-   6,
-   7,
-   8,
    9,
    10,
    11,
@@ -3278,11 +3269,7 @@
   "months_fresh": [
    4,
    5,
-   6,
-   7,
-   8,
-   9,
-   10
+   6
   ],
   "ingredients": [
    {
@@ -3316,7 +3303,8 @@
     "unit": "gr"
    }
   ],
-  "recipe": "Soffriggere la cipolla tagliata finemente nell'olio, poi aggiungere le fave fresche (anche surgelate vanno bene) e lasciare cuocere. Quando sono quasi pronti colorare con i pomodori pelati e aggiustare di sale."
+  "recipe": "Soffriggere la cipolla tagliata finemente nell'olio, poi aggiungere le fave fresche (anche surgelate vanno bene) e lasciare cuocere. Quando sono quasi pronti colorare con i pomodori pelati e aggiustare di sale.",
+  "nota_stagione": "Fuori stagione vanno bene le fave surgelate."
  },
  {
   "name": "Filetti di pesce impanato",
@@ -3375,7 +3363,8 @@
     "unit": "gr"
    }
   ],
-  "recipe": "Mettere a marinare per qualche ora il pesce nel succo di arancia, olio d’oliva e menta ridotta pezzettini. Impanarlo con il pan grattato e disporlo su una teglia antiaderente. Condirlo un po’ del sughero usato per la marinatura e infornarlo a 180° per mezz’ora. "
+  "recipe": "Mettere a marinare per qualche ora il pesce nel succo di arancia, olio d’oliva e menta ridotta pezzettini. Impanarlo con il pan grattato e disporlo su una teglia antiaderente. Condirlo un po’ del sughero usato per la marinatura e infornarlo a 180° per mezz’ora. ",
+  "nota_stagione": "Quando le arance non sono di stagione, marina il pesce con il succo di limone."
  },
  {
   "name": "Frittata",
@@ -3843,7 +3832,8 @@
     "unit": "gr"
    }
   ],
-  "recipe": "Scolare e sciacquare i fagioli. Frullare nel mixer fagioli e le fave ancora congelate, le spezie, il sale, la scorza di limone e gli aromi. Unire la farina fino ad ottenere un comparto pastoso e omogeneo. Lavorare il composto su una spianatoia con della farina in aggiunta. Dividere l'impasto formando delle palline da ping pong e schiacciarle come un hamburger. cuocere in padella con un filo d'olio per qualche minuto da entrambe le parti. Servire in un panino con insalata e pomodori.\n[Ricetta inventata da un gruppo di ragazzi delle scuole superiori."
+  "recipe": "Scolare e sciacquare i fagioli. Frullare nel mixer fagioli e le fave ancora congelate, le spezie, il sale, la scorza di limone e gli aromi. Unire la farina fino ad ottenere un comparto pastoso e omogeneo. Lavorare il composto su una spianatoia con della farina in aggiunta. Dividere l'impasto formando delle palline da ping pong e schiacciarle come un hamburger. cuocere in padella con un filo d'olio per qualche minuto da entrambe le parti. Servire in un panino con insalata e pomodori.\n[Ricetta inventata da un gruppo di ragazzi delle scuole superiori.",
+  "nota_stagione": "Le fave si usano surgelate, quindi va bene tutto l'anno."
  },
  {
   "name": "Lenticchie al pomodoro",
@@ -3917,7 +3907,6 @@
   "time_min": 30,
   "calorie": null,
   "months_fresh": [
-   5,
    6,
    7,
    8,
@@ -4372,12 +4361,7 @@
   "calorie": null,
   "months_fresh": [
    5,
-   6,
-   7,
-   8,
-   9,
-   10,
-   11
+   6
   ],
   "ingredients": [
    {
@@ -5568,18 +5552,13 @@
   "time_min": 45,
   "calorie": null,
   "months_fresh": [
-   1,
-   2,
-   3,
    4,
    5,
    6,
    7,
    8,
    9,
-   10,
-   11,
-   12
+   10
   ],
   "ingredients": [
    {
@@ -5744,7 +5723,6 @@
    1,
    2,
    3,
-   9,
    10,
    11,
    12
@@ -5857,7 +5835,7 @@
   "months_fresh": [
    1,
    2,
-   4,
+   3,
    11,
    12
   ],
@@ -6121,7 +6099,6 @@
   "time_min": 30,
   "calorie": null,
   "months_fresh": [
-   4,
    6,
    7,
    8,
@@ -6224,18 +6201,11 @@
   "time_min": 30,
   "calorie": null,
   "months_fresh": [
-   1,
-   2,
-   3,
-   4,
    5,
    6,
    7,
    8,
-   9,
-   10,
-   11,
-   12
+   9
   ],
   "ingredients": [
    {
@@ -6279,7 +6249,6 @@
   "time_min": 60,
   "calorie": null,
   "months_fresh": [
-   4,
    6,
    7,
    8,
@@ -6331,7 +6300,6 @@
   "time_min": 60,
   "calorie": null,
   "months_fresh": [
-   4,
    6,
    7,
    8,
@@ -6428,7 +6396,8 @@
     "unit": "gr"
    }
   ],
-  "recipe": "Lavare bene i finocchi rimuovendo le foglie esterne e le foglie, quindi tagliarli per il lungo. Pelare carote e cetrioli e farli a striscioline. Preparare il pinzimonio con olio, sale, succo di limone e origano. Gustare le verdure crude nell'intingolo."
+  "recipe": "Lavare bene i finocchi rimuovendo le foglie esterne e le foglie, quindi tagliarli per il lungo. Pelare carote e cetrioli e farli a striscioline. Preparare il pinzimonio con olio, sale, succo di limone e origano. Gustare le verdure crude nell'intingolo.",
+  "nota_stagione": "Usa le verdure crude di stagione: carote e finocchi d'inverno, carote e cetrioli d'estate."
  },
  {
   "name": "Pomodori in insalata",
@@ -6667,9 +6636,13 @@
   "time_min": 45,
   "calorie": null,
   "months_fresh": [
-   6,
-   7,
-   8
+   1,
+   2,
+   3,
+   4,
+   10,
+   11,
+   12
   ],
   "ingredients": [
    {
@@ -7031,7 +7004,8 @@
     "unit": "gr"
    }
   ],
-  "recipe": "Cuoci il cous cous come descritto sulla confezione. Pulisci la verdura e cuoci al vapore o lesse o in padella quelle fresche o surgelate. Al termine aggiungi i ceci e piselli (se erano in scatola). Condisci con l'olio e il sale.  Aggiungi le verdure delicatamente al cous cosa e servi caldo."
+  "recipe": "Cuoci il cous cous come descritto sulla confezione. Pulisci la verdura e cuoci al vapore o lesse o in padella quelle fresche o surgelate. Al termine aggiungi i ceci e piselli (se erano in scatola). Condisci con l'olio e il sale.  Aggiungi le verdure delicatamente al cous cosa e servi caldo.",
+  "nota_stagione": "Le verdure possono essere fresche di stagione o surgelate."
  },
  {
   "name": "Gnocchetti sardi, pomodoro e ricotta",
@@ -7654,7 +7628,8 @@
    8,
    9,
    10,
-   11
+   11,
+   12
   ],
   "ingredients": [
    {
@@ -8415,18 +8390,10 @@
   "time_min": 90,
   "calorie": 490,
   "months_fresh": [
-   1,
-   2,
-   3,
-   4,
-   5,
    6,
    7,
    8,
-   9,
-   10,
-   11,
-   12
+   9
   ],
   "ingredients": [
    {
@@ -8997,18 +8964,9 @@
   "time_min": 60,
   "calorie": 0,
   "months_fresh": [
-   1,
-   2,
-   3,
    4,
    5,
-   6,
-   7,
-   8,
-   9,
-   10,
-   11,
-   12
+   6
   ],
   "ingredients": [
    {
@@ -9339,8 +9297,6 @@
    3,
    4,
    5,
-   6,
-   7,
    8,
    9,
    10,
@@ -10282,18 +10238,11 @@
   "time_min": 15,
   "calorie": null,
   "months_fresh": [
-   1,
-   2,
-   3,
-   4,
    5,
    6,
    7,
    8,
-   9,
-   10,
-   11,
-   12
+   9
   ],
   "ingredients": [
    {
@@ -10428,8 +10377,6 @@
    1,
    2,
    3,
-   4,
-   5,
    10,
    11,
    12
@@ -10480,8 +10427,6 @@
    3,
    4,
    5,
-   6,
-   7,
    8,
    9,
    10,
@@ -10566,11 +10511,6 @@
    2,
    3,
    4,
-   5,
-   6,
-   7,
-   8,
-   9,
    10,
    11,
    12
@@ -10710,6 +10650,8 @@
    3,
    4,
    5,
+   6,
+   7,
    8,
    9,
    10,
@@ -10773,7 +10715,8 @@
     "unit": "bustina"
    }
   ],
-  "recipe": "Se la torta è già fatta, servite una porzione di 65 grammi a testa. Se dovete fare la torta: In una terrina mescolare la farina e il lievito, quindi stemperare con il latte freddo facendo attenzione a non creare grumi. Aggiungere la scorza di limone, lo zucchero (tranne un cucchiaio), l’olio, l’uovo e le mele sbucciate e affettate, tenere da parte alcune fette per la guarnizione finale. Amalgamare delicatamente il composto e versarlo in una tortiera dai bordi alti precedentemente unta e infarinata. Guarnire la torta con la mela avanzata seguendo la circonferenza della torta. Mettere in forno già in temperatura a 150° per circa un’ora. Lasciare raffreddare prima di servirne una fetta a testa insieme al tè. Per la preparazione del tè: fare bollire l'acqua, immergere la bustina di tè e lasciarla in infusione un paio di minuti."
+  "recipe": "Se la torta è già fatta, servite una porzione di 65 grammi a testa. Se dovete fare la torta: In una terrina mescolare la farina e il lievito, quindi stemperare con il latte freddo facendo attenzione a non creare grumi. Aggiungere la scorza di limone, lo zucchero (tranne un cucchiaio), l’olio, l’uovo e le mele sbucciate e affettate, tenere da parte alcune fette per la guarnizione finale. Amalgamare delicatamente il composto e versarlo in una tortiera dai bordi alti precedentemente unta e infarinata. Guarnire la torta con la mela avanzata seguendo la circonferenza della torta. Mettere in forno già in temperatura a 150° per circa un’ora. Lasciare raffreddare prima di servirne una fetta a testa insieme al tè. Per la preparazione del tè: fare bollire l'acqua, immergere la bustina di tè e lasciarla in infusione un paio di minuti.",
+  "nota_stagione": "La mela si può sostituire con un altro frutto di stagione: in estate pesche o albicocche."
  },
  {
   "name": "Tè freddo, pane e cioccolato",
@@ -10848,12 +10791,10 @@
   "time_min": 15,
   "calorie": null,
   "months_fresh": [
-   5,
    6,
    7,
    8,
-   9,
-   10
+   9
   ],
   "ingredients": [
    {
@@ -10982,7 +10923,8 @@
     "unit": "gr"
    }
   ],
-  "recipe": "Un panino a testa con mozzarella e pomodoro, e un panino con provolone e insalata."
+  "recipe": "Un panino a testa con mozzarella e pomodoro, e un panino con provolone e insalata.",
+  "nota_stagione": "Fuori stagione sostituisci il pomodoro con insalata o carote."
  },
  {
   "name": "Pranzo Trapper vegetariano",
@@ -11058,6 +11000,7 @@
     "unit": "qb"
    }
   ],
-  "recipe": "Avvolgere la patata nella carta stagnola e seppellirla nella brace per circa 30 minuti. Preparare l'impasto per il pane miscelando la farina e il sale con acqua (quanto basta) fino a ottenere un impasto di consistenza appropriata. Avvolgere la pasta di pane intorno a spiedini e cuocerla sulla brace. Tagliare le verdure e il provolone a cubetti e alternarli su spiedini da cuocere sulla brace (il provolone va messo sul fuoco solo per pochi minuti, finché non si ammorbidisce)."
+  "recipe": "Avvolgere la patata nella carta stagnola e seppellirla nella brace per circa 30 minuti. Preparare l'impasto per il pane miscelando la farina e il sale con acqua (quanto basta) fino a ottenere un impasto di consistenza appropriata. Avvolgere la pasta di pane intorno a spiedini e cuocerla sulla brace. Tagliare le verdure e il provolone a cubetti e alternarli su spiedini da cuocere sulla brace (il provolone va messo sul fuoco solo per pochi minuti, finché non si ammorbidisce).",
+  "nota_stagione": "Per gli spiedini usa le verdure di stagione che trovi."
  }
 ]

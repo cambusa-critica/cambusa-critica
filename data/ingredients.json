@@ -48,7 +48,8 @@
   "peso_unita": 40,
   "fonte": "CREA 007000 – Albicocche, fresche",
   "prezzo": 3.5,
-  "sezione": "Fresco"
+  "sezione": "Fresco",
+  "calendario": "Albicocche"
  },
  {
   "name": "Albicocche secche",
@@ -77,7 +78,8 @@
   "kcal": 16,
   "fonte": "CREA 007040 – Cocomero, fresco",
   "prezzo": 1,
-  "sezione": "Fresco"
+  "sezione": "Fresco",
+  "calendario": "Anguria"
  },
  {
   "name": "Arachidi",
@@ -95,7 +97,8 @@
   "peso_unita": 150,
   "fonte": "CREA 008000 – Arance, fresche",
   "prezzo": 2,
-  "sezione": "Fresco"
+  "sezione": "Fresco",
+  "calendario": "Arance"
  },
  {
   "name": "Aringa",
@@ -117,7 +120,8 @@
   "kcal": 28,
   "fonte": "CREA 005050 – Asparagi di serra, crudi",
   "prezzo": 8,
-  "sezione": "Fresco"
+  "sezione": "Fresco",
+  "calendario": "Asparagi"
  },
  {
   "name": "Astice",
@@ -167,7 +171,8 @@
   "kcal": 15,
   "fonte": "CREA 005080 – Bieta, cruda",
   "prezzo": 3,
-  "sezione": "Fresco"
+  "sezione": "Fresco",
+  "calendario": "Bietola da costa"
  },
  {
   "name": "Birra",
@@ -212,14 +217,16 @@
   "kcal": 28,
   "fonte": "CREA 005090 – Broccoletti di rapa, crudi",
   "prezzo": 3.5,
-  "sezione": "Fresco"
+  "sezione": "Fresco",
+  "calendario": "Cavolo broccolo"
  },
  {
   "name": "Broccoli",
   "kcal": 33,
   "fonte": "CREA 005110 – Broccolo a testa, crudo",
   "prezzo": 3,
-  "sezione": "Fresco"
+  "sezione": "Fresco",
+  "calendario": "Cavolo broccolo"
  },
  {
   "name": "Brodo vegetale",
@@ -259,7 +266,8 @@
   "peso_unita": 180,
   "fonte": "CREA 007090 – Loti o kaki, freschi",
   "prezzo": 3,
-  "sezione": "Fresco"
+  "sezione": "Fresco",
+  "calendario": "Cachi"
  },
  {
   "name": "Camembert",
@@ -278,7 +286,8 @@
   "kcal": 33,
   "fonte": "CREA 005120 – Carciofi, crudi",
   "prezzo": 4,
-  "sezione": "Fresco"
+  "sezione": "Fresco",
+  "calendario": "Carciofi"
  },
  {
   "name": "Carne trita di manzo",
@@ -293,7 +302,8 @@
   "kcal": 41,
   "fonte": "CREA 005150 – Carote, crude",
   "prezzo": 1.5,
-  "sezione": "Fresco"
+  "sezione": "Fresco",
+  "calendario": "Carote"
  },
  {
   "name": "Carpa",
@@ -327,7 +337,8 @@
   "kcal": 174,
   "fonte": "CREA 008520 – Castagne",
   "prezzo": 6,
-  "sezione": "Fresco"
+  "sezione": "Fresco",
+  "calendario": "Castagne"
  },
  {
   "name": "Cavallo",
@@ -339,14 +350,16 @@
   "kcal": 30,
   "fonte": "CREA 005160 – Cavolfiore, crudo",
   "prezzo": 2.5,
-  "sezione": "Fresco"
+  "sezione": "Fresco",
+  "calendario": "Cavolfiore"
  },
  {
   "name": "Cavolini di Bruxelles",
   "kcal": 47,
   "fonte": "CREA 005170 – Cavoli di Bruxelles, crudi",
   "prezzo": 4,
-  "sezione": "Fresco"
+  "sezione": "Fresco",
+  "calendario": "Cavolini di Bruxelles"
  },
  {
   "name": "Ceci in scatola",
@@ -367,7 +380,8 @@
   "kcal": 16,
   "fonte": "CREA 005220 – Cetrioli, freschi",
   "prezzo": 2,
-  "sezione": "Fresco"
+  "sezione": "Fresco",
+  "calendario": "Cetrioli"
  },
  {
   "name": "Champagne",
@@ -379,14 +393,16 @@
   "kcal": 48,
   "fonte": "CREA 007710 – Ciliege, fresche",
   "prezzo": 8,
-  "sezione": "Fresco"
+  "sezione": "Fresco",
+  "calendario": "Ciliegie"
  },
  {
   "name": "Cime di rapa",
   "kcal": 28,
   "fonte": "CREA 005090 – Broccoletti di rapa, crudi",
   "prezzo": 3,
-  "sezione": "Fresco"
+  "sezione": "Fresco",
+  "calendario": "Cavolo broccolo"
  },
  {
   "name": "Cioccolato fondente",
@@ -415,7 +431,8 @@
   "peso_unita": 60,
   "fonte": "CREA 008020 – Clementine, fresche",
   "prezzo": 2.5,
-  "sezione": "Fresco"
+  "sezione": "Fresco",
+  "calendario": "Clementine"
  },
  {
   "name": "Cocomero",
@@ -445,7 +462,8 @@
   "kcal": 15,
   "fonte": "CREA 005080 – Bieta, cruda",
   "prezzo": 3,
-  "sezione": "Fresco"
+  "sezione": "Fresco",
+  "calendario": "Bietola da costa"
  },
  {
   "name": "Cous cous",
@@ -559,7 +577,8 @@
   "kcal": 24,
   "fonte": "CREA 004310 – Fagiolini, freschi",
   "prezzo": 4,
-  "sezione": "Fresco"
+  "sezione": "Fresco",
+  "calendario": "Fagiolini"
  },
  {
   "name": "Fagiolini verdi",
@@ -646,7 +665,8 @@
   "kcal": 51,
   "fonte": "CREA 004400 – Fave, fresche",
   "prezzo": 4,
-  "sezione": "Fresco"
+  "sezione": "Fresco",
+  "calendario": "Fave"
  },
  {
   "name": "Fecola di mais",
@@ -674,7 +694,8 @@
   "peso_unita": 40,
   "fonte": "CREA 007050 – Fichi, freschi",
   "prezzo": 6,
-  "sezione": "Fresco"
+  "sezione": "Fresco",
+  "calendario": "Fichi"
  },
  {
   "name": "Fico secco",
@@ -708,7 +729,8 @@
   "kcal": 15,
   "fonte": "CREA 005320 – Finocchi, crudi",
   "prezzo": 2.2,
-  "sezione": "Fresco"
+  "sezione": "Fresco",
+  "calendario": "Finocchi"
  },
  {
   "name": "Fiocchi d'avena",
@@ -748,7 +770,8 @@
   "kcal": 30,
   "fonte": "CREA 007730 – Fragole, fresche",
   "prezzo": 6,
-  "sezione": "Fresco"
+  "sezione": "Fresco",
+  "calendario": "Fragole"
  },
  {
   "name": "Fresella",
@@ -850,7 +873,8 @@
   "kcal": 20,
   "fonte": "CREA 005250 – Cicoria, witloof o indivia belga, cruda",
   "prezzo": 5,
-  "sezione": "Fresco"
+  "sezione": "Fresco",
+  "calendario": "Radicchio"
  },
  {
   "name": "Insalata mista",
@@ -862,7 +886,8 @@
   "kcal": 22,
   "fonte": "CREA 005410 – Lattuga, fresca",
   "prezzo": 3.5,
-  "sezione": "Fresco"
+  "sezione": "Fresco",
+  "calendario": "Insalata"
  },
  {
   "name": "Involtino",
@@ -875,14 +900,16 @@
   "peso_unita": 70,
   "fonte": "CREA 007570 – Kiwi, freschi",
   "prezzo": 3,
-  "sezione": "Fresco"
+  "sezione": "Fresco",
+  "calendario": "Kiwi"
  },
  {
   "name": "Lamponi",
   "kcal": 49,
   "fonte": "CREA 007740 – Lamponi, freschi",
   "prezzo": 20,
-  "sezione": "Fresco"
+  "sezione": "Fresco",
+  "calendario": "Lamponi"
  },
  {
   "name": "Lasagne senza glutine",
@@ -933,7 +960,8 @@
   "kcal": 22,
   "fonte": "CREA 005410 – Lattuga, fresca",
   "prezzo": 3,
-  "sezione": "Fresco"
+  "sezione": "Fresco",
+  "calendario": "Insalata"
  },
  {
   "name": "Lenticchie",
@@ -986,7 +1014,8 @@
   "peso_unita": 60,
   "fonte": "CREA 008060 – Mandarini, freschi",
   "prezzo": 2.5,
-  "sezione": "Fresco"
+  "sezione": "Fresco",
+  "calendario": "Mandarini"
  },
  {
   "name": "Mandorle",
@@ -1036,21 +1065,24 @@
   "peso_unita": 150,
   "fonte": "CREA 007120 – Mele, fresche, con buccia",
   "prezzo": 2,
-  "sezione": "Fresco"
+  "sezione": "Fresco",
+  "calendario": "Mele"
  },
  {
   "name": "Melanzana",
   "kcal": 23,
   "fonte": "CREA 005500 – Melanzane, crude",
   "prezzo": 2.5,
-  "sezione": "Fresco"
+  "sezione": "Fresco",
+  "calendario": "Melanzane"
  },
  {
   "name": "Melone",
   "kcal": 34,
   "fonte": "CREA 007230 – Melone, d'estate, fresco",
   "prezzo": 2,
-  "sezione": "Fresco"
+  "sezione": "Fresco",
+  "calendario": "Meloni"
  },
  {
   "name": "Menta",
@@ -1078,7 +1110,8 @@
   "kcal": 49,
   "fonte": "CREA 007760 – Mirtilli, freschi",
   "prezzo": 18,
-  "sezione": "Fresco"
+  "sezione": "Fresco",
+  "calendario": "Mirtilli"
  },
  {
   "name": "More",
@@ -1132,7 +1165,8 @@
   "peso_unita": 25,
   "fonte": "CREA 007250 – Nespole, fresche",
   "prezzo": 5,
-  "sezione": "Fresco"
+  "sezione": "Fresco",
+  "calendario": "Nespole"
  },
  {
   "name": "Nocciole",
@@ -1407,7 +1441,8 @@
   "kcal": 26,
   "fonte": "CREA 005600 – Peperoni, crudi",
   "prezzo": 3.5,
-  "sezione": "Fresco"
+  "sezione": "Fresco",
+  "calendario": "Peperoni"
  },
  {
   "name": "Pera",
@@ -1415,7 +1450,8 @@
   "peso_unita": 150,
   "fonte": "CREA 007260 – Pere, fresche, senza buccia",
   "prezzo": 2.5,
-  "sezione": "Fresco"
+  "sezione": "Fresco",
+  "calendario": "Pere"
  },
  {
   "name": "Pesce spada",
@@ -1428,7 +1464,8 @@
   "peso_unita": 140,
   "fonte": "CREA 007290 – Pesche, fresche, con buccia",
   "prezzo": 2.5,
-  "sezione": "Fresco"
+  "sezione": "Fresco",
+  "calendario": "Pesche"
  },
  {
   "name": "Petto di pollo",
@@ -1458,7 +1495,8 @@
   "kcal": 61,
   "fonte": "CREA 004730 – Piselli, surgelati",
   "prezzo": 4,
-  "sezione": "Fresco"
+  "sezione": "Fresco",
+  "calendario": "Piselli"
  },
  {
   "name": "Piselli in scatola",
@@ -1511,7 +1549,8 @@
   "kcal": 19,
   "fonte": "CREA 006600 – Pomodori, da insalata, freschi",
   "prezzo": 2.5,
-  "sezione": "Fresco"
+  "sezione": "Fresco",
+  "calendario": "Pomodori"
  },
  {
   "name": "Pomodori pelati",
@@ -1525,7 +1564,8 @@
   "kcal": 37,
   "fonte": "CREA 006650 – Pomodorini ciliegino, freschi",
   "prezzo": 4,
-  "sezione": "Fresco"
+  "sezione": "Fresco",
+  "calendario": "Pomodori"
  },
  {
   "name": "Pomodorini secchi",
@@ -1540,7 +1580,8 @@
   "peso_unita": 250,
   "fonte": "CREA 008070 – Pompelmo, fresco",
   "prezzo": 2.5,
-  "sezione": "Fresco"
+  "sezione": "Fresco",
+  "calendario": "Pompelmo"
  },
  {
   "name": "Porcino fresco",
@@ -1557,14 +1598,16 @@
   "kcal": 35,
   "fonte": "CREA 005650 – Porri, crudi",
   "prezzo": 3,
-  "sezione": "Fresco"
+  "sezione": "Fresco",
+  "calendario": "Porri"
  },
  {
   "name": "Prezzemolo",
   "kcal": 30,
   "fonte": "CREA 006840 – Prezzemolo, fresco",
   "prezzo": 15,
-  "sezione": "Fresco"
+  "sezione": "Fresco",
+  "calendario": "Prezzemolo"
  },
  {
   "name": "Prosciutto cotto",
@@ -1597,28 +1640,32 @@
   "peso_unita": 35,
   "fonte": "CREA 007360 – Prugne, rosse",
   "prezzo": 3,
-  "sezione": "Fresco"
+  "sezione": "Fresco",
+  "calendario": "Susine"
  },
  {
   "name": "Radicchio",
   "kcal": 19,
   "fonte": "CREA 005440 – Radicchio, rosso, fresco",
   "prezzo": 4,
-  "sezione": "Fresco"
+  "sezione": "Fresco",
+  "calendario": "Radicchio"
  },
  {
   "name": "Radicchio veronese",
   "kcal": 19,
   "fonte": "CREA 005440 – Radicchio, rosso, fresco",
   "prezzo": 5,
-  "sezione": "Fresco"
+  "sezione": "Fresco",
+  "calendario": "Radicchio"
  },
  {
   "name": "Ravanelli",
   "kcal": 13,
   "fonte": "CREA 005670 – Ravanelli, freschi",
   "prezzo": 4,
-  "sezione": "Fresco"
+  "sezione": "Fresco",
+  "calendario": "Ravanelli"
  },
  {
   "name": "Ravioli senza glutine",
@@ -1710,7 +1757,8 @@
   "kcal": 30,
   "fonte": "CREA 005460 – Rucola o Ruchetta, fresca",
   "prezzo": 12,
-  "sezione": "Fresco"
+  "sezione": "Fresco",
+  "calendario": "Insalata"
  },
  {
   "name": "Salami di manzo",
@@ -1878,14 +1926,16 @@
   "kcal": 35,
   "fonte": "CREA 005700 – Spinaci, crudi",
   "prezzo": 4.5,
-  "sezione": "Fresco"
+  "sezione": "Fresco",
+  "calendario": "Spinaci"
  },
  {
   "name": "Spremuta d'arancia",
   "kcal": 33,
   "fonte": "CREA 008010 – Arance succo, fresco",
   "prezzo": 4,
-  "sezione": "Fresco"
+  "sezione": "Fresco",
+  "calendario": "Arance"
  },
  {
   "name": "Spremuta di pompelmo",
@@ -2021,7 +2071,8 @@
   "kcal": 64,
   "fonte": "CREA 007380 – Uva, fresca",
   "prezzo": 3,
-  "sezione": "Fresco"
+  "sezione": "Fresco",
+  "calendario": "Uva"
  },
  {
   "name": "Uva secca",
@@ -2047,7 +2098,8 @@
   "kcal": 29,
   "fonte": "CREA 005210 – Cavolo verza, cruda",
   "prezzo": 2,
-  "sezione": "Fresco"
+  "sezione": "Fresco",
+  "calendario": "Cavolo verza"
  },
  {
   "name": "Vino bianco secco",
@@ -2103,7 +2155,8 @@
   "kcal": 29,
   "fonte": "CREA 005720 – Zucca gialla, fresca",
   "prezzo": 2,
-  "sezione": "Fresco"
+  "sezione": "Fresco",
+  "calendario": "Zucca"
  },
  {
   "name": "Zucchero",
@@ -2124,6 +2177,7 @@
   "kcal": 16,
   "fonte": "CREA 005730 – Zucchine, crude",
   "prezzo": 2.5,
-  "sezione": "Fresco"
+  "sezione": "Fresco",
+  "calendario": "Zucchine"
  }
 ]
