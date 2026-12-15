@@ -46,6 +46,12 @@ lavoro fatto e ciò che resta da fare. Le decisioni sui **contenuti** (ricette, 
   vegetariane per i piatti con carne o pesce, e prodotti senza glutine nella spesa.
 - Lista della spesa totale o del giorno, per reparto, con spunte, **costo stimato** (prezzi modificabili) e
   **Condividi** su WhatsApp e Telegram.
+- Energia e pesi (dalla 3.1): kcal a persona di ogni giorno del menù (🔥) e di ogni ricetta con le dosi del
+  gruppo; peso degli ingredienti di una ricetta (🎒, per la route) e acqua per cucinarla; peso della spesa.
+  Nella spesa, la nota della 3.1 sugli scarti ("non ricordarmelo").
+- Stampa: pagina con menù, spesa totale e spesa di ogni giorno (a scelta), da stampare o salvare in PDF;
+  nell'app Android, dove la stampa non c'è, si condivide come file HTML da aprire nel browser.
+- Proponi una ricetta: anche i gruppi alimentari (frutta, legumi…), che servono al voto.
 - Strumenti: calendario di frutta e verdura di stagione, Mangiare sano (WCRF 2018, Codice europeo contro il
   cancro 5ª ed.), Spesa critica.
 - Proponi una ricetta: modulo che prepara la mail a cambusecritiche.ricette@gmail.com.

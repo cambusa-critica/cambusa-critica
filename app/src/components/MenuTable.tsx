@@ -3,6 +3,7 @@ import { vegAlternative, type VegFilter } from '../lib/dieta'
 import { MEALS, recipeById, SLOTS, type MenuDay } from '../lib/menu'
 import type { RecipeNav } from '../lib/ricettaNav'
 import type { Group } from '../lib/types'
+import DayKcal from './DayKcal'
 
 /** Menu giorno per giorno: una scheda per giorno con colazione, pranzo, merenda e cena. */
 export default function MenuTable({ name, group, days, vegOk }: {
@@ -19,7 +20,10 @@ export default function MenuTable({ name, group, days, vegOk }: {
     <div className="days">
       {days.map((day, i) => (
         <section key={i} className="day panel">
-          <h3>Giorno {i + 1}</h3>
+          <div className="day-head">
+            <h3>Giorno {i + 1}</h3>
+            <DayKcal day={day} group={group} />
+          </div>
           {MEALS.map((m) => {
             const dishes = SLOTS.filter((s) => s.meal === m.id)
               .map((s) => ({ s, r: recipeById(day[s.key]) }))

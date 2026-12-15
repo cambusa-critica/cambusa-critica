@@ -4,6 +4,7 @@ import { ALLERGENS, isGlutenFree, isVegetarian, recipeAllergens, vegAlternative 
 import { BRANCA_LABEL, SLOTS } from '../lib/menu'
 import { euro } from '../lib/spesa'
 import { formatDose, normalizeGroup, totalDose } from '../lib/dosi'
+import { formatKcal, formatKg, recipeKcalFor, recipeWeight } from '../lib/nutrizione'
 import GroupForm from '../components/GroupForm'
 import type { RecipeNav } from '../lib/ricettaNav'
 import type { Group } from '../lib/types'
@@ -108,6 +109,16 @@ export default function Ricetta() {
               </tbody>
             </table>
           )}
+          {people > 0 && r.ingredients.length > 0 && (() => {
+            const w = recipeWeight(r, g, share)
+            return (
+              <p className="muted small recipe-totals">
+                Circa {formatKcal(recipeKcalFor(r, g))} a persona con queste dosi
+                {w.kg > 0 && <> · <span className="nowrap">🎒 ingredienti {formatKg(w.kg)}</span></>}
+                {w.acqua > 0 && <> · <span className="nowrap">acqua per cucinare {(Math.round(w.acqua * 10) / 10).toLocaleString('it-IT')} l</span></>}
+              </p>
+            )
+          })()}
           {vegAlt && (
             <p className="diet-note">
               🌱 Per i {g.vegetariani} vegetariani: <Link to={`/ricette/${vegAlt.id}`} state={{ back: r.name } satisfies RecipeNav}>{vegAlt.name}</Link>

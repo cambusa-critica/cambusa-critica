@@ -1,4 +1,5 @@
 import { CATEGORIES, MONTHS } from './data'
+import { FOOD_GROUPS } from './valuta'
 import type { Category } from './types'
 
 export const CONTACT = 'cambusecritiche.ricette@gmail.com'
@@ -15,13 +16,15 @@ export interface Proposal {
   oven: boolean
   route: boolean
   months: number[]
+  /** gruppi alimentari presenti (FRUTTA, LEGUMI…), servono al voto del menù */
+  flags: string[]
   author: string
   notes: string
 }
 
 export const emptyProposal = (): Proposal => ({
   name: '', category: 'primo', servings: 4, ingredients: [{ name: '', dose: '', unit: 'gr' }],
-  recipe: '', time_min: '', oven: false, route: false, months: MONTHS.map((_, i) => i + 1), author: '', notes: '',
+  recipe: '', time_min: '', oven: false, route: false, months: MONTHS.map((_, i) => i + 1), flags: [], author: '', notes: '',
 })
 
 const num = (s: string) => Number(s.replace(',', '.'))
@@ -45,7 +48,7 @@ export function toRecipeJson(p: Proposal) {
   return {
     name: p.name.trim(),
     category: p.category,
-    flags: [],
+    flags: p.flags,
     ele: p.oven ? 1 : 0,
     route: p.route ? 1 : 0,
     auto: true,
@@ -77,6 +80,7 @@ export function proposalText(p: Proposal): string {
     `Tempo di preparazione: ${p.time_min ? `${p.time_min} minuti` : 'non indicato'}`,
     `Serve forno/elettricità: ${p.oven ? 'sì' : 'no'} · Adatta alla route: ${p.route ? 'sì' : 'no'}`,
     `Stagionalità: ${months}`,
+    `Contiene: ${p.flags.length ? p.flags.map((f) => FOOD_GROUPS.find((g) => g.flag === f)?.label ?? f).join(', ') : 'non indicato'}`,
     p.author.trim() && `Proposta da: ${p.author.trim()}`,
     p.notes.trim() && `Note: ${p.notes.trim()}`,
     '',

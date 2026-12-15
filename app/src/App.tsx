@@ -15,6 +15,7 @@ import Ricetta from './pages/Ricetta'
 import Ricette from './pages/Ricette'
 import SpesaCritica from './pages/SpesaCritica'
 import Stagione from './pages/Stagione'
+import { StampaMenu, StampaModello } from './pages/Stampa'
 import Strumenti from './pages/Strumenti'
 
 const NAV = [
@@ -83,8 +84,10 @@ export default function App() {
           <Route path="/crea" element={<CreaMenu />} />
           <Route path="/menu" element={<MieiMenu />} />
           <Route path="/menu/:id" element={<MioMenu />} />
+          <Route path="/menu/:id/stampa" element={<StampaMenu />} />
           <Route path="/modelli" element={<Modelli />} />
           <Route path="/modelli/:id" element={<Modello />} />
+          <Route path="/modelli/:id/stampa" element={<StampaModello />} />
           <Route path="/ricette" element={<Ricette />} />
           <Route path="/ricette/:id" element={<Ricetta />} />
           <Route path="/proponi" element={<Proponi />} />
