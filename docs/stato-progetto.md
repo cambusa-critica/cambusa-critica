@@ -39,6 +39,9 @@ lavoro fatto e ciò che resta da fare. Le decisioni sui **contenuti** (ricette, 
 - Menù modello (6) con valutazione e lista della spesa; "Personalizza" li copia tra i propri menù.
 - Crea menù: generatore che sceglie il migliore tra 30 candidati (voto tipico 85-95).
 - I miei menù: più menù salvati, modificabili piatto per piatto, rigenerabili, esportabili e importabili.
+  Un piatto si può **ripetere in tutti i giorni o a giorni alterni** (⇉, come "Sempre/Alterni" della 3.1,
+  ora per ogni pasto). La ricetta aperta dal menù usa il gruppo del menù e ha "← Torna al menù", che
+  riporta allo stesso punto della pagina.
 - Gruppo: branca, attività, numero di partecipanti (dal 15/12/2026, prima maschi/femmine), **di cui vegetariani e di cui celiaci**. Ci sono alternative
   vegetariane per i piatti con carne o pesce, e prodotti senza glutine nella spesa.
 - Lista della spesa totale o del giorno, per reparto, con spunte, **costo stimato** (prezzi modificabili) e

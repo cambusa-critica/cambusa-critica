@@ -3,21 +3,29 @@ import { RECIPES } from '../lib/data'
 import { vegAlternative, vegetarianOptions, vegKey } from '../lib/dieta'
 import { eligible, type MenuOptions } from '../lib/genera'
 import { MEALS, recipeById, SLOTS, type MenuDay, type Slot } from '../lib/menu'
+import type { RecipeNav } from '../lib/ricettaNav'
+import RepeatMenu from './RepeatMenu'
 
 const NONE = ''
 
 /** Menù modificabile: ogni pasto è un menu a tendina con le ricette della sua categoria. */
-export default function EditableMenu({ days, opts, dayLabel, monthOf, onChange, onRegenerateDay }: {
+export default function EditableMenu({ name, days, opts, dayLabel, monthOf, onChange, onRepeat, onRegenerateDay }: {
+  /** nome del menù, per il pulsante "Torna al menù" della ricetta */
+  name: string
   days: MenuDay[]
   opts: MenuOptions
   dayLabel: (i: number) => string
   monthOf: (i: number) => number
   onChange: (i: number, slot: string, id: string | null) => void
+  onRepeat: (i: number, slot: string, mode: 'tutti' | 'alterni') => void
   onRegenerateDay: (i: number) => void
 }) {
   // si mostrano i pasti previsti dalla struttura e quelli già presenti nel menù
   const visible = (s: Slot, d: MenuDay) => opts.slots[s.key] || d[s.key] !== null
   const veg = opts.group.vegetariani ?? 0
+  const total = opts.group.persone
+  // la ricetta aperta dal menù usa il gruppo del menù, e torna qui
+  const nav = (people: number): RecipeNav => ({ back: 'Torna al menù', menu: name, group: opts.group, people })
 
   return (
     <div className="days">
@@ -40,6 +48,9 @@ export default function EditableMenu({ days, opts, dayLabel, monthOf, onChange, 
                   const all = RECIPES.filter((r) => r.category === s.category)
                   const ok = all.filter((r) => eligible(r, opts, monthOf(i)))
                   const other = all.filter((r) => !ok.includes(r))
+                  const alt = veg > 0 && current
+                    ? vegAlternative(days, i, s.key, (r, d) => eligible(r, opts, monthOf(d)))
+                    : undefined
                   return (
                     <div key={s.key} className="slot">
                       {slots.length > 1 || s.label !== m.label
@@ -58,11 +69,15 @@ export default function EditableMenu({ days, opts, dayLabel, monthOf, onChange, 
                             </optgroup>
                           )}
                         </select>
-                        {current && <Link to={`/ricette/${current.id}`} className="go" title="Apri la ricetta">↗</Link>}
+                        {current && (
+                          <Link to={`/ricette/${current.id}`} state={nav(alt ? total - veg : total)} className="go" title="Apri la ricetta">↗</Link>
+                        )}
+                        {current && days.length > 1 && (
+                          <RepeatMenu dish={current.name} onRepeat={(mode) => onRepeat(i, s.key, mode)} />
+                        )}
                       </div>
                       <span className="print-only">{current?.name}</span>
                       {veg > 0 && current && (() => {
-                        const alt = vegAlternative(days, i, s.key, (r, d) => eligible(r, opts, monthOf(d)))
                         if (!alt && days[i][vegKey(s.key)] === undefined) return null
                         return (
                           <div className="slot-row veg-alt">
@@ -72,7 +87,7 @@ export default function EditableMenu({ days, opts, dayLabel, monthOf, onChange, 
                               <option value={NONE}>— nessuna alternativa</option>
                               {vegetarianOptions(s.category).map((r) => <option key={r.id} value={r.id}>{r.name}</option>)}
                             </select>
-                            {alt && <Link to={`/ricette/${alt.id}`} className="go" title="Apri la ricetta">↗</Link>}
+                            {alt && <Link to={`/ricette/${alt.id}`} state={nav(Math.min(veg, total))} className="go" title="Apri la ricetta">↗</Link>}
                             <span className="print-only">🌱 {alt?.name}</span>
                           </div>
                         )

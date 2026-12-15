@@ -4,6 +4,7 @@ import GroupForm from '../components/GroupForm'
 import MenuTabs from '../components/MenuTabs'
 import Valutazione from '../components/Valutazione'
 import { dayDate, eligible, generateDay, generateMenu, rng } from '../lib/genera'
+import { repeatDish } from '../lib/menu'
 import { shareOrDownload, type SavedMenu } from '../lib/mioMenu'
 import { useMenus } from '../lib/useMenus'
 import { daysWithoutWholegrain, outOfSeason } from '../lib/valuta'
@@ -75,11 +76,13 @@ export default function MioMenu() {
       <MenuTabs title={m.name} days={m.days} group={m.opts.group} storageKey={`menu-${m.id}`} dayLabel={dayLabel}
         vegOk={(r, d) => eligible(r, m.opts, monthOf(d))}>
         <EditableMenu
+          name={m.name}
           days={m.days}
           opts={m.opts}
           dayLabel={dayLabel}
           monthOf={monthOf}
           onChange={(i, slot, id) => update({ days: m.days.map((d, j) => (j === i ? { ...d, [slot]: id } : d)) })}
+          onRepeat={(i, slot, mode) => update({ days: repeatDish(m.days, i, slot, mode) })}
           onRegenerateDay={(i) => update({
             days: m.days.map((d, j) => (j === i ? generateDay(m.opts, i, m.days.slice(0, i), rng(Date.now())) : d)),
           })}
