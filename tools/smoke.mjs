@@ -128,6 +128,28 @@ try {
   await sleep(250)
   await visit(menu, 500)
   if ((await ev(`document.querySelector('select')?.value`)) !== changed) errors.push(`${menu}: la modifica del piatto non resta salvata`)
+
+  // ricetta aperta dal menù: dosi del gruppo del menù e "Torna al menù" nello stesso punto della pagina
+  where = `${menu} [ricetta]`
+  await setInput('partecipanti', 37); await sleep(200)
+  const y = await ev(`(() => { const a = document.querySelectorAll('.days a.go')[6]; a.scrollIntoView(); a.click(); return Math.round(scrollY) })()`)
+  await sleep(300)
+  if (!(await ev(`location.hash.includes('/ricette/')`))) errors.push(`${where}: ↗ non apre la ricetta`)
+  if (!(await ev(`/gruppo di «.*»: 37 /.test(document.body.innerText)`))) errors.push(`${where}: la ricetta non usa il gruppo del menù (37 persone)`)
+  await click('← Torna al menù'); await sleep(400)
+  if ((await ev('location.hash')).replace(/^#/, '') !== menu) errors.push(`${where}: "Torna al menù" non torna al menù`)
+  const y2 = await ev('Math.round(scrollY)')
+  if (Math.abs(y2 - y) > 5) errors.push(`${where}: tornando al menù la pagina non è nello stesso punto (${y2} invece di ${y})`)
+
+  // ripetere la colazione del secondo giorno in tutti i giorni
+  where = `${menu} [ripeti]`
+  await ev(`(() => { const s = document.getElementById('d1-br'); const o = [...s.options].find(o => o.value && o.value !== s.value);
+    s.value = o.value; s.dispatchEvent(new Event('change', { bubbles: true })) })()`); await sleep(200)
+  await ev(`document.getElementById('d1-br').closest('.slot-row').querySelector('.repeat button').click()`); await sleep(100)
+  await click('In tutti i giorni', '.repeat [role=menuitem]'); await sleep(200)
+  const br = await ev(`[...document.querySelectorAll('select[id$="-br"]')].map(s => s.value).slice(1)`)
+  if (br.length < 2 || new Set(br).size !== 1) errors.push(`${where}: la colazione non è uguale in tutti i giorni (${br.join(', ')})`)
+  if (await ev(`document.getElementById('d0-br')?.value`)) errors.push(`${where}: il primo giorno ha la colazione`)
   await visit('/menu')
   if (!(await ev(`document.querySelectorAll('a[href*="/menu/"]').length`))) errors.push('/menu: il menù creato non è in elenco')
 

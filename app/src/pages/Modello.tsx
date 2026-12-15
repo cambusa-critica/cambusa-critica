@@ -66,7 +66,7 @@ export default function Modello() {
       </div>
 
       <MenuTabs title={`${t.nome} ${BRANCA_LABEL[t.branca]}`} days={t.days} group={g} vegOk={vegOk} storageKey={`modello-${t.id}`} dayLabel={(i) => `Giorno ${i + 1}`}>
-        <MenuTable days={t.days} vegetarians={(g.vegetariani ?? 0) > 0} vegOk={vegOk} />
+        <MenuTable name={`${t.nome} ${BRANCA_LABEL[t.branca]}`} group={g} days={t.days} vegOk={vegOk} />
       </MenuTabs>
     </article>
   )

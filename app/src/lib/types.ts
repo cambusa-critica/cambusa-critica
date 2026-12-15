@@ -27,6 +27,8 @@ export interface Recipe {
   recipe: string
   /** nome della ricetta vegetariana (stessa categoria) da proporre al suo posto */
   alternativa_veg?: string
+  /** come cucinarla fuori stagione (es. con verdure surgelate o di stagione al posto di quelle indicate) */
+  nota_stagione?: string
 }
 
 export interface Ingredient {
@@ -50,6 +52,8 @@ export interface Ingredient {
   tipo?: string
   /** reparto della lista della spesa */
   sezione: string
+  /** voce del calendario di stagionalità (data/stagionalita.json) per frutta e verdura fresche */
+  calendario?: string
 }
 
 export type Branca = 'lc' | 'eg' | 'rs' | 'coca'

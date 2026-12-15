@@ -90,7 +90,7 @@ export default function Ricette() {
       <ul className="recipe-list">
         {list.map((r) => (
           <li key={r.id}>
-            <Link to={`/ricette/${r.id}`}>
+            <Link to={`/ricette/${r.id}`} state={{ back: 'Ricette' }}>
               <span className="name">{r.name}</span>
               <span className="meta">
                 {CATEGORIES.find((c) => c.id === r.category)?.label}

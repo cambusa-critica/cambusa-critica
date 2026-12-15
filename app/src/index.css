@@ -178,6 +178,13 @@ input[type=text], input[type=date] { font: inherit; padding: .5rem .7rem; border
 .slot-row { display: flex; gap: .3rem; align-items: center; }
 .slot select { flex: 1; min-width: 0; font-size: .9rem; padding: .3rem .4rem; }
 .slot .go { text-decoration: none; font-size: 1.05rem; padding: 0 .2rem; }
+.linklike { background: none; border: none; padding: 0; font: inherit; color: var(--green); cursor: pointer; }
+.linklike:hover { text-decoration: underline; }
+.repeat { position: relative; flex: none; }
+.repeat > button { background: none; border: 1px solid transparent; border-radius: 6px; color: var(--green); cursor: pointer;
+  font-size: 1rem; line-height: 1; padding: .2rem .3rem; }
+.repeat > button:hover, .repeat > button[aria-expanded="true"] { border-color: var(--line); background: white; }
+.repeat .share-menu { min-width: 14rem; }
 .print-only { display: none; }
 
 .valutazione { display: flex; gap: 1.25rem; align-items: flex-start; }

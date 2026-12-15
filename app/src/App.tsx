@@ -1,5 +1,5 @@
-import { useEffect } from 'react'
-import { HashRouter, NavLink, Route, Routes, useLocation } from 'react-router'
+import { useEffect, useLayoutEffect, useRef } from 'react'
+import { HashRouter, NavLink, Route, Routes, useLocation, useNavigationType } from 'react-router'
 import Icon from './components/Icon'
 import CreaMenu from './pages/CreaMenu'
 import Home from './pages/Home'
@@ -27,12 +27,35 @@ const NAV = [
   { to: '/info', label: 'Info', short: 'Info', icon: 'info' },
 ]
 
-/** A ogni cambio di pagina si torna in cima (tranne quando cambia solo la scheda ?vista=…). */
+/**
+ * A ogni cambio di pagina si torna in cima (tranne quando cambia solo la scheda ?vista=…);
+ * tornando indietro, invece, si ritrova la pagina nel punto in cui la si era lasciata.
+ */
 function ScrollToTop() {
-  const { pathname } = useLocation()
+  const location = useLocation()
+  const navType = useNavigationType()
+  const positions = useRef(new Map<string, number>())
+  const lastY = useRef(0)
+  const prevKey = useRef<string | null>(null)
+  const prevPath = useRef<string | null>(null)
+
   useEffect(() => {
-    window.scrollTo(0, 0)
-  }, [pathname])
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
+    const onScroll = () => { lastY.current = window.scrollY }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+  useLayoutEffect(() => {
+    // posizione della pagina che si sta lasciando, letta prima che la nuova la cambi
+    if (prevKey.current) positions.current.set(prevKey.current, lastY.current)
+    const samePage = prevPath.current === location.pathname
+    prevKey.current = location.key
+    prevPath.current = location.pathname
+    const saved = positions.current.get(location.key)
+    if (navType === 'POP' && saved !== undefined) window.scrollTo(0, saved)
+    else if (!samePage) window.scrollTo(0, 0)
+    lastY.current = window.scrollY
+  }, [location.key, location.pathname, navType])
   return null
 }
 

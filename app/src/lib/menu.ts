@@ -68,3 +68,27 @@ export const TEMPLATES: MenuTemplate[] = (templatesJson as RawTemplate[]).map((t
 export const BRANCA_LABEL: Record<Branca, string> = {
   lc: 'L/C', eg: 'E/G', rs: 'R/S', coca: 'Co.Ca.',
 }
+
+/** I pranzi al sacco e trapper: non si sostituiscono quando si ripete un piatto. */
+const isPackedLunch = (id: string | null | undefined) => {
+  const r = recipeById(id)
+  return !!r && r.category === 'primo' && r.name.startsWith('Pranzo ')
+}
+
+/**
+ * Ripete il piatto del giorno `i` in un pasto negli altri giorni ('tutti') o un giorno sì e uno no
+ * ('alterni'), con la sua eventuale alternativa vegetariana. Tocca solo i giorni in cui quel posto è
+ * già usato: niente colazione il primo giorno, niente cena l'ultimo, pranzi al sacco e trapper intatti.
+ */
+export function repeatDish(days: MenuDay[], i: number, slot: string, mode: 'tutti' | 'alterni'): MenuDay[] {
+  const id = days[i][slot]
+  const vk = `${slot}~veg`
+  return days.map((d, j) => {
+    if (j === i || d[slot] == null || isPackedLunch(d[slot])) return d
+    if (mode === 'alterni' && Math.abs(j - i) % 2 === 1) return d
+    const next: MenuDay = { ...d, [slot]: id }
+    if (days[i][vk] !== undefined) next[vk] = days[i][vk]
+    else delete next[vk]
+    return next
+  })
+}

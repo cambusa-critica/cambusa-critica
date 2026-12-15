@@ -1,9 +1,20 @@
 import { Link } from 'react-router'
 import { vegAlternative, type VegFilter } from '../lib/dieta'
 import { MEALS, recipeById, SLOTS, type MenuDay } from '../lib/menu'
+import type { RecipeNav } from '../lib/ricettaNav'
+import type { Group } from '../lib/types'
 
 /** Menu giorno per giorno: una scheda per giorno con colazione, pranzo, merenda e cena. */
-export default function MenuTable({ days, vegetarians = false, vegOk }: { days: MenuDay[]; vegetarians?: boolean; vegOk?: VegFilter }) {
+export default function MenuTable({ name, group, days, vegOk }: {
+  /** nome del menù e gruppo: la ricetta aperta da qui ne usa le dosi e ha "Torna al menù" */
+  name: string
+  group: Group
+  days: MenuDay[]
+  vegOk?: VegFilter
+}) {
+  const veg = group.vegetariani ?? 0
+  const vegetarians = veg > 0
+  const nav = (people: number): RecipeNav => ({ back: 'Torna al menù', menu: name, group, people })
   return (
     <div className="days">
       {days.map((day, i) => (
@@ -22,10 +33,10 @@ export default function MenuTable({ days, vegetarians = false, vegOk }: { days: 
                     const alt = vegetarians ? vegAlternative(days, i, s.key, vegOk) : undefined
                     return (
                       <li key={s.key}>
-                        <Link to={`/ricette/${r!.id}`}>{r!.name}</Link>
+                        <Link to={`/ricette/${r!.id}`} state={nav(alt ? group.persone - veg : group.persone)}>{r!.name}</Link>
                         {alt && (
                           <span className="veg-alt-line">
-                            🌱 <Link to={`/ricette/${alt.id}`}>{alt.name}</Link>
+                            🌱 <Link to={`/ricette/${alt.id}`} state={nav(Math.min(veg, group.persone))}>{alt.name}</Link>
                           </span>
                         )}
                       </li>

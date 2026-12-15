@@ -1,18 +1,23 @@
-import { Link, useParams } from 'react-router'
+import { Link, useLocation, useNavigate, useParams } from 'react-router'
 import { CATEGORIES, ingredientOf, MONTHS, RECIPES, recipeCost, recipeKcal } from '../lib/data'
 import { ALLERGENS, isGlutenFree, isVegetarian, recipeAllergens, vegAlternative } from '../lib/dieta'
-import { SLOTS } from '../lib/menu'
+import { BRANCA_LABEL, SLOTS } from '../lib/menu'
 import { euro } from '../lib/spesa'
 import { formatDose, normalizeGroup, totalDose } from '../lib/dosi'
 import GroupForm from '../components/GroupForm'
+import type { RecipeNav } from '../lib/ricettaNav'
 import type { Group } from '../lib/types'
 import { useStored } from '../lib/useStored'
 
 export default function Ricetta() {
   const { id } = useParams()
   const r = RECIPES.find((x) => x.id === id)
+  const nav = useLocation().state as RecipeNav | null
+  const navigate = useNavigate()
   const [stored, setG] = useStored<Group>('gruppo', { branca: 'eg', persone: 20, activity: 1 })
-  const g = normalizeGroup(stored)
+  // aperta da un menù: dosi per il gruppo di quel menù, come nella sua lista della spesa
+  const fromMenu = !!nav?.group
+  const g = normalizeGroup(nav?.group ?? stored)
 
   if (!r) {
     return (
@@ -28,16 +33,19 @@ export default function Ricetta() {
   const veg = isVegetarian(r)
   const total = g.persone
   // per i vegetariani si propone un'altra ricetta: qui le dosi sono per gli altri
-  const vegAlt = !veg && (g.vegetariani ?? 0) > 0
+  // (dal menù arriva già il numero giusto di persone, e l'alternativa è indicata lì)
+  const vegAlt = nav?.people === undefined && !veg && (g.vegetariani ?? 0) > 0
     ? vegAlternative([{ [SLOTS.find((s) => s.category === r.category)!.key]: r.id }], 0, SLOTS.find((s) => s.category === r.category)!.key)
     : undefined
-  const people = vegAlt ? total - (g.vegetariani ?? 0) : total
+  const people = nav?.people ?? (vegAlt ? total - (g.vegetariani ?? 0) : total)
   const share = total > 0 ? people / total : 0
   const celiaci = Math.min(people, g.celiaci ?? 0)
 
   return (
     <article>
-      <Link to="/ricette" className="back">← Ricette</Link>
+      {nav?.back
+        ? <button className="back linklike" onClick={() => navigate(-1)}>← {nav.back}</button>
+        : <Link to="/ricette" className="back">← Ricette</Link>}
       <h1>{r.name}</h1>
       <p className="meta">
         {CATEGORIES.find((c) => c.id === r.category)?.label}
@@ -57,8 +65,21 @@ export default function Ricetta() {
 
       <div className="grid2">
         <section className="panel">
-          <h2>Per il tuo gruppo</h2>
-          <GroupForm value={g} onChange={setG} />
+          {fromMenu ? (
+            <>
+              <h2>Per il tuo menù</h2>
+              <p className="muted">
+                Dosi per il gruppo di «{nav!.menu}»: {total} {BRANCA_LABEL[g.branca]}
+                {people !== total && `, di cui ${people} mangiano questo piatto`}. Sono le stesse della lista
+                della spesa; per cambiarle modifica il gruppo nel menù.
+              </p>
+            </>
+          ) : (
+            <>
+              <h2>Per il tuo gruppo</h2>
+              <GroupForm value={g} onChange={setG} />
+            </>
+          )}
 
           <h3>Ingredienti per {people} {people === 1 ? 'persona' : 'persone'}</h3>
           {r.ingredients.length === 0 ? (
@@ -89,7 +110,7 @@ export default function Ricetta() {
           )}
           {vegAlt && (
             <p className="diet-note">
-              🌱 Per i {g.vegetariani} vegetariani: <Link to={`/ricette/${vegAlt.id}`}>{vegAlt.name}</Link>
+              🌱 Per i {g.vegetariani} vegetariani: <Link to={`/ricette/${vegAlt.id}`} state={{ back: r.name } satisfies RecipeNav}>{vegAlt.name}</Link>
             </p>
           )}
           {celiaci > 0 && !isGlutenFree(r) && (
@@ -108,6 +129,7 @@ export default function Ricetta() {
               <span key={m} className={r.months_fresh.includes(i + 1) ? 'm on' : 'm'}>{m}</span>
             ))}
           </div>
+          {r.nota_stagione && <p className="muted small">{r.nota_stagione}</p>}
         </section>
       </div>
     </article>
