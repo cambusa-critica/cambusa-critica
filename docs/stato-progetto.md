@@ -111,6 +111,5 @@ pagina dell'esecuzione, sezione **Artifacts**, alla voce `cambusa-critica-debug-
   usano ingredienti dell'elenco e sono classificabili in termini di salute. Prerequisito utile in ogni caso:
   assegnare i gruppi alimentari agli ingredienti.
 - **Tecnico**:
-  - aggiornare le GitHub Actions alle versioni per Node 24 (avvisi di deprecazione);
   - 4 vulnerabilità "moderate" segnalate da `npm audit` nelle dipendenze di build (workbox): non
     finiscono nell'app.
