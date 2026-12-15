@@ -83,6 +83,22 @@ def main():
                 if name not in by_category.get(s["category"], set()):
                     errors.append(f"menu '{t['nome']}' giorno {day} ({s['key']}): '{name}' non è tra le ricette '{s['category']}'")
 
+    # stagionalità: una ricetta non può essere "di stagione" in un mese in cui uno dei suoi ingredienti
+    # freschi (quelli con "calendario") non lo è, a meno che la ricetta spieghi come fare (nota_stagione).
+    # Aromi come sedano, cipolla, aglio e limone non hanno calendario: non limitano la ricetta.
+    calendar = {x["name"]: set(x["mesi"]) for k in ("frutta", "verdura") for x in load("stagionalita.json")[k]}
+    for i in ingredients:
+        if "calendario" in i and i["calendario"] not in calendar:
+            errors.append(f"ingrediente '{i['name']}': voce di calendario '{i['calendario']}' inesistente")
+    for r in recipes:
+        if r.get("nota_stagione") or "NIENTE" in r["flags"]:
+            continue
+        for i in r["ingredients"]:
+            c = by_name.get(i["name"].lower(), {}).get("calendario")
+            off = sorted(set(r["months_fresh"]) - calendar.get(c, set(range(1, 13))))
+            if off:
+                errors.append(f"ricetta '{r['name']}': di stagione nei mesi {off}, ma '{i['name']}' no")
+
     to_check = [i["name"] for i in ingredients if "da verificare" in i.get("note", "")]
     used = {i["name"].lower() for r in recipes for i in r["ingredients"]}
     no_source = sorted(i["name"] for i in ingredients
