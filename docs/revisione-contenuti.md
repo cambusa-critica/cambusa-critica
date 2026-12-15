@@ -37,21 +37,46 @@ Con le nuove soglie i menù modello prenderebbero voti un po' più bassi (soprat
 - [x] **Deciso (14/12/2026)**: applicata la proposta. Dove serviva un gradino intermedio: pesce ≥ 1 → 3 punti, formaggio ≤ 5 → 3 punti, uova ≤ 5 → 5 punti.
   Voti dei menù modello con le nuove soglie: 70-95. Il generatore ora sceglie il migliore tra 30 menù candidati (voti tipici 85-95).
 - [ ] Da fare: verificare le frequenze sul testo ufficiale CREA 2018.
-- [ ] **Tolleranza per i campi** (14/12/2026, da pensare): al campo sono normali e a volte inevitabili i
-  panini con affettato per le gite. Conta soprattutto ridurre al minimo i *giorni* con affettato. Ancora
-  nessuna proposta: per esempio non contare l'affettato dei pranzi al sacco, oppure contare i giorni invece
-  delle porzioni.
+- [x] **Tolleranza per gli affettati** (decisa il 15/12/2026): al campo i panini con affettato per le gite
+  sono normali; conta ridurre al minimo i *giorni*. Ora per gli affettati si contano i **giorni** in cui
+  compaiono (anche nei pranzi al sacco), riportati a una settimana: ≤ 1 → 10 punti, ≤ 2 → 7, ≤ 3 → 3, oltre → 0.
+  Il pranzo al sacco **portato da casa** il primo giorno non conta: non lo sceglie la cambusa.
+  Voti dei menù modello: 76-95 (prima 70-95); menù generati 85-100.
 
 ### 1.2 Stagionalità nel voto
-Oggi frutta e verdura fuori stagione generano solo un avviso, senza togliere punti.
-- [ ] **Proposta**: togliere 1 punto per ogni piatto fuori stagione, fino a un massimo di 10.
+Prima frutta e verdura fuori stagione generavano solo un avviso, senza togliere punti.
+- [x] **Deciso (15/12/2026)**, con criteri larghi: la penalità vale **solo se si conoscono le date** del campo
+  (menù creati con "Crea un menù", che le chiede; i menù modello non hanno date e non vengono penalizzati).
+  Un piatto è fuori stagione solo se non lo è **nemmeno nel mese prima o in quello dopo**; −1 punto per
+  piatto, al massimo −5. Gli avvisi restano quelli precisi, senza tolleranza.
 
 ### 1.3 Porzioni per età e sesso
 Le dosi delle ricette sono pensate per una bambina di 10 anni (L/C). Per le altre branche si moltiplica per
 1,19 (E/G), 1,22 (R/S) e 1,15 (Co.Ca.); per i maschi ×1,1 (L/C) o ×1,2 (altre branche); +10% per campo
 e route. I coefficienti sono del 2014.
-- [ ] **Proposta**: verificarli con i fabbisogni energetici dei **LARN 2024** (V revisione). In alternativa
-  si potrebbe chiedere il numero di partecipanti per fascia d'età, togliendo la distinzione maschi/femmine.
+
+**Verifica con i LARN 2024** (SINU, V revisione, *Tabelle riassuntive*, fabbisogno energetico medio per
+età e sesso). Confronto a parità di attività fisica (PAL 1,6), rispetto alla bambina di 10 anni (1850 kcal/die).
+Età considerate: L/C 8-11, E/G 12-15, R/S 16-20, Co.Ca. 30-59; adulti di statura 1,75 m (M) e 1,62 m (F).
+
+| Branca | Femmine LARN (oggi) | Maschi LARN (oggi) | Media M/F LARN (oggi) |
+|---|---|---|---|
+| L/C | 0,98 (1,00) | 1,05 (1,10) | 1,02 (1,05) |
+| E/G | 1,18 (1,19) | 1,35 (1,43) | 1,27 (1,31) |
+| R/S | 1,21 (1,22) | 1,53 (1,46) | 1,37 (1,34) |
+| Co.Ca. | 1,15 (1,15) | 1,44 (1,38) | 1,29 (1,26) |
+
+I coefficienti del 2014 reggono: per le femmine coincidono, per i maschi lo scarto è del 5% al massimo
+(un po' troppo per gli esploratori, un po' poco per rover e capi).
+
+Attività: per i LARN passare da PAL 1,6 a 1,8 (campo) vale +12,5%, a 2,0 (route, cammino tutto il giorno
+con lo zaino) +25%. Oggi campo e route valgono entrambi +10%.
+
+- [ ] **Proposta**: togliere la distinzione maschi/femmine (un solo campo "Partecipanti") con un
+  coefficiente per branca pari alla media arrotondata per eccesso: **L/C 1,05 · E/G 1,3 · R/S 1,4 ·
+  Co.Ca. 1,3**; attività: sedentaria ×1, **campo ×1,1** (invariato), **route ×1,2** (oggi 1,1).
+  Per un gruppo misto le dosi cambiano di pochi punti percentuali; un gruppo di sole ragazze avrà porzioni
+  un po' più abbondanti (5-15%), uno di soli ragazzi E/G un po' più scarse (−9%).
 
 ---
 
@@ -65,9 +90,13 @@ e route. I coefficienti sono del 2014.
 | Torta di formaggio | uova 0,1 a persona: probabile errore | 0,5 uova a persona? |
 | Purè di patate | è tra i **secondi** ma non contiene un alimento proteico | spostarlo tra i contorni |
 | Pane bianco, Pane integrale | nessuna descrizione | aggiungere una riga ("pane fresco del fornaio, 50 g a testa") |
-| Cous cous con verdure | zucca 20 g (in altre ricette 165 g) | da verificare |
+| Cous cous con verdure | zucca 20 g (in altre ricette 165 g) | zucca 50 g |
 
-- [x] **Applicate** (14/12/2026) tutte le proposte tranne il cous cous, ancora da verificare. Il purè ora è tra i contorni; la minestra di legumi ha 60+60 g di legumi e 40 g di pasta.
+- [x] **Applicate** (14/12/2026) e confermate (15/12/2026). Il purè ora è tra i contorni.
+- [x] **Minestra di legumi** (15/12/2026): il piatto unico si chiama ora *Minestra di pasta e legumi* (60+60 g
+  di legumi e 40 g di pasta corta, simile a una pasta e fagioli). Aggiunta tra i **primi** la *Minestra di legumi*
+  senza pasta (50+50 g di legumi). Torta di formaggio: le uova vanno arrotondate quando si è in pochi (l'app lo fa già).
+- [x] **Cous cous** (15/12/2026): zucca 50 g.
 - [ ] Ci sono altre ricette che vuoi togliere, aggiungere o correggere?
 
 ### 2.1 Ricette proposte dagli utenti (da provare prima di inserirle)

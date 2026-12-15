@@ -194,6 +194,8 @@ input[type=text], input[type=date] { font: inherit; padding: .5rem .7rem; border
 .criteri .parziale .bar span { background: var(--olive); }
 .criteri .pts { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
 .criteri .zero .lbl { color: #a12d1d; font-weight: 600; }
+.criteri .malus .lbl, .criteri .malus .pts { color: #a12d1d; font-weight: 600; }
+.criteri .malus .bar { background: none; }
 .nota { margin: .2rem 0; font-size: .9rem; }
 .nota.ok { color: var(--green-dark); }
 .nota.no { color: #a12d1d; }

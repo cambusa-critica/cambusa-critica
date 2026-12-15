@@ -62,7 +62,7 @@ export default function MioMenu() {
           <h2>Il tuo gruppo</h2>
           <GroupForm value={m.opts.group} onChange={(group) => update({ opts: { ...m.opts, group } })} />
         </section>
-        <Valutazione days={m.days} notes={[
+        <Valutazione days={m.days} monthOf={monthOf} notes={[
           fuori.length === 0
             ? { ok: true, text: 'Frutta e verdura sono tutte di stagione.' }
             : { ok: false, text: `Fuori stagione: ${elenco([...new Set(fuori.map((x) => `${x.name} (g. ${x.day + 1})`))])}.` },

@@ -99,3 +99,41 @@ describe('controlli di stagione e pane integrale', () => {
     expect(outOfSeason(t.days, () => 12).length).toBeGreaterThan(0)
   })
 })
+
+describe('affettati e stagionalità nel voto', () => {
+  const sacco = RECIPES.find((r) => r.name === 'Pranzo al sacco')!.id
+  const daCasa = RECIPES.find((r) => r.name === 'Pranzo al sacco da casa')!.id
+  const pasta = RECIPES.find((r) => r.category === 'primo' && !r.flags.includes('AFFETTATO') && r.ingredients.length > 0 && (r.months_fresh.length === 0 || r.months_fresh.length === 12))!.id
+  const aff = (days: Record<string, string>[]) => evaluate(days as never)!.criteria.find((c) => c.flag === 'AFFETTATO')!
+  const week = (n: number) => Array.from({ length: 8 }, (_, i) => ({ pr1: i < n ? sacco : pasta, ce1: pasta }))
+
+  it('si contano i giorni con affettato, non le porzioni', () => {
+    const one = week(1)
+    const twice = one.map((d, i) => (i === 0 ? { ...d, ce1: sacco } : d))
+    expect(aff(twice).weekly).toBe(aff(one).weekly)
+    expect(aff(one).score).toBe(10)
+  })
+  it('tolleranza: 2 giorni su una settimana tolgono pochi punti, 4 tutti', () => {
+    expect(aff(week(2)).score).toBe(7)
+    expect(aff(week(3)).score).toBe(3)
+    expect(aff(week(4)).score).toBe(0)
+  })
+  it('il pranzo al sacco portato da casa non conta', () => {
+    const days = week(1).map((d, i) => (i === 0 ? { ...d, pr1: daCasa } : i === 1 ? { ...d, pr1: sacco } : d))
+    expect(aff(days).score).toBe(10)
+    expect(aff(days).weekly).toBe(aff(week(1)).weekly)
+  })
+  it('la stagionalità toglie punti solo con le date, con un mese di tolleranza e al massimo 5', () => {
+    const t = TEMPLATES.find((x) => x.id === 'campo-estivo-eg')!
+    const senza = evaluate(t.days)!
+    expect(senza.season).toBeUndefined()
+    expect(evaluate(t.days, () => 7)!.season!.points).toBe(0)
+    const dic = evaluate(t.days, () => 12)!
+    expect(dic.season!.points).toBe(5)
+    expect(dic.score).toBe(Math.max(0, senza.score - 5))
+    const anguria = RECIPES.find((r) => r.name === 'Anguria')! // giugno-agosto
+    const d = [{ cef: anguria.id, ce1: pasta }, { cef: anguria.id, ce1: pasta }]
+    expect(evaluate(d as never, () => 9)!.season!.points).toBe(0) // settembre: un mese dopo agosto
+    expect(evaluate(d as never, () => 10)!.season!.points).toBe(2)
+  })
+})

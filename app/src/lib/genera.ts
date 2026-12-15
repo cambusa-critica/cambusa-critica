@@ -86,7 +86,7 @@ export function generateMenu(o: MenuOptions, seed = Date.now(), candidates = 30)
   for (let c = 0; c < candidates; c++) {
     const days: MenuDay[] = []
     for (let i = 0; i < o.days; i++) days.push(generateDay(o, i, days, random))
-    const score = evaluate(days)?.score ?? 0
+    const score = evaluate(days, (i) => dayDate(o.start, i).getMonth() + 1)?.score ?? 0
     if (score > bestScore) [best, bestScore] = [days, score]
   }
   return best
