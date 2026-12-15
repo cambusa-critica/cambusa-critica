@@ -72,9 +72,9 @@ I coefficienti del 2014 reggono: per le femmine coincidono, per i maschi lo scar
 Attività: per i LARN passare da PAL 1,6 a 1,8 (campo) vale +12,5%, a 2,0 (route, cammino tutto il giorno
 con lo zaino) +25%. Oggi campo e route valgono entrambi +10%.
 
-- [ ] **Proposta**: togliere la distinzione maschi/femmine (un solo campo "Partecipanti") con un
+- [x] **Applicata (15/12/2026)**: tolta la distinzione maschi/femmine (un solo campo "Partecipanti") con un
   coefficiente per branca pari alla media arrotondata per eccesso: **L/C 1,05 · E/G 1,3 · R/S 1,4 ·
-  Co.Ca. 1,3**; attività: sedentaria ×1, **campo ×1,1** (invariato), **route ×1,2** (oggi 1,1).
+  Co.Ca. 1,3**; attività: sedentaria ×1, **campo ×1,1** (invariato), **route ×1,2** (prima 1,1).
   Per un gruppo misto le dosi cambiano di pochi punti percentuali; un gruppo di sole ragazze avrà porzioni
   un po' più abbondanti (5-15%), uno di soli ragazzi E/G un po' più scarse (−9%).
 

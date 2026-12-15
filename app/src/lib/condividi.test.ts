@@ -4,7 +4,7 @@ import { TEMPLATES } from './menu'
 import { shoppingList } from './spesa'
 
 const t = TEMPLATES[0]
-const g = { branca: t.branca, male: 10, female: 10, activity: t.activity }
+const g = { branca: t.branca, persone: 20, activity: t.activity }
 
 describe('testi da condividere', () => {
   it('menù giorno per giorno', () => {

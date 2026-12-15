@@ -3,7 +3,7 @@ import { CATEGORIES, ingredientOf, MONTHS, RECIPES, recipeCost, recipeKcal } fro
 import { ALLERGENS, isGlutenFree, isVegetarian, recipeAllergens, vegAlternative } from '../lib/dieta'
 import { SLOTS } from '../lib/menu'
 import { euro } from '../lib/spesa'
-import { formatDose, totalDose } from '../lib/dosi'
+import { formatDose, normalizeGroup, totalDose } from '../lib/dosi'
 import GroupForm from '../components/GroupForm'
 import type { Group } from '../lib/types'
 import { useStored } from '../lib/useStored'
@@ -11,7 +11,8 @@ import { useStored } from '../lib/useStored'
 export default function Ricetta() {
   const { id } = useParams()
   const r = RECIPES.find((x) => x.id === id)
-  const [g, setG] = useStored<Group>('gruppo', { branca: 'eg', male: 10, female: 10, activity: 1 })
+  const [stored, setG] = useStored<Group>('gruppo', { branca: 'eg', persone: 20, activity: 1 })
+  const g = normalizeGroup(stored)
 
   if (!r) {
     return (
@@ -25,7 +26,7 @@ export default function Ricetta() {
   const kcal = recipeKcal(r)
   const allergens = recipeAllergens(r)
   const veg = isVegetarian(r)
-  const total = g.male + g.female
+  const total = g.persone
   // per i vegetariani si propone un'altra ricetta: qui le dosi sono per gli altri
   const vegAlt = !veg && (g.vegetariani ?? 0) > 0
     ? vegAlternative([{ [SLOTS.find((s) => s.category === r.category)!.key]: r.id }], 0, SLOTS.find((s) => s.category === r.category)!.key)
@@ -41,7 +42,7 @@ export default function Ricetta() {
       <p className="meta">
         {CATEGORIES.find((c) => c.id === r.category)?.label}
         {r.time_min > 0 && ` · ${r.time_min} min di preparazione`}
-        {kcal > 0 && ` · circa ${Math.round(kcal)} kcal a porzione (L/C)`}
+        {kcal > 0 && ` · circa ${Math.round(kcal)} kcal a porzione (dose di base, 10 anni)`}
         {r.ele === 1 && ' · serve forno/elettricità'}
         {r.route === 1 && ' · adatta alla route'}
         {recipeCost(r) > 0 && ` · circa ${euro(recipeCost(r))} a porzione`}

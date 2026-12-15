@@ -39,7 +39,7 @@ export default function MenuTabs({ title, days, group, storageKey, dayLabel, veg
     () => (tab === 'menu' ? [] : shoppingList(days, group, tab === 'giorno' ? day : undefined, vegOk)),
     [days, group, tab, day, vegOk],
   )
-  const people = group.male + group.female
+  const people = group.persone
   const [prices, setPrices] = useStored<Record<string, number>>('prezzi', {})
   const [editPrices, setEditPrices] = useStored<boolean>('modifica-prezzi', false)
   const cost = totalCost(items, prices)

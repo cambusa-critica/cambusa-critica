@@ -4,7 +4,7 @@ import { ingredientOf as info } from './data'
 import { formatShopping, shoppingList, totalCost } from './spesa'
 import type { Group } from './types'
 
-const group: Group = { branca: 'lc', male: 10, female: 10, activity: 1 }
+const group: Group = { branca: 'lc', persone: 20, activity: 1 }
 
 describe('menu modello', () => {
   it('ogni piatto dei modelli corrisponde a una ricetta della categoria giusta', () => {

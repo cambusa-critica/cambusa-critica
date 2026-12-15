@@ -1,4 +1,5 @@
 import { isNative, nativeShareFile } from './native'
+import { normalizeGroup } from './dosi'
 import { RECIPES } from './data'
 import type { MenuOptions } from './genera'
 import { vegKey } from './dieta'
@@ -40,7 +41,7 @@ export function loadMenus(): SavedMenu[] {
     } catch { /* ignorato */ }
     localStorage.removeItem(OLD_KEY)
   }
-  return list
+  return list.map((m) => ({ ...m, opts: { ...m.opts, group: normalizeGroup(m.opts.group) } }))
 }
 
 export function saveMenus(list: SavedMenu[]) {
@@ -119,7 +120,8 @@ export function importMenu(text: string): ImportResult {
     if (!r) missing.push(dish.name)
     return [k, r?.id ?? null]
   })))
-  return { menu: { name: f.name || 'Menù importato', opts: { ...f.opts, days: days.length }, days }, missing: [...new Set(missing)] }
+  const opts = { ...f.opts, days: days.length, group: normalizeGroup(f.opts.group ?? {}) }
+  return { menu: { name: f.name || 'Menù importato', opts, days }, missing: [...new Set(missing)] }
 }
 
 export function fileName(m: Pick<SavedMenu, 'name'>): string {

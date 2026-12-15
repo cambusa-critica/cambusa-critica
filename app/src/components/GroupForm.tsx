@@ -10,7 +10,7 @@ const ACTIVITIES = ['Sedentaria', 'Campo scout', 'Route (di cammino)']
 
 /** Normalizza il gruppo: la route esiste solo per la branca R/S; vegetariani e celiaci non superano il totale. */
 export function fixGroup(g: Group): Group {
-  const people = g.male + g.female
+  const people = g.persone
   return {
     ...g,
     activity: g.branca !== 'rs' && g.activity === 2 ? 1 : g.activity,
@@ -41,24 +41,20 @@ export default function GroupForm({ value: g, onChange, diets = true }: {
           {ACTIVITIES.map((a, i) => (i < 2 || g.branca === 'rs') && <option key={a} value={i}>{a}</option>)}
         </select>
       </label>
-      <label>
-        Maschi
-        <input type="number" inputMode="numeric" min={0} max={999} value={g.male} onChange={(e) => set({ male: num(e.target.value) })} />
-      </label>
-      <label>
-        Femmine
-        <input type="number" inputMode="numeric" min={0} max={999} value={g.female} onChange={(e) => set({ female: num(e.target.value) })} />
+      <label className="wide">
+        Partecipanti
+        <input type="number" inputMode="numeric" min={0} max={999} value={g.persone} onChange={(e) => set({ persone: num(e.target.value) })} />
       </label>
       {diets && (
         <>
           <label>
             di cui vegetariani
-            <input type="number" inputMode="numeric" min={0} max={g.male + g.female} value={g.vegetariani ?? 0}
+            <input type="number" inputMode="numeric" min={0} max={g.persone} value={g.vegetariani ?? 0}
               onChange={(e) => set({ vegetariani: num(e.target.value) })} />
           </label>
           <label>
             di cui celiaci
-            <input type="number" inputMode="numeric" min={0} max={g.male + g.female} value={g.celiaci ?? 0}
+            <input type="number" inputMode="numeric" min={0} max={g.persone} value={g.celiaci ?? 0}
               onChange={(e) => set({ celiaci: num(e.target.value) })} />
           </label>
         </>

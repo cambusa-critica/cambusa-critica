@@ -13,7 +13,7 @@ export default function CreaMenu() {
   const navigate = useNavigate()
   const [o, setO] = useStored<MenuOptions & { end: string; name: string }>('opzioni-crea', {
     name: 'Il mio campo',
-    group: { branca: 'eg', male: 10, female: 10, activity: 1 },
+    group: { branca: 'eg', persone: 20, activity: 1 },
     start: todayISO(7), end: todayISO(13), days: 7,
     ele: true, fresco: true, integrale: true, trapper: true,
     slots: DEFAULT_SLOTS,
@@ -24,7 +24,7 @@ export default function CreaMenu() {
 
   const genera = () => {
     if (!(n >= 1 && n <= 30)) return setError('Controlla le date: il campo deve durare da 1 a 30 giorni.')
-    if (o.group.male + o.group.female === 0) return setError('Indica quante persone partecipano.')
+    if (o.group.persone === 0) return setError('Indica quante persone partecipano.')
     const { end: _end, name, ...opts } = o
     void _end
     const menuOpts = { ...opts, days: n }
