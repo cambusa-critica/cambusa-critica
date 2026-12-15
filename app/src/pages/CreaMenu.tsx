@@ -65,7 +65,7 @@ export default function CreaMenu() {
         </section>
 
         <section className="panel">
-          <h2><span className="step">3</span> Il vostro campo</h2>
+          <h2><span className="step">3</span> Cucina e preferenze</h2>
           <div className="checks">
             <label><input type="checkbox" checked={o.ele} onChange={(e) => set({ ele: e.target.checked })} /> In cucina ci sono forno ed elettricità</label>
             <label><input type="checkbox" checked={o.fresco} onChange={(e) => set({ fresco: e.target.checked })} /> Solo frutta e verdura di stagione</label>

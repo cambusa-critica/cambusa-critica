@@ -333,3 +333,6 @@ a.tab { text-decoration: none; display: inline-block; }
 .stampa-opzioni .checks { margin: .5rem 0 .9rem; }
 .anteprima { font-size: .9rem; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin: 1.2rem 0 .4rem; }
 .nowrap { white-space: nowrap; }
+.day-title { min-width: 0; }
+.day-title .day-kcal { display: block; margin: .1rem 0 0; }
+.day-head > .mini { flex: none; }
