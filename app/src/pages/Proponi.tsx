@@ -4,6 +4,7 @@ import { CATEGORIES, INGREDIENTS, MONTHS } from '../lib/data'
 import { CONTACT, emptyProposal, mailtoLink, proposalText, UNITS, validate, type Proposal } from '../lib/proposta'
 import type { Category } from '../lib/types'
 import { useStored } from '../lib/useStored'
+import { FOOD_GROUPS } from '../lib/valuta'
 
 const UNIT_LABEL: Record<string, string> = { gr: 'g', ml: 'ml', unità: 'pezzi', spicchio: 'spicchi', bustina: 'bustine', qb: 'q.b.' }
 
@@ -99,6 +100,22 @@ export default function Proponi() {
                 {m}
               </button>
             ))}
+          </div>
+        </fieldset>
+
+        <fieldset className="wide">
+          <legend>Cosa contiene</legend>
+          <p className="muted small">Indica i gruppi alimentari presenti in quantità significativa: servono a dare il voto ai menù.</p>
+          <div className="chips">
+            {FOOD_GROUPS.map((f) => {
+              const on = p.flags.includes(f.flag)
+              return (
+                <button key={f.flag} type="button" className={on ? 'chip on' : 'chip'} aria-pressed={on}
+                  onClick={() => set({ flags: on ? p.flags.filter((x) => x !== f.flag) : [...p.flags, f.flag] })}>
+                  {f.label}
+                </button>
+              )
+            })}
           </div>
         </fieldset>
 

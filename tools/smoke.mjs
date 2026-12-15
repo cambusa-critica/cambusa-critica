@@ -150,12 +150,40 @@ try {
   const br = await ev(`[...document.querySelectorAll('select[id$="-br"]')].map(s => s.value).slice(1)`)
   if (br.length < 2 || new Set(br).size !== 1) errors.push(`${where}: la colazione non è uguale in tutti i giorni (${br.join(', ')})`)
   if (await ev(`document.getElementById('d0-br')?.value`)) errors.push(`${where}: il primo giorno ha la colazione`)
+  // kcal del giorno, nota sugli scarti, peso nella ricetta
+  await visit(menu, 400)
+  if (!(await ev(`/🔥 [\\d.]+ kcal/.test(document.querySelector('.day-kcal')?.innerText ?? '')`))) errors.push(`${menu}: mancano le kcal del giorno`)
+  await click('Spesa totale', 'button[role=tab]'); await sleep(150)
+  if (!(await ev(`!!document.querySelector('.nota-scarti')`))) errors.push(`${menu}: manca la nota sugli scarti`)
+  if (!(await ev(`/peso circa [\\d,]+ (kg|g)/.test(document.body.innerText)`))) errors.push(`${menu}: manca il peso della spesa`)
+  await visit(recipes[0])
+  if (!(await ev(`/kcal a persona con queste dosi/.test(document.body.innerText)`))) errors.push(`${recipes[0]}: mancano kcal e peso per il gruppo`)
+
+  // stampa: menù, spesa totale e di ogni giorno
+  for (const p of [`${menu}/stampa`, `${models[0]}/stampa`]) {
+    await visit(p, 400)
+    const h2 = await ev(`[...document.querySelectorAll('.print-doc h2')].map(h => h.innerText).join('|')`)
+    if (!/^Menù\|Spesa per \d+ giorni.*\|Spesa di ogni giorno$/.test(h2)) errors.push(`${p}: sezioni di stampa sbagliate (${h2})`)
+    const n = await ev(`document.querySelectorAll('.pd-giorno').length`)
+    if (!(n > 1)) errors.push(`${p}: mancano le spese giornaliere`)
+  }
+  await visit(menu, 400)
+  where = `${menu} [stampa]`; await click('Stampa', 'a.tab'); await sleep(300)
+  if (!(await ev(`location.hash.endsWith('/stampa')`))) errors.push(`${where}: "Stampa" non apre la pagina di stampa`)
+
+  // proponi: i gruppi alimentari finiscono nel testo della mail
+  await visit('/proponi')
+  where = '/proponi [gruppi]'; await click('Legumi', 'button.chip'); await sleep(100)
+  if (!(await ev(`document.querySelector('button.chip[aria-pressed="true"]')?.innerText === 'Legumi' || [...document.querySelectorAll('button.chip[aria-pressed="true"]')].some(b => b.innerText === 'Legumi')`)))
+    errors.push(`${where}: il gruppo "Legumi" non si seleziona`)
+  await click('Legumi', 'button.chip')
+
   await visit('/menu')
   if (!(await ev(`document.querySelectorAll('a[href*="/menu/"]').length`))) errors.push('/menu: il menù creato non è in elenco')
 
   // telefono: nessuna pagina deve sbordare in larghezza
   await send('Emulation.setDeviceMetricsOverride', { width: 380, height: 800, deviceScaleFactor: 1, mobile: true })
-  for (const p of ['/', '/crea', menu, '/ricette', recipes[0], models[0], '/proponi', '/strumenti/stagione', '/info']) {
+  for (const p of ['/', '/crea', menu, `${menu}/stampa`, '/ricette', recipes[0], models[0], '/proponi', '/strumenti/stagione', '/info']) {
     await visit(p, 350)
     const w = await ev(`document.documentElement.scrollWidth`)
     if (w > 381) errors.push(`${p}: sul telefono la pagina è larga ${w}px e sborda`)

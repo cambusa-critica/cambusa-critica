@@ -1,19 +1,21 @@
 import { useMemo, type ReactNode } from 'react'
-import { useSearchParams } from 'react-router'
+import { Link, useSearchParams } from 'react-router'
 import type { VegFilter } from '../lib/dieta'
 import type { MenuDay } from '../lib/menu'
-import { euro, shoppingList, totalCost } from '../lib/spesa'
+import { euro, itemKg, shoppingList, totalCost } from '../lib/spesa'
+import { formatKg } from '../lib/nutrizione'
 import type { Group } from '../lib/types'
 import { useStored } from '../lib/useStored'
 import ShoppingList from './ShoppingList'
 import ShareMenu from './ShareMenu'
 import { menuText, shoppingText } from '../lib/condividi'
-import { isNative } from '../lib/native'
 
 type Tab = 'menu' | 'spesa' | 'giorno'
 
 /** Schede Menù / Spesa totale / Spesa del giorno, con la scheda scelta nell'indirizzo (?vista=…). */
-export default function MenuTabs({ title, days, group, storageKey, dayLabel, vegOk, children }: {
+export default function MenuTabs({ title, days, group, storageKey, dayLabel, vegOk, printTo, children }: {
+  /** pagina di stampa (menù, spesa totale e di ogni giorno) */
+  printTo: string
   /** nome del menù, per i testi da condividere */
   title: string
   days: MenuDay[]
@@ -43,6 +45,8 @@ export default function MenuTabs({ title, days, group, storageKey, dayLabel, veg
   const [prices, setPrices] = useStored<Record<string, number>>('prezzi', {})
   const [editPrices, setEditPrices] = useStored<boolean>('modifica-prezzi', false)
   const cost = totalCost(items, prices)
+  const weight = items.reduce((sum, x) => sum + (itemKg(x) ?? 0), 0)
+  const [hideScarti, setHideScarti] = useStored<boolean>('nota-scarti-nascosta', false)
   const nDays = tab === 'giorno' ? 1 : days.length
 
   return (
@@ -59,8 +63,8 @@ export default function MenuTabs({ title, days, group, storageKey, dayLabel, veg
             getText={() => tab === 'menu'
               ? menuText(`Menù: ${title}`, days, dayLabel, { vegetarians: (group.vegetariani ?? 0) > 0, vegOk })
               : shoppingText(`Spesa per ${tab === 'giorno' ? dayLabel(day) : `${title} (${days.length} giorni)`} · ${people} persone`, items, checked)} />
-          {/* nella WebView di Android window.print() non fa nulla: lì si condivide */}
-        {!isNative && <button className="tab print" onClick={() => window.print()}>Stampa</button>}
+          {/* pagina di stampa con menù e liste; nell'app Android, dove window.print() non funziona, si condivide come file */}
+          <Link className="tab print" to={printTo}>Stampa</Link>
         </div>
       </div>
 
@@ -91,6 +95,7 @@ export default function MenuTabs({ title, days, group, storageKey, dayLabel, veg
                 <p>
                   Costo stimato: <strong>{euro(cost)}</strong>
                   {' '}· circa {euro(cost / people / nDays)} a persona al giorno
+                  {weight > 0 && <> · peso circa {formatKg(weight)}</>}
                 </p>
                 <button className="mini no-print" onClick={() => setEditPrices(!editPrices)}>
                   {editPrices ? 'Fine' : 'Modifica prezzi'}
@@ -104,6 +109,15 @@ export default function MenuTabs({ title, days, group, storageKey, dayLabel, veg
                     <button className="link" onClick={() => setPrices({})}>Ripristina i prezzi indicativi</button>
                   )}
                 </p>
+              )}
+              {!hideScarti && (
+                <div className="nota-scarti">
+                  <p>
+                    Le quantità sono riferite al prodotto già pulito, senza scarti (bucce, torsoli, baccelli, foglie
+                    esterne). Per frutta e verdura, se serve, comprane un po' di più.
+                  </p>
+                  <button className="mini no-print" onClick={() => setHideScarti(true)}>Ho capito, non ricordarmelo</button>
+                </div>
               )}
               <ShoppingList items={items} checked={checked} prices={prices} editPrices={editPrices}
                 onToggle={(k) => setChecked({ ...checked, [k]: !checked[k] })}

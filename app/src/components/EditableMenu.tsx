@@ -5,6 +5,7 @@ import { eligible, type MenuOptions } from '../lib/genera'
 import { MEALS, recipeById, SLOTS, type MenuDay, type Slot } from '../lib/menu'
 import type { RecipeNav } from '../lib/ricettaNav'
 import RepeatMenu from './RepeatMenu'
+import DayKcal from './DayKcal'
 
 const NONE = ''
 
@@ -33,6 +34,7 @@ export default function EditableMenu({ name, days, opts, dayLabel, monthOf, onCh
         <section key={i} className="day panel">
           <div className="day-head">
             <h3>{dayLabel(i)}</h3>
+            <DayKcal day={day} group={opts.group} />
             <button className="mini no-print" onClick={() => onRegenerateDay(i)} title="Proponi altri piatti per questo giorno">
               Rigenera
             </button>

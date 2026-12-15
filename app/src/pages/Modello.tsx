@@ -65,7 +65,7 @@ export default function Modello() {
         <Valutazione days={t.days} />
       </div>
 
-      <MenuTabs title={`${t.nome} ${BRANCA_LABEL[t.branca]}`} days={t.days} group={g} vegOk={vegOk} storageKey={`modello-${t.id}`} dayLabel={(i) => `Giorno ${i + 1}`}>
+      <MenuTabs title={`${t.nome} ${BRANCA_LABEL[t.branca]}`} printTo={`/modelli/${t.id}/stampa`} days={t.days} group={g} vegOk={vegOk} storageKey={`modello-${t.id}`} dayLabel={(i) => `Giorno ${i + 1}`}>
         <MenuTable name={`${t.nome} ${BRANCA_LABEL[t.branca]}`} group={g} days={t.days} vegOk={vegOk} />
       </MenuTabs>
     </article>

@@ -22,6 +22,12 @@ describe('proposta di ricetta', () => {
       { name: 'Broccoli', dose: 75, unit: 'gr' }, { name: 'Pasta', dose: 30, unit: 'gr' }, { name: 'Sale marino', dose: 0, unit: 'qb' },
     ])
   })
+  it('riporta i gruppi alimentari indicati', () => {
+    const q = { ...p, flags: ['VERDURA', 'CEREALI'] }
+    expect(toRecipeJson(q).flags).toEqual(['VERDURA', 'CEREALI'])
+    expect(proposalText(q)).toContain('Contiene: Verdura, Cereali integrali')
+    expect(proposalText(p)).toContain('Contiene: non indicato')
+  })
   it('prepara il testo e il link per la mail', () => {
     expect(proposalText(p)).toContain('- Broccoli: 300 gr')
     expect(mailtoLink(p)).toMatch(/^mailto:cambusecritiche\.ricette@gmail\.com\?subject=/)

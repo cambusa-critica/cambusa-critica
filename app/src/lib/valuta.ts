@@ -33,6 +33,9 @@ const RULES: { flag: string; label: string; max: number; points: (w: number) => 
   { flag: 'PATATE', label: 'Patate', max: 5, points: (w) => (w < 4 ? 5 : 0) },
 ]
 
+/** I gruppi alimentari che contano nel voto (per esempio per chi propone una ricetta). */
+export const FOOD_GROUPS: { flag: string; label: string }[] = RULES.map(({ flag, label }) => ({ flag, label }))
+
 export interface Evaluation {
   score: number
   criteria: Criterion[]
