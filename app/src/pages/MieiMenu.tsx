@@ -52,7 +52,7 @@ export default function MieiMenu() {
         <ul className="menu-list">
           {list.map((m) => {
             const score = evaluate(m.days, (i) => dayDate(m.opts.start, i).getMonth() + 1)?.score
-            const people = m.opts.group.male + m.opts.group.female
+            const people = m.opts.group.persone
             return (
               <li key={m.id} className="panel">
                 <Link to={`/menu/${m.id}`} className="menu-open">

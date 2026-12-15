@@ -29,7 +29,7 @@ export default function Info() {
         <a href="https://www.alimentinutrizione.it/tabelle-nutrizionali">Tabelle di composizione degli alimenti</a>{' '}
         del CREA – Centro di ricerca Alimenti e Nutrizione. La valutazione dei menù segue le{' '}
         <em>Linee guida per una sana alimentazione</em> (CREA, 2018). Le kcal indicate per le ricette sono una
-        stima per una porzione L/C.
+        stima per la dose di base, cioè per un bambino di 10 anni.
       </p>
       <h2>Contatti</h2>
       <p>

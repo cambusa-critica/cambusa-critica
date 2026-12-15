@@ -34,7 +34,7 @@ function roundMeal(dose: number, unit: string): number {
  */
 export function shoppingList(days: MenuDay[], g: Group, dayIndex?: number, vegOk?: VegFilter): ShoppingItem[] {
   const items = new Map<string, ShoppingItem>()
-  const people = g.male + g.female
+  const people = g.persone
   const veg = Math.min(people, g.vegetariani ?? 0)
   const celiac = Math.min(people, g.celiaci ?? 0)
 

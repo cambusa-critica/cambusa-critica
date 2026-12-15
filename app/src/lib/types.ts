@@ -59,8 +59,8 @@ export type Activity = 0 | 1 | 2
 
 export interface Group {
   branca: Branca
-  male: number
-  female: number
+  /** numero di partecipanti (fino a dicembre 2026 erano divisi in maschi e femmine) */
+  persone: number
   activity: Activity
   /** quanti, tra i partecipanti, mangiano vegetariano */
   vegetariani?: number

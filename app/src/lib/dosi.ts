@@ -1,25 +1,36 @@
-import type { Group } from './types'
+import type { Activity, Branca, Group } from './types'
 
 /**
- * Coefficienti della versione 3.1 (CalcMenu.js, calcTotalDoseIngredient), portati invariati.
  * La dose di base delle ricette è riferita a una bambina di 10 anni (branca L/C).
+ * Coefficienti per branca (dicembre 2026): fabbisogno energetico medio LARN 2024 (SINU, V revisione)
+ * della fascia d'età, media tra maschi e femmine arrotondata per eccesso, rispetto alla bambina di 10 anni.
+ * Calcolo in docs/revisione-contenuti.md §1.3. Fino alla 3.1 si distinguevano maschi e femmine.
  */
-const BRANCA = {
-  lc: { coeff: 1, male: 1.1 }, //   10 anni: M 40 kg, F 38 kg
-  eg: { coeff: 1.19, male: 1.2 }, // 14 anni: M 60 kg, F 54 kg
-  rs: { coeff: 1.22, male: 1.2 }, // 18-29 anni: M 72 kg, F 65 kg
-  coca: { coeff: 1.15, male: 1.2 }, // 30-59 anni
-} as const
+export const COEFF_BRANCA: Record<Branca, number> = { lc: 1.05, eg: 1.3, rs: 1.4, coca: 1.3 }
+
+/** Attività fisica: sedentaria, campo (LARN: PAL da 1,6 a 1,8), route con lo zaino (PAL 2,0, arrotondato). */
+export const COEFF_ATTIVITA: Record<Activity, number> = { 0: 1, 1: 1.1, 2: 1.2 }
+
+/**
+ * Gruppo letto da dati salvati o importati: i menù creati prima di dicembre 2026 avevano
+ * maschi e femmine al posto del numero di partecipanti.
+ */
+export function normalizeGroup(raw: Partial<Group> & { male?: number; female?: number }): Group {
+  const { male, female, ...rest } = raw
+  // i campi vecchi hanno la precedenza: useStored unisce i dati salvati ai valori iniziali, che hanno già `persone`
+  const legacy = male !== undefined || female !== undefined
+  const persone = legacy ? (Number(male) || 0) + (Number(female) || 0) : Number(raw.persone) || 0
+  return { branca: 'eg', activity: 1, ...rest, persone } as Group
+}
 
 export const UNIT_ITEMS = new Set(['unità', 'bustina', 'spicchio'])
 
 /** Dose totale (non arrotondata) di un ingrediente per tutto il gruppo. */
 export function totalDose(baseDose: number, unit: string, ingredient: string, g: Group): number {
-  const people = g.male + g.female
-  const b = BRANCA[g.branca]
-  let coeffActivity = g.activity === 0 ? 1 : 1.1
-  let coeffBranca: number = b.coeff
-  let coeffNumbers = g.male * b.male + g.female
+  const people = g.persone
+  let coeffActivity = COEFF_ATTIVITA[g.activity] ?? 1
+  let coeffBranca = COEFF_BRANCA[g.branca] ?? 1
+  let coeffNumbers = people
 
   // ingredienti "a pezzi": una porzione a testa, senza correzioni
   if (UNIT_ITEMS.has(unit)) {

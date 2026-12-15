@@ -28,7 +28,7 @@ export default function MioMenu() {
     setList(list.map((x) => (x.id === m.id ? { ...m, ...patch, updated: new Date().toISOString() } : x)))
   const dayLabel = (i: number) => `Giorno ${i + 1} · ${fmtDay(dayDate(m.opts.start, i))}`
   const monthOf = (i: number) => dayDate(m.opts.start, i).getMonth() + 1
-  const people = m.opts.group.male + m.opts.group.female
+  const people = m.opts.group.persone
   const last = dayDate(m.opts.start, m.days.length - 1)
   const fuori = outOfSeason(m.days, monthOf)
   const senzaIntegrale = daysWithoutWholegrain(m.days)

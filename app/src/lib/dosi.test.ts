@@ -1,28 +1,44 @@
 import { describe, expect, it } from 'vitest'
-import { formatDose, totalDose } from './dosi'
+import { formatDose, normalizeGroup, totalDose } from './dosi'
 import type { Group } from './types'
 
-const g = (over: Partial<Group>): Group => ({ branca: 'lc', male: 0, female: 1, activity: 0, ...over })
+const g = (over: Partial<Group>): Group => ({ branca: 'lc', persone: 1, activity: 0, ...over })
 
-describe('totalDose (stessi risultati della versione 3.1)', () => {
-  it('una bambina L/C sedentaria = dose di base', () => {
-    expect(totalDose(80, 'gr', 'pasta', g({}))).toBe(80)
+describe('totalDose (coefficienti LARN 2024, dicembre 2026)', () => {
+  it('la dose di base è per una bambina di 10 anni: un L/C sedentario ne mangia 1,05', () => {
+    expect(totalDose(80, 'gr', 'pasta', g({}))).toBeCloseTo(84)
   })
-  it('maschi pesano 1.1 in L/C, 1.2 nelle altre branche', () => {
-    expect(totalDose(100, 'gr', 'pasta', g({ male: 10, female: 10 }))).toBeCloseTo(2100)
-    expect(totalDose(100, 'gr', 'pasta', g({ branca: 'eg', male: 10, female: 10 }))).toBeCloseTo(100 * 1.19 * 22)
+  it('un coefficiente per branca, senza distinzione maschi/femmine', () => {
+    expect(totalDose(100, 'gr', 'pasta', g({ persone: 20 }))).toBeCloseTo(2100)
+    expect(totalDose(100, 'gr', 'pasta', g({ branca: 'eg', persone: 20 }))).toBeCloseTo(100 * 1.3 * 20)
+    expect(totalDose(100, 'gr', 'pasta', g({ branca: 'rs', persone: 10 }))).toBeCloseTo(100 * 1.4 * 10)
+    expect(totalDose(100, 'gr', 'pasta', g({ branca: 'coca', persone: 10 }))).toBeCloseTo(100 * 1.3 * 10)
   })
-  it('campo e route aumentano del 10%', () => {
-    expect(totalDose(100, 'gr', 'pasta', g({ activity: 1 }))).toBeCloseTo(110)
-    expect(totalDose(100, 'gr', 'pasta', g({ branca: 'rs', activity: 2 }))).toBeCloseTo(100 * 1.1 * 1.22)
+  it('campo +10%, route +20%', () => {
+    expect(totalDose(100, 'gr', 'pasta', g({ activity: 1 }))).toBeCloseTo(100 * 1.05 * 1.1)
+    expect(totalDose(100, 'gr', 'pasta', g({ branca: 'rs', activity: 2 }))).toBeCloseTo(100 * 1.4 * 1.2)
   })
   it('ingredienti a unità: uno a testa, senza coefficienti', () => {
-    expect(totalDose(1, 'unità', 'uovo', g({ branca: 'rs', male: 5, female: 5, activity: 2 }))).toBe(10)
+    expect(totalDose(1, 'unità', 'uovo', g({ branca: 'rs', persone: 10, activity: 2 }))).toBe(10)
   })
   it('olio e aglio crescono meno che linearmente', () => {
     const p = 51
-    expect(totalDose(10, 'ml', 'olio EVO', g({ male: 0, female: p }))).toBeCloseTo(10 * p * Math.exp(-50 / 150))
-    expect(totalDose(5, 'gr', 'aglio', g({ male: 0, female: p }))).toBeCloseTo(5 * p * Math.exp(-50 / 30))
+    expect(totalDose(10, 'ml', 'olio EVO', g({ persone: p }))).toBeCloseTo(10 * p * Math.exp(-50 / 150))
+    expect(totalDose(5, 'gr', 'aglio', g({ persone: p }))).toBeCloseTo(5 * p * Math.exp(-50 / 30))
+  })
+})
+
+describe('normalizeGroup', () => {
+  it('i gruppi salvati con maschi e femmine diventano partecipanti', () => {
+    expect(normalizeGroup({ branca: 'lc', male: 8, female: 9, activity: 1, vegetariani: 2 } as never))
+      .toEqual({ branca: 'lc', persone: 17, activity: 1, vegetariani: 2 })
+  })
+  it('i campi vecchi prevalgono sul valore iniziale unito da useStored', () => {
+    expect(normalizeGroup({ branca: 'eg', persone: 20, male: 3, female: 4, activity: 1 } as never).persone).toBe(7)
+  })
+  it('un gruppo nuovo resta com\'è', () => {
+    const n: Group = { branca: 'rs', persone: 12, activity: 2 }
+    expect(normalizeGroup(n)).toEqual(n)
   })
 })
 

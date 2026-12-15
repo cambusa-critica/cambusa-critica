@@ -5,7 +5,7 @@ import { recipeById, SLOTS, TEMPLATES } from './menu'
 import { evaluate } from './valuta'
 
 const base: MenuOptions = {
-  group: { branca: 'eg', male: 12, female: 10, activity: 1 },
+  group: { branca: 'eg', persone: 22, activity: 1 },
   start: '2026-07-20', days: 10, ele: true, fresco: true, integrale: true, trapper: true,
   slots: DEFAULT_SLOTS,
 }

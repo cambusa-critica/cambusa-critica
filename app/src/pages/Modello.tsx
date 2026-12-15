@@ -7,15 +7,17 @@ import { BRANCA_LABEL, SLOTS, TEMPLATES } from '../lib/menu'
 import { addMenu, seasonStart } from '../lib/mioMenu'
 import type { Group, Recipe } from '../lib/types'
 import { useStored } from '../lib/useStored'
+import { normalizeGroup } from '../lib/dosi'
 import BrancaIcon from '../components/BrancaIcon'
 
 export default function Modello() {
   const { id } = useParams()
   const navigate = useNavigate()
   const t = TEMPLATES.find((x) => x.id === id)
-  const [g, setG] = useStored<Group>(`gruppo-modello-${id}`, {
-    branca: t?.branca ?? 'eg', activity: t?.activity ?? 1, male: 10, female: 10,
+  const [stored, setG] = useStored<Group>(`gruppo-modello-${id}`, {
+    branca: t?.branca ?? 'eg', activity: t?.activity ?? 1, persone: 20,
   })
+  const g = normalizeGroup(stored)
 
   if (!t) {
     return (

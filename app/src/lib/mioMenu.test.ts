@@ -3,7 +3,7 @@ import { DEFAULT_SLOTS, generateMenu, type MenuOptions } from './genera'
 import { exportMenu, importMenu, type SavedMenu } from './mioMenu'
 
 const opts: MenuOptions = {
-  group: { branca: 'lc', male: 8, female: 9, activity: 1 }, start: '2027-07-01', days: 6,
+  group: { branca: 'lc', persone: 17, activity: 1 }, start: '2027-07-01', days: 6,
   ele: true, fresco: true, integrale: true, trapper: false, slots: DEFAULT_SLOTS,
 }
 const menu: SavedMenu = { id: 'x', name: 'Prova', opts, days: generateMenu(opts, 3), created: '', updated: '' }
