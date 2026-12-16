@@ -1,5 +1,7 @@
 import type { MenuDay } from '../lib/menu'
-import { evaluate } from '../lib/valuta'
+import { evaluate, explain } from '../lib/valuta'
+
+const lower = (t: string) => t[0].toLowerCase() + t.slice(1)
 
 /** Pagella del menù: punteggio su 100 e dettaglio dei 12 criteri della 3.1. */
 export default function Valutazione({ days, notes = [], monthOf }: {
@@ -21,11 +23,11 @@ export default function Valutazione({ days, notes = [], monthOf }: {
         <h2>{level === 'top' ? 'Ottimo menù!' : level === 'ok' ? 'Buon menù' : 'Si può migliorare'}</h2>
         <ul className="criteri">
           {e.criteria.map((c) => (
-            <li key={c.flag} className={c.score === c.max ? 'pieno' : c.score === 0 ? 'zero' : 'parziale'}
-              title={`${c.weekly.toLocaleString('it-IT', { maximumFractionDigits: 1 })} ${c.unit ?? 'volte'} a settimana`}>
+            <li key={c.flag} className={c.score === c.max ? 'pieno' : c.score === 0 ? 'zero' : 'parziale'}>
               <span className="lbl">{c.label}</span>
               <span className="bar"><span style={{ width: `${(c.score / c.max) * 100}%` }} /></span>
               <span className="pts">{c.score}/{c.max}</span>
+              {c.problem && <span className="perche"><strong>{c.problem === 'poco' ? 'Poco' : 'Troppo'}:</strong> {lower(explain(c, days.length)!)}</span>}
             </li>
           ))}
           {e.season && e.season.points > 0 && (

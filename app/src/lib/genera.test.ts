@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { RECIPES } from './data'
 import { DEFAULT_SLOTS, eligible, generateMenu, type MenuOptions } from './genera'
 import { recipeById, SLOTS, TEMPLATES } from './menu'
-import { evaluate } from './valuta'
+import { evaluate, explain } from './valuta'
 
 const base: MenuOptions = {
   group: { branca: 'eg', persone: 22, activity: 1 },
@@ -136,5 +136,29 @@ describe('affettati e stagionalità nel voto', () => {
     const d = [{ cef: anguria.id, ce1: pasta }, { cef: anguria.id, ce1: pasta }]
     expect(evaluate(d as never, () => 9)!.season!.points).toBe(0) // settembre: un mese dopo agosto
     expect(evaluate(d as never, () => 10)!.season!.points).toBe(2)
+  })
+})
+
+describe('spiegazione dei criteri senza punteggio pieno', () => {
+  const caprese = RECIPES.find((r) => r.name === 'Caprese')!.id
+  const aromi = RECIPES.find((r) => r.name === 'Pasta agli aromi')!.id
+  const days = Array.from({ length: 5 }, () => ({ pr1: aromi, pr2: caprese }))
+  const e = evaluate(days as never)!
+  const crit = (flag: string) => e.criteria.find((c) => c.flag === flag)!
+
+  it('troppo formaggio: dice quante volte, il consiglio e in quali piatti', () => {
+    const f = crit('FORMAGGIO')
+    expect(f.score).toBe(0)
+    expect(f.problem).toBe('troppo')
+    expect(explain(f, 5)).toBe('10 volte in 5 giorni, circa 17,5 a settimana. Consigliato: al massimo 3 a settimana. '
+      + 'Lo trovi in: Pasta agli aromi (g. 1, 2, 3, 4, 5), Caprese (g. 1, 2, 3, 4, 5).')
+  })
+  it('troppo poco: dice quante volte e quante ne servono, senza elenco di piatti', () => {
+    expect(crit('LEGUMI').problem).toBe('poco')
+    expect(explain(crit('LEGUMI'), 5)).toBe('Mai nel menù. Consigliato: più di 2 a settimana.')
+  })
+  it('nessuna spiegazione con il punteggio pieno', () => {
+    expect(crit('CARNEROSSA').problem).toBeUndefined()
+    expect(explain(crit('CARNEROSSA'), 5)).toBeNull()
   })
 })
