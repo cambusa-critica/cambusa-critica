@@ -8,7 +8,7 @@ export default function Info() {
         Cambusa Critica aiuta capi e cambusieri scout a preparare menù <strong>sani ed equilibrati</strong> per
         campi e uscite, con attenzione a <strong>stagionalità</strong>, <strong>consumo critico</strong> e{' '}
         <strong>sprechi</strong>. È gratuita, senza pubblicità e non raccoglie dati: tutto quello che inserisci
-        resta sul tuo dispositivo.
+        resta sul tuo dispositivo (<a href={`${import.meta.env.BASE_URL}privacy.html`}>informativa sulla privacy</a>).
       </p>
       <h2>Chi siamo</h2>
       <p>
