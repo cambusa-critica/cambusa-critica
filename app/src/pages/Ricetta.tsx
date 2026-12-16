@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router'
 import { CATEGORIES, ingredientOf, MONTHS, RECIPES, recipeCost, recipeKcal } from '../lib/data'
 import { ALLERGENS, isGlutenFree, isVegetarian, recipeAllergens, vegAlternative } from '../lib/dieta'
@@ -6,6 +7,7 @@ import { euro } from '../lib/spesa'
 import { formatDose, normalizeGroup, totalDose } from '../lib/dosi'
 import { formatKcal, formatKg, recipeKcalFor, recipeWeight } from '../lib/nutrizione'
 import GroupForm from '../components/GroupForm'
+import Icon from '../components/Icon'
 import type { RecipeNav } from '../lib/ricettaNav'
 import type { Group } from '../lib/types'
 import { useStored } from '../lib/useStored'
@@ -19,6 +21,7 @@ export default function Ricetta() {
   // aperta da un menù: dosi per il gruppo di quel menù, come nella sua lista della spesa
   const fromMenu = !!nav?.group
   const g = normalizeGroup(nav?.group ?? stored)
+  const [info, setInfo] = useState(false)
 
   if (!r) {
     return (
@@ -66,23 +69,29 @@ export default function Ricetta() {
 
       <div className="grid2">
         <section className="panel">
-          {fromMenu ? (
-            <>
-              <h2>Per il tuo menù</h2>
-              <p className="muted">
-                Dosi per il gruppo di «{nav!.menu}»: {total} {BRANCA_LABEL[g.branca]}
-                {people !== total && `, di cui ${people} mangiano questo piatto`}. Sono le stesse della lista
-                della spesa; per cambiarle modifica il gruppo nel menù.
-              </p>
-            </>
-          ) : (
+          {!fromMenu && (
             <>
               <h2>Per il tuo gruppo</h2>
               <GroupForm value={g} onChange={setG} />
             </>
           )}
 
-          <h3>Ingredienti per {people} {people === 1 ? 'persona' : 'persone'}</h3>
+          <div className={`ing-head${fromMenu ? ' first' : ''}`}>
+            <h3>Ingredienti per {people} {people === 1 ? 'persona' : 'persone'}</h3>
+            {fromMenu && (
+              <button className="info-btn" aria-expanded={info} aria-label="Da dove vengono queste dosi"
+                title="Da dove vengono queste dosi" onClick={() => setInfo(!info)}>
+                <Icon name="info" size={18} />
+              </button>
+            )}
+          </div>
+          {fromMenu && info && (
+            <p className="muted info-note">
+              Dosi per il gruppo di «{nav!.menu}»: {total} {BRANCA_LABEL[g.branca]}
+              {people !== total && `, di cui ${people} mangiano questo piatto`}. Sono le stesse della lista
+              della spesa; per cambiarle modifica il gruppo nel menù.
+            </p>
+          )}
           {r.ingredients.length === 0 ? (
             <p className="muted">Nessun ingrediente da acquistare.</p>
           ) : (

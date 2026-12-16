@@ -120,6 +120,11 @@ try {
   if (await ev(`document.querySelectorAll('.day').length`) !== 1) errors.push(`${where}: con "Un giorno" non si vede una sola scheda`)
   await click('G2 →'); await sleep(200)
   if (!(await ev(`!!document.getElementById('giorno-1')`))) errors.push(`${where}: la freccia non porta al giorno 2`)
+  // scorrendo col dito verso sinistra si passa al giorno dopo
+  await ev(`(() => { const a = document.querySelector('.swipe-area .day'); const t = (x) => new Touch({ identifier: 1, target: a, clientX: x, clientY: 300 });
+    a.dispatchEvent(new TouchEvent('touchstart', { bubbles: true, touches: [t(300)], changedTouches: [t(300)] }));
+    a.dispatchEvent(new TouchEvent('touchend', { bubbles: true, touches: [], changedTouches: [t(100)] })) })()`); await sleep(200)
+  if (!(await ev(`!!document.getElementById('giorno-2')`))) errors.push(`${where}: scorrere col dito non porta al giorno dopo`)
   await click('Tutti'); await sleep(200)
   if (await ev(`document.querySelectorAll('.day').length`) !== nDays) errors.push(`${where}: con "Tutti" non si vedono tutti i giorni`)
 
@@ -149,6 +154,8 @@ try {
   const y = await ev(`(() => { const a = document.querySelectorAll('.days a.go')[6]; a.scrollIntoView(); a.click(); return Math.round(scrollY) })()`)
   await sleep(300)
   if (!(await ev(`location.hash.includes('/ricette/')`))) errors.push(`${where}: ↗ non apre la ricetta`)
+  if (!(await ev(`/Ingredienti per \\d+ persone/.test(document.body.innerText)`))) errors.push(`${where}: mancano gli ingredienti`)
+  await ev(`document.querySelector('.info-btn')?.click()`); await sleep(100)
   if (!(await ev(`/gruppo di «.*»: 37 /.test(document.body.innerText)`))) errors.push(`${where}: la ricetta non usa il gruppo del menù (37 persone)`)
   await click('← Torna al menù'); await sleep(400)
   if ((await ev('location.hash')).replace(/^#/, '') !== menu) errors.push(`${where}: "Torna al menù" non torna al menù`)

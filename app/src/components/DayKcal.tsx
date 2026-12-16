@@ -8,7 +8,7 @@ export default function DayKcal({ day, group }: { day: MenuDay; group: Group }) 
   if (k <= 0) return null
   return (
     <span className="day-kcal" title="Energia stimata a persona per questo giorno, con le dosi del tuo gruppo (tabelle CREA)">
-      🔥 {formatKcal(k)}
+      <span className="kcal-icon" aria-hidden="true">🔥</span> {formatKcal(k)}
     </span>
   )
 }

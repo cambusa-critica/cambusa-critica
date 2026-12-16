@@ -21,6 +21,9 @@ export default function DaysView({ id, count, short, today, render }: {
   const [sel, setSel] = useStored(`giorno-scelto-${id}`, today ?? 0)
   const [active, setActive] = useState(today ?? 0)
   const strip = useRef<HTMLDivElement>(null)
+  // un giorno alla volta: si cambia giorno anche scorrendo col dito verso destra o sinistra
+  const touch = useRef<{ x: number; y: number } | null>(null)
+  const [dir, setDir] = useState<'' | 'next' | 'prev'>('')
   const chips = useRef<HTMLDivElement>(null)
   const single = mode === 'giorno' && count > 1
   const current = single ? Math.min(sel, count - 1) : active
@@ -74,6 +77,7 @@ export default function DaysView({ id, count, short, today, render }: {
 
   const goTo = (i: number) => {
     if (single) {
+      setDir(i > current ? 'next' : i < current ? 'prev' : '')
       setSel(i)
       // riporta in alto la scheda del giorno, se si è scesi
       const el = document.getElementById(`giorno-${i}`) ?? strip.current
@@ -99,7 +103,26 @@ export default function DaysView({ id, count, short, today, render }: {
           <button className={single ? 'on' : ''} aria-pressed={single} onClick={() => setMode('giorno')}>Un giorno</button>
         </div>
       </div>
-      {render(single ? (i) => i === current : () => true)}
+      {single ? (
+        <div key={current} className={`swipe-area${dir ? ` swipe-${dir}` : ''}`}
+          onTouchStart={(e) => {
+            const t = e.touches[0]
+            const busy = (e.target as HTMLElement).closest('select, input, textarea, button')
+            touch.current = busy || e.touches.length > 1 ? null : { x: t.clientX, y: t.clientY }
+          }}
+          onTouchEnd={(e) => {
+            const start = touch.current
+            touch.current = null
+            if (!start) return
+            const t = e.changedTouches[0]
+            const dx = t.clientX - start.x, dy = t.clientY - start.y
+            if (Math.abs(dx) < 60 || Math.abs(dx) < 2 * Math.abs(dy)) return
+            if (dx < 0 && current < count - 1) goTo(current + 1)
+            else if (dx > 0 && current > 0) goTo(current - 1)
+          }}>
+          {render((i) => i === current)}
+        </div>
+      ) : render(() => true)}
       {single && (
         <div className="day-pager no-print">
           <button className="mini" disabled={current === 0} onClick={() => goTo(current - 1)}>← {current > 0 ? short(current - 1) : ''}</button>
