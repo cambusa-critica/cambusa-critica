@@ -430,3 +430,5 @@ article.editing { padding-bottom: 4.5rem; }
 .avviso-31 { margin-bottom: 1rem; }
 .avviso-31 p { margin: 0 0 .5rem; }
 .avviso-31 p:last-child { margin: 0; }
+
+.share-menu .share-sep { border-top: 1px solid var(--line, #ddd); padding-top: .4rem; margin-top: .3rem; }

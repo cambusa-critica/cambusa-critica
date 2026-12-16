@@ -125,7 +125,7 @@ export default function MioMenu() {
       </div>
 
       <MenuTabs title={m.name} printTo={`/menu/${m.id}/stampa`} days={m.days} group={m.opts.group} storageKey={`menu-${m.id}`} dayLabel={dayLabel}
-        vegOk={(r, d) => eligible(r, m.opts, monthOf(d))}>
+        shareFile={() => shareOrDownload(m)} vegOk={(r, d) => eligible(r, m.opts, monthOf(d))}>
         <EditableMenu
           name={m.name}
           storageId={`menu-${m.id}`}
