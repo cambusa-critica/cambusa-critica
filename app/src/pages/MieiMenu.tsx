@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { dayDate } from '../lib/genera'
-import { importMenu, newId, shareOrDownload editKey } from '../lib/mioMenu'
+import { editKey, importMenu, newId, shareOrDownload } from '../lib/mioMenu'
 import { useMenus } from '../lib/useMenus'
 import { evaluate } from '../lib/valuta'
 import BrancaIcon from '../components/BrancaIcon'
