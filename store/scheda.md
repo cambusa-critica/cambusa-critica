@@ -7,6 +7,7 @@ Materiale per la scheda dello Store e per i moduli della Play Console. Le immagi
 | `icon-512.png` | Icona dell'app (512×512) |
 | `feature-graphic.png` | Grafica di primo piano (1024×500). Sorgente: `feature-graphic.html` |
 | `screenshots/*.png` | Screenshot del telefono (1080×1920), nell'ordine dei numeri |
+| `descrizione-breve.txt`, `descrizione-completa.txt` | I testi qui sotto, pronti da copiare e incollare |
 
 Gli screenshot si rigenerano con `node ../tools/store-shots.mjs dist ../store/screenshots`, lanciato dalla
 cartella `app` dopo `npm run build`.
