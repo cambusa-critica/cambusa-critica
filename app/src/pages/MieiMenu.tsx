@@ -35,7 +35,7 @@ export default function MieiMenu() {
         <div className="actions">
           <Link className="primary" to="/crea">Crea un menù</Link>
           <button className="mini" onClick={() => input.current?.click()}>Importa da file</button>
-          <input ref={input} type="file" accept=".json,application/json" hidden
+          <input ref={input} type="file" accept=".json,application/json,application/octet-stream,text/plain" hidden
             onChange={(e) => { const f = e.target.files?.[0]; if (f) importa(f); e.target.value = '' }} />
         </div>
       </div>
