@@ -28,13 +28,13 @@ cartella `app` dopo `npm run build`.
 >
 > CREA UN MENÙ IN POCHI PASSI
 > Scegli branca, attività, numero di partecipanti (anche vegetariani e celiaci), giorni e pasti: l'app propone
-> un menù completo e di stagione, che puoi modificare piatto per piatto, rigenerare per singoli giorni o
-> ripetere (per esempio la stessa colazione tutti i giorni).
+> un menù completo e di stagione, che puoi modificare piatto per piatto o rigenerare giorno per giorno.
 >
 > SAPERE SE IL MENÙ È EQUILIBRATO
-> Ogni menù riceve un voto da 0 a 100 secondo le Linee guida per una sana alimentazione del CREA: frutta,
-> verdura, legumi, pesce, cereali integrali, carne rossa, dolci, affettati e altro. Vedi subito cosa
-> migliorare. Per ogni giorno è indicata una stima delle calorie a persona.
+> Ogni menù riceve un voto da 0 a 100 secondo le Linee guida per una sana alimentazione del CREA. L'app
+> controlla quante volte compaiono i diversi gruppi di alimenti: se ci sono abbastanza frutta, verdura,
+> legumi, pesce e cereali integrali e se non si esagera con carne rossa, affettati e dolci. Vedi subito
+> cosa migliorare. Per ogni giorno del menù e per ogni ricetta trovi anche le calorie (kcal) a persona.
 >
 > DOSI E LISTA DELLA SPESA
 > Le dosi si adattano all'età e all'attività del gruppo. La lista della spesa è pronta per tutto il campo o
@@ -55,9 +55,10 @@ cartella `app` dopo `npm run build`.
 > Gratuita, senza pubblicità e senza registrazione. Funziona anche senza connessione. Non raccoglie dati: i
 > tuoi menù restano sul telefono, e puoi esportarli e reimportarli.
 >
-> Hai una ricetta collaudata? Proponila dall'app: la proveremo e, se funziona, la aggiungeremo.
+> Hai una ricetta collaudata? Proponila dall'app: la proveremo e, se funziona e rispetta i criteri di
+> Cambusa Critica (salute, stagionalità, consumo critico), la aggiungeremo.
 >
-> Cambusa Critica è un progetto open source nato nel mondo scout (terzo posto al concorso nazionale
+> Cambusa Critica è un progetto open source realizzato da volontari del mondo scout (terzo posto al concorso nazionale
 > eHealth4All 2017). Il codice è su GitHub: github.com/cambusa-critica/cambusa-critica
 >
 > Disponibile anche come web app da PC: cambusa-critica.github.io/cambusa-critica
