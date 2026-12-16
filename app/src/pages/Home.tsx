@@ -19,13 +19,7 @@ export default function Home() {
   const recent = loadMenus().sort((a, b) => b.updated.localeCompare(a.updated)).slice(0, 3)
   return (
     <>
-      <section className="hero">
-        <img src="./icon-192.png" alt="Logo Cambusa Critica" width={72} height={72} />
-        <div>
-          <h1>Cambusa Critica</h1>
-          <p className="motto">Menù sani, menù etici: una sfida per capi e campi scout.</p>
-        </div>
-      </section>
+      <h1 className="headline">Menù sani, menù etici: una sfida per capi e campi scout.</h1>
       {recent.length > 0 && (
         <section className="panel recent">
           <div className="recent-head">
