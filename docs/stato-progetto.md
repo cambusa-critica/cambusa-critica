@@ -85,17 +85,23 @@ pagina dell'esecuzione, sezione **Artifacts**, alla voce `cambusa-critica-debug-
 
 - **Stesso identificativo** della 3.1: `org.qtproject.example.CambusaCritica`. La 3.1 aveva versionCode 24.
   La nuova ricava il versionCode dal `package.json` (4.0.0 → 40000).
-- **Firma**: per pubblicarla come aggiornamento della vecchia scheda serve la stessa chiave della 3.1,
-  oppure la "Play App Signing" con una nuova chiave di caricamento, se il profilo viene ripristinato. La
-  chiave non va **mai** nel repository (vedi `.gitignore`). Gradle la legge da `app/android/keystore.properties`
-  o dalle variabili `CC_KEYSTORE_FILE`, `CC_KEYSTORE_PASSWORD`, `CC_KEY_ALIAS`, `CC_KEY_PASSWORD`. Per
-  automatizzare il rilascio vanno messe nei *secrets* di GitHub.
+- **Firma**: dal 16/12/2026 l'app usa la **Firma dell'app di Play**. Google custodisce la chiave di firma
+  originale della 3.1; noi firmiamo i pacchetti solo con una **chiave di caricamento**, che Google può
+  reimpostare se va persa. Nessuna chiave va **mai** nel repository (vedi `.gitignore`).
+- **Rilascio**: il workflow `release.yml` (Actions → "Rilascio Android" → Run workflow, oppure un tag
+  `v4.0.0`) produce l'AAB firmato con la chiave di caricamento. Il file si chiama `cambusa-critica-release-aab`
+  e si carica a mano nella Play Console. Secrets richiesti: `CC_UPLOAD_KEYSTORE_B64` (archivio PKCS12, alias
+  `upload`, in base64) e `CC_UPLOAD_KEYSTORE_PASSWORD`. In locale Gradle legge invece
+  `app/android/keystore.properties` o le variabili `CC_KEYSTORE_FILE`, `CC_KEYSTORE_PASSWORD`, `CC_KEY_ALIAS`,
+  `CC_KEY_PASSWORD`.
 - **Da preparare per la scheda**:
-  - informativa privacy (l'app non raccoglie dati) e modulo "Sicurezza dei dati" con "nessun dato raccolto";
+  - informativa privacy: `app/public/privacy.html`, online su https://cambusa-critica.github.io/cambusa-critica/privacy.html;
+  - modulo "Sicurezza dei dati" con "nessun dato raccolto";
   - pubblico di destinazione: adulti (capi scout);
   - screenshot, descrizione e classificazione dei contenuti;
   - target API: lo richiede Google (Capacitor 9 usa già targetSdk 37, minSdk 26 = Android 8).
-- **In attesa**: la verifica dell'identità dell'account sviluppatore da parte di Google.
+- **Account**: riattivato a dicembre 2026. Avvisi aperti: app rimossa per il modulo "Sicurezza dei dati" mancante
+  e target API troppo vecchio (la 3.1). Si risolvono compilando il modulo e pubblicando la 4.0.
 
 ## Limiti noti dell'app Android (da verificare su telefono)
 
