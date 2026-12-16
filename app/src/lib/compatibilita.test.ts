@@ -1,0 +1,77 @@
+/**
+ * Compatibilità con i menù già salvati dagli utenti: ogni nuova versione dell'app deve continuare a leggerli.
+ * I file in fixtures/ sono "fotografie" dei formati usati dalle versioni pubblicate: NON vanno aggiornati
+ * per far passare i test. Se un test fallisce, serve una migrazione (in loadMenus/importMenu) o un alias.
+ */
+import { beforeEach, describe, expect, it } from 'vitest'
+import publishedIds from '@data/ricette-pubblicate.json'
+import { RECIPES } from './data'
+import { RECIPE_ALIASES, recipeById, SLOTS } from './menu'
+import { importMenu, loadMenus } from './mioMenu'
+import savedV40 from './fixtures/miei-menu-4.0.json?raw'
+import exportedV1 from './fixtures/menu-esportato-v1.cambusa.json?raw'
+
+// localStorage finto (i test girano in Node)
+const store = new Map<string, string>()
+beforeEach(() => {
+  store.clear()
+  globalThis.localStorage = {
+    getItem: (k: string) => store.get(k) ?? null,
+    setItem: (k: string, v: string) => void store.set(k, v),
+    removeItem: (k: string) => void store.delete(k),
+    clear: () => store.clear(), key: () => null, length: 0,
+  } as Storage
+})
+
+/** Ogni piatto (e alternativa vegetariana) del menù corrisponde a una ricetta esistente. */
+const allDishesResolve = (days: Record<string, string | null>[]) =>
+  days.every((d) => Object.values(d).every((id) => id === null || recipeById(id) !== undefined))
+
+describe('compatibilità con i menù salvati', () => {
+  it('le ricette pubblicate esistono ancora (direttamente o tramite alias)', () => {
+    const missing = (publishedIds as string[]).filter((id) => !recipeById(id))
+    expect(missing, 'ricette sparite: aggiungi un alias in data/alias-ricette.json').toEqual([])
+  })
+
+  it("l'elenco delle ricette pubblicate comprende tutte quelle attuali", () => {
+    const published = new Set(publishedIds as string[])
+    expect(RECIPES.map((r) => r.id).filter((id) => !published.has(id)), 'aggiungile a data/ricette-pubblicate.json').toEqual([])
+  })
+
+  it('gli alias puntano a ricette esistenti', () => {
+    const ids = new Set(RECIPES.map((r) => r.id))
+    expect(Object.values(RECIPE_ALIASES).filter((id) => !ids.has(id))).toEqual([])
+  })
+
+  it('le chiavi dei pasti salvate nei menù esistono ancora', () => {
+    const keys = SLOTS.map((s) => s.key)
+    for (const k of ['br', 'pr1', 'pr2', 'prc', 'pr3', 'prf', 'prp', 'sn', 'ce1', 'ce2', 'cec', 'ce3', 'cef', 'cep'])
+      expect(keys).toContain(k)
+  })
+
+  it('legge i menù salvati dalla versione 4.0', () => {
+    store.set('cc:miei-menu', savedV40)
+    const [m] = loadMenus()
+    expect(m.name).toBe('Campo estivo reparto')
+    expect(m.opts.group).toMatchObject({ branca: 'eg', persone: 24, vegetariani: 3, celiaci: 1 })
+    expect(m.days).toHaveLength(5)
+    expect(allDishesResolve(m.days)).toBe(true)
+  })
+
+  it('legge il menù unico delle prime versioni web, con maschi e femmine', () => {
+    const [old] = JSON.parse(savedV40)
+    const { id: _id, created: _c, ...rest } = old
+    store.set('cc:menu-corrente', JSON.stringify({ ...rest, opts: { ...rest.opts, group: { branca: 'lc', male: 10, female: 8, activity: 1 } } }))
+    const list = loadMenus()
+    expect(list).toHaveLength(1)
+    expect(list[0].opts.group.persone).toBe(18)
+    expect(allDishesResolve(list[0].days)).toBe(true)
+  })
+
+  it('importa i file esportati dalla versione 4.0', () => {
+    const r = importMenu(exportedV1)
+    expect(r.missing).toEqual([])
+    expect(r.menu.days).toHaveLength(5)
+    expect(allDishesResolve(r.menu.days)).toBe(true)
+  })
+})

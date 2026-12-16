@@ -4,13 +4,22 @@
 Uso:  python3 tools/check_data.py
 """
 import json
+import re
 import sys
+import unicodedata
 from pathlib import Path
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 ALLERGENS = {"glutine", "crostacei", "uova", "pesce", "arachidi", "soia", "latte", "frutta_guscio",
              "sedano", "senape", "sesamo", "solfiti", "lupini", "molluschi"}
 SECTIONS = {"Fresco", "Frigo", "Carne-Pesce", "Secco", "Conserve", "Condimenti", "Pane", "Altro"}
+
+
+def slug(s):
+    """Come slug() in app/src/lib/data.ts: l'id di una ricetta è "categoria--slug(nome)"."""
+    s = unicodedata.normalize("NFD", s.lower())
+    s = "".join(c for c in s if not unicodedata.combining(c))
+    return re.sub(r"(^-|-$)", "", re.sub(r"[^a-z0-9]+", "-", s))
 
 
 def load(name):
@@ -86,6 +95,20 @@ def main():
     # stagionalità: una ricetta non può essere "di stagione" in un mese in cui uno dei suoi ingredienti
     # freschi (quelli con "calendario") non lo è, a meno che la ricetta spieghi come fare (nota_stagione).
     # Aromi come sedano, cipolla, aglio e limone non hanno calendario: non limitano la ricetta.
+    # compatibilità con i menù salvati dagli utenti: contengono gli id delle ricette (categoria + nome)
+    ids = {f"{r['category']}--{slug(r['name'])}" for r in recipes if r["name"] != "NIENTE"}
+    aliases = load("alias-ricette.json")
+    for old, new in aliases.items():
+        if new not in ids:
+            errors.append(f"alias '{old}' → '{new}': la ricetta di destinazione non esiste")
+    published = set(load("ricette-pubblicate.json"))
+    for rid in sorted(ids - published):
+        errors.append(f"ricetta nuova '{rid}': aggiungila a ricette-pubblicate.json, così resterà protetta")
+    for rid in published:
+        if rid not in ids and rid not in aliases:
+            errors.append(f"ricetta '{rid}' sparita: i menù salvati la usano. Ripristinala o aggiungi in "
+                          f"alias-ricette.json il suo nuovo id")
+
     calendar = {x["name"]: set(x["mesi"]) for k in ("frutta", "verdura") for x in load("stagionalita.json")[k]}
     for i in ingredients:
         if "calendario" in i and i["calendario"] not in calendar:
