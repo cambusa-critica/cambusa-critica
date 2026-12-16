@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 370 370" width="370" height="370">
+  <!-- Logo di Cambusa Critica (dal disegno della versione 3.1): cucchiaio, piatto, forchetta e faccia pensosa.
+       Il disco giallo con il bordo arancione ha id="disco": tools/icone.py lo toglie per le icone a sfondo pieno. -->
+  <circle id="disco" cx="174.71" cy="176.3" r="167.6" fill="#ebd587" stroke="#c87834" stroke-width="25"/>
+  <g id="disegno" fill="#000" stroke="#000" stroke-width="8" stroke-linejoin="round">
+    <!-- cucchiaio -->
+    <ellipse cx="79.5" cy="97.5" rx="21.5" ry="28.5"/>
+    <path d="M 72.5,120 L 86.5,120 L 86.5,261 L 100.5,270.5 L 58.5,270.5 L 72.5,261 Z"/>
+    <!-- forchetta -->
+    <path d="M 266.5,124 L 259,112 L 258,72 L 264.5,106 L 270,108.5 L 273.5,70.5 L 277,108.5 L 282.5,106 L 289,72 L 288,112 L 280.5,124 Z"/>
+    <path d="M 266.5,120 L 280.5,120 L 280.5,261 L 294.5,270.5 L 252.5,270.5 L 266.5,261 Z"/>
+    <path d="M 169.6,93.08 A 89 89 0 0 0 169.6,270.52 L 169.6,236.35 A 55 55 0 0 1 169.6,127.25 Z"/>
+    <path d="M 183.6,93.08 A 89 89 0 0 1 183.6,270.52 L 183.6,236.35 A 55 55 0 0 0 183.6,127.25 Z"/>
+    <!-- faccia pensosa -->
+    <g transform="translate(176.6 181.8) scale(1.15) translate(-176.6 -181.8)">
+    <g fill="none" stroke-linecap="round">
+      <path d="M 151.5,163 C 157,160.5 165,160.5 171,163"/>
+      <path d="M 181.5,159 C 186,152.5 194,150 199.5,154"/>
+      <path d="M 157,203.5 L 199,203.5"/>
+    </g>
+    <ellipse cx="168" cy="175.7" rx="2.6" ry="2.9"/>
+    <ellipse cx="185.3" cy="175.4" rx="2.6" ry="2.9"/>
+    </g>
+  </g>
+</svg>
