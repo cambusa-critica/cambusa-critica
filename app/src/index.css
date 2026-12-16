@@ -427,3 +427,6 @@ article.editing { padding-bottom: 4.5rem; }
 @keyframes day-in-right { from { transform: translateX(30%); opacity: 0; } }
 @keyframes day-in-left { from { transform: translateX(-30%); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .swipe-next .day, .swipe-prev .day { animation: none; } }
+.avviso-31 { margin-bottom: 1rem; }
+.avviso-31 p { margin: 0 0 .5rem; }
+.avviso-31 p:last-child { margin: 0; }
