@@ -336,3 +336,7 @@ a.tab { text-decoration: none; display: inline-block; }
 .day-title { min-width: 0; }
 .day-title .day-kcal { display: block; margin: .1rem 0 0; }
 .day-head > .mini { flex: none; }
+
+.avviso-31 { margin-bottom: 1rem; }
+.avviso-31 p { margin: 0 0 .5rem; }
+.avviso-31 p:last-child { margin: 0; }

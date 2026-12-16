@@ -35,3 +35,36 @@ export async function initNative() {
     else App.exitApp()
   })
 }
+
+/**
+ * Cerca, nei dati dell'app, il file delle impostazioni della versione 3.1 (app Qt), dove restano i menù salvati
+ * dagli utenti prima dell'aggiornamento. Restituisce il testo del file, o null se non c'è. Non modifica nulla.
+ */
+export async function readLegacyConfig(): Promise<string | null> {
+  if (!isNative) return null
+  const { Filesystem, Directory, Encoding } = await import('@capacitor/filesystem')
+  const read = async (path: string) => {
+    try {
+      const { data } = await Filesystem.readFile({ path, directory: Directory.Data, encoding: Encoding.UTF8 })
+      return typeof data === 'string' ? data : null
+    } catch { return null }
+  }
+  const known = await read('.config/Unknown Organization/libCambusaCritica.so.conf')
+  if (known) return known
+  // altrimenti: un file .conf o .ini con dei menù ([cat_N]) nelle prime cartelle
+  const walk = async (dir: string, depth: number): Promise<string | null> => {
+    let files
+    try { ({ files } = await Filesystem.readdir({ path: dir, directory: Directory.Data })) } catch { return null }
+    for (const f of files) {
+      const path = dir ? `${dir}/${f.name}` : f.name
+      if (f.type === 'directory') {
+        if (depth < 3) { const found = await walk(path, depth + 1); if (found) return found }
+      } else if (/\.(conf|ini)$/i.test(f.name)) {
+        const text = await read(path)
+        if (text && /^\[cat_\d\]/m.test(text)) return text
+      }
+    }
+    return null
+  }
+  return walk('', 0)
+}
