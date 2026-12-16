@@ -85,7 +85,10 @@ export default function App() {
       <header className="topbar">
         <NavLink to="/" className="brand">
           <img src="./icon-64.png" alt="" width={36} height={36} />
-          <span>Cambusa Critica</span>
+          <span className="brand-text">
+            <span>Cambusa Critica</span>
+            <small>una sfida per capi e campi scout</small>
+          </span>
         </NavLink>
         <nav className="nav-top" aria-label="Navigazione principale">
           {NAV.map((n) => (

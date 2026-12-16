@@ -35,6 +35,8 @@ h3 { font-size: 1.05rem; margin-top: 1.2em; }
   box-shadow: 0 2px 6px rgb(0 0 0 / .15);
 }
 .brand { display: flex; align-items: center; gap: .5rem; color: white; text-decoration: none; font-weight: 700; font-size: 1.1rem; }
+.brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+.brand-text small { font-weight: 400; font-size: .72rem; opacity: .85; letter-spacing: .01em; }
 .topbar nav { display: flex; gap: .25rem; flex-wrap: wrap; }
 .info-link { display: none; color: white; }
 .topbar nav a { color: white; text-decoration: none; padding: .35rem .7rem; border-radius: 999px; font-size: .95rem; }
@@ -358,20 +360,6 @@ a.tab { text-decoration: none; display: inline-block; }
 @media print { .chev { display: none; } .dish { min-height: 0; padding: 0; border: 0; } }
 
 /* Home: menù recenti */
-.welcome {
-  display: flex; align-items: center; gap: 1rem; margin: .25rem 0 1rem; padding: .9rem 1.1rem;
-  border-radius: var(--radius); background: linear-gradient(120deg, var(--green-light), var(--paper) 75%);
-}
-.welcome h1 { margin: 0; font-size: 1rem; font-weight: 400; line-height: 1.4; color: var(--green-dark); }
-.welcome-icons { display: grid; grid-template-columns: repeat(2, auto); gap: .3rem; flex: none; }
-.welcome-icons span {
-  display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 50%;
-  background: var(--paper); color: var(--orange); box-shadow: 0 1px 3px rgb(0 0 0 / .08);
-}
-@media (min-width: 640px) {
-  .welcome-icons { grid-template-columns: repeat(4, auto); }
-  .welcome h1 { font-size: 1.1rem; }
-}
 .recent { margin-bottom: 1rem; }
 .recent-head { display: flex; justify-content: space-between; align-items: baseline; }
 .recent-head h2 { margin: 0 0 .3rem; }
