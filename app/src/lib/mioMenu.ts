@@ -131,7 +131,9 @@ export function importMenu(text: string): ImportResult {
 }
 
 export function fileName(m: Pick<SavedMenu, 'name'>): string {
-  return `${m.name.replace(/[^\p{L}\p{N}]+/gu, '-').replace(/(^-|-$)/g, '').toLowerCase() || 'menu'}.cambusa.json`
+  // solo lettere senza accenti e cifre: Android riconosce l'estensione (e quindi il tipo di file) solo così
+  const base = m.name.normalize('NFD').replace(/\p{M}/gu, '').replace(/[^A-Za-z0-9]+/g, '-').replace(/(^-|-$)/g, '').toLowerCase()
+  return `${base || 'menu'}.cambusa.json`
 }
 
 /** Condivide il file (telefono) o lo scarica (computer). */
