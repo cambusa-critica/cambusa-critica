@@ -80,7 +80,7 @@ export default function Ricetta() {
         ]
         const extra: { icon: string; value: string; text: string }[] = [
           ...(w.acqua > 0 ? [{ icon: 'acqua', value: `${(Math.round(w.acqua * 10) / 10).toLocaleString('it-IT')} l`, text: "d'acqua per cucinare (da avere o da portare)" }] : []),
-          ...(recipeCost(r) > 0 ? [{ icon: 'euro', value: euro(recipeCost(r)), text: 'a testa: stima indicativa, i prezzi veri li trovi nella lista della spesa' }] : []),
+          ...(recipeCost(r) > 0 ? [{ icon: 'euro', value: euro(recipeCost(r)), text: 'a testa: stima indicativa, i prezzi veri li troverai al supermercato' }] : []),
         ]
         if (items.length === 0) return null
         return (
