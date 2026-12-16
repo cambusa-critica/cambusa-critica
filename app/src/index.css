@@ -498,3 +498,17 @@ article.editing { padding-bottom: 3rem; }
 .passo-avanti .avanti { font: inherit; font-weight: 600; padding: .4rem 1.1rem; border-radius: 999px; border: 1px solid var(--green);
   background: var(--green); color: white; cursor: pointer; }
 .steps:has(.passo) { gap: .6rem; }
+
+/* Ricetta: i numeri chiave in una fascia, con le icone (come nella 3.1) */
+.stats { list-style: none; display: flex; flex-wrap: wrap; gap: .35rem 1.1rem; margin: .6rem 0 .9rem; padding: .55rem .9rem;
+  background: #f6ecc4; border: 1px solid #e6d79c; border-radius: var(--radius); }
+.stats li { display: inline-flex; align-items: center; gap: .35rem; color: var(--ink); }
+.stats li svg { color: var(--green-dark); flex: none; }
+.stats strong { font-size: 1.02rem; font-variant-numeric: tabular-nums; }
+.stats small { color: var(--muted); font-size: .82rem; margin-left: -.15rem; }
+.dosi-per { margin: -.3rem 0 .6rem; }
+.dosi-per p { margin: 0; }
+.dosi-per .linklike { font-weight: 600; }
+.dosi-form { margin-top: .6rem; border-top: 1px solid var(--line); padding-top: .6rem; display: grid; gap: .4rem; justify-items: start; }
+.dosi-form .form { width: 100%; }
+.diet-tags .tag:not(.ok):not(.warn) { background: #e8e2d2; color: var(--ink); }

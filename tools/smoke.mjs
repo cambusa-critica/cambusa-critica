@@ -183,7 +183,12 @@ try {
   if (!(await ev(`!!document.querySelector('.nota-scarti')`))) errors.push(`${menu}: manca la nota sugli scarti`)
   if (!(await ev(`/peso circa [\\d,]+ (kg|g)/.test(document.body.innerText)`))) errors.push(`${menu}: manca il peso della spesa`)
   await visit(recipes[0])
-  if (!(await ev(`/kcal a persona con queste dosi/.test(document.body.innerText)`))) errors.push(`${recipes[0]}: mancano kcal e peso per il gruppo`)
+  if (!(await ev(`(() => { const t = document.querySelector('.stats')?.innerText ?? ''; return /kcal/.test(t) && /kg/.test(t) })()`))) errors.push(`${recipes[0]}: mancano kcal e peso per il gruppo`)
+  // consultazione: le dosi si ricalcolano per un altro gruppo
+  const ing0 = await ev(`document.querySelector('.ingredients .qty')?.innerText`)
+  await click('Ricalcola dosi'); await sleep(150); await setInput('partecipanti', 40); await sleep(250)
+  if (await ev(`document.querySelector('.ingredients .qty')?.innerText`) === ing0) errors.push(`${recipes[0]}: «Ricalcola dosi» non cambia le dosi`)
+  if (!/Ingredienti per 40 persone/.test(await ev('document.body.innerText'))) errors.push(`${recipes[0]}: dopo «Ricalcola dosi» il titolo non dice 40 persone`)
 
   // stampa: menù, spesa totale e di ogni giorno
   for (const p of [`${menu}/stampa`, `${models[0]}/stampa`]) {
