@@ -92,6 +92,11 @@ pagina dell'esecuzione, sezione **Artifacts**, alla voce `cambusa-critica-debug-
   - Le chiavi dei pasti (`data/meal_slots.json`) e i campi dei menù salvati non si rinominano. Un campo nuovo deve
     avere un valore predefinito; un cambio di formato richiede una migrazione in `loadMenus` / `importMenu`
     (`app/src/lib/mioMenu.ts`), come già fatto per il vecchio gruppo "maschi e femmine".
+  - I menù della **versione 3.1** (app Qt) restano sul telefono dopo l'aggiornamento, nel file delle impostazioni
+    Qt (`files/.config/Unknown Organization/libCambusaCritica.so.conf`). Al primo avvio l'app Android li cerca e li
+    importa una volta sola (`app/src/lib/legacy31.ts`, `importa31.ts`, avviso in `components/Avviso31.tsx`). La 3.1
+    salvava la posizione del piatto nei suoi elenchi, non il nome: `data/legacy-3.1.json` è la tabella posizione →
+    ricetta, una fotografia della 3.1 da non riordinare (si aggiorna solo se una ricetta viene rinominata).
   - `app/src/lib/compatibilita.test.ts` prova a leggere esempi dei formati già pubblicati (`app/src/lib/fixtures/`).
     Quegli esempi non vanno mai modificati per far passare i test: se un test fallisce, serve una migrazione.
     Quando cambia il formato, si aggiunge un nuovo esempio accanto a quelli vecchi.
@@ -119,6 +124,11 @@ pagina dell'esecuzione, sezione **Artifacts**, alla voce `cambusa-critica-debug-
   e target API troppo vecchio (la 3.1). Si risolvono compilando il modulo e pubblicando la 4.0.
 
 ## Limiti noti dell'app Android (da verificare su telefono)
+
+- **Importazione dei menù della 3.1**: il percorso del file è dedotto dal codice di Qt 5.8, non ancora visto su un
+  telefono. Prova: installare l'APK originale della 3.1 (cartella privata `Upload 3.1`, firmato con la chiave
+  originale), salvare due menù, poi aggiornare alla 4.0 dal canale di test interno di Google Play (firmata da Google
+  con la stessa chiave). Un APK di prova della CI non va bene: ha un'altra firma e non si installa sopra la 3.1.
 
 - `window.print()` non funziona nella WebView: in Android il pulsante Stampa è nascosto e si usa
   Condividi. Se serve la stampa, valutare un plugin nativo o la generazione di un PDF.
