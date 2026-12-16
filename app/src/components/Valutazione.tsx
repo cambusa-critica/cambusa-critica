@@ -1,7 +1,7 @@
+import { useState } from 'react'
 import type { MenuDay } from '../lib/menu'
 import { evaluate, explain } from '../lib/valuta'
-
-const lower = (t: string) => t[0].toLowerCase() + t.slice(1)
+import Icon from './Icon'
 
 /** Pagella del menù: punteggio su 100 e dettaglio dei 12 criteri della 3.1. */
 export default function Valutazione({ days, notes = [], monthOf }: {
@@ -10,6 +10,7 @@ export default function Valutazione({ days, notes = [], monthOf }: {
   /** mese di ogni giorno, se le date del campo sono note: attiva la penalità per i piatti fuori stagione */
   monthOf?: (day: number) => number
 }) {
+  const [open, setOpen] = useState<string | null>(null)
   const e = evaluate(days, monthOf)
   if (!e) return <section className="panel"><h2>Valutazione</h2><p className="muted">Servono almeno due giorni con dei piatti per valutare il menù.</p></section>
   const level = e.score >= 90 ? 'top' : e.score >= 80 ? 'ok' : 'low'
@@ -24,10 +25,16 @@ export default function Valutazione({ days, notes = [], monthOf }: {
         <ul className="criteri">
           {e.criteria.map((c) => (
             <li key={c.flag} className={c.score === c.max ? 'pieno' : c.score === 0 ? 'zero' : 'parziale'}>
-              <span className="lbl">{c.label}</span>
+              {c.problem ? (
+                // breve commento ("troppo", "troppo poco"); la spiegazione completa con ⓘ
+                <button className="lbl" aria-expanded={open === c.flag} onClick={() => setOpen(open === c.flag ? null : c.flag)}>
+                  {c.label} <span className="giudizio">{c.problem === 'poco' ? 'troppo poco' : 'troppo'}</span>
+                  <Icon name="info" size={15} />
+                </button>
+              ) : <span className="lbl">{c.label}</span>}
               <span className="bar"><span style={{ width: `${(c.score / c.max) * 100}%` }} /></span>
               <span className="pts">{c.score}/{c.max}</span>
-              {c.problem && <span className="perche"><strong>{c.problem === 'poco' ? 'Poco' : 'Troppo'}:</strong> {lower(explain(c, days.length)!)}</span>}
+              {open === c.flag && <span className="perche">{explain(c, days.length)}</span>}
             </li>
           ))}
           {e.season && e.season.points > 0 && (
