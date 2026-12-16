@@ -1,8 +1,9 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router'
-import { CATEGORIES, ingredientOf, MONTHS, RECIPES, recipeCost, recipeKcal } from '../lib/data'
+import { CATEGORIES, ingredientOf, MONTHS, RECIPES, recipeCost } from '../lib/data'
 import { ALLERGENS, isGlutenFree, isVegetarian, recipeAllergens, vegAlternative } from '../lib/dieta'
 import { BRANCA_LABEL, SLOTS } from '../lib/menu'
+import { loadMenus } from '../lib/mioMenu'
 import { euro } from '../lib/spesa'
 import { formatDose, normalizeGroup, totalDose } from '../lib/dosi'
 import { formatKcal, formatKg, recipeKcalFor, recipeWeight } from '../lib/nutrizione'
@@ -17,10 +18,15 @@ export default function Ricetta() {
   const r = RECIPES.find((x) => x.id === id)
   const nav = useLocation().state as RecipeNav | null
   const navigate = useNavigate()
-  const [stored, setG] = useStored<Group>('gruppo', { branca: 'eg', persone: 20, activity: 1 })
+  // consultazione: dosi per il gruppo dell'ultimo menù su cui hai lavorato (o per uno di esempio),
+  // finché non scegli un altro gruppo con «Ricalcola dosi»
+  const last = loadMenus().sort((a, b) => b.updated.localeCompare(a.updated))[0]
+  const [custom, setCustom] = useStored<Group | null>('gruppo-ricette', null)
+  const [editing, setEditing] = useState(false)
+  useEffect(() => setEditing(false), [id])
   // aperta da un menù: dosi per il gruppo di quel menù, come nella sua lista della spesa
   const fromMenu = !!nav?.group
-  const g = normalizeGroup(nav?.group ?? stored)
+  const g = normalizeGroup(nav?.group ?? custom ?? last?.opts.group ?? { branca: 'eg', persone: 20, activity: 1 })
   const [info, setInfo] = useState(false)
 
   if (!r) {
@@ -32,7 +38,6 @@ export default function Ricetta() {
     )
   }
 
-  const kcal = recipeKcal(r)
   const allergens = recipeAllergens(r)
   const veg = isVegetarian(r)
   const total = g.persone
@@ -51,15 +56,10 @@ export default function Ricetta() {
         ? <button className="back linklike" onClick={() => navigate(-1)}>← {nav.back}</button>
         : <Link to="/ricette" className="back">← Ricette</Link>}
       <h1>{r.name}</h1>
-      <p className="meta">
-        {CATEGORIES.find((c) => c.id === r.category)?.label}
-        {r.time_min > 0 && ` · ${r.time_min} min di preparazione`}
-        {kcal > 0 && ` · circa ${Math.round(kcal)} kcal a porzione (dose di base, 10 anni)`}
-        {r.ele === 1 && ' · serve forno/elettricità'}
-        {r.route === 1 && ' · adatta alla route'}
-        {recipeCost(r) > 0 && ` · circa ${euro(recipeCost(r))} a porzione`}
-      </p>
+      <p className="meta">{CATEGORIES.find((c) => c.id === r.category)?.label}</p>
       <div className="diet-tags">
+        {r.ele === 1 && <span className="tag">Serve il forno</span>}
+        {r.route === 1 && <span className="tag">Adatta alla route</span>}
         {veg && <span className="tag ok">Vegetariana</span>}
         {isGlutenFree(r) && <span className="tag ok">Senza glutine</span>}
         {allergens.length > 0 && (
@@ -67,16 +67,33 @@ export default function Ricetta() {
         )}
       </div>
 
+      {(() => {
+        const w = people > 0 ? recipeWeight(r, g, share) : { kg: 0, acqua: 0 }
+        const kcalP = people > 0 && r.ingredients.length > 0 ? recipeKcalFor(r, g) : 0
+        // [icona, valore, unità breve, spiegazione per i lettori di schermo]
+        const items: [string, string, string, string][] = [
+          ...(r.time_min > 0 ? [['tempo', `${r.time_min}`, 'min', 'di preparazione'] as [string, string, string, string]] : []),
+          ...(kcalP > 0 ? [['fuoco', formatKcal(kcalP).replace(' kcal', ''), 'kcal', 'a testa'] as [string, string, string, string]] : []),
+          ...(w.kg > 0 ? [['zaino', formatKg(w.kg).replace(' kg', ''), 'kg', 'di ingredienti'] as [string, string, string, string]] : []),
+          ...(w.acqua > 0 ? [['acqua', (Math.round(w.acqua * 10) / 10).toLocaleString('it-IT'), 'l', "d'acqua per cucinare"] as [string, string, string, string]] : []),
+          ...(recipeCost(r) > 0 ? [['euro', euro(recipeCost(r)).replace(/\s*€/, ''), 'a testa', 'euro, circa'] as [string, string, string, string]] : []),
+        ]
+        return (
+          <ul className="stats" aria-label="In breve">
+            {items.map(([icon, value, unit, label]) => (
+              <li key={icon} title={`${value} ${unit} ${label}`}>
+                <Icon name={icon} size={19} />
+                <strong>{value}</strong> <small>{unit}</small>
+                <span className="sr-only"> {label}</span>
+              </li>
+            ))}
+          </ul>
+        )
+      })()}
+
       <div className="grid2">
         <section className="panel">
-          {!fromMenu && (
-            <>
-              <h2>Per il tuo gruppo</h2>
-              <GroupForm value={g} onChange={setG} />
-            </>
-          )}
-
-          <div className={`ing-head${fromMenu ? ' first' : ''}`}>
+          <div className="ing-head first">
             <h3>Ingredienti per {people} {people === 1 ? 'persona' : 'persone'}</h3>
             {fromMenu && (
               <button className="info-btn" aria-expanded={info} aria-label="Da dove vengono queste dosi"
@@ -85,6 +102,27 @@ export default function Ricetta() {
               </button>
             )}
           </div>
+          {!fromMenu && (
+            <div className="dosi-per">
+              <p className="muted small">
+                {BRANCA_LABEL[g.branca]}{(g.vegetariani ?? 0) > 0 && `, ${g.vegetariani} vegetariani`}{(g.celiaci ?? 0) > 0 && `, ${g.celiaci} celiaci`}
+                {' · '}{custom ? 'gruppo scelto da te' : last ? `come in «${last.name}»` : 'gruppo di esempio'}
+                {' · '}<button className="linklike" aria-expanded={editing} onClick={() => setEditing(!editing)}>
+                  {editing ? 'chiudi' : 'Ricalcola dosi'}
+                </button>
+              </p>
+              {editing && (
+                <div className="dosi-form">
+                  <GroupForm value={g} onChange={setCustom} />
+                  {custom && (
+                    <button className="linklike small" onClick={() => setCustom(null)}>
+                      {last ? `Usa il gruppo di «${last.name}»` : 'Torna al gruppo di esempio'}
+                    </button>
+                  )}
+                </div>
+              )}
+            </div>
+          )}
           {fromMenu && info && (
             <p className="muted info-note">
               Dosi per il gruppo di «{nav!.menu}»: {total} {BRANCA_LABEL[g.branca]}
@@ -118,16 +156,6 @@ export default function Ricetta() {
               </tbody>
             </table>
           )}
-          {people > 0 && r.ingredients.length > 0 && (() => {
-            const w = recipeWeight(r, g, share)
-            return (
-              <p className="muted small recipe-totals">
-                Circa {formatKcal(recipeKcalFor(r, g))} a persona con queste dosi
-                {w.kg > 0 && <> · <span className="nowrap">🎒 ingredienti {formatKg(w.kg)}</span></>}
-                {w.acqua > 0 && <> · <span className="nowrap">acqua per cucinare {(Math.round(w.acqua * 10) / 10).toLocaleString('it-IT')} l</span></>}
-              </p>
-            )
-          })()}
           {vegAlt && (
             <p className="diet-note">
               🌱 Per i {g.vegetariani} vegetariani: <Link to={`/ricette/${vegAlt.id}`} state={{ back: r.name } satisfies RecipeNav}>{vegAlt.name}</Link>
