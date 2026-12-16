@@ -86,7 +86,7 @@ export default function MioMenu() {
           <Valutazione days={m.days} monthOf={monthOf} notes={notes} />
         </details>
         <MenuTabs title={m.name} printTo={`/menu/${m.id}/stampa`} days={m.days} group={g} storageKey={`menu-${m.id}`} dayLabel={dayLabel}
-          vegOk={vegOk}>
+          shareFile={() => shareOrDownload(m)} vegOk={vegOk}>
           <MenuTable name={m.name} group={g} days={m.days} vegOk={vegOk} dayLabel={dayLabel} dayShort={dayShort} today={today}
             storageId={`menu-${m.id}`} />
         </MenuTabs>
@@ -143,9 +143,9 @@ export default function MioMenu() {
         />
       </MenuTabs>
       <div className="edit-bar no-print" role="status">
-        <span>✏️ <strong>Stai modificando</strong> · {changed ? 'modifiche salvate ✓' : 'nessuna modifica'}</span>
-        <button className="mini" onClick={annulla} disabled={!changed}>Annulla modifiche</button>
-        <button className="primary" onClick={() => setSnapshot(null)}>Fine</button>
+        <span>✏️ {changed ? 'Modifiche salvate ✓' : 'Stai modificando'}</span>
+        {changed && <button className="link" onClick={annulla}>Annulla</button>}
+        <button className="mini fine" onClick={() => setSnapshot(null)}>Fine</button>
       </div>
     </article>
   )
