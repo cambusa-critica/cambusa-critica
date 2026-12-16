@@ -29,6 +29,10 @@ export default function MioMenu() {
     setList(list.map((x) => (x.id === m.id ? { ...m, ...patch, updated: new Date().toISOString() } : x)))
   const dayLabel = (i: number) => `Giorno ${i + 1} · ${fmtDay(dayDate(m.opts.start, i))}`
   const monthOf = (i: number) => dayDate(m.opts.start, i).getMonth() + 1
+  const dayShort = (i: number) => dayDate(m.opts.start, i).toLocaleDateString('it-IT', { weekday: 'short', day: 'numeric' })
+  // se il campo è in corso, il giorno di oggi (si confrontano le date a mezzanotte)
+  const todayIndex = Math.round((new Date(new Date().toDateString()).getTime() - dayDate(m.opts.start, 0).getTime()) / 86400000)
+  const today = todayIndex >= 0 && todayIndex < m.days.length ? todayIndex : undefined
   const people = m.opts.group.persone
   const last = dayDate(m.opts.start, m.days.length - 1)
   const fuori = outOfSeason(m.days, monthOf)
@@ -80,6 +84,8 @@ export default function MioMenu() {
           days={m.days}
           opts={m.opts}
           dayLabel={dayLabel}
+          dayShort={dayShort}
+          today={today}
           monthOf={monthOf}
           onChange={(i, slot, id) => update({ days: m.days.map((d, j) => (j === i ? { ...d, [slot]: id } : d)) })}
           onRepeat={(i, slot, mode) => update({ days: repeatDish(m.days, i, slot, mode) })}

@@ -112,6 +112,17 @@ try {
     where = `${m} [condividi]`; await click('Condividi'); await sleep(100)
   }
 
+  // striscia dei giorni: "Un giorno" mostra una sola scheda, le frecce cambiano giorno, "Tutti" le rimostra
+  await visit(models[0], 350); where = `${models[0]} [un giorno]`
+  const nDays = await ev(`document.querySelectorAll('.day').length`)
+  if (!(await ev(`!!document.querySelector('.day-strip')`))) errors.push(`${where}: manca la striscia dei giorni`)
+  await click('Un giorno'); await sleep(200)
+  if (await ev(`document.querySelectorAll('.day').length`) !== 1) errors.push(`${where}: con "Un giorno" non si vede una sola scheda`)
+  await click('G2 →'); await sleep(200)
+  if (!(await ev(`!!document.getElementById('giorno-1')`))) errors.push(`${where}: la freccia non porta al giorno 2`)
+  await click('Tutti'); await sleep(200)
+  if (await ev(`document.querySelectorAll('.day').length`) !== nDays) errors.push(`${where}: con "Tutti" non si vedono tutti i giorni`)
+
   // crea un menù, aggiunge vegetariani e celiaci, modifica un piatto e controlla che resti salvato
   await visit('/crea')
   where = '/crea'; await click('Genera il menù'); await sleep(700)

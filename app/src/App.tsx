@@ -60,7 +60,21 @@ function ScrollToTop() {
   return null
 }
 
+/** Rende disponibile al CSS l'altezza della barra in alto (--topbar-h), per ciò che le resta attaccato sotto. */
+function useTopbarHeight() {
+  useEffect(() => {
+    const bar = document.querySelector('.topbar') as HTMLElement | null
+    if (!bar) return
+    const set = () => document.documentElement.style.setProperty('--topbar-h', `${bar.offsetHeight}px`)
+    set()
+    const ro = new ResizeObserver(set)
+    ro.observe(bar)
+    return () => ro.disconnect()
+  }, [])
+}
+
 export default function App() {
+  useTopbarHeight()
   return (
     <HashRouter>
       <ScrollToTop />
