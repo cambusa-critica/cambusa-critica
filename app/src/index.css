@@ -212,6 +212,7 @@ input[type=text], input[type=date] { font: inherit; padding: .5rem .7rem; border
 .criteri .zero .lbl { color: #a12d1d; font-weight: 600; }
 .criteri .malus .lbl, .criteri .malus .pts { color: #a12d1d; font-weight: 600; }
 .criteri .malus .bar { background: none; }
+.criteri .perche { grid-column: 1 / -1; margin: -.1rem 0 .3rem; font-size: .8rem; line-height: 1.35; color: var(--muted); }
 .nota { margin: .2rem 0; font-size: .9rem; }
 .nota.ok { color: var(--green-dark); }
 .nota.no { color: #a12d1d; }
