@@ -1,0 +1,91 @@
+# Scheda Google Play
+
+Materiale per la scheda dello Store e per i moduli della Play Console. Le immagini sono in questa cartella:
+
+| File | Dove va nella Play Console |
+|---|---|
+| `icon-512.png` | Icona dell'app (512×512) |
+| `feature-graphic.png` | Grafica di primo piano (1024×500). Sorgente: `feature-graphic.html` |
+| `screenshots/*.png` | Screenshot del telefono (1080×1920), nell'ordine dei numeri |
+
+Gli screenshot si rigenerano con `node ../tools/store-shots.mjs dist ../store/screenshots`, lanciato dalla
+cartella `app` dopo `npm run build`.
+
+## Scheda principale dello Store
+
+**Nome dell'app** (max 30 caratteri)
+
+> Cambusa Critica
+
+**Descrizione breve** (max 80 caratteri)
+
+> Menù sani, di stagione ed etici per campi e uscite scout, con lista della spesa
+
+**Descrizione completa** (max 4000 caratteri)
+
+> Cambusa Critica aiuta capi e cambusieri scout a preparare menù sani ed equilibrati per campi, uscite e
+> route, con attenzione alla stagionalità, al consumo critico e agli sprechi.
+>
+> CREA UN MENÙ IN POCHI PASSI
+> Scegli branca, attività, numero di partecipanti (anche vegetariani e celiaci), giorni e pasti: l'app propone
+> un menù completo e di stagione, che puoi modificare piatto per piatto, rigenerare per singoli giorni o
+> ripetere (per esempio la stessa colazione tutti i giorni).
+>
+> SAPERE SE IL MENÙ È EQUILIBRATO
+> Ogni menù riceve un voto da 0 a 100 secondo le Linee guida per una sana alimentazione del CREA: frutta,
+> verdura, legumi, pesce, cereali integrali, carne rossa, dolci, affettati e altro. Vedi subito cosa
+> migliorare. Per ogni giorno è indicata una stima delle calorie a persona.
+>
+> DOSI E LISTA DELLA SPESA
+> Le dosi si adattano all'età e all'attività del gruppo. La lista della spesa è pronta per tutto il campo o
+> giorno per giorno, con costo stimato, peso da trasportare e prezzi modificabili. Puoi stamparla o
+> condividerla su WhatsApp, Telegram o per e-mail.
+>
+> OLTRE 180 RICETTE PER I CAMPI
+> Colazioni, pranzi al sacco, primi, secondi, contorni, merende: con ingredienti, preparazione, tempi, kcal,
+> alternative vegetariane e indicazioni per celiaci. Ci sono anche menù modello già pronti per campi estivi e
+> invernali di lupetti e reparto.
+>
+> STRUMENTI
+> • Calendario di frutta e verdura di stagione
+> • Consigli per mangiare sano, dalle raccomandazioni internazionali per la prevenzione
+> • Guida alla spesa critica: commercio equo, reti di consumo, come leggere le etichette
+>
+> SEMPLICE E RISPETTOSA
+> Gratuita, senza pubblicità e senza registrazione. Funziona anche senza connessione. Non raccoglie dati: i
+> tuoi menù restano sul telefono, e puoi esportarli e reimportarli.
+>
+> Hai una ricetta collaudata? Proponila dall'app: la proveremo e, se funziona, la aggiungeremo.
+>
+> Cambusa Critica è un progetto open source nato nel mondo scout (terzo posto al concorso nazionale
+> eHealth4All 2017). Il codice è su GitHub: github.com/cambusa-critica/cambusa-critica
+>
+> Disponibile anche come web app da PC: cambusa-critica.github.io/cambusa-critica
+
+## Impostazioni dello Store
+
+- **Categoria**: Cibo e bevande. In alternativa: Istruzione.
+- **Tag**: ricette, pianificazione pasti, alimentazione.
+- **E-mail di contatto**: cambusecritiche.ricette@gmail.com
+- **Sito web**: https://cambusa-critica.github.io/cambusa-critica/
+- **Informativa sulla privacy**: https://cambusa-critica.github.io/cambusa-critica/privacy.html
+
+## Contenuti dell'app (Policy → Contenuti dell'app)
+
+- **Informativa sulla privacy**: l'URL sopra.
+- **Accesso all'app**: tutte le funzionalità sono disponibili senza limitazioni di accesso.
+- **Annunci**: l'app non contiene annunci.
+- **Classificazione dei contenuti**: categoria "Tutti gli altri tipi di app" (non è un gioco, non è un social).
+  Rispondi No a tutte le domande su violenza, sesso, linguaggio, droghe, gioco d'azzardo e interazione tra
+  utenti. Non ci sono contenuti generati dagli utenti né condivisione della posizione. Le bevande alcoliche
+  non compaiono. Ci si aspetta una classificazione "3+" / "PEGI 3".
+- **Pubblico di destinazione**: 18 anni e oltre. L'app è pensata per capi e cambusieri. Alla domanda se
+  l'app possa attrarre involontariamente i bambini: No. Non ci sono personaggi, giochi o grafica per bambini.
+- **Sicurezza dei dati**:
+  - L'app raccoglie o condivide dati utente? **No**.
+  - Il modulo chiede anche se i dati sono criptati in transito e se si possono cancellare. Con "nessun dato
+    raccolto" queste domande non compaiono.
+- **App per la salute**: se compare la dichiarazione, l'app dà informazioni su alimentazione e nutrizione,
+  senza funzioni mediche e senza raccolta di dati sanitari.
+- **App di notizie, governative, finanziarie**: No.
+- **ID pubblicità**: l'app non usa l'ID pubblicità.
