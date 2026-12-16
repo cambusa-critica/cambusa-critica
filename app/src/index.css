@@ -195,7 +195,7 @@ input[type=text], input[type=date] { font: inherit; padding: .5rem .7rem; border
 .voto.ok { background: #8a9a2e; }
 .voto.low { background: #b5532b; }
 .criteri { list-style: none; padding: 0; margin: .3rem 0 .5rem; display: grid; gap: .2rem; }
-.criteri li { display: grid; grid-template-columns: 8.5rem 1fr 2.6rem; gap: .5rem; align-items: center; font-size: .88rem; }
+.criteri li { display: grid; grid-template-columns: 10rem 1fr 2.6rem; gap: .5rem; align-items: center; font-size: .88rem; }
 .criteri .bar { height: .5rem; border-radius: 999px; background: #e6dfcc; overflow: hidden; }
 .criteri .bar span { display: block; height: 100%; background: var(--green); }
 .criteri .parziale .bar span { background: var(--olive); }
@@ -203,6 +203,12 @@ input[type=text], input[type=date] { font: inherit; padding: .5rem .7rem; border
 .criteri .zero .lbl { color: #a12d1d; font-weight: 600; }
 .criteri .malus .lbl, .criteri .malus .pts { color: #a12d1d; font-weight: 600; }
 .criteri .malus .bar { background: none; }
+.criteri button.lbl { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer;
+  display: flex; flex-wrap: wrap; align-items: center; column-gap: .3rem; }
+.criteri .giudizio { font-size: .78rem; font-weight: 600; color: #8a6d1a; }
+.criteri .zero .giudizio { color: #a12d1d; }
+.criteri button.lbl svg { color: var(--green); flex: none; }
+.criteri button.lbl[aria-expanded="true"] svg { color: var(--green-dark); }
 .criteri .perche { grid-column: 1 / -1; margin: -.1rem 0 .3rem; font-size: .8rem; line-height: 1.35; color: var(--muted); }
 .nota { margin: .2rem 0; font-size: .9rem; }
 .nota.ok { color: var(--green-dark); }
