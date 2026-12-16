@@ -1,77 +1,85 @@
-"""Icone dell'app dal logo (app/public/icon-512.png: disegno nero su disco giallo con bordo arancione).
+"""Icone dell'app dal logo vettoriale app/assets/logo.svg (disegno nero su disco giallo con bordo arancione).
 
-Il disegno si stacca dal disco e si rimette più grande:
-- icona adattiva di Android: sfondo giallo pieno + disegno grande (Android applica la sua forma);
-- icona di Google Play e icone "maskable" della web app: quadrato giallo pieno + disegno grande;
-- intestazione e icona normale della web app: disco con il bordo arancione, invariato.
-uso (dalla cartella del repo): python3 tools/icone.py
+- logo con il disco (intestazione, favicon, icona normale della web app, store/logo.png);
+- icona adattiva di Android: sfondo giallo pieno + solo il disegno, grande (Android applica la sua forma);
+- icona di Google Play e icone "maskable" della web app: quadrato giallo pieno + disegno grande.
+Serve ImageMagick (comando `convert`). uso (dalla cartella del repo): python3 tools/icone.py
 """
-import math
+import re
+import subprocess
+import tempfile
 from pathlib import Path
 
-from PIL import Image, ImageFilter
+from PIL import Image, ImageChops
 
 ROOT = Path(__file__).resolve().parent.parent
+SVG = ROOT / "app/assets/logo.svg"
 YELLOW = (235, 213, 135)
-SRC = ROOT / "app/public/icon-512.png"
-DRAWING = ROOT / "app/assets/logo-disegno.png"  # il disegno staccato, conservato per rifare le icone
 
 
-def extract() -> Image.Image:
-    """Il disegno nero, con trasparenza al posto del giallo e del bordo arancione."""
-    if DRAWING.exists():
-        return Image.open(DRAWING).convert("RGBA")
-    im = Image.open(SRC).convert("RGBA")
-    c = im.width / 2
-    out = Image.new("RGBA", im.size, (0, 0, 0, 0))
-    px, po = im.load(), out.load()
-    for y in range(im.height):
-        for x in range(im.width):
-            r, g, b, a = px[x, y]
-            d = math.hypot(x - c, y - c)
-            dy = math.dist((r, g, b), YELLOW)
-            dark = max(r, g, b) < 130
-            if d > 232 or (d > 216 and not dark):  # bordo arancione: resta solo il nero che lo copre
-                continue
-            alpha = 0 if dy < 14 else 255 if dy > 60 else int((dy - 14) / 46 * 255)
-            if alpha:
-                po[x, y] = (r, g, b, alpha * a // 255)
-    out = out.crop(out.getbbox())
-    DRAWING.parent.mkdir(exist_ok=True)
-    out.save(DRAWING)
+def render(svg_text: str, size: int) -> Image.Image:
+    """Disegna l'SVG ad alta risoluzione e lo riduce a size×size (ritagliato sul contenuto)."""
+    with tempfile.TemporaryDirectory() as tmp:
+        src, out = Path(tmp, "logo.svg"), Path(tmp, "logo.png")
+        src.write_text(svg_text, encoding="utf-8")
+        subprocess.run(["convert", "-background", "none", "-density", "600", str(src), "-trim", "+repage", str(out)],
+                       check=True)
+        im = Image.open(out).convert("RGBA")
+    k = size / max(im.size)
+    return im.resize((max(1, round(im.width * k)), max(1, round(im.height * k))), Image.LANCZOS)
+
+
+def square(im: Image.Image, size: int, bg=None) -> Image.Image:
+    """`im` al centro di un quadrato size×size, trasparente o con lo sfondo `bg`."""
+    out = Image.new("RGBA", (size, size), (*bg, 255) if bg else (0, 0, 0, 0))
+    out.alpha_composite(im, ((size - im.width) // 2, (size - im.height) // 2))
     return out
 
 
-def flat(size: int, scale: float, drawing: Image.Image, transparent=False) -> Image.Image:
-    """Quadrato size×size (giallo o trasparente) con il disegno al centro, alto `scale`×size."""
-    im = Image.new("RGBA", (size, size), (0, 0, 0, 0) if transparent else (*YELLOW, 255))
-    w, h = drawing.size
-    k = scale * size / max(w, h)
-    d = drawing.resize((round(w * k), round(h * k)), Image.LANCZOS)
-    im.alpha_composite(d, ((size - d.width) // 2, (size - d.height) // 2))
-    return im
-
-
 def main():
-    drawing = extract()
-    res = ROOT / "app/android/app/src/main/res"
+    full = SVG.read_text(encoding="utf-8")
+    drawing_only = re.sub(r'\s*<circle id="disco"[^>]*/>', "", full)
+
+    def disc(n):
+        return square(render(full, n), n)
+
+    def flat(n, scale, bg=YELLOW):
+        return square(render(drawing_only, round(n * scale)), n, bg)
+
+    pub = ROOT / "app/public"
+    for n in (64, 192, 512):
+        disc(n).save(pub / f"icon-{n}.png")
+    disc(512).save(ROOT / "store/logo.png")
+    # web app "maskable": il sistema taglia un cerchio o un quadrato arrotondato (zona sicura 80%)
+    flat(512, .62).save(pub / "icon-maskable-512.png")
+    flat(180, .66).convert("RGB").save(pub / "apple-touch-icon.png")
+    # Google Play: quadrato pieno, Play arrotonda gli angoli da sé
+    flat(512, .72).convert("RGB").save(ROOT / "store/icon-512.png")
+
     # icona adattiva: i due livelli PNG coprono l'area visibile (72dp di 108, vedi mipmap-anydpi-v26);
     # la zona sicura è un cerchio di 66dp, cioè il 92% del PNG: il disegno ne occupa circa il 66%
+    res = ROOT / "app/android/app/src/main/res"
     for dens, n in {"mdpi": 48, "hdpi": 72, "xhdpi": 96, "xxhdpi": 144, "xxxhdpi": 192}.items():
         folder = res / f"mipmap-{dens}"
-        flat(n, .66, drawing, transparent=True).save(folder / "ic_launcher_foreground.png")
+        flat(n, .66, bg=None).save(folder / "ic_launcher_foreground.png")
         Image.new("RGBA", (n, n), (*YELLOW, 255)).save(folder / "ic_launcher_background.png")
         # icone per Android < 8 (non usate: l'app richiede Android 8), tenute coerenti
-        disc = Image.open(SRC).convert("RGBA").resize((n, n), Image.LANCZOS)
-        disc.save(folder / "ic_launcher.png"); disc.save(folder / "ic_launcher_round.png")
-    flat(1024, .66, drawing, transparent=True).save(ROOT / "app/assets/icon-foreground.png")
-    Image.new("RGBA", (1024, 1024), (*YELLOW, 255)).save(ROOT / "app/assets/icon-background.png")
-    # Google Play: quadrato pieno, Play arrotonda gli angoli da sé
-    flat(512, .72, drawing).convert("RGB").save(ROOT / "store/icon-512.png")
-    # web app: "maskable" (il sistema taglia un cerchio o un quadrato arrotondato: zona sicura 80%)
-    flat(512, .62, drawing).save(ROOT / "app/public/icon-maskable-512.png")
-    flat(180, .66, drawing).convert("RGB").save(ROOT / "app/public/apple-touch-icon.png")
-    print("icone rigenerate")
+        disc(n).save(folder / "ic_launcher.png")
+        disc(n).save(folder / "ic_launcher_round.png")
+    assets = ROOT / "app/assets"
+    flat(1024, .66, bg=None).save(assets / "icon-foreground.png")
+    Image.new("RGBA", (1024, 1024), (*YELLOW, 255)).save(assets / "icon-background.png")
+    disc(1024).save(assets / "icon-only.png")
+    # schermate di avvio: il logo al centro, grande quanto prima, sullo sfondo crema dell'app
+    for f in [assets / "splash.png", assets / "splash-dark.png", *sorted(res.glob("drawable*/splash.png"))]:
+        old = Image.open(f).convert("RGB")
+        bg = old.getpixel((0, 0))
+        box = ImageChops.difference(old, Image.new("RGB", old.size, bg)).getbbox()
+        n = (box[2] - box[0]) if box else min(old.size) // 3
+        out = Image.new("RGBA", old.size, (*bg, 255))
+        out.alpha_composite(disc(n), ((old.width - n) // 2, (old.height - n) // 2))
+        out.convert("RGB").save(f)
+    print("icone rigenerate da", SVG.relative_to(ROOT))
 
 
 if __name__ == "__main__":
