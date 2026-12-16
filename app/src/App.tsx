@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef } from 'react'
 import { HashRouter, NavLink, Route, Routes, useLocation, useNavigationType } from 'react-router'
+import Avviso31 from './components/Avviso31'
 import Icon from './components/Icon'
 import CreaMenu from './pages/CreaMenu'
 import Home from './pages/Home'
@@ -79,6 +80,7 @@ export default function App() {
         </NavLink>
       </header>
       <main>
+        <Avviso31 />
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/crea" element={<CreaMenu />} />

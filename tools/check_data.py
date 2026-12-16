@@ -101,6 +101,16 @@ def main():
     for old, new in aliases.items():
         if new not in ids:
             errors.append(f"alias '{old}' → '{new}': la ricetta di destinazione non esiste")
+    # menù della 3.1: la posizione di ogni piatto nei suoi elenchi deve portare a una ricetta attuale
+    for model, voci in load("legacy-3.1.json").items():
+        if model.startswith("_"):
+            continue
+        for i, v in enumerate(voci):
+            if v:
+                cat, name = v.split("|", 1)
+                rid = f"{cat}--{slug(name)}"
+                if rid not in ids and aliases.get(rid) not in ids:
+                    errors.append(f"legacy-3.1.json {model}[{i}]: '{v}' non è più una ricetta (aggiorna il nome o aggiungi un alias)")
     published = set(load("ricette-pubblicate.json"))
     for rid in sorted(ids - published):
         errors.append(f"ricetta nuova '{rid}': aggiungila a ricette-pubblicate.json, così resterà protetta")
