@@ -49,8 +49,9 @@ jobs:
           if [ -z "$KEYSTORE_B64" ]; then
             echo "::error::Manca il secret CC_UPLOAD_KEYSTORE_B64 (vedi docs/stato-progetto.md)"; exit 1
           fi
-          # Spazi e a capo (anche \r di Windows) arrivano spesso dal copia-incolla: si tolgono.
-          if ! printf '%s' "$KEYSTORE_B64" | tr -d ' \t\r\n' | base64 -d > "$RUNNER_TEMP/upload.keystore"; then
+          # Il copia-incolla aggiunge spesso spazi, a capo (anche \r di Windows) o altri caratteri: si tengono
+          # solo quelli del base64. Se così l'archivio risultasse rovinato, il controllo con la password lo rileva.
+          if ! printf '%s' "$KEYSTORE_B64" | tr -cd 'A-Za-z0-9+/=' | base64 -d > "$RUNNER_TEMP/upload.keystore"; then
             echo "::error::CC_UPLOAD_KEYSTORE_B64 non è un testo base64 valido (lunghezza ${#KEYSTORE_B64} caratteri, inizio '${KEYSTORE_B64:0:4}')"
             # Diagnosi senza rivelare la chiave: solo i caratteri estranei all'alfabeto base64.
             echo "Caratteri estranei:"; printf '%s' "$KEYSTORE_B64" | tr -d 'A-Za-z0-9+/=' | od -c | head -5
