@@ -28,6 +28,7 @@ export default function Ricetta() {
   const fromMenu = !!nav?.group
   const g = normalizeGroup(nav?.group ?? custom ?? last?.opts.group ?? { branca: 'eg', persone: 20, activity: 1 })
   const [info, setInfo] = useState(false)
+  const [statsInfo, setStatsInfo] = useStored<boolean>('ricetta-dettagli', false)
 
   if (!r) {
     return (
@@ -70,24 +71,35 @@ export default function Ricetta() {
       {(() => {
         const w = people > 0 ? recipeWeight(r, g, share) : { kg: 0, acqua: 0 }
         const kcalP = people > 0 && r.ingredients.length > 0 ? recipeKcalFor(r, g) : 0
-        // [icona, valore, unità breve, spiegazione per i lettori di schermo]
-        const items: [string, string, string, string][] = [
-          ...(r.time_min > 0 ? [['tempo', `${r.time_min}`, 'min', 'di preparazione'] as [string, string, string, string]] : []),
-          ...(kcalP > 0 ? [['fuoco', formatKcal(kcalP).replace(' kcal', ''), 'kcal', 'a testa'] as [string, string, string, string]] : []),
-          ...(w.kg > 0 ? [['zaino', formatKg(w.kg).replace(' kg', ''), 'kg', 'di ingredienti'] as [string, string, string, string]] : []),
-          ...(w.acqua > 0 ? [['acqua', (Math.round(w.acqua * 10) / 10).toLocaleString('it-IT'), 'l', "d'acqua per cucinare"] as [string, string, string, string]] : []),
-          ...(recipeCost(r) > 0 ? [['euro', euro(recipeCost(r)).replace(/\s*€/, ''), 'a testa', 'euro, circa'] as [string, string, string, string]] : []),
+        const ore = `${Math.floor(r.time_min / 60)}h${String(r.time_min % 60).padStart(2, '0')}`
+        // in fascia: tempo, kcal e peso; toccandola si leggono il significato e i dati in più (acqua, costo)
+        const items: { icon: string; value: string; text: string }[] = [
+          ...(r.time_min > 0 ? [{ icon: 'tempo', value: ore, text: 'tempo di preparazione' }] : []),
+          ...(kcalP > 0 ? [{ icon: 'fuoco', value: formatKcal(kcalP), text: 'a testa, con le dosi di questo gruppo' }] : []),
+          ...(w.kg > 0 ? [{ icon: 'zaino', value: formatKg(w.kg), text: 'peso degli ingredienti da portare (utile in route)' }] : []),
         ]
+        const extra: { icon: string; value: string; text: string }[] = [
+          ...(w.acqua > 0 ? [{ icon: 'acqua', value: `${(Math.round(w.acqua * 10) / 10).toLocaleString('it-IT')} l`, text: "d'acqua per cucinare (da avere o da portare)" }] : []),
+          ...(recipeCost(r) > 0 ? [{ icon: 'euro', value: euro(recipeCost(r)), text: 'a testa: stima indicativa, i prezzi veri li trovi nella lista della spesa' }] : []),
+        ]
+        if (items.length === 0) return null
         return (
-          <ul className="stats" aria-label="In breve">
-            {items.map(([icon, value, unit, label]) => (
-              <li key={icon} title={`${value} ${unit} ${label}`}>
-                <Icon name={icon} size={19} />
-                <strong>{value}</strong> <small>{unit}</small>
-                <span className="sr-only"> {label}</span>
-              </li>
-            ))}
-          </ul>
+          <div className="stats-box">
+            <button className="stats" aria-expanded={statsInfo} onClick={() => setStatsInfo(!statsInfo)}
+              aria-label="In breve: tocca per i dettagli">
+              {items.map((x) => (
+                <span key={x.icon} className="stat"><Icon name={x.icon} size={19} /><strong>{x.value}</strong></span>
+              ))}
+              <span className="stats-info" aria-hidden="true"><Icon name="info" size={18} /></span>
+            </button>
+            {statsInfo && (
+              <ul className="stats-dettagli">
+                {[...items, ...extra].map((x) => (
+                  <li key={x.icon}><Icon name={x.icon} size={17} /><span><strong>{x.value}</strong> {x.text}</span></li>
+                ))}
+              </ul>
+            )}
+          </div>
         )
       })()}
 
