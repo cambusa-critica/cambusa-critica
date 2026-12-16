@@ -81,7 +81,15 @@ const shot = async (name) => {
 
 try {
   await mkdir(out, { recursive: true })
+  // home come la vede chi usa già l'app: guida «Come funziona» chiusa
+  // con due menù salvati di esempio (dal formato congelato nei test), come la vede chi usa già l'app
+  const esempio = JSON.parse(await readFile('src/lib/fixtures/miei-menu-4.0.json', 'utf8'))[0]
+  const menus = [['Campo estivo reparto', '2026-12-16'], ['Uscita di branco', '2026-12-10']]
+    .map(([name, d], i) => ({ ...esempio, id: `esempio${i}`, name, updated: `${d}T10:00:00Z` }))
+  await go('/', 600)
+  await ev(`localStorage.setItem('cc:guida-home', 'false'); localStorage.setItem('cc:miei-menu', ${JSON.stringify(JSON.stringify(menus))}); location.reload()`)
   await go('/', 1200); await shot('1-home')
+  await ev(`localStorage.removeItem('cc:miei-menu')`)
 
   await go('/crea'); await shot('2-crea-menu')
 
