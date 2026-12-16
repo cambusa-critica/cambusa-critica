@@ -398,15 +398,16 @@ a.tab { text-decoration: none; display: inline-block; }
 .dettagli { margin: 0 0 .75rem; }
 .dettagli > summary { cursor: pointer; color: var(--green-dark); font-weight: 600; padding: .3rem 0; }
 .dettagli[open] > summary { margin-bottom: .5rem; }
-article.editing { padding-bottom: 4.5rem; }
+article.editing { padding-bottom: 3rem; }
 .edit-bar {
   position: fixed; left: 0; right: 0; bottom: var(--nav-bottom-h, 0px); z-index: 15;
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: .4rem .6rem;
-  padding: .55rem max(1rem, env(safe-area-inset-left)); background: var(--green-dark); color: white;
-  box-shadow: 0 -2px 8px rgb(0 0 0 / .15);
+  display: flex; align-items: center; gap: .75rem;
+  padding: .3rem max(1rem, env(safe-area-inset-left)); background: var(--green-dark); color: white;
+  font-size: .88rem; box-shadow: 0 -2px 8px rgb(0 0 0 / .15);
 }
-.edit-bar > span { margin-right: auto; font-size: .9rem; }
-.edit-bar .mini:disabled { opacity: .5; }
+.edit-bar > span { margin-right: auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.edit-bar .link { font: inherit; background: none; border: none; color: white; text-decoration: underline; padding: .3rem; cursor: pointer; }
+.edit-bar .fine { background: white; color: var(--green-dark); border-color: white; font-weight: 700; padding: .15rem .9rem; }
 @media print { .edit-bar { display: none; } article.editing { padding-bottom: 0; } }
 
 /* kcal del giorno: dato secondario, senza troppo rilievo */
@@ -432,3 +433,13 @@ article.editing { padding-bottom: 4.5rem; }
 .avviso-31 p:last-child { margin: 0; }
 
 .share-menu .share-sep { border-top: 1px solid var(--line, #ddd); padding-top: .4rem; margin-top: .3rem; }
+
+/* telefono: le tre schede riempiono una riga, Condividi e Stampa la riga sotto, a tutta larghezza */
+@media (max-width: 760px) {
+  .tabs > .tab { flex: 1 1 auto; text-align: center; }
+  .tabs-right { margin-left: 0; flex: 1 1 100%; }
+  .tabs-right > * { flex: 1 1 0; }
+  .tabs-right .tab, .tabs-right .share > .tab { width: 100%; text-align: center; }
+  /* Condividi ora è a sinistra: il suo menù si apre verso destra */
+  .tabs-right .share-menu { left: 0; right: auto; min-width: min(17rem, calc(100vw - 2rem)); }
+}

@@ -208,7 +208,7 @@ try {
   await ev(`(() => { const s = document.querySelector('.days select'); const o = [...s.options].find(o => o.value && o.value !== s.value);
     s.value = o.value; s.dispatchEvent(new Event('change', { bubbles: true })) })()`); await sleep(200)
   if (!/salvate/.test(await ev(`document.querySelector('.edit-bar').innerText`))) errors.push(`${where}: la barra non dice che le modifiche sono salvate`)
-  await click('Annulla modifiche'); await sleep(200)
+  await click('Annulla'); await sleep(200)
   await click('✏️ Modifica'); await sleep(200)
   if (await ev(`document.querySelector('.days select').value`) !== before) errors.push(`${where}: "Annulla modifiche" non ripristina il piatto`)
   await click('Fine'); await sleep(100)
