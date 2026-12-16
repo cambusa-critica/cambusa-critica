@@ -1,6 +1,10 @@
-// Screenshot per la scheda di Google Play: telefono 1080×1920 (360×640 a 3×).
+// Screenshot per la scheda di Google Play.
 // uso (dalla cartella app, dopo `npm run build`):
-//   node ../tools/store-shots.mjs [cartella dist] [cartella di uscita]
+//   node ../tools/store-shots.mjs [cartella dist] [cartella di uscita] [larghezza×altezza@scala]
+// Formati usati (sempre 16:9 o 9:16, come chiede Google Play):
+//   telefono         360x640@3   → 1080×1920  (predefinito)  ../store/screenshots
+//   tablet 7 pollici 960x540@2   → 1920×1080                 ../store/screenshots-tablet-7
+//   tablet 10 pollici 1280x720@2 → 2560×1440                 ../store/screenshots-tablet-10
 // Serve Node ≥ 22 e Google Chrome (o CHROME=/percorso/del/browser).
 import { spawn } from 'node:child_process'
 import { createServer } from 'node:http'
@@ -10,6 +14,8 @@ import { join, extname, normalize } from 'node:path'
 
 const dist = process.argv[2] ?? 'dist'
 const out = process.argv[3] ?? '../store/screenshots'
+const [, vw, vh, scale] = (process.argv[4] ?? '360x640@3').match(/^(\d+)x(\d+)@([\d.]+)$/) ?? []
+if (!vw) throw new Error('formato non valido: usa per esempio 960x540@2')
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png',
   '.svg': 'image/svg+xml', '.json': 'application/json', '.webmanifest': 'application/manifest+json' }
 
@@ -53,7 +59,7 @@ const ev = async (expression) => {
 const { result: { targetId } } = await send('Target.createTarget', { url: 'about:blank' }, null)
 sessionId = (await send('Target.attachToTarget', { targetId, flatten: true }, null)).result.sessionId
 await send('Page.enable'); await send('Runtime.enable')
-await send('Emulation.setDeviceMetricsOverride', { width: 360, height: 640, deviceScaleFactor: 3, mobile: true })
+await send('Emulation.setDeviceMetricsOverride', { width: +vw, height: +vh, deviceScaleFactor: +scale, mobile: true })
 
 const go = async (path, wait = 600) => {
   await ev(`location.href = ${JSON.stringify(base + path)}`); await sleep(wait); await ev('scrollTo(0, 0)'); await sleep(150)

@@ -6,11 +6,13 @@ Materiale per la scheda dello Store e per i moduli della Play Console. Le immagi
 |---|---|
 | `icon-512.png` | Icona dell'app (512×512) |
 | `feature-graphic.png` | Grafica di primo piano (1024×500). Sorgente: `feature-graphic.html` |
-| `screenshots/*.png` | Screenshot del telefono (1080×1920), nell'ordine dei numeri |
+| `screenshots/*.png` | Screenshot per cellulari (1080×1920), nell'ordine dei numeri |
+| `screenshots-tablet-7/*.png` | Screenshot per tablet da 7 pollici (1920×1080) |
+| `screenshots-tablet-10/*.png` | Screenshot per tablet da 10 pollici (2560×1440) |
 | `descrizione-breve.txt`, `descrizione-completa.txt` | I testi qui sotto, pronti da copiare e incollare (sono la fonte: se cambi un testo, aggiorna anche questo file) |
 
-Gli screenshot si rigenerano con `node ../tools/store-shots.mjs dist ../store/screenshots`, lanciato dalla
-cartella `app` dopo `npm run build`.
+Gli screenshot si rigenerano con `node ../tools/store-shots.mjs dist ../store/screenshots` (per i tablet si
+aggiunge cartella e formato, vedi l'intestazione dello script), lanciato dalla cartella `app` dopo `npm run build`.
 
 ## Scheda principale dello Store
 
