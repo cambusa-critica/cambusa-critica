@@ -36,6 +36,9 @@ h3 { font-size: 1.05rem; margin-top: 1.2em; }
 }
 .brand { display: flex; align-items: center; gap: .5rem; color: white; text-decoration: none; font-weight: 700; font-size: 1.1rem; }
 .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+.brand img { flex: none; }
+/* telefono: il motto va su due righe e il logo è alto quanto il nome con il motto */
+@media (max-width: 760px) { .brand img { width: 3.1rem; height: 3.1rem; } .brand { gap: .6rem; } }
 .brand-text small { font-weight: 400; font-size: .72rem; opacity: .85; letter-spacing: .01em; line-height: 1.25; }
 /* il motto va a capo solo dopo i due punti */
 .brand-text small > span { white-space: nowrap; }
