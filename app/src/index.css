@@ -452,3 +452,34 @@ article.editing { padding-bottom: 3rem; }
   /* Condividi ora è a sinistra: il suo menù si apre verso destra */
   .tabs-right .share-menu { left: 0; right: auto; min-width: min(17rem, calc(100vw - 2rem)); }
 }
+
+/* Home: quattro riquadri (2×2 sul telefono, in fila sul computer) e la guida a richiesta */
+.tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+@media (min-width: 760px) { .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; } .tile { aspect-ratio: auto; padding: 1.4rem .8rem; } }
+.tile {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: .2rem;
+  aspect-ratio: 3 / 2; padding: .5rem; border-radius: var(--radius); background: var(--paper); border: 1px solid var(--line);
+  color: var(--green-dark); text-decoration: none; transition: transform .1s, box-shadow .1s;
+}
+.tile:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgb(0 0 0 / .08); }
+.tile:active { transform: scale(.98); }
+.tile-icon { display: grid; place-items: center; width: 2.7rem; height: 2.7rem; border-radius: 50%; background: var(--green-light); margin-bottom: .2rem; }
+.tile:hover .tile-icon { background: var(--green); color: white; }
+.tile strong { font-size: 1.05rem; line-height: 1.2; }
+.tile small { color: var(--muted); font-size: .8rem; line-height: 1.25; }
+.guida { margin-top: .75rem; }
+.guida-btn { font: inherit; display: inline-flex; align-items: center; gap: .35rem; background: none; border: 0; padding: .3rem 0;
+  color: var(--green-dark); cursor: pointer; }
+.guida-btn[aria-expanded="true"] { font-weight: 600; }
+.guida-testo { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: .6rem 1rem .8rem; font-size: .92rem; }
+.guida-testo ul { margin: .2rem 0 .5rem; padding-left: 1.1rem; }
+.guida-testo li { margin: .25rem 0; }
+
+/* telefono: i menù recenti più compatti, perché la home stia in una schermata */
+@media (max-width: 760px) {
+  .recent { padding: .6rem .9rem .4rem; margin-bottom: .75rem; }
+  .recent-head h2 { font-size: 1.05rem; margin-bottom: .1rem; }
+  .recent .dish { min-height: 0; padding-top: .25rem; padding-bottom: .25rem; }
+  .recent .dish strong { font-size: .95rem; }
+  .recent-meta { font-size: .78rem; }
+}
