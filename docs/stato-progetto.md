@@ -56,6 +56,18 @@ lavoro fatto e ciò che resta da fare. Le decisioni sui **contenuti** (ricette, 
   cancro 5ª ed.), Spesa critica.
 - Proponi una ricetta: modulo che prepara la mail a cambusecritiche.ricette@gmail.com.
 
+### Grafica 4.0 (approvata il 17/12/2026)
+
+- Home con i menù recenti e quattro riquadri; guida «Come funziona» aperta solo al primo avvio.
+- Menù in consultazione (predefinita) o in modifica, con salvataggio automatico, «Annulla» e «Fine»; giorni in
+  striscia con vista «Tutti» / «Un giorno» e scorrimento laterale.
+- «Crea un menù» a passi sul telefono; valutazione con «troppo» / «troppo poco» e spiegazione dietro ⓘ.
+- Ricetta: tempo, kcal e peso in una fascia (dettagli al tocco); in consultazione dosi per il gruppo dell'ultimo
+  menù, con «Ricalcola dosi».
+- Logo: disegno della 3.1 in nero pieno con faccia pensosa, sorgente `app/assets/logo.svg`; `tools/icone.py`
+  rigenera icone, schermate di avvio e immagini per lo Store.
+- Video promozionale: `store/video/` (vedi `store/scheda.md`).
+
 ## Come lavorare in locale
 
 Serve Node.js **24** (la riga di comando di Capacitor 9 lo richiede; per la sola web app basta il 22).
