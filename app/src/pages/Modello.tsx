@@ -40,7 +40,7 @@ export default function Modello() {
         trapper: false, slots: Object.fromEntries(SLOTS.map((s) => [s.key, t.days.some((d) => d[s.key])])),
       },
       days: t.days,
-    })
+    }, { edit: true })
     navigate(`/menu/${newId}`)
   }
 

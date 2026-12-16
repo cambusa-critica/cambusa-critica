@@ -19,7 +19,12 @@ export default function Home() {
   const recent = loadMenus().sort((a, b) => b.updated.localeCompare(a.updated)).slice(0, 3)
   return (
     <>
-      <h1 className="headline">Menù sani, menù etici: una sfida per capi e campi scout.</h1>
+      <section className="welcome">
+        <div className="welcome-icons" aria-hidden="true">
+          {['colazione', 'pranzo', 'merenda', 'cena'].map((n) => <span key={n}><Icon name={n} size={22} /></span>)}
+        </div>
+        <h1>Menù sani, menù etici: una sfida per capi e campi scout.</h1>
+      </section>
       {recent.length > 0 && (
         <section className="panel recent">
           <div className="recent-head">

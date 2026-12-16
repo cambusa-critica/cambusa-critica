@@ -8,23 +8,30 @@ import DaysView from './DaysView'
 import Icon from './Icon'
 
 /** Menu giorno per giorno: una scheda per giorno con colazione, pranzo, merenda e cena. */
-export default function MenuTable({ name, group, days, vegOk }: {
+export default function MenuTable({ name, group, days, vegOk, dayLabel, dayShort, today, storageId }: {
   /** nome del menù e gruppo: la ricetta aperta da qui ne usa le dosi e ha "Torna al menù" */
   name: string
   group: Group
   days: MenuDay[]
   vegOk?: VegFilter
+  /** titolo della scheda del giorno (predefinito "Giorno N") e etichetta breve per la striscia ("GN") */
+  dayLabel?: (i: number) => string
+  dayShort?: (i: number) => string
+  /** indice del giorno di oggi, se il campo è in corso */
+  today?: number
+  /** per ricordare il giorno scelto (predefinito: il nome) */
+  storageId?: string
 }) {
   const veg = group.vegetariani ?? 0
   const vegetarians = veg > 0
   const nav = (people: number): RecipeNav => ({ back: 'Torna al menù', menu: name, group, people })
   return (
-    <DaysView id={name} count={days.length} short={(i) => `G${i + 1}`} render={(show) => (
+    <DaysView id={storageId ?? name} count={days.length} short={dayShort ?? ((i) => `G${i + 1}`)} today={today} render={(show) => (
       <div className="days">
         {days.map((day, i) => show(i) && (
-          <section key={i} id={`giorno-${i}`} className="day panel">
+          <section key={i} id={`giorno-${i}`} className={`day panel${i === today ? ' today' : ''}`}>
             <div className="day-head">
-              <h3>Giorno {i + 1}</h3>
+              <h3>{dayLabel ? dayLabel(i) : `Giorno ${i + 1}`}</h3>
               <DayKcal day={day} group={group} />
             </div>
             {MEALS.map((m) => {

@@ -60,21 +60,25 @@ function ScrollToTop() {
   return null
 }
 
-/** Rende disponibile al CSS l'altezza della barra in alto (--topbar-h), per ciò che le resta attaccato sotto. */
-function useTopbarHeight() {
+/**
+ * Rende disponibili al CSS le altezze della barra in alto (--topbar-h) e di quella in basso del telefono
+ * (--nav-bottom-h), per ciò che resta attaccato a loro mentre si scorre.
+ */
+function useBarHeights() {
   useEffect(() => {
-    const bar = document.querySelector('.topbar') as HTMLElement | null
-    if (!bar) return
-    const set = () => document.documentElement.style.setProperty('--topbar-h', `${bar.offsetHeight}px`)
+    const bars = [['.topbar', '--topbar-h'], ['.nav-bottom', '--nav-bottom-h']] as const
+    const set = () => bars.forEach(([sel, v]) => document.documentElement.style.setProperty(v,
+      `${(document.querySelector(sel) as HTMLElement | null)?.offsetHeight ?? 0}px`))
     set()
     const ro = new ResizeObserver(set)
-    ro.observe(bar)
-    return () => ro.disconnect()
+    bars.forEach(([sel]) => { const el = document.querySelector(sel); if (el) ro.observe(el) })
+    window.addEventListener('resize', set)
+    return () => { ro.disconnect(); window.removeEventListener('resize', set) }
   }, [])
 }
 
 export default function App() {
-  useTopbarHeight()
+  useBarHeights()
   return (
     <HashRouter>
       <ScrollToTop />

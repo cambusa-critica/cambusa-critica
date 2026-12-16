@@ -190,6 +190,22 @@ try {
   where = `${menu} [stampa]`; await click('Stampa', 'a.tab'); await sleep(300)
   if (!(await ev(`location.hash.endsWith('/stampa')`))) errors.push(`${where}: "Stampa" non apre la pagina di stampa`)
 
+  // consultazione e modifica: "Fine" toglie le tendine, "Modifica" le rimette, "Annulla modifiche" ripristina
+  await visit(menu, 400); where = `${menu} [modifica]`
+  if (!(await ev(`!!document.querySelector('.edit-bar')`))) errors.push(`${where}: un menù appena creato non si apre in modifica`)
+  await click('Fine'); await sleep(200)
+  if (await ev(`document.querySelectorAll('.days select').length`) !== 0 || !(await ev(`!!document.querySelector('.days .dish')`)))
+    errors.push(`${where}: dopo "Fine" il menù non è in consultazione`)
+  await click('✏️ Modifica'); await sleep(200)
+  const before = await ev(`document.querySelector('.days select').value`)
+  await ev(`(() => { const s = document.querySelector('.days select'); const o = [...s.options].find(o => o.value && o.value !== s.value);
+    s.value = o.value; s.dispatchEvent(new Event('change', { bubbles: true })) })()`); await sleep(200)
+  if (!/salvate/.test(await ev(`document.querySelector('.edit-bar').innerText`))) errors.push(`${where}: la barra non dice che le modifiche sono salvate`)
+  await click('Annulla modifiche'); await sleep(200)
+  await click('✏️ Modifica'); await sleep(200)
+  if (await ev(`document.querySelector('.days select').value`) !== before) errors.push(`${where}: "Annulla modifiche" non ripristina il piatto`)
+  await click('Fine'); await sleep(100)
+
   // proponi: i gruppi alimentari finiscono nel testo della mail
   await visit('/proponi')
   where = '/proponi [gruppi]'; await click('Legumi', 'button.chip'); await sleep(100)

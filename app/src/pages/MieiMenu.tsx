@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { dayDate } from '../lib/genera'
-import { importMenu, newId, shareOrDownload } from '../lib/mioMenu'
+import { importMenu, newId, shareOrDownload editKey } from '../lib/mioMenu'
 import { useMenus } from '../lib/useMenus'
 import { evaluate } from '../lib/valuta'
 import BrancaIcon from '../components/BrancaIcon'
@@ -70,7 +70,10 @@ export default function MieiMenu() {
                     setList([{ ...m, id: newId(), name: `${m.name} (copia)`, created: now, updated: now }, ...list])
                   }}>Duplica</button>
                   <button className="mini danger" onClick={() => {
-                    if (confirm(`Eliminare il menù "${m.name}"? Non si può annullare.`)) setList(list.filter((x) => x.id !== m.id))
+                    if (confirm(`Eliminare il menù "${m.name}"? Non si può annullare.`)) {
+                      setList(list.filter((x) => x.id !== m.id))
+                      localStorage.removeItem(`cc:${editKey(m.id)}`)
+                    }
                   }}>Elimina</button>
                 </div>
               </li>

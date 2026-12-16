@@ -34,6 +34,17 @@ export default function DaysView({ id, count, short, today, render }: {
     if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - topOffset(), behavior: 'smooth' })
   }
 
+  // un giorno alla volta e campo in corso: all'apertura si va dritti a oggi, con la striscia in cima
+  useEffect(() => {
+    if (single && today !== undefined && window.scrollY === 0) {
+      setSel(today)
+      requestAnimationFrame(() => {
+        const el = document.getElementById(`giorno-${today}`)
+        if (el) window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - topOffset())
+      })
+    }
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+
   // con tutti i giorni: evidenzia nella striscia il giorno che si sta guardando
   useEffect(() => {
     if (single) return
