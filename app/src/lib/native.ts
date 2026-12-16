@@ -15,7 +15,8 @@ export async function nativeShareFile(name: string, content: string, title?: str
     import('@capacitor/filesystem'), import('@capacitor/share'),
   ])
   const { uri } = await Filesystem.writeFile({ path: name, data: content, directory: Directory.Cache, encoding: Encoding.UTF8 })
-  await Share.share({ files: [uri], title, dialogTitle: title })
+  // senza titolo né testo: alcune app (es. Telegram) li manderebbero come messaggio al posto del file
+  await Share.share({ files: [uri], dialogTitle: title })
 }
 
 /**
