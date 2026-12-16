@@ -139,6 +139,14 @@ pagina dell'esecuzione, sezione **Artifacts**, alla voce `cambusa-critica-debug-
 
 ## Da fare / in sospeso
 
+- **Dopo l'uscita della 4.0 — passare un menù con un link o un codice QR** (deciso, primo aggiornamento):
+  - il menù, compresso, sta nella parte del link dopo il `#`, che non arriva a nessun server: chi apre il link
+    vede "Importa questo menù" e lo salva con un tocco; dal computer si mostra un QR da inquadrare col telefono;
+  - i piatti si indicano con la loro posizione in `data/ricette-pubblicate.json` (elenco che si allunga e non si
+    riordina), così anche un campo di 14 giorni sta in poche centinaia di caratteri;
+  - il formato del link va protetto come quello dei file esportati: un esempio congelato nei test;
+  - facoltativo: far aprire il link direttamente nell'app Android (App Links), pubblicando
+    `.well-known/assetlinks.json` su `cambusa-critica.github.io` con l'impronta della chiave di firma di Google.
 - **Contenuti**: vedi `revisione-contenuti.md`. In particolare:
   - 4 ricette proposte dagli utenti da provare;
   - varianti vegetariane dei pranzi al sacco e trapper, prezzi indicativi e abbinamenti CREA da rivedere;
