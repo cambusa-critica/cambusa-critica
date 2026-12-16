@@ -499,13 +499,18 @@ article.editing { padding-bottom: 3rem; }
   background: var(--green); color: white; cursor: pointer; }
 .steps:has(.passo) { gap: .6rem; }
 
-/* Ricetta: i numeri chiave in una fascia, con le icone (come nella 3.1) */
-.stats { list-style: none; display: flex; flex-wrap: wrap; gap: .35rem 1.1rem; margin: .6rem 0 .9rem; padding: .55rem .9rem;
-  background: #f6ecc4; border: 1px solid #e6d79c; border-radius: var(--radius); }
-.stats li { display: inline-flex; align-items: center; gap: .35rem; color: var(--ink); }
-.stats li svg { color: var(--green-dark); flex: none; }
-.stats strong { font-size: 1.02rem; font-variant-numeric: tabular-nums; }
-.stats small { color: var(--muted); font-size: .82rem; margin-left: -.15rem; }
+/* Ricetta: i numeri chiave in una fascia con le icone (come nella 3.1); toccandola si apre la spiegazione */
+.stats-box { margin: .6rem 0 .9rem; background: #f6ecc4; border: 1px solid #e6d79c; border-radius: var(--radius); }
+.stats { font: inherit; color: var(--ink); width: 100%; display: flex; align-items: center; gap: .5rem; flex-wrap: nowrap; justify-content: space-between;
+  padding: .55rem .9rem; background: none; border: 0; cursor: pointer; text-align: left; }
+.stat { display: inline-flex; align-items: center; gap: .35rem; white-space: nowrap; }
+.stat svg, .stats-dettagli svg { color: var(--green-dark); flex: none; }
+.stat strong { font-size: 1.02rem; font-variant-numeric: tabular-nums; }
+.stats-info { color: var(--green); display: inline-flex; }
+.stats[aria-expanded="true"] .stats-info { color: var(--green-dark); }
+.stats-dettagli { list-style: none; margin: 0; padding: .1rem .9rem .7rem; display: grid; gap: .35rem; font-size: .88rem; }
+.stats-dettagli li { display: flex; gap: .45rem; align-items: flex-start; }
+.stats-dettagli svg { margin-top: .15rem; }
 .dosi-per { margin: -.3rem 0 .6rem; }
 .dosi-per p { margin: 0; }
 .dosi-per .linklike { font-weight: 600; }

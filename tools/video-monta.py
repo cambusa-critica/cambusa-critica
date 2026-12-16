@@ -77,7 +77,7 @@ def card(lines) -> Image.Image:
 
 INTRO_CARD = card([("Cambusa Critica", font(BOLD, 96), "white", 40),
                    ("menù sani, menù etici: una sfida per capi e campi scout", font(REG, 42), CREAM, 34)])
-OUTRO_CARD = card([("Cambusa Critica", font(BOLD, 96), "white", 40),
+OUTRO_CARD = card([("Cambusa Critica App", font(BOLD, 96), "white", 40),
                    ("Gratis · senza pubblicità · senza account", font(BOLD, 46), YELLOW, 34),
                    ("Su Google Play e sul web", font(REG, 42), CREAM, 24)])
 
