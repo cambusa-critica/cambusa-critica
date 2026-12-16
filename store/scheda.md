@@ -87,3 +87,14 @@ aggiunge cartella e formato, vedi l'intestazione dello script), lanciato dalla c
   senza funzioni mediche e senza raccolta di dati sanitari.
 - **App di notizie, governative, finanziarie**: No.
 - **ID pubblicità**: l'app non usa l'ID pubblicità.
+
+## Video promozionale
+
+`video/cambusa-critica-promo.mp4` (1920×1080, circa 56 s, senza audio). Google Play vuole un link a YouTube: video
+pubblico o "non in elenco", senza pubblicità né monetizzazione; il link va in Scheda dello Store → Video.
+Per rifarlo dopo una modifica all'app (dalla cartella `app`, dopo `npm run build`):
+
+    node ../tools/video-riprese.mjs dist ../store/video/riprese
+    python3 ../tools/video-monta.py ../store/video/riprese ../store/video/cambusa-critica-promo.mp4
+
+Le didascalie sono in `tools/video-monta.py` (CAPTIONS), il percorso nell'app in `tools/video-riprese.mjs`.
