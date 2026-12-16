@@ -7,7 +7,7 @@ Materiale per la scheda dello Store e per i moduli della Play Console. Le immagi
 | `icon-512.png` | Icona dell'app (512×512) |
 | `feature-graphic.png` | Grafica di primo piano (1024×500). Sorgente: `feature-graphic.html` |
 | `screenshots/*.png` | Screenshot del telefono (1080×1920), nell'ordine dei numeri |
-| `descrizione-breve.txt`, `descrizione-completa.txt` | I testi qui sotto, pronti da copiare e incollare |
+| `descrizione-breve.txt`, `descrizione-completa.txt` | I testi qui sotto, pronti da copiare e incollare (sono la fonte: se cambi un testo, aggiorna anche questo file) |
 
 Gli screenshot si rigenerano con `node ../tools/store-shots.mjs dist ../store/screenshots`, lanciato dalla
 cartella `app` dopo `npm run build`.
@@ -20,32 +20,25 @@ cartella `app` dopo `npm run build`.
 
 **Descrizione breve** (max 80 caratteri)
 
-> Menù sani, di stagione ed etici per campi e uscite scout, con lista della spesa
+> Crea in pochi secondi un menù sano per il tuo campo scout con lista della spesa!
 
 **Descrizione completa** (max 4000 caratteri)
 
-> Cambusa Critica aiuta capi e cambusieri scout a preparare menù sani ed equilibrati per campi, uscite e
-> route, con attenzione alla stagionalità, al consumo critico e agli sprechi.
+> Crea in pochi secondi il menù per il tuo campo scout!
+>
+> Cambusa Critica è un'app GRATUITA che aiuta capi e cambusieri a preparare un MENÙ SANO ED ETICO per campi, uscite e route, secondo i principi delle Cambuse Critiche: salute, stagionalità, consumo critico e meno sprechi.
 >
 > CREA UN MENÙ IN POCHI PASSI
-> Scegli branca, attività, numero di partecipanti (anche vegetariani e celiaci), giorni e pasti: l'app propone
-> un menù completo e di stagione, che puoi modificare piatto per piatto o rigenerare giorno per giorno.
+> Scegli branca, attività, numero di partecipanti (anche vegetariani e celiaci), giorni e pasti: l'app propone un menù completo e di stagione, che puoi modificare piatto per piatto o rigenerare giorno per giorno.
 >
-> SAPERE SE IL MENÙ È EQUILIBRATO
-> Ogni menù riceve un voto da 0 a 100 secondo le Linee guida per una sana alimentazione del CREA. L'app
-> controlla quante volte compaiono i diversi gruppi di alimenti: se ci sono abbastanza frutta, verdura,
-> legumi, pesce e cereali integrali e se non si esagera con carne rossa, affettati e dolci. Vedi subito
-> cosa migliorare. Per ogni giorno del menù e per ogni ricetta trovi anche le calorie (kcal) a persona.
+> PUNTEGGIO: IL TUO MENÙ È EQUILIBRATO?
+> Ogni menù riceve un voto da 0 a 100 secondo le Linee guida per una sana alimentazione del CREA e le raccomandazioni del WCRF (Fondo Mondiale per la Ricerca sul Cancro). L'app controlla quante volte compaiono i diversi gruppi di alimenti: se ci sono abbastanza frutta, verdura, legumi, pesce e cereali integrali e se non si esagera con carne rossa, affettati e dolci. Vedi subito cosa migliorare. Per ogni giorno del menù e per ogni ricetta trovi anche le calorie (kcal) a persona.
 >
 > DOSI E LISTA DELLA SPESA
-> Le dosi si adattano all'età e all'attività del gruppo. La lista della spesa è pronta per tutto il campo o
-> giorno per giorno, con costo stimato, peso da trasportare e prezzi modificabili. Puoi stamparla o
-> condividerla su WhatsApp, Telegram o per e-mail.
+> Le dosi si adattano all'età e all'attività del gruppo. La lista della spesa è pronta per tutto il campo o giorno per giorno, con costo stimato, peso da trasportare e prezzi modificabili. Puoi stampare menù e spesa o condividerli su WhatsApp, Telegram o per e-mail.
 >
 > OLTRE 180 RICETTE PER I CAMPI
-> Colazioni, pranzi al sacco, primi, secondi, contorni, merende: con ingredienti, preparazione, tempi, kcal,
-> alternative vegetariane e indicazioni per celiaci. Ci sono anche menù modello già pronti per campi estivi e
-> invernali di lupetti e reparto.
+> Colazioni, pranzi al sacco, primi, secondi, contorni, merende: con dosi, ingredienti, preparazione, tempi, kcal, alternative vegetariane e indicazioni per celiaci. Ci sono anche menù modello già pronti per campi estivi e invernali di lupetti e reparto.
 >
 > STRUMENTI
 > • Calendario di frutta e verdura di stagione
@@ -53,16 +46,17 @@ cartella `app` dopo `npm run build`.
 > • Guida alla spesa critica: commercio equo, reti di consumo, come leggere le etichette
 >
 > SEMPLICE E RISPETTOSA
-> Gratuita, senza pubblicità e senza registrazione. Funziona anche senza connessione. Non raccoglie dati: i
-> tuoi menù restano sul telefono, e puoi esportarli e reimportarli.
+> Senza pubblicità e senza registrazione. Funziona anche senza connessione. Non raccoglie dati: i tuoi menù restano sul telefono, e puoi esportarli e reimportarli.
 >
-> Hai una ricetta collaudata? Proponila dall'app: la proveremo e, se funziona e rispetta i criteri di
-> Cambusa Critica (salute, stagionalità, consumo critico), la aggiungeremo.
+> Hai una ricetta collaudata? Proponila dall'app: la proveremo e, se funziona e rispetta i criteri di Cambusa Critica, la aggiungeremo.
 >
-> Cambusa Critica è un progetto open source realizzato da volontari del mondo scout (terzo posto al concorso nazionale
-> eHealth4All 2017). Il codice è su GitHub: github.com/cambusa-critica/cambusa-critica
+> Cambusa Critica è un progetto open source realizzato da volontari del mondo scout, senza fini commerciali. È nato in collaborazione con Cambuse Critiche e con SMPC e SIAN della ASL Milano 2, e si è classificato terzo al concorso nazionale eHealth4All 2017. Il codice è su GitHub: github.com/cambusa-critica/cambusa-critica
 >
 > Disponibile anche come web app da PC: cambusa-critica.github.io/cambusa-critica
+>
+> Qualcosa non ti convince o hai un suggerimento? Scrivici a cambusecritiche.ricette@gmail.com
+>
+> Lo staff di Cambusa Critica App
 
 ## Impostazioni dello Store
 
