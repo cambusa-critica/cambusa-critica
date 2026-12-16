@@ -146,7 +146,8 @@ export async function shareOrDownload(m: SavedMenu) {
   const file = new File([blob], fileName(m), { type: 'application/json' })
   if (navigator.canShare?.({ files: [file] })) {
     try {
-      await navigator.share({ files: [file], title: m.name, text: `Menù "${m.name}" da Cambusa Critica` })
+      // solo il file: con un testo accanto alcune app (es. Telegram) mandano il testo e perdono il file
+      await navigator.share({ files: [file] })
       return
     } catch (e) {
       if ((e as Error).name === 'AbortError') return
