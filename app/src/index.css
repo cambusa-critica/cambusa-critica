@@ -36,7 +36,9 @@ h3 { font-size: 1.05rem; margin-top: 1.2em; }
 }
 .brand { display: flex; align-items: center; gap: .5rem; color: white; text-decoration: none; font-weight: 700; font-size: 1.1rem; }
 .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
-.brand-text small { font-weight: 400; font-size: .72rem; opacity: .85; letter-spacing: .01em; }
+.brand-text small { font-weight: 400; font-size: .72rem; opacity: .85; letter-spacing: .01em; line-height: 1.25; }
+/* il motto va a capo solo dopo i due punti */
+.brand-text small > span { white-space: nowrap; }
 .topbar nav { display: flex; gap: .25rem; flex-wrap: wrap; }
 .info-link { display: none; color: white; }
 .topbar nav a { color: white; text-decoration: none; padding: .35rem .7rem; border-radius: 999px; font-size: .95rem; }
