@@ -6,16 +6,22 @@ import { MEALS, recipeById, SLOTS, type MenuDay, type Slot } from '../lib/menu'
 import type { RecipeNav } from '../lib/ricettaNav'
 import RepeatMenu from './RepeatMenu'
 import DayKcal from './DayKcal'
+import DaysView from './DaysView'
+import Icon from './Icon'
 
 const NONE = ''
 
 /** Menù modificabile: ogni pasto è un menu a tendina con le ricette della sua categoria. */
-export default function EditableMenu({ name, days, opts, dayLabel, monthOf, onChange, onRepeat, onRegenerateDay }: {
+export default function EditableMenu({ name, days, opts, dayLabel, dayShort, today, monthOf, onChange, onRepeat, onRegenerateDay }: {
   /** nome del menù, per il pulsante "Torna al menù" della ricetta */
   name: string
   days: MenuDay[]
   opts: MenuOptions
   dayLabel: (i: number) => string
+  /** etichetta breve per la striscia dei giorni */
+  dayShort: (i: number) => string
+  /** indice del giorno di oggi, se il campo è in corso */
+  today?: number
   monthOf: (i: number) => number
   onChange: (i: number, slot: string, id: string | null) => void
   onRepeat: (i: number, slot: string, mode: 'tutti' | 'alterni') => void
@@ -29,9 +35,10 @@ export default function EditableMenu({ name, days, opts, dayLabel, monthOf, onCh
   const nav = (people: number): RecipeNav => ({ back: 'Torna al menù', menu: name, group: opts.group, people })
 
   return (
+    <DaysView id={name} count={days.length} short={dayShort} today={today} render={(show) => (
     <div className="days">
-      {days.map((day, i) => (
-        <section key={i} className="day panel">
+      {days.map((day, i) => show(i) && (
+        <section key={i} id={`giorno-${i}`} className={`day panel${i === today ? ' today' : ''}`}>
           <div className="day-head">
             <div className="day-title">
               <h3>{dayLabel(i)}</h3>
@@ -46,7 +53,7 @@ export default function EditableMenu({ name, days, opts, dayLabel, monthOf, onCh
             if (slots.length === 0) return null
             return (
               <div key={m.id} className="meal">
-                <h4>{m.label}</h4>
+                <h4><Icon name={m.id} size={16} /> {m.label}</h4>
                 {slots.map((s) => {
                   const current = recipeById(day[s.key])
                   const all = RECIPES.filter((r) => r.category === s.category)
@@ -105,5 +112,6 @@ export default function EditableMenu({ name, days, opts, dayLabel, monthOf, onCh
         </section>
       ))}
     </div>
+    )} />
   )
 }
