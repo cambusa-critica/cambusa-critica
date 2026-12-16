@@ -48,11 +48,16 @@ export function saveMenus(list: SavedMenu[]) {
   localStorage.setItem(LIST_KEY, JSON.stringify(list))
 }
 
-/** Aggiunge un menù all'elenco e ne restituisce l'id. */
-export function addMenu(m: Omit<SavedMenu, 'id' | 'created' | 'updated'>): string {
+/** Chiave in cui si ricorda com'era il menù quando si è entrati in modifica (null: non in modifica). */
+export const editKey = (id: string) => `modifica-${id}`
+
+/** Aggiunge un menù all'elenco e ne restituisce l'id. Con `edit` il menù si apre già in modifica. */
+export function addMenu(m: Omit<SavedMenu, 'id' | 'created' | 'updated'>, { edit = false } = {}): string {
   const now = new Date().toISOString()
   const id = newId()
-  saveMenus([{ ...m, id, created: now, updated: now }, ...loadMenus()])
+  const menu = { ...m, id, created: now, updated: now }
+  saveMenus([menu, ...loadMenus()])
+  if (edit) localStorage.setItem(`cc:${editKey(id)}`, JSON.stringify(menu))
   return id
 }
 

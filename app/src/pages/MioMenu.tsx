@@ -1,13 +1,16 @@
 import { Link, useParams } from 'react-router'
 import EditableMenu from '../components/EditableMenu'
 import GroupForm from '../components/GroupForm'
+import MenuTable from '../components/MenuTable'
 import MenuTabs from '../components/MenuTabs'
 import Valutazione from '../components/Valutazione'
 import { dayDate, eligible, generateDay, generateMenu, rng } from '../lib/genera'
-import { repeatDish } from '../lib/menu'
-import { shareOrDownload, type SavedMenu } from '../lib/mioMenu'
+import { BRANCA_LABEL, repeatDish } from '../lib/menu'
+import { normalizeGroup } from '../lib/dosi'
+import { editKey, shareOrDownload, type SavedMenu } from '../lib/mioMenu'
 import { useMenus } from '../lib/useMenus'
-import { daysWithoutWholegrain, outOfSeason } from '../lib/valuta'
+import { useStored } from '../lib/useStored'
+import { daysWithoutWholegrain, evaluate, outOfSeason } from '../lib/valuta'
 
 const fmtDay = (d: Date) => d.toLocaleDateString('it-IT', { weekday: 'short', day: 'numeric', month: 'short' })
 
@@ -15,6 +18,8 @@ export default function MioMenu() {
   const { id } = useParams()
   const [list, setList] = useMenus()
   const m = list.find((x) => x.id === id)
+  // in modifica si ricorda com'era il menù all'inizio, per "Annulla modifiche"; null = consultazione
+  const [snapshot, setSnapshot] = useStored<SavedMenu | null>(editKey(id ?? ''), null)
 
   if (!m) {
     return (
@@ -39,8 +44,58 @@ export default function MioMenu() {
   const senzaIntegrale = daysWithoutWholegrain(m.days)
   const elenco = (xs: string[]) => (xs.length > 4 ? `${xs.slice(0, 4).join(', ')} e altri ${xs.length - 4}` : xs.join(', '))
 
+  const notes = [
+    fuori.length === 0
+      ? { ok: true, text: 'Frutta e verdura sono tutte di stagione.' }
+      : { ok: false, text: `Fuori stagione: ${elenco([...new Set(fuori.map((x) => `${x.name} (g. ${x.day + 1})`))])}.` },
+    senzaIntegrale.length === 0
+      ? { ok: true, text: 'Pane integrale almeno una volta al giorno.' }
+      : { ok: false, text: `Niente pane integrale nei giorni ${senzaIntegrale.map((i) => i + 1).join(', ')}.` },
+  ]
+  const editing = snapshot !== null
+  // confronto senza la data di modifica e con il gruppo nella forma attuale
+  const plain = ({ updated: _, ...x }: SavedMenu) => JSON.stringify({ ...x, opts: { ...x.opts, group: normalizeGroup(x.opts.group) } })
+  const same = (a: SavedMenu, b: SavedMenu) => plain(a) === plain(b)
+  const changed = editing && !same(snapshot, m)
+  const annulla = () => {
+    if (changed && !confirm('Annullare tutte le modifiche fatte da quando hai premuto "Modifica"?')) return
+    if (changed) setList(list.map((x) => (x.id === m.id ? snapshot : x)))
+    setSnapshot(null)
+  }
+  const voto = evaluate(m.days, monthOf)
+  const g = m.opts.group
+  const vegOk = (r: Parameters<typeof eligible>[0], d: number) => eligible(r, m.opts, monthOf(d))
+
+  if (!editing) {
+    return (
+      <article>
+        <div className="title-row">
+          <h1>{m.name}</h1>
+          <button className="mini edit-btn no-print" onClick={() => setSnapshot(m)}>✏️ Modifica</button>
+        </div>
+        <p className="meta">
+          {BRANCA_LABEL[g.branca]} · {people} persone
+          {g.vegetariani ? ` (${g.vegetariani} vegetariani)` : ''}{g.celiaci ? ` · ${g.celiaci} celiaci` : ''}
+          {' · '}{fmtDay(dayDate(m.opts.start, 0))} – {fmtDay(last)}
+        </p>
+        <details className="dettagli no-print">
+          <summary>
+            Valutazione del menù
+            {voto && <span className={`voto-mini small ${voto.score >= 90 ? 'top' : voto.score >= 80 ? 'ok' : 'low'}`}>{voto.score}/100</span>}
+          </summary>
+          <Valutazione days={m.days} monthOf={monthOf} notes={notes} />
+        </details>
+        <MenuTabs title={m.name} printTo={`/menu/${m.id}/stampa`} days={m.days} group={g} storageKey={`menu-${m.id}`} dayLabel={dayLabel}
+          vegOk={vegOk}>
+          <MenuTable name={m.name} group={g} days={m.days} vegOk={vegOk} dayLabel={dayLabel} dayShort={dayShort} today={today}
+            storageId={`menu-${m.id}`} />
+        </MenuTabs>
+      </article>
+    )
+  }
+
   return (
-    <article>
+    <article className="editing">
       <div className="title-row">
         <input className="title-input" value={m.name} aria-label="Nome del menù" maxLength={60}
           onChange={(e) => update({ name: e.target.value })} />
@@ -50,7 +105,6 @@ export default function MioMenu() {
               update({ days: generateMenu(m.opts) })
           }}>Rigenera tutto</button>
           <button className="mini" onClick={() => shareOrDownload(m)}>Esporta</button>
-          <Link className="mini" to="/menu">I miei menù</Link>
         </div>
       </div>
       <p className="meta">
@@ -67,20 +121,14 @@ export default function MioMenu() {
           <h2>Il tuo gruppo</h2>
           <GroupForm value={m.opts.group} onChange={(group) => update({ opts: { ...m.opts, group } })} />
         </section>
-        <Valutazione days={m.days} monthOf={monthOf} notes={[
-          fuori.length === 0
-            ? { ok: true, text: 'Frutta e verdura sono tutte di stagione.' }
-            : { ok: false, text: `Fuori stagione: ${elenco([...new Set(fuori.map((x) => `${x.name} (g. ${x.day + 1})`))])}.` },
-          senzaIntegrale.length === 0
-            ? { ok: true, text: 'Pane integrale almeno una volta al giorno.' }
-            : { ok: false, text: `Niente pane integrale nei giorni ${senzaIntegrale.map((i) => i + 1).join(', ')}.` },
-        ]} />
+        <Valutazione days={m.days} monthOf={monthOf} notes={notes} />
       </div>
 
       <MenuTabs title={m.name} printTo={`/menu/${m.id}/stampa`} days={m.days} group={m.opts.group} storageKey={`menu-${m.id}`} dayLabel={dayLabel}
         vegOk={(r, d) => eligible(r, m.opts, monthOf(d))}>
         <EditableMenu
           name={m.name}
+          storageId={`menu-${m.id}`}
           days={m.days}
           opts={m.opts}
           dayLabel={dayLabel}
@@ -94,6 +142,11 @@ export default function MioMenu() {
           })}
         />
       </MenuTabs>
+      <div className="edit-bar no-print" role="status">
+        <span>✏️ <strong>Stai modificando</strong> · {changed ? 'modifiche salvate ✓' : 'nessuna modifica'}</span>
+        <button className="mini" onClick={annulla} disabled={!changed}>Annulla modifiche</button>
+        <button className="primary" onClick={() => setSnapshot(null)}>Fine</button>
+      </div>
     </article>
   )
 }

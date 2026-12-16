@@ -28,7 +28,7 @@ export default function CreaMenu() {
     const { end: _end, name, ...opts } = o
     void _end
     const menuOpts = { ...opts, days: n }
-    const id = addMenu({ name, opts: menuOpts, days: generateMenu(menuOpts) })
+    const id = addMenu({ name, opts: menuOpts, days: generateMenu(menuOpts) }, { edit: true })
     navigate(`/menu/${id}`)
   }
 
