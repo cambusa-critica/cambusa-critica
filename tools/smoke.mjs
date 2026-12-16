@@ -232,6 +232,15 @@ try {
     if (w > 381) errors.push(`${p}: sul telefono la pagina è larga ${w}px e sborda`)
   }
 
+  // telefono: "Crea un menù" a passi, una sezione aperta alla volta con il riepilogo delle altre
+  where = '/crea (telefono)'; await visit('/crea', 350)
+  if (await ev(`document.querySelectorAll('.passo-riepilogo').length`) !== 3) errors.push(`${where}: sul telefono non c'è una sola sezione aperta`)
+  await click('Avanti'); await sleep(250)
+  if (!(await ev(`document.querySelector('.passo.aperto h2')?.innerText.includes('Quando')`))) errors.push(`${where}: "Avanti" non apre la seconda domanda`)
+  if (!/persone/.test(await ev(`document.querySelector('.passo-riepilogo')?.innerText ?? ''`))) errors.push(`${where}: manca il riepilogo della prima domanda`)
+  await click('1', '.passo-riepilogo'); await sleep(250)
+  if (!(await ev(`!!document.querySelector('.passo.aperto input[type=number]')`))) errors.push(`${where}: toccando il riepilogo non si riapre la domanda`)
+
   console.log(`Pagine visitate: ${visited} (ricette ${recipes.length}, menù modello ${models.length})`)
 } catch (e) {
   errors.push(`${where}: ${e.message}`)
