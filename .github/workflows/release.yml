@@ -51,7 +51,11 @@ jobs:
           fi
           # Spazi e a capo (anche \r di Windows) arrivano spesso dal copia-incolla: si tolgono.
           if ! printf '%s' "$KEYSTORE_B64" | tr -d ' \t\r\n' | base64 -d > "$RUNNER_TEMP/upload.keystore"; then
-            echo "::error::CC_UPLOAD_KEYSTORE_B64 non è un testo base64 valido (lunghezza ${#KEYSTORE_B64} caratteri, inizio '${KEYSTORE_B64:0:4}')"; exit 1
+            echo "::error::CC_UPLOAD_KEYSTORE_B64 non è un testo base64 valido (lunghezza ${#KEYSTORE_B64} caratteri, inizio '${KEYSTORE_B64:0:4}')"
+            # Diagnosi senza rivelare la chiave: solo i caratteri estranei all'alfabeto base64.
+            echo "Caratteri estranei:"; printf '%s' "$KEYSTORE_B64" | tr -d 'A-Za-z0-9+/=' | od -c | head -5
+            echo "Lunghezza senza spazi: $(printf '%s' "$KEYSTORE_B64" | tr -d ' \t\r\n' | wc -c)"
+            exit 1
           fi
           if ! keytool -list -keystore "$RUNNER_TEMP/upload.keystore" -storepass:env STORE_PW -alias upload > /dev/null; then
             echo "::error::Archivio non leggibile: password (CC_UPLOAD_KEYSTORE_PASSWORD) sbagliata o alias diverso da 'upload'"; exit 1
