@@ -1,9 +1,9 @@
 import { isNative, nativeShareFile } from './native'
 import { normalizeGroup } from './dosi'
-import { RECIPES } from './data'
+import { RECIPES, slug } from './data'
 import type { MenuOptions } from './genera'
 import { vegKey } from './dieta'
-import { SLOTS, type MenuDay } from './menu'
+import { recipeById, SLOTS, type MenuDay } from './menu'
 
 /** Tutte le chiavi di un giorno: gli slot e le relative alternative vegetariane. */
 const DAY_KEYS = SLOTS.flatMap((s) => [s.key, vegKey(s.key)])
@@ -116,7 +116,8 @@ export function importMenu(text: string): ImportResult {
   const days: MenuDay[] = f.days.map((d) => Object.fromEntries(DAY_KEYS.filter((k) => k in d || !k.includes('~')).map((k) => {
     const dish = d[k]
     if (!dish) return [k, null]
-    const r = byName.get(`${dish.category}|${dish.name.toLowerCase()}`)
+    // per nome; se la ricetta è stata rinominata, tramite il suo vecchio id
+    const r = byName.get(`${dish.category}|${dish.name.toLowerCase()}`) ?? recipeById(`${dish.category}--${slug(dish.name)}`)
     if (!r) missing.push(dish.name)
     return [k, r?.id ?? null]
   })))

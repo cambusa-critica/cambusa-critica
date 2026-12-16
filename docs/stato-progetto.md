@@ -81,6 +81,21 @@ npx cap open android   # apre il progetto in Android Studio (emulatore, telefono
 Senza SDK in locale: ogni push su `main` produce l'APK di prova su GitHub Actions. Lo trovi nella
 pagina dell'esecuzione, sezione **Artifacts**, alla voce `cambusa-critica-debug-apk`.
 
+## Regole per gli sviluppi
+
+- **Compatibilità con i menù salvati.** Ogni nuova versione dell'app deve continuare a leggere i menù che gli
+  utenti hanno salvato sui propri dispositivi (memoria del browser o dell'app) e i file `.cambusa.json` esportati.
+  - I menù salvati contengono l'**id** di ogni ricetta, ricavato da categoria e nome (`primo--pasta-alla-vesuviana`).
+    Se una ricetta cambia nome o categoria, o viene accorpata a un'altra, il vecchio id va aggiunto in
+    `data/alias-ricette.json` con il nuovo id. Una ricetta pubblicata non si elimina senza alias.
+  - Ogni ricetta nuova va aggiunta a `data/ricette-pubblicate.json`: `tools/check_data.py` e i test lo segnalano.
+  - Le chiavi dei pasti (`data/meal_slots.json`) e i campi dei menù salvati non si rinominano. Un campo nuovo deve
+    avere un valore predefinito; un cambio di formato richiede una migrazione in `loadMenus` / `importMenu`
+    (`app/src/lib/mioMenu.ts`), come già fatto per il vecchio gruppo "maschi e femmine".
+  - `app/src/lib/compatibilita.test.ts` prova a leggere esempi dei formati già pubblicati (`app/src/lib/fixtures/`).
+    Quegli esempi non vanno mai modificati per far passare i test: se un test fallisce, serve una migrazione.
+    Quando cambia il formato, si aggiunge un nuovo esempio accanto a quelli vecchi.
+
 ## Google Play: piano
 
 - **Stesso identificativo** della 3.1: `org.qtproject.example.CambusaCritica`. La 3.1 aveva versionCode 24.
