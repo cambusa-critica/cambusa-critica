@@ -239,6 +239,17 @@
   "prezzo": 10
  },
  {
+  "name": "Bulgur",
+  "kcal": 342,
+  "fonte": "valore tipico da etichetta",
+  "allergeni": [
+   "glutine"
+  ],
+  "senza_glutine": "Riso",
+  "prezzo": 4,
+  "sezione": "Secco"
+ },
+ {
   "name": "Burro",
   "kcal": 758,
   "fonte": "CREA 190010 – Burro",
