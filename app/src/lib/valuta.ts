@@ -68,11 +68,13 @@ const num = (n: number) => n.toLocaleString('it-IT', { maximumFractionDigits: 1 
 export function explain(c: Criterion, nDays: number): string | null {
   if (!c.problem) return null
   const giorni = c.unit === 'giorni'
+  // la media settimanale serve solo se diversa dal conteggio (nei campi brevi i limiti valgono sul totale)
+  const settimana = Math.abs(c.weekly - c.count) < 0.05 ? '' : `, circa ${num(c.weekly)} a settimana`
   const quante = c.count === 0
     ? 'Mai nel menù'
     : giorni
-      ? `${c.count === 1 ? 'In 1 giorno' : `In ${c.count} giorni`} su ${nDays}, circa ${num(c.weekly)} a settimana`
-      : `${c.count === 1 ? '1 volta' : `${c.count} volte`} in ${nDays} giorni, circa ${num(c.weekly)} a settimana`
+      ? `${c.count === 1 ? 'In 1 giorno' : `In ${c.count} giorni`} su ${nDays}${settimana}`
+      : `${c.count === 1 ? '1 volta' : `${c.count} volte`} in ${nDays} giorni${settimana}`
   let text = `${quante}. Consigliato: ${c.goal}.`
   if (c.problem === 'troppo' && c.dishes.length > 0) {
     text += ` Lo trovi in: ${c.dishes.map((d) => `${d.name} (g. ${d.days.map((x) => x + 1).join(', ')})`).join(', ')}.`
@@ -109,11 +111,14 @@ export function evaluate(days: MenuDay[], monthOf?: (day: number) => number): Ev
   })
   // un menù (quasi) vuoto prenderebbe il massimo nei criteri "non troppo…": non si valuta
   if (dishes < days.length) return null
-  // il primo e l'ultimo giorno sono incompleti: come nella 3.1 si normalizza su (giorni - 1)
-  const norm = 7 / (days.length - 1)
+  // "almeno…": il primo e l'ultimo giorno sono incompleti, quindi come nella 3.1 si conta su (giorni - 1).
+  // "al massimo…": si conta sui giorni veri e, in un campo di una settimana o meno, il totale si confronta
+  // direttamente con il limite settimanale (1 carne rossa in 4 o 7 giorni va bene). Decisione del 19/12/2026.
+  const normMore = 7 / (days.length - 1)
+  const normMax = 7 / Math.max(days.length, 7)
   const criteria: Criterion[] = RULES.map((r) => {
     const count = (r.byDay ? dayCounts : counts).get(r.flag) ?? 0
-    const weekly = count * norm
+    const weekly = count * (r.more ? normMore : normMax)
     const score = r.points(weekly)
     return {
       flag: r.flag, label: r.label, weekly, score, max: r.max, ...(r.byDay && { unit: 'giorni' as const }),

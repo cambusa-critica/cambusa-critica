@@ -4,6 +4,8 @@ import GroupForm from '../components/GroupForm'
 import MenuTable from '../components/MenuTable'
 import MenuTabs from '../components/MenuTabs'
 import Valutazione from '../components/Valutazione'
+import Evidenzia from '../components/Evidenzia'
+import { useEvidenzia } from '../lib/useEvidenzia'
 import { dayDate, eligible, generateDay, generateMenu, rng } from '../lib/genera'
 import { BRANCA_LABEL, repeatDish } from '../lib/menu'
 import { normalizeGroup } from '../lib/dosi'
@@ -20,6 +22,7 @@ export default function MioMenu() {
   const m = list.find((x) => x.id === id)
   // in modifica si ricorda com'era il menù all'inizio, per "Annulla modifiche"; null = consultazione
   const [snapshot, setSnapshot] = useStored<SavedMenu | null>(editKey(id ?? ''), null)
+  const ev = useEvidenzia(`menu-${id}`, m?.days ?? [])
 
   if (!m) {
     return (
@@ -83,12 +86,13 @@ export default function MioMenu() {
             Valutazione del menù
             {voto && <span className={`voto-mini small ${voto.score >= 90 ? 'top' : voto.score >= 80 ? 'ok' : 'low'}`}>{voto.score}/100</span>}
           </summary>
-          <Valutazione days={m.days} monthOf={monthOf} notes={notes} />
+          <Valutazione days={m.days} monthOf={monthOf} notes={notes} onShow={ev.show} />
         </details>
         <MenuTabs title={m.name} printTo={`/menu/${m.id}/stampa`} days={m.days} group={g} storageKey={`menu-${m.id}`} dayLabel={dayLabel}
           shareFile={() => shareOrDownload(m)} vegOk={vegOk}>
+          {ev.c && <Evidenzia c={ev.c} ok={(r) => eligible(r, m.opts, monthOf(0))} onClose={ev.close} />}
           <MenuTable name={m.name} group={g} days={m.days} vegOk={vegOk} dayLabel={dayLabel} dayShort={dayShort} today={today}
-            storageId={`menu-${m.id}`} />
+            storageId={`menu-${m.id}`} highlight={ev.highlight} jump={ev.jump} />
         </MenuTabs>
       </article>
     )
@@ -121,12 +125,15 @@ export default function MioMenu() {
           <h2>Il tuo gruppo</h2>
           <GroupForm value={m.opts.group} onChange={(group) => update({ opts: { ...m.opts, group } })} />
         </section>
-        <Valutazione days={m.days} monthOf={monthOf} notes={notes} />
+        <Valutazione days={m.days} monthOf={monthOf} notes={notes} onShow={ev.show} />
       </div>
 
       <MenuTabs title={m.name} printTo={`/menu/${m.id}/stampa`} days={m.days} group={m.opts.group} storageKey={`menu-${m.id}`} dayLabel={dayLabel}
         shareFile={() => shareOrDownload(m)} vegOk={(r, d) => eligible(r, m.opts, monthOf(d))}>
+        {ev.c && <Evidenzia c={ev.c} editing ok={(r) => eligible(r, m.opts, monthOf(0))} onClose={ev.close} />}
         <EditableMenu
+          highlight={ev.highlight}
+          jump={ev.jump}
           name={m.name}
           storageId={`menu-${m.id}`}
           days={m.days}
