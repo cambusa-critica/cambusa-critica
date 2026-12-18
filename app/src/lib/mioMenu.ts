@@ -44,8 +44,12 @@ export function loadMenus(): SavedMenu[] {
   return list.map((m) => ({ ...m, opts: { ...m.opts, group: normalizeGroup(m.opts.group) } }))
 }
 
+/** Evento della finestra: l'elenco dei menù salvati è cambiato (es. dopo l'importazione dalla 3.1). */
+export const MENUS_CHANGED = 'cc:menus-changed'
+
 export function saveMenus(list: SavedMenu[]) {
   localStorage.setItem(LIST_KEY, JSON.stringify(list))
+  window.dispatchEvent(new Event(MENUS_CHANGED))
 }
 
 /** Chiave in cui si ricorda com'era il menù quando si è entrati in modifica (null: non in modifica). */

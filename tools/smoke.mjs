@@ -98,6 +98,15 @@ try {
   for (const p of ['/', '/crea', '/menu', '/modelli', '/ricette', '/proponi', '/strumenti', '/strumenti/stagione',
     '/strumenti/mangiare-sano', '/strumenti/spesa-critica', '/info']) await visit(p)
 
+  // menù che arrivano con la home già aperta (importazione dalla 3.1 al primo avvio): si vedono subito
+  where = '/ [importazione 3.1]'; await visit('/')
+  const esempio = (await readFile(new URL('../app/src/lib/fixtures/miei-menu-4.0.json', import.meta.url), 'utf8'))
+  await ev(`(() => { const m = ${esempio}[0]; m.name = 'Menù importato (versione 3.1)';
+    localStorage.setItem('cc:miei-menu', JSON.stringify([m])); window.dispatchEvent(new Event('cc:menus-changed')) })()`)
+  await sleep(200)
+  if (!(await ev(`document.body.innerText.includes('Menù importato (versione 3.1)')`))) errors.push(`${where}: la home non mostra i menù appena importati`)
+  await ev(`localStorage.removeItem('cc:miei-menu')`)
+
   await visit('/ricette')
   const recipes = await hrefs('/ricette/')
   for (const r of recipes) await visit(r, 120)

@@ -1,8 +1,9 @@
+import { useEffect, useReducer } from 'react'
 import { Link } from 'react-router'
 import { RECIPES } from '../lib/data'
 import { dayDate } from '../lib/genera'
 import { TEMPLATES } from '../lib/menu'
-import { loadMenus } from '../lib/mioMenu'
+import { loadMenus, MENUS_CHANGED } from '../lib/mioMenu'
 import Icon from '../components/Icon'
 import { useStored } from '../lib/useStored'
 
@@ -26,6 +27,14 @@ export default function Home() {
   const recent = [...all].sort((a, b) => b.updated.localeCompare(a.updated)).slice(0, 3)
   // la guida è aperta la prima volta (finché non si chiude) e poi si riapre con ⓘ
   const [guida, setGuida] = useStored<boolean>('guida-home', all.length === 0)
+  // i menù possono arrivare dopo l'apertura della home (importazione dalla 3.1 al primo avvio): si mostrano
+  // subito e la guida, aperta perché l'elenco era vuoto, si chiude
+  const [, refresh] = useReducer((n: number) => n + 1, 0)
+  useEffect(() => {
+    const onChange = () => { if (all.length === 0 && loadMenus().length > 0) setGuida(false); refresh() }
+    window.addEventListener(MENUS_CHANGED, onChange)
+    return () => window.removeEventListener(MENUS_CHANGED, onChange)
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <>
       <h1 className="sr-only">Cambusa Critica: menù sani, menù etici per capi e campi scout</h1>
