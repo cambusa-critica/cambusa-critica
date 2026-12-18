@@ -32,7 +32,7 @@ lavoro fatto e ciò che resta da fare. Le decisioni sui **contenuti** (ricette, 
 - **Pubblicazione**: GitHub Actions (`.github/workflows/ci.yml`) controlla i dati, lancia i test, pubblica
   il sito su GitHub Pages (https://cambusa-critica.github.io/cambusa-critica/) e compila l'APK di prova.
 
-## Funzioni della nuova versione (4.0.0-dev)
+## Funzioni della versione 4.0.0
 
 - Ricette con dosi per il gruppo, kcal (tabelle CREA), costo a porzione, allergeni, vegetariana e senza
   glutine; filtri per categoria, forno, route, stagione, vegetariane, allergeni.
