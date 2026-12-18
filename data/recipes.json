@@ -1743,7 +1743,7 @@
     "unit": "gr"
    }
   ],
-  "recipe": "Cuoci la pasta normalmente in abbondante acqua salata. Lava le zucchine senza sbucciarle. Con l'aiuto di una grattugia sminuzza le zucchine in scaglie. A parte in un tegame soffriggi ľ aglio e aggiungi le scaglie di zucchina. Fai saltare in padella finché sono un pò rosolate. Scola la pasta e condisci con le zucchine, l'olio, il prezzemolo tritato e il parmigiano."
+  "recipe": "Cuoci la pasta normalmente in abbondante acqua salata. Lava le zucchine senza sbucciarle. Con l'aiuto di una grattugia sminuzza le zucchine in scaglie. A parte in un tegame soffriggi l'aglio e aggiungi le scaglie di zucchina. Fai saltare in padella finché sono un po' rosolate. Scola la pasta e condisci con le zucchine, l'olio, il prezzemolo tritato e il parmigiano. Variante: le zucchine cotte si possono anche frullare per farne una specie di pesto, da scaldare un attimo in padella e aggiungere alla pasta scolata insieme al parmigiano grattugiato."
  },
  {
   "name": "Pasta e patate",
@@ -1952,7 +1952,7 @@
     "unit": "gr"
    }
   ],
-  "recipe": "Cuoci la pasta normalmente in abbondante acqua salata. Lava le zucchine senza sbucciarle. Con l'aiuto di una grattugia sminuzza le zucchine in scaglie. A parte in un tegame soffriggi la cipolla e aggiungi le scaglie di zucchina. Fai saltare in padella finché sono un pò rosolate. Scola la pasta e condisci con le zucchine, l'olio e la ricotta fresca."
+  "recipe": "Cuoci la pasta normalmente in abbondante acqua salata. Lava le zucchine senza sbucciarle. Con l'aiuto di una grattugia sminuzza le zucchine in scaglie. A parte in un tegame soffriggi la cipolla e aggiungi le scaglie di zucchina. Fai saltare in padella finché sono un po' rosolate. Scola la pasta e condisci con le zucchine, l'olio e la ricotta fresca. Variante: le zucchine cotte si possono anche frullare con la ricotta per farne una crema, da scaldare un attimo in padella e aggiungere alla pasta scolata."
  },
  {
   "name": "Passato di verdure",
@@ -9352,6 +9352,7 @@
   "months_fresh": [
    1,
    2,
+   3,
    7,
    8,
    9,
@@ -9589,7 +9590,8 @@
   "months_fresh": [
    6,
    7,
-   8
+   8,
+   9
   ],
   "ingredients": [
    {

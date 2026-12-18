@@ -70,7 +70,7 @@ Cambusa Critica rinasce! Versione tutta nuova:
 • crei un menù sano e di stagione in pochi secondi, poi lo modifichi piatto per piatto
 • valutazione del menù con i consigli per migliorarlo
 • lista della spesa per tutto il campo o giorno per giorno
-• oltre 190 ricette con le dosi per il tuo gruppo
+• circa 200 ricette con le dosi per il tuo gruppo
 • condividi e stampi menù e spesa
 I menù salvati con la versione precedente vengono recuperati in automatico.
 </it-IT>
