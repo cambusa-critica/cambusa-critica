@@ -120,6 +120,11 @@ pagina dell'esecuzione, sezione **Artifacts**, alla voce `cambusa-critica-debug-
 - **Firma**: dal 16/12/2026 l'app usa la **Firma dell'app di Play**. Google custodisce la chiave di firma
   originale della 3.1; noi firmiamo i pacchetti solo con una **chiave di caricamento**, che Google può
   reimpostare se va persa. Nessuna chiave va **mai** nel repository (vedi `.gitignore`).
+  Impronte SHA-256 (verificate in Play Console il 18/12/2026, Protetto con Play → Firma dell'app):
+  - chiave di firma dell'app (custodita da Google, serve per `assetlinks.json`):
+    `A2:CD:B6:43:40:94:95:9A:CB:1E:C6:38:E6:7B:D8:88:57:0E:3B:54:AB:7F:9D:F6:9F:90:47:C4:C9:73:61:21`;
+  - chiave di caricamento (`release.yml` la stampa a ogni rilascio):
+    `C3:6F:11:56:B8:A4:49:00:75:BF:E5:96:CB:0E:98:28:55:C6:0D:1A:ED:5A:66:AD:C5:F1:64:20:A5:ED:A5:FE`.
 - **Rilascio**: il workflow `release.yml` (Actions → "Rilascio Android" → Run workflow, oppure un tag
   `v4.0.0`) produce l'AAB firmato con la chiave di caricamento. Il file si chiama `cambusa-critica-release-aab`
   e si carica a mano nella Play Console. Secrets richiesti: `CC_UPLOAD_KEYSTORE_B64` (archivio PKCS12, alias
