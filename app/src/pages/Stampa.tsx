@@ -5,7 +5,7 @@ import { vegAlternative, type VegFilter } from '../lib/dieta'
 import { normalizeGroup } from '../lib/dosi'
 import { dayDate, eligible } from '../lib/genera'
 import { BRANCA_LABEL, MEALS, recipeById, SLOTS, TEMPLATES, type MenuDay } from '../lib/menu'
-import { isNative, nativeShareFile } from '../lib/native'
+import { isNative, nativePrint, nativeShareFile } from '../lib/native'
 import { dayKcal, formatKcal, formatKg } from '../lib/nutrizione'
 import { euro, formatShopping, itemKg, SECTIONS, shoppingList, totalCost, type ShoppingItem } from '../lib/spesa'
 import type { Group } from '../lib/types'
@@ -83,10 +83,10 @@ function PrintDoc({ back, title, dates, days, group, dayLabel, vegOk }: {
           </div>
           {isNative ? (
             <>
-              <button className="primary" onClick={share}>Condividi come file</button>
+              <button className="primary" onClick={() => nativePrint(title).catch(share)}>Stampa o salva in PDF</button>{' '}
+              <button className="mini" onClick={share}>Condividi come pagina web</button>
               <p className="muted small">
-                Puoi salvarlo nei file o mandarlo per mail o WhatsApp. Aprendolo con il browser (Chrome) lo stampi o
-                lo salvi in PDF dal menù ⋮ → Condividi → Stampa.
+                Per avere un PDF scegli «Salva come PDF» al posto della stampante, in alto nella finestra di stampa.
               </p>
             </>
           ) : (

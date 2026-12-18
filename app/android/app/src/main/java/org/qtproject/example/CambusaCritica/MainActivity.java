@@ -8,6 +8,8 @@ public class MainActivity extends BridgeActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        // plugin dell'app (prima di super.onCreate, che avvia il bridge)
+        registerPlugin(StampaPlugin.class);
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
     }

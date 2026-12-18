@@ -1,4 +1,4 @@
-import { Capacitor, SystemBars, SystemBarsStyle, SystemBarType } from '@capacitor/core'
+import { Capacitor, registerPlugin, SystemBars, SystemBarsStyle, SystemBarType } from '@capacitor/core'
 
 /** true dentro l'app Android (Capacitor), false nel browser. */
 export const isNative = Capacitor.isNativePlatform()
@@ -68,4 +68,12 @@ export async function readLegacyConfig(): Promise<string | null> {
     return null
   }
   return walk('', 0)
+}
+
+/** Plugin dell'app Android (StampaPlugin.java): stampa la pagina con la finestra di stampa di Android. */
+const Stampa = registerPlugin<{ print(o: { title: string }): Promise<void> }>('Stampa')
+
+/** Nell'app Android: apre la finestra di stampa di sistema (stampante o «Salva come PDF») per la pagina mostrata. */
+export async function nativePrint(title: string) {
+  await Stampa.print({ title })
 }
