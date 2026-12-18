@@ -66,7 +66,7 @@ export default function MenuTabs({ title, days, group, storageKey, dayLabel, veg
             getText={() => tab === 'menu'
               ? menuText(`Menù: ${title}`, days, dayLabel, { vegetarians: (group.vegetariani ?? 0) > 0, vegOk })
               : shoppingText(`Spesa per ${tab === 'giorno' ? dayLabel(day) : `${title} (${days.length} giorni)`} · ${people} persone`, items, checked)} />
-          {/* pagina di stampa con menù e liste; nell'app Android, dove window.print() non funziona, si condivide come file */}
+          {/* pagina di stampa con menù e liste (nell'app Android stampa con il plugin Stampa) */}
           <Link className="tab print" to={printTo}>Stampa</Link>
         </div>
       </div>
