@@ -121,6 +121,15 @@ try {
     where = `${m} [condividi]`; await click('Condividi'); await sleep(100)
   }
 
+  // valutazione → «Mostra nel menù»: piatti evidenziati e giorni segnati; «Chiudi» toglie tutto
+  where = '/modelli/campo-estivo-segrate-s-bovio-lc [mostra nel menù]'; await visit('/modelli/campo-estivo-segrate-s-bovio-lc', 400)
+  await ev(`[...document.querySelectorAll('.criteri button.lbl')].find(b => b.innerText.includes('Carne rossa')).click()`); await sleep(150)
+  await click('Mostra nel menù'); await sleep(500)
+  if (!(await ev(`document.querySelectorAll('.dishes li.evid').length > 0 && document.querySelectorAll('.day-chip.marked').length > 0 && !!document.getElementById('evidenzia')`)))
+    errors.push(`${where}: i piatti con carne rossa non sono evidenziati`)
+  await click('Chiudi', '#evidenzia button'); await sleep(200)
+  if (await ev(`document.querySelectorAll('.dishes li.evid, .day-chip.marked, #evidenzia').length > 0`)) errors.push(`${where}: «Chiudi» non toglie l'evidenziazione`)
+
   // striscia dei giorni: "Un giorno" mostra una sola scheda, le frecce cambiano giorno, "Tutti" le rimostra
   await visit(models[0], 350); where = `${models[0]} [un giorno]`
   const nDays = await ev(`document.querySelectorAll('.day').length`)

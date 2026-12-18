@@ -4,8 +4,10 @@ import { evaluate, explain } from '../lib/valuta'
 import Icon from './Icon'
 
 /** Pagella del menù: punteggio su 100 e dettaglio dei 12 criteri della 3.1. */
-export default function Valutazione({ days, notes = [], monthOf }: {
+export default function Valutazione({ days, notes = [], monthOf, onShow }: {
   days: MenuDay[]
+  /** «Mostra nel menù»: evidenzia nel menù i piatti del criterio (o suggerisce cosa aggiungere) */
+  onShow?: (flag: string) => void
   notes?: { ok: boolean; text: string }[]
   /** mese di ogni giorno, se le date del campo sono note: attiva la penalità per i piatti fuori stagione */
   monthOf?: (day: number) => number
@@ -34,7 +36,16 @@ export default function Valutazione({ days, notes = [], monthOf }: {
               ) : <span className="lbl">{c.label}</span>}
               <span className="bar"><span style={{ width: `${(c.score / c.max) * 100}%` }} /></span>
               <span className="pts">{c.score}/{c.max}</span>
-              {open === c.flag && <span className="perche">{explain(c, days.length)}</span>}
+              {open === c.flag && (
+                <span className="perche">
+                  {explain(c, days.length)}
+                  {onShow && (
+                    <>{' '}<button className="linklike mostra" onClick={() => onShow(c.flag)}>
+                      {c.problem === 'troppo' ? 'Mostra nel menù' : 'Cosa posso aggiungere?'} ›
+                    </button></>
+                  )}
+                </span>
+              )}
             </li>
           ))}
           {e.season && e.season.points > 0 && (

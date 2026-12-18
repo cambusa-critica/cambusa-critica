@@ -2,7 +2,7 @@ import { Link } from 'react-router'
 import { RECIPES } from '../lib/data'
 import { vegAlternative, vegetarianOptions, vegKey } from '../lib/dieta'
 import { eligible, type MenuOptions } from '../lib/genera'
-import { MEALS, recipeById, SLOTS, type MenuDay, type Slot } from '../lib/menu'
+import { markedDays, MEALS, recipeById, SLOTS, type MenuDay, type Slot } from '../lib/menu'
 import type { RecipeNav } from '../lib/ricettaNav'
 import RepeatMenu from './RepeatMenu'
 import DayKcal from './DayKcal'
@@ -12,7 +12,10 @@ import Icon from './Icon'
 const NONE = ''
 
 /** Menù modificabile: ogni pasto è un menu a tendina con le ricette della sua categoria. */
-export default function EditableMenu({ name, storageId, days, opts, dayLabel, dayShort, today, monthOf, onChange, onRepeat, onRegenerateDay }: {
+export default function EditableMenu({ name, storageId, days, opts, dayLabel, dayShort, today, monthOf, onChange, onRepeat, onRegenerateDay, highlight, jump }: {
+  /** gruppo alimentare da evidenziare nei piatti («Mostra nel menù») */
+  highlight?: { flag: string; label: string }
+  jump?: { day: number; key: number }
   /** nome del menù, per il pulsante "Torna al menù" della ricetta */
   name: string
   /** per ricordare il giorno scelto nella striscia dei giorni */
@@ -37,7 +40,8 @@ export default function EditableMenu({ name, storageId, days, opts, dayLabel, da
   const nav = (people: number): RecipeNav => ({ back: 'Torna al menù', menu: name, group: opts.group, people })
 
   return (
-    <DaysView id={storageId} count={days.length} short={dayShort} today={today} render={(show) => (
+    <DaysView id={storageId} count={days.length} short={dayShort} today={today}
+      marked={highlight ? markedDays(days, highlight.flag) : undefined} jump={jump} render={(show) => (
     <div className="days">
       {days.map((day, i) => show(i) && (
         <section key={i} id={`giorno-${i}`} className={`day panel${i === today ? ' today' : ''}`}>
@@ -65,7 +69,7 @@ export default function EditableMenu({ name, storageId, days, opts, dayLabel, da
                     ? vegAlternative(days, i, s.key, (r, d) => eligible(r, opts, monthOf(d)))
                     : undefined
                   return (
-                    <div key={s.key} className="slot">
+                    <div key={s.key} className={`slot${highlight && current?.flags.includes(highlight.flag) ? ' evid' : ''}`}>
                       {slots.length > 1 || s.label !== m.label
                         ? <label className="slot-lbl" htmlFor={`d${i}-${s.key}`}>{s.label}</label>
                         : null}
@@ -89,6 +93,7 @@ export default function EditableMenu({ name, storageId, days, opts, dayLabel, da
                           <RepeatMenu dish={current.name} onRepeat={(mode) => onRepeat(i, s.key, mode)} />
                         )}
                       </div>
+                      {highlight && current?.flags.includes(highlight.flag) && <em className="evid-tag no-print">{highlight.label.toLowerCase()}</em>}
                       <span className="print-only">{current?.name}</span>
                       {veg > 0 && current && (() => {
                         if (!alt && days[i][vegKey(s.key)] === undefined) return null

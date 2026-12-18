@@ -35,6 +35,11 @@ nella direzione opposta.
 Con le nuove soglie i menù modello prenderebbero voti un po' più bassi (soprattutto per il pesce).
 
 - [x] **Deciso (14/12/2026)**: applicata la proposta. Dove serviva un gradino intermedio: pesce ≥ 1 → 3 punti, formaggio ≤ 5 → 3 punti, uova ≤ 5 → 5 punti.
+- [x] **Deciso (19/12/2026)**: per i criteri "al massimo" (carne rossa, carne bianca, dolci, uova, formaggio,
+  affettati, patate) si conta sui giorni veri e, nei campi di una settimana o meno, il totale si confronta
+  direttamente con il limite settimanale. Prima si contava su (giorni − 1) anche qui: 1 carne rossa in 4 giorni
+  prendeva 0/10, 2 in 7 giorni 0/10. Ora 1 in 4 o 7 giorni prende 10/10, 2 in 7 giorni 5/10. I criteri "almeno"
+  (frutta, verdura, legumi, pesce, cereali integrali) restano su (giorni − 1), come nella 3.1.
   Voti dei menù modello con le nuove soglie: 70-95. Il generatore ora sceglie il migliore tra 30 menù candidati (voti tipici 85-95).
 - [ ] Da fare: verificare le frequenze sul testo ufficiale CREA 2018.
 - [x] **Tolleranza per gli affettati** (decisa il 15/12/2026): al campo i panini con affettato per le gite
@@ -153,6 +158,43 @@ critica).
 | Bocconcini di pollo con burgul | piatto unico | togliere il vino bianco (al suo posto brodo vegetale); burgul da 40 a ~70 g a persona; olive taggiasche e pomodorini in grammi; capperi 1 cucchiaino; contiene glutine | mag-set (pomodorini) |
 | Crocchette di patate e cavolfiore | contorno (o secondo con più uova e parmigiano) | serve il forno; dosi per ~4 persone (500 g patate, 350 g cavolfiore, 2 uova, 30 g cipolla, 10 ml olio); valutare pan grattato per la panatura | set-mar |
 | Pennette al pesto di zucchine | primo | **manca la pasta** tra gli ingredienti (~80 g a persona); "Philadelphia" → formaggio fresco spalmabile; dosi per ~4 persone | mag-ott |
+
+Dosi **a persona per la dose di base** dell'app (bambina di 10 anni, L/C; l'app le moltiplica per 1,3 per E/G e
+adulti, 1,4 per R/S), ricalibrate sulle ricette simili già presenti. Le dosi originali sono tra parentesi.
+
+**Minestra con broccoli** (primo, 20 min, ott–mar; originale per 2–3 persone)
+broccolo romano 80 g (300 g) · spaghetti spezzati 50 g (120 g) · passata di pomodoro 30 g (100 g) · aglio 0,2
+spicchio (1) · olio EVO 5 ml (mancava) · acqua 400 ml (1,5 l) · parmigiano 5 g (q.b.) · sale 0,3 g · pepe q.b.
+Pulire il broccolo: staccare le cimette dal tronco centrale e lavarle. Soffriggere l'aglio schiacciato nell'olio,
+aggiungere la passata, salare e pepare. Aggiungere le cimette e l'acqua; quando il broccolo è morbido schiacciarlo
+grossolanamente con una forchetta. Aggiungere gli spaghetti spezzati e ultimare la cottura. Servire con il
+parmigiano, se piace.
+
+**Bocconcini di pollo con burgul** (piatto unico, 30 min, mag–set; originale per 4 persone)
+pollo a bocconcini 80 g (500 g) · burgul 70 g (160 g) · pomodorini 50 g (16) · olive taggiasche 8 g (16) ·
+capperi 1 g (1 cucchiaino) · farina 8 g (q.b.) · aglio 0,2 spicchio (1) · olio EVO 6 ml (q.b.) · brodo vegetale
+q.b. (al posto del vino bianco) · erbe aromatiche q.b. · acqua per il burgul 140 ml · sale 0,5 g
+Cuocere il burgul nell'acqua salata secondo le indicazioni della confezione. Scaldare metà dell'olio in una
+padella larga, infarinare il pollo e rosolarlo da tutti i lati a fuoco medio-alto. Salare, aggiungere l'aglio
+tritato, bagnare con un po' di brodo e aggiungere le erbe aromatiche; cuocere 5–6 minuti e tenere da parte. Nella
+stessa padella saltare i pomodorini tagliati a metà con l'olio rimasto, aggiungere capperi e olive e cuocere
+10–15 minuti, bagnando con brodo se serve. Rimettere il pollo e cuocere altri 5 minuti a fuoco basso. Servire con
+il burgul.
+
+**Crocchette di patate e cavolfiore** (contorno; con più uova e parmigiano anche secondo; 80 min, set–mar; serve il
+forno; originale per circa 4 persone)
+patate 100 g (500 g) · cavolfiore 70 g (350 g) · uova 0,3 (2) · cipolla 8 g (30 g) · pan grattato 5 g (proposta) ·
+olio EVO 3 ml (10 ml) · acqua per lessare 300 ml · sale 0,5 g
+Lessare separatamente patate e cavolfiore. Schiacciarli e unire la cipolla tritata finemente, le uova e il sale.
+Lavorare l'impasto e formare le crocchette; passarle nel pan grattato e disporle su una teglia con carta da forno,
+spennellate con l'olio. Cuocere in forno a 220 °C per circa 20 minuti, girandole a metà cottura.
+
+**Pennette al pesto di zucchine** (primo, 20 min, mag–ott; originale per circa 4 persone)
+pennette 70 g (mancavano) · zucchine 70 g (300 g) · formaggio fresco spalmabile 20 g (100 g di "Philadelphia") ·
+parmigiano 5 g (50 g) · olio EVO 5 ml (q.b.) · aglio 0,1 spicchio, facoltativo · acqua 700 ml · sale 0,4 g · pepe q.b.
+Tagliare le zucchine a rondelle e lessarle in acqua salata; appena cotte scolarle bene. Frullarle con il formaggio
+spalmabile, il parmigiano, l'olio, sale, pepe e, se piace, l'aglio. Cuocere le pennette nell'acqua salata,
+scolarle e condirle con il pesto.
 
 - [ ] Provarle al campo o in sede e decidere quali inserire.
 

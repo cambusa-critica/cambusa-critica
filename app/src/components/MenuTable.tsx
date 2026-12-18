@@ -1,6 +1,6 @@
 import { Link } from 'react-router'
 import { vegAlternative, type VegFilter } from '../lib/dieta'
-import { MEALS, recipeById, SLOTS, type MenuDay } from '../lib/menu'
+import { markedDays, MEALS, recipeById, SLOTS, type MenuDay } from '../lib/menu'
 import type { RecipeNav } from '../lib/ricettaNav'
 import type { Group } from '../lib/types'
 import DayKcal from './DayKcal'
@@ -8,7 +8,10 @@ import DaysView from './DaysView'
 import Icon from './Icon'
 
 /** Menu giorno per giorno: una scheda per giorno con colazione, pranzo, merenda e cena. */
-export default function MenuTable({ name, group, days, vegOk, dayLabel, dayShort, today, storageId }: {
+export default function MenuTable({ name, group, days, vegOk, dayLabel, dayShort, today, storageId, highlight, jump }: {
+  /** gruppo alimentare da evidenziare nei piatti («Mostra nel menù») */
+  highlight?: { flag: string; label: string }
+  jump?: { day: number; key: number }
   /** nome del menù e gruppo: la ricetta aperta da qui ne usa le dosi e ha "Torna al menù" */
   name: string
   group: Group
@@ -26,7 +29,8 @@ export default function MenuTable({ name, group, days, vegOk, dayLabel, dayShort
   const vegetarians = veg > 0
   const nav = (people: number): RecipeNav => ({ back: 'Torna al menù', menu: name, group, people })
   return (
-    <DaysView id={storageId ?? name} count={days.length} short={dayShort ?? ((i) => `G${i + 1}`)} today={today} render={(show) => (
+    <DaysView id={storageId ?? name} count={days.length} short={dayShort ?? ((i) => `G${i + 1}`)} today={today}
+      marked={highlight ? markedDays(days, highlight.flag) : undefined} jump={jump} render={(show) => (
       <div className="days">
         {days.map((day, i) => show(i) && (
           <section key={i} id={`giorno-${i}`} className={`day panel${i === today ? ' today' : ''}`}>
@@ -46,9 +50,10 @@ export default function MenuTable({ name, group, days, vegOk, dayLabel, dayShort
                     {dishes.map(({ s, r }) => {
                       const alt = vegetarians ? vegAlternative(days, i, s.key, vegOk) : undefined
                       return (
-                        <li key={s.key}>
+                        <li key={s.key} className={highlight && r!.flags.includes(highlight.flag) ? 'evid' : undefined}>
                           <Link className="dish" to={`/ricette/${r!.id}`} state={nav(alt ? group.persone - veg : group.persone)}>
-                            <span>{r!.name}</span><span className="chev" aria-hidden="true">›</span>
+                            <span>{r!.name}{highlight && r!.flags.includes(highlight.flag) && <em className="evid-tag">{highlight.label.toLowerCase()}</em>}</span>
+                            <span className="chev" aria-hidden="true">›</span>
                           </Link>
                           {alt && (
                             <Link className="dish veg" to={`/ricette/${alt.id}`} state={nav(Math.min(veg, group.persone))}

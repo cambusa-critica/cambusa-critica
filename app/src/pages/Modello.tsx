@@ -3,6 +3,8 @@ import GroupForm from '../components/GroupForm'
 import MenuTable from '../components/MenuTable'
 import MenuTabs from '../components/MenuTabs'
 import Valutazione from '../components/Valutazione'
+import Evidenzia from '../components/Evidenzia'
+import { useEvidenzia } from '../lib/useEvidenzia'
 import { BRANCA_LABEL, SLOTS, TEMPLATES } from '../lib/menu'
 import { addMenu, seasonStart } from '../lib/mioMenu'
 import type { Group, Recipe } from '../lib/types'
@@ -18,6 +20,7 @@ export default function Modello() {
     branca: t?.branca ?? 'eg', activity: t?.activity ?? 1, persone: 20,
   })
   const g = normalizeGroup(stored)
+  const ev = useEvidenzia(`modello-${id}`, t?.days ?? [])
 
   if (!t) {
     return (
@@ -62,11 +65,13 @@ export default function Modello() {
           <h2>Il tuo gruppo</h2>
           <GroupForm value={g} onChange={setG} />
         </section>
-        <Valutazione days={t.days} />
+        <Valutazione days={t.days} onShow={ev.show} />
       </div>
 
       <MenuTabs title={`${t.nome} ${BRANCA_LABEL[t.branca]}`} printTo={`/modelli/${t.id}/stampa`} days={t.days} group={g} vegOk={vegOk} storageKey={`modello-${t.id}`} dayLabel={(i) => `Giorno ${i + 1}`}>
-        <MenuTable name={`${t.nome} ${BRANCA_LABEL[t.branca]}`} group={g} days={t.days} vegOk={vegOk} />
+        {ev.c && <Evidenzia c={ev.c} modello ok={vegOk} onClose={ev.close} />}
+        <MenuTable name={`${t.nome} ${BRANCA_LABEL[t.branca]}`} group={g} days={t.days} vegOk={vegOk}
+          highlight={ev.highlight} jump={ev.jump} />
       </MenuTabs>
     </article>
   )

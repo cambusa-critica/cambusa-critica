@@ -82,6 +82,32 @@ describe('evaluate', () => {
   })
 })
 
+describe('criteri "al massimo" nei campi brevi', () => {
+  const rossa = RECIPES.find((r) => r.category === 'secondo' && r.flags.includes('CARNEROSSA') && r.ingredients.length > 0)!.id
+  const pasta = RECIPES.find((r) => r.category === 'primo' && !r.flags.includes('CARNEROSSA') && r.ingredients.length > 0)!.id
+  const kPrimo = SLOTS.find((s) => s.category === 'primo')!.key
+  const kSecondo = SLOTS.find((s) => s.category === 'secondo')!.key
+  const camp = (n: number, red: number) =>
+    Array.from({ length: n }, (_, i) => ({ [kPrimo]: pasta, [kSecondo]: i < red ? rossa : null }))
+  const cr = (n: number, red: number) => evaluate(camp(n, red) as never)!.criteria.find((c) => c.flag === 'CARNEROSSA')!
+  it('1 carne rossa in 4 o 7 giorni ha il massimo', () => {
+    expect(cr(4, 1).score).toBe(10)
+    expect(cr(7, 1).score).toBe(10)
+  })
+  it('2 in una settimana tolgono metà punti, non tutti', () => {
+    expect(cr(7, 2).score).toBe(5)
+    expect(cr(4, 2).score).toBe(5)
+  })
+  it('nei campi lunghi conta la media settimanale', () => {
+    expect(cr(14, 2).score).toBe(10)
+    expect(cr(14, 3).score).toBe(5)
+  })
+  it('la spiegazione non ripete la media quando coincide col totale', () => {
+    expect(explain(cr(4, 3), 4)).toMatch(/^3 volte in 4 giorni\. Consigliato/)
+    expect(explain(cr(14, 6), 14)).toMatch(/circa 3 a settimana/)
+  })
+})
+
 describe('controlli di stagione e pane integrale', () => {
   it('un menù generato con "solo di stagione" non ha piatti fuori stagione', async () => {
     const { outOfSeason, daysWithoutWholegrain } = await import('./valuta')
@@ -150,7 +176,7 @@ describe('spiegazione dei criteri senza punteggio pieno', () => {
     const f = crit('FORMAGGIO')
     expect(f.score).toBe(0)
     expect(f.problem).toBe('troppo')
-    expect(explain(f, 5)).toBe('10 volte in 5 giorni, circa 17,5 a settimana. Consigliato: al massimo 3 a settimana. '
+    expect(explain(f, 5)).toBe('10 volte in 5 giorni. Consigliato: al massimo 3 a settimana. '
       + 'Lo trovi in: Pasta agli aromi (g. 1, 2, 3, 4, 5), Caprese (g. 1, 2, 3, 4, 5).')
   })
   it('troppo poco: dice quante volte e quante ne servono, senza elenco di piatti', () => {

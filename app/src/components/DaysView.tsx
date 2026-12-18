@@ -6,7 +6,11 @@ import { useStored } from '../lib/useStored'
  * scelta tra "tutti i giorni" (un'unica pagina da scorrere) e "un giorno alla volta" (con ← →).
  * Le schede dei giorni devono avere id `giorno-N`.
  */
-export default function DaysView({ id, count, short, today, render }: {
+export default function DaysView({ id, count, short, today, marked, jump, render }: {
+  /** giorni da segnare con un pallino nella striscia (es. con piatti evidenziati) */
+  marked?: number[]
+  /** porta a questo giorno quando cambia `key` */
+  jump?: { day: number; key: number }
   /** per ricordare il giorno scelto quando si torna da una ricetta */
   id: string
   count: number
@@ -85,6 +89,15 @@ export default function DaysView({ id, count, short, today, render }: {
     } else scrollToDay(i)
   }
 
+  // «Mostra nel menù»: si va al primo giorno con un piatto evidenziato
+  useEffect(() => {
+    if (!jump) return
+    requestAnimationFrame(() => goTo(jump.day))
+    // poi fino al primo piatto evidenziato di quel giorno, al centro dello schermo
+    const t = setTimeout(() => document.querySelector(`#giorno-${jump.day} .evid`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 450)
+    return () => clearTimeout(t)
+  }, [jump?.key]) // eslint-disable-line react-hooks/exhaustive-deps
+
   if (count <= 1) return <>{render(() => true)}</>
   return (
     <>
@@ -92,7 +105,7 @@ export default function DaysView({ id, count, short, today, render }: {
         <div className="day-chips" ref={chips} role="tablist" aria-label="Giorni del menù">
           {Array.from({ length: count }, (_, i) => (
             <button key={i} role="tab" aria-selected={i === current}
-              className={`day-chip${i === current ? ' on' : ''}${i === today ? ' today' : ''}`}
+              className={`day-chip${i === current ? ' on' : ''}${i === today ? ' today' : ''}${marked?.includes(i) ? ' marked' : ''}`}
               title={i === today ? 'Oggi' : undefined} onClick={() => goTo(i)}>
               {short(i)}
             </button>

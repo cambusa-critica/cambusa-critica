@@ -99,3 +99,8 @@ export function repeatDish(days: MenuDay[], i: number, slot: string, mode: 'tutt
     return next
   })
 }
+
+/** Giorni (da 0) con almeno un piatto del gruppo alimentare `flag`, per segnarli nella striscia dei giorni. */
+export function markedDays(days: MenuDay[], flag: string): number[] {
+  return days.flatMap((d, i) => (SLOTS.some((s) => recipeById(d[s.key])?.flags.includes(flag)) ? [i] : []))
+}

@@ -517,3 +517,18 @@ article.editing { padding-bottom: 3rem; }
 .dosi-form { margin-top: .6rem; border-top: 1px solid var(--line); padding-top: .6rem; display: grid; gap: .4rem; justify-items: start; }
 .dosi-form .form { width: 100%; }
 .diet-tags .tag:not(.ok):not(.warn) { background: #e8e2d2; color: var(--ink); }
+
+/* «Mostra nel menù» dalla valutazione: piatti evidenziati, giorni segnati e riquadro sopra il menù */
+.evidenzia { display: flex; gap: .6rem 1rem; align-items: flex-start; justify-content: space-between; flex-wrap: wrap;
+  background: #fdf0e1; border: 1px solid #efc896; border-radius: var(--radius); padding: .6rem .9rem; margin: .6rem 0; }
+.evidenzia p { margin: 0; flex: 1 1 16rem; }
+.evidenzia .linklike { font-weight: 600; }
+.dishes li.evid > .dish, .slot.evid { box-shadow: inset 3px 0 0 #d9822b; background: #fdf0e1; border-radius: 6px; }
+.slot.evid { padding: .2rem .4rem; }
+.evid-tag { font-style: normal; font-size: .72rem; font-weight: 600; color: #a2561a; background: #fbe0c2;
+  border-radius: 999px; padding: .05rem .45rem; margin-left: .4rem; white-space: nowrap; }
+.slot .evid-tag { display: inline-block; margin: .2rem 0 0; }
+.day-chip.marked { position: relative; }
+.day-chip.marked::after { content: ''; position: absolute; top: 3px; right: 3px; width: 7px; height: 7px;
+  border-radius: 50%; background: #d9822b; }
+.perche .mostra { font-weight: 600; white-space: nowrap; }
