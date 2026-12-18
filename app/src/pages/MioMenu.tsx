@@ -117,7 +117,7 @@ export default function MioMenu() {
             onChange={(e) => e.target.value && update({ opts: { ...m.opts, start: e.target.value } })} />
         </label>{' '}
         {m.days.length} giorni, da {fmtDay(dayDate(m.opts.start, 0))} a {fmtDay(last)} · {people} persone
-        {!m.opts.ele && ' · senza forno/elettricità'}
+        {!m.opts.ele && ' · senza forno'}
       </p>
 
       <div className="grid2">

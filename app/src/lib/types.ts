@@ -14,7 +14,7 @@ export interface Recipe {
   name: string
   category: Category
   flags: string[]
-  /** 1 = serve forno/elettricità */
+  /** 1 = serve il forno (nella 3.1: forno/elettricità; dal 19/12/2026 solo forno, frullatore e passaverdura hanno un'alternativa a mano) */
   ele: number
   /** 1 = adatta alla route (cucina da campo minimale) */
   route: number

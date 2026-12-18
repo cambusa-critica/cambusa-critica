@@ -40,7 +40,7 @@ describe('generateMenu', () => {
     })
   }
 
-  it('senza elettricità non propone ricette che la richiedono', () => {
+  it('senza forno non propone ricette che lo richiedono', () => {
     const days = generateMenu({ ...base, ele: false }, 7)
     for (const d of days) for (const id of Object.values(d)) expect(recipeById(id)?.ele ?? 0).toBe(0)
   })

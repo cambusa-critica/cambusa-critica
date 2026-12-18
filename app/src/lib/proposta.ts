@@ -78,7 +78,7 @@ export function proposalText(p: Proposal): string {
     p.recipe.trim(),
     '',
     `Tempo di preparazione: ${p.time_min ? `${p.time_min} minuti` : 'non indicato'}`,
-    `Serve forno/elettricità: ${p.oven ? 'sì' : 'no'} · Adatta alla route: ${p.route ? 'sì' : 'no'}`,
+    `Serve il forno: ${p.oven ? 'sì' : 'no'} · Adatta alla route: ${p.route ? 'sì' : 'no'}`,
     `Stagionalità: ${months}`,
     `Contiene: ${p.flags.length ? p.flags.map((f) => FOOD_GROUPS.find((g) => g.flag === f)?.label ?? f).join(', ') : 'non indicato'}`,
     p.author.trim() && `Proposta da: ${p.author.trim()}`,

@@ -8,7 +8,7 @@ export interface MenuOptions {
   /** data di inizio, formato AAAA-MM-GG */
   start: string
   days: number
-  /** in cucina ci sono forno ed elettricità */
+  /** in cucina c'è il forno */
   ele: boolean
   /** solo frutta e verdura di stagione */
   fresco: boolean
@@ -49,7 +49,7 @@ const TRAPPER = byName('primo', 'Pranzo Trapper')
 const PANE_BIANCO = byName('pane', 'Pane bianco')
 const PANE_INTEGRALE = byName('pane', 'Pane integrale')
 
-/** Le esclusioni della 3.1: forno/elettricità, stagionalità, route. */
+/** Le esclusioni della 3.1: forno, stagionalità, route. */
 export function eligible(r: Recipe, o: MenuOptions, month: number, ignoreSeason = false): boolean {
   return (
     r.auto &&

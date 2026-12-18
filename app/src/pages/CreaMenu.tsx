@@ -133,7 +133,7 @@ export default function CreaMenu() {
 
         <Step {...stepProps(2)} title="Cucina e preferenze">
           <div className="checks">
-            <label><input type="checkbox" checked={o.ele} onChange={(e) => set({ ele: e.target.checked })} /> In cucina ci sono forno ed elettricità</label>
+            <label><input type="checkbox" checked={o.ele} onChange={(e) => set({ ele: e.target.checked })} /> In cucina c'è il forno</label>
             <label><input type="checkbox" checked={o.fresco} onChange={(e) => set({ fresco: e.target.checked })} /> Solo frutta e verdura di stagione</label>
             <label><input type="checkbox" checked={o.integrale} onChange={(e) => set({ integrale: e.target.checked })} /> Pane integrale a cena</label>
             {o.group.branca === 'eg' && (

@@ -87,7 +87,7 @@ export default function Proponi() {
           <input type="text" inputMode="numeric" value={p.time_min} onChange={(e) => set({ time_min: e.target.value.replace(/\D/g, '') })} />
         </label>
         <div className="checks">
-          <label><input type="checkbox" checked={p.oven} onChange={(e) => set({ oven: e.target.checked })} /> Serve il forno o l'elettricità</label>
+          <label><input type="checkbox" checked={p.oven} onChange={(e) => set({ oven: e.target.checked })} /> Serve il forno</label>
           <label><input type="checkbox" checked={p.route} onChange={(e) => set({ route: e.target.checked })} /> Adatta alla route</label>
         </div>
 

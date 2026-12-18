@@ -309,3 +309,15 @@ l'app dalle sue finalità. Possibili paletti, se si decide di farlo:
 - [x] Flag VERDURE e VERDURA uniformati (prima la verdura non veniva contata in una ricetta)
 - [x] Reparti della spesa per i 45 ingredienti che finivano in "Altro"; acqua esclusa dalla spesa
 - [x] "Pane grattugiato" unificato con "Pan grattato"
+
+## Ricette fuori dal menù automatico e forno (19/12/2026)
+
+- [x] **Solo a mano** (restano tra le ricette e nei menu a tendina, ma il menù automatico non le propone): Lasagne
+  di ragù con carni bianche, Tortino di nasello, Polenta e brasato, Arrosto di tacchino, Involtini di tacchino,
+  Falafel, Hamburger vegetariano, Mozzarella in carrozza, Cotoletta di sogliola, Baccalà con ceci, Caponata,
+  Gazpacho, Pane bianco e integrale fatti in casa, Focaccia rustica, Insalata di verza. Motivo: fattibilità per
+  gruppi grandi (preparazioni pezzo per pezzo, cotture lunghe, ammollo, costo).
+- [x] **Forno**: il segno della 3.1 voleva dire "forno o elettricità"; ora vuol dire solo **forno**. Tolto da
+  Pasta in bianco (era un errore), Pasta agli aromi, Pasta al pesto di rughetta, Passato di verdure, Gazpacho e
+  Falafel, con l'alternativa a mano scritta nel procedimento (passaverdura, mezzaluna, luogo fresco).
+- [ ] Risotti (9): valutare se tenerne nel menù automatico solo 3-4 (per 30 persone sono impegnativi).

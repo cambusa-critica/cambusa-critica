@@ -59,7 +59,7 @@ export default function Ricetta() {
       <h1>{r.name}</h1>
       <p className="meta">{CATEGORIES.find((c) => c.id === r.category)?.label}</p>
       <div className="diet-tags">
-        {r.ele === 1 && <span className="tag">Serve forno o elettricità</span>}
+        {r.ele === 1 && <span className="tag">Serve il forno</span>}
         {r.route === 1 && <span className="tag">Adatta alla route</span>}
         {veg && <span className="tag ok">Vegetariana</span>}
         {isGlutenFree(r) && <span className="tag ok">Senza glutine</span>}
