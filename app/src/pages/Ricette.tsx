@@ -71,7 +71,7 @@ export default function Ricette() {
           ))}
         </div>
         <div className="toggles">
-          <label><input type="checkbox" checked={f.noOven} onChange={(e) => set({ noOven: e.target.checked })} /> Senza forno/elettricità</label>
+          <label><input type="checkbox" checked={f.noOven} onChange={(e) => set({ noOven: e.target.checked })} /> Senza forno</label>
           <label><input type="checkbox" checked={f.route} onChange={(e) => set({ route: e.target.checked })} /> Adatte alla route</label>
           <label><input type="checkbox" checked={f.seasonNow} onChange={(e) => set({ seasonNow: e.target.checked })} /> Di stagione ora</label>
           <label><input type="checkbox" checked={f.veg} onChange={(e) => set({ veg: e.target.checked })} /> Vegetariane</label>
@@ -95,7 +95,7 @@ export default function Ricette() {
               <span className="meta">
                 {CATEGORIES.find((c) => c.id === r.category)?.label}
                 {r.time_min > 0 && ` · ${r.time_min} min`}
-                {r.ele === 1 && ' · forno/elettricità'}
+                {r.ele === 1 && ' · forno'}
               </span>
             </Link>
           </li>

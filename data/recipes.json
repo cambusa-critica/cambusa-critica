@@ -685,9 +685,9 @@
   "flags": [
    "VERDURA"
   ],
-  "ele": 1,
+  "ele": 0,
   "route": 0,
-  "auto": true,
+  "auto": false,
   "time_min": 30,
   "calorie": null,
   "months_fresh": [
@@ -748,7 +748,7 @@
     "unit": "ml"
    }
   ],
-  "recipe": "Mettere tutto nel frullatore, poi in frigo per almeno mezz'ora. Servire bello fresco."
+  "recipe": "Frullare tutto insieme (con il frullatore, oppure passando le verdure al passaverdura dopo averle tritate finemente), poi lasciare in fresco per almeno mezz'ora. Servire bello fresco."
  },
  {
   "name": "Gnocchi al pomodoro",
@@ -999,7 +999,7 @@
    "PASTA",
    "CEREALI"
   ],
-  "ele": 1,
+  "ele": 0,
   "route": 1,
   "auto": true,
   "time_min": 45,
@@ -1055,7 +1055,7 @@
    "CEREALI",
    "FORMAGGIO"
   ],
-  "ele": 1,
+  "ele": 0,
   "route": 1,
   "auto": true,
   "time_min": 45,
@@ -1465,7 +1465,7 @@
    "PASTA",
    "CEREALI"
   ],
-  "ele": 1,
+  "ele": 0,
   "route": 0,
   "auto": true,
   "time_min": 60,
@@ -1536,7 +1536,7 @@
     "unit": "gr"
    }
   ],
-  "recipe": "Per il pesto: macinare assieme i semi di zucca e girasole con parmigiano, pecorino e foglie di rughetta; aggiungere olio a filo e sale. Cuocere la pasta in abbondante acqua salata. Scolarla e condire con il pesto."
+  "recipe": "Per il pesto: macinare assieme i semi di zucca e girasole con parmigiano, pecorino e foglie di rughetta (nel frullatore, oppure tritando tutto finemente con la mezzaluna); aggiungere olio a filo e sale. Cuocere la pasta in abbondante acqua salata. Scolarla e condire con il pesto."
  },
  {
   "name": "Pasta al pomodoro",
@@ -1961,7 +1961,7 @@
    "MINESTRA",
    "VERDURA"
   ],
-  "ele": 1,
+  "ele": 0,
   "route": 0,
   "auto": true,
   "time_min": 60,
@@ -2819,7 +2819,7 @@
   ],
   "ele": 0,
   "route": 0,
-  "auto": true,
+  "auto": false,
   "time_min": 90,
   "calorie": null,
   "months_fresh": [
@@ -2884,7 +2884,7 @@
   ],
   "ele": 0,
   "route": 0,
-  "auto": true,
+  "auto": false,
   "time_min": 60,
   "calorie": null,
   "months_fresh": [
@@ -3002,7 +3002,7 @@
   ],
   "ele": 0,
   "route": 0,
-  "auto": true,
+  "auto": false,
   "time_min": 45,
   "calorie": null,
   "months_fresh": [
@@ -3177,9 +3177,9 @@
    "LEGUMI",
    "PATATE"
   ],
-  "ele": 1,
+  "ele": 0,
   "route": 0,
-  "auto": true,
+  "auto": false,
   "time_min": 45,
   "calorie": null,
   "months_fresh": [
@@ -3253,7 +3253,7 @@
     "unit": "gr"
    }
   ],
-  "recipe": "Ammollare i ceci il giorno prima, pelare le patate e la cipolla; quindi frullare insieme tutti gli ingredienti a crudo. Lasciare riposare in frigorifero almeno 15 minuti. Scaldare l'olio e friggervi le polpettine ottenute dal composto. Per eliminare l'olio in eccesso, asciugarle su carta assorbente. "
+  "recipe": "Ammollare i ceci il giorno prima, pelare le patate e la cipolla; quindi frullare insieme tutti gli ingredienti a crudo. Lasciare riposare in un luogo fresco almeno 15 minuti. Scaldare l'olio e friggervi le polpettine ottenute dal composto. Per eliminare l'olio in eccesso, asciugarle su carta assorbente. "
  },
  {
   "name": "Fave in umido",
@@ -3627,7 +3627,7 @@
   ],
   "ele": 0,
   "route": 0,
-  "auto": true,
+  "auto": false,
   "time_min": 60,
   "calorie": null,
   "months_fresh": [
@@ -3763,7 +3763,7 @@
   ],
   "ele": 0,
   "route": 0,
-  "auto": true,
+  "auto": false,
   "time_min": 45,
   "calorie": null,
   "months_fresh": [
@@ -4077,7 +4077,7 @@
   ],
   "ele": 0,
   "route": 0,
-  "auto": true,
+  "auto": false,
   "time_min": 30,
   "calorie": null,
   "months_fresh": [
@@ -4800,7 +4800,7 @@
   ],
   "ele": 1,
   "route": 0,
-  "auto": true,
+  "auto": false,
   "time_min": 90,
   "calorie": null,
   "months_fresh": [
@@ -5078,7 +5078,7 @@
   ],
   "ele": 0,
   "route": 1,
-  "auto": true,
+  "auto": false,
   "time_min": 60,
   "calorie": null,
   "months_fresh": [
@@ -5872,7 +5872,7 @@
   ],
   "ele": 0,
   "route": 1,
-  "auto": true,
+  "auto": false,
   "time_min": 30,
   "calorie": null,
   "months_fresh": [
@@ -7194,7 +7194,7 @@
   ],
   "ele": 0,
   "route": 0,
-  "auto": true,
+  "auto": false,
   "time_min": 60,
   "calorie": 553,
   "months_fresh": [
@@ -8612,7 +8612,7 @@
   ],
   "ele": 0,
   "route": 0,
-  "auto": true,
+  "auto": false,
   "time_min": 90,
   "calorie": 475,
   "months_fresh": [
@@ -9762,7 +9762,7 @@
   ],
   "ele": 1,
   "route": 0,
-  "auto": true,
+  "auto": false,
   "time_min": 0,
   "calorie": null,
   "months_fresh": [
@@ -9817,7 +9817,7 @@
   ],
   "ele": 1,
   "route": 0,
-  "auto": true,
+  "auto": false,
   "time_min": 0,
   "calorie": null,
   "months_fresh": [
@@ -9872,7 +9872,7 @@
   ],
   "ele": 1,
   "route": 0,
-  "auto": true,
+  "auto": false,
   "time_min": 0,
   "calorie": null,
   "months_fresh": [

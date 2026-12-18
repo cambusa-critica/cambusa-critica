@@ -28,7 +28,7 @@ export interface MenuTemplate {
   stagione: string
   descrizione: string
   activity: Activity
-  /** come nella 3.1: 0 = c'è forno/elettricità, 1 = no */
+  /** come nella 3.1: 0 = c'è il forno, 1 = no */
   ele: number
   mese_min?: number
   mese_max?: number
