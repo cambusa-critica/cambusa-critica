@@ -11002,5 +11002,229 @@
   ],
   "recipe": "Avvolgere la patata nella carta stagnola e seppellirla nella brace per circa 30 minuti. Preparare l'impasto per il pane miscelando la farina e il sale con acqua (quanto basta) fino a ottenere un impasto di consistenza appropriata. Avvolgere la pasta di pane intorno a spiedini e cuocerla sulla brace. Tagliare le verdure e il provolone a cubetti e alternarli su spiedini da cuocere sulla brace (il provolone va messo sul fuoco solo per pochi minuti, finché non si ammorbidisce).",
   "nota_stagione": "Per gli spiedini usa le verdure di stagione che trovi."
+ },
+ {
+  "name": "Minestra con broccoli",
+  "category": "primo",
+  "flags": [
+   "MINESTRA",
+   "VERDURA"
+  ],
+  "ele": 0,
+  "route": 1,
+  "auto": true,
+  "time_min": 30,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "broccoli",
+    "dose": 90,
+    "unit": "gr"
+   },
+   {
+    "name": "pasta",
+    "dose": 40,
+    "unit": "gr"
+   },
+   {
+    "name": "pomodori pelati",
+    "dose": 30,
+    "unit": "gr"
+   },
+   {
+    "name": "aglio",
+    "dose": 0.2,
+    "unit": "spicchio"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 3,
+    "unit": "ml"
+   },
+   {
+    "name": "parmigiano",
+    "dose": 5,
+    "unit": "gr"
+   },
+   {
+    "name": "pepe",
+    "dose": 0,
+    "unit": "qb"
+   },
+   {
+    "name": "acqua",
+    "dose": 380,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.3,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Lavare il broccolo e staccare le cimette dal gambo. Non buttare il gambo: togliere la parte esterna più dura, tagliarlo a pezzetti e tenerlo da parte (cuoce qualche minuto in più delle cimette). Soffriggere l'aglio schiacciato nell'olio, aggiungere i pelati schiacciati, salare e pepare. Unire i pezzetti di gambo e l'acqua e, dopo 5 minuti, le cimette. Quando il broccolo è morbido schiacciarlo grossolanamente con una forchetta. Aggiungere la pasta (spaghetti spezzati o pasta corta da minestra) e ultimare la cottura. Servire con il parmigiano."
+ },
+ {
+  "name": "Bocconcini di pollo con bulgur",
+  "category": "piatto_unico",
+  "flags": [
+   "CARNEBIANCA",
+   "CEREALI"
+  ],
+  "ele": 0,
+  "route": 0,
+  "auto": true,
+  "time_min": 30,
+  "calorie": null,
+  "months_fresh": [
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "ingredients": [
+   {
+    "name": "pollo",
+    "dose": 80,
+    "unit": "gr"
+   },
+   {
+    "name": "bulgur",
+    "dose": 70,
+    "unit": "gr"
+   },
+   {
+    "name": "pomodorini",
+    "dose": 50,
+    "unit": "gr"
+   },
+   {
+    "name": "olive nere snocciolate",
+    "dose": 8,
+    "unit": "gr"
+   },
+   {
+    "name": "capperi",
+    "dose": 1,
+    "unit": "gr"
+   },
+   {
+    "name": "farina",
+    "dose": 8,
+    "unit": "gr"
+   },
+   {
+    "name": "aglio",
+    "dose": 0.2,
+    "unit": "spicchio"
+   },
+   {
+    "name": "rosmarino",
+    "dose": 0.35,
+    "unit": "gr"
+   },
+   {
+    "name": "timo",
+    "dose": 0,
+    "unit": "qb"
+   },
+   {
+    "name": "brodo vegetale",
+    "dose": 0,
+    "unit": "qb"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 6,
+    "unit": "ml"
+   },
+   {
+    "name": "acqua",
+    "dose": 140,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.5,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Cuocere il bulgur nell'acqua salata secondo le indicazioni della confezione. Tagliare il pollo a bocconcini e infarinarlo. Scaldare metà dell'olio in una padella larga e rosolare il pollo da tutti i lati a fuoco medio-alto. Salare, aggiungere l'aglio tritato, bagnare con un po' di brodo e aggiungere rosmarino e timo; cuocere 5-6 minuti e tenere da parte. Nella stessa padella saltare i pomodorini tagliati a metà con l'olio rimasto, aggiungere capperi e olive e cuocere 10-15 minuti, bagnando con brodo se serve. Rimettere il pollo e cuocere altri 5 minuti a fuoco basso. Servire con il bulgur."
+ },
+ {
+  "name": "Crocchette di patate e cavolfiore",
+  "category": "contorno",
+  "flags": [
+   "VERDURA",
+   "PATATE"
+  ],
+  "ele": 1,
+  "route": 0,
+  "auto": true,
+  "time_min": 80,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "patate",
+    "dose": 100,
+    "unit": "gr"
+   },
+   {
+    "name": "cavolfiore",
+    "dose": 70,
+    "unit": "gr"
+   },
+   {
+    "name": "uova",
+    "dose": 0.3,
+    "unit": "unità"
+   },
+   {
+    "name": "cipolla bianca",
+    "dose": 8,
+    "unit": "gr"
+   },
+   {
+    "name": "pan grattato",
+    "dose": 5,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 3,
+    "unit": "ml"
+   },
+   {
+    "name": "acqua",
+    "dose": 300,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.5,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Lessare separatamente le patate e il cavolfiore (anche il torsolo, a pezzetti: cuoce qualche minuto in più). Schiacciarli e unire la cipolla tritata finemente, le uova e il sale. Lavorare l'impasto e formare le crocchette, passarle nel pan grattato e disporle su una teglia con carta da forno. Spennellarle con l'olio e cuocerle in forno a 220 °C per circa 20 minuti, girandole a metà cottura. Con più uova e un po' di parmigiano nell'impasto diventano un secondo."
  }
 ]

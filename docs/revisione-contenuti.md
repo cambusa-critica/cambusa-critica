@@ -196,7 +196,11 @@ Tagliare le zucchine a rondelle e lessarle in acqua salata; appena cotte scolarl
 spalmabile, il parmigiano, l'olio, sale, pepe e, se piace, l'aglio. Cuocere le pennette nell'acqua salata,
 scolarle e condirle con il pesto.
 
-- [ ] Provarle al campo o in sede e decidere quali inserire.
+- [x] **Inserite (19/12/2026)**: *Minestra con broccoli* (con i gambi a pezzetti, contro lo spreco), *Bocconcini
+  di pollo con bulgur* (nuovo ingrediente: bulgur), *Crocchette di patate e cavolfiore*. Ingredienti riportati a
+  quelli esistenti: passata → pomodori pelati, spaghetti spezzati → pasta, olive taggiasche → olive nere
+  snocciolate, erbe aromatiche → rosmarino e timo. Nessun nome di marca.
+- [ ] *Pennette al pesto di zucchine*: da decidere, è simile a *Pasta con zucchine* e *Pasta ricotta e zucchine*.
 
 ---
 
