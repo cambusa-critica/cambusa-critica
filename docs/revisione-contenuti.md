@@ -200,7 +200,9 @@ scolarle e condirle con il pesto.
   di pollo con bulgur* (nuovo ingrediente: bulgur), *Crocchette di patate e cavolfiore*. Ingredienti riportati a
   quelli esistenti: passata → pomodori pelati, spaghetti spezzati → pasta, olive taggiasche → olive nere
   snocciolate, erbe aromatiche → rosmarino e timo. Nessun nome di marca.
-- [ ] *Pennette al pesto di zucchine*: da decidere, è simile a *Pasta con zucchine* e *Pasta ricotta e zucchine*.
+- [x] *Pennette al pesto di zucchine*: non inserita (19/12/2026), è diventata una variante scritta in *Pasta con
+  zucchine* e *Pasta ricotta e zucchine* (zucchine frullate a pesto). Corretti anche Pera (+ marzo) e Mirtilli
+  (+ settembre), allineati al calendario della frutta.
 
 ---
 
