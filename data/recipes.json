@@ -9531,7 +9531,7 @@
   ],
   "ele": 0,
   "route": 0,
-  "auto": false,
+  "auto": true,
   "time_min": 0,
   "calorie": null,
   "months_fresh": [
@@ -9610,7 +9610,7 @@
   ],
   "ele": 0,
   "route": 1,
-  "auto": false,
+  "auto": true,
   "time_min": 0,
   "calorie": null,
   "months_fresh": [
