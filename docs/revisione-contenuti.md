@@ -320,4 +320,5 @@ l'app dalle sue finalità. Possibili paletti, se si decide di farlo:
 - [x] **Forno**: il segno della 3.1 voleva dire "forno o elettricità"; ora vuol dire solo **forno**. Tolto da
   Pasta in bianco (era un errore), Pasta agli aromi, Pasta al pesto di rughetta, Passato di verdure, Gazpacho e
   Falafel, con l'alternativa a mano scritta nel procedimento (passaverdura, mezzaluna, luogo fresco).
-- [ ] Risotti (9): valutare se tenerne nel menù automatico solo 3-4 (per 30 persone sono impegnativi).
+- [x] Risotti: restano tutti nel menù automatico (decisione del 19/12/2026: non sono complicati).
+- [x] Fragole e nespole tornano nel menù automatico: di stagione costano poco (in aprile-maggio c'erano solo 2-3 frutti).
