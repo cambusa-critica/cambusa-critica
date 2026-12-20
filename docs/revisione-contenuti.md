@@ -16,10 +16,10 @@ Il voto conta quante volte compare ogni gruppo di alimenti **a settimana**. Le s
 parte più permissive delle *Linee guida per una sana alimentazione* (CREA, 2018); in un caso (uova) vanno
 nella direzione opposta.
 
-| Criterio | Punti | Soglia 3.1 per il massimo | Linee guida CREA 2018 ⚠️ | Proposta |
+| Criterio | Punti | Soglia 3.1 per il massimo | Linee guida CREA 2018 (adulti) | Proposta |
 |---|---|---|---|---|
 | Frutta | 10 | > 12 / sett. | 2-3 porzioni al giorno | ≥ 14 (2 al giorno) |
-| Verdura | 10 | > 11,5 / sett. | almeno 2 porzioni al giorno | ≥ 14 (2 al giorno) |
+| Verdura | 10 | > 11,5 / sett. | 2½-3 porzioni al giorno | ≥ 14 (2 al giorno) |
 | Legumi | 10 | > 2 / sett. | 2-4 / sett. | invariata |
 | Pesce | 5 | > 0,5 / sett. | 2-3 / sett. | ≥ 2 per il massimo, ≥ 1 metà punti |
 | Cereali integrali | 10 | > 6 / sett. | preferire gli integrali | invariata |
@@ -27,11 +27,12 @@ nella direzione opposta.
 | Carne bianca | 5 | < 5 / sett. | 1-3 / sett. | ≤ 3 |
 | Dolci | 10 | < 2,5 / sett. | occasionali | invariata |
 | Uova | 10 | **< 2** / sett. | 2-4 / sett. | massimo tra 2 e 4, meno punti sopra le 4 |
-| Formaggio | 5 | < 7 / sett. | 2-3 / sett. | ≤ 3 il massimo |
-| Affettati | 10 | < 3 / sett. | al massimo 1 / sett. | ≤ 1 il massimo, ≤ 2 metà punti |
-| Patate | 5 | < 4 / sett. | non sono una verdura | invariata |
+| Formaggio | 5 | < 7 / sett. | 3 / sett. | ≤ 3 il massimo |
+| Affettati | 10 | < 3 / sett. | consumo occasionale | ≤ 1 il massimo, ≤ 2 metà punti |
+| Patate | 5 | < 4 / sett. | 1-2 / sett.; non sono una verdura | invariata |
 
-⚠️ Le frequenze CREA sono riportate a memoria: vanno **verificate sul testo ufficiale** prima di applicarle.
+Le frequenze CREA della tabella sono state **verificate sul testo ufficiale il 20/12/2026** (vedi §1.1.1);
+all'inizio erano riportate a memoria.
 Con le nuove soglie i menù modello prenderebbero voti un po' più bassi (soprattutto per il pesce).
 
 - [x] **Deciso (14/12/2026)**: applicata la proposta. Dove serviva un gradino intermedio: pesce ≥ 1 → 3 punti, formaggio ≤ 5 → 3 punti, uova ≤ 5 → 5 punti.
@@ -41,12 +42,48 @@ Con le nuove soglie i menù modello prenderebbero voti un po' più bassi (soprat
   prendeva 0/10, 2 in 7 giorni 0/10. Ora 1 in 4 o 7 giorni prende 10/10, 2 in 7 giorni 5/10. I criteri "almeno"
   (frutta, verdura, legumi, pesce, cereali integrali) restano su (giorni − 1), come nella 3.1.
   Voti dei menù modello con le nuove soglie: 70-95. Il generatore ora sceglie il migliore tra 30 menù candidati (voti tipici 85-95).
-- [ ] Da fare: verificare le frequenze sul testo ufficiale CREA 2018.
+- [x] Verificate le frequenze sul testo ufficiale CREA 2018 (20/12/2026): vedi §1.1.1.
 - [x] **Tolleranza per gli affettati** (decisa il 15/12/2026): al campo i panini con affettato per le gite
   sono normali; conta ridurre al minimo i *giorni*. Ora per gli affettati si contano i **giorni** in cui
   compaiono (anche nei pranzi al sacco), riportati a una settimana: ≤ 1 → 10 punti, ≤ 2 → 7, ≤ 3 → 3, oltre → 0.
   Il pranzo al sacco **portato da casa** il primo giorno non conta: non lo sceglie la cambusa.
   Voti dei menù modello: 76-95 (prima 70-95); menù generati 85-100.
+
+
+#### 1.1.1 Verifica sul testo ufficiale (20/12/2026)
+
+Fonte: *Linee guida per una sana alimentazione*, CREA, revisione 2018 (PDF del CREA, versione di
+novembre 2019), tabella 9.1 (adulti, pp. 130-133), tabella 9.2 (bambini e ragazzi, pp. 134-138),
+tabella 9.3 (alimenti voluttuari, pp. 139-140), capitolo sui legumi (p. 60) e indicazioni per bambini e
+ragazzi (cap. 10). Messe a confronto con il manuale ATS 2016 (scheda «Quanti punti ha il tuo menù?», su
+14 pasti a settimana, che è l'origine del voto della 3.1) e con le soglie attuali dell'app.
+
+| Gruppo | App oggi (massimo dei punti) | CREA adulti (tab. 9.1, 1500-2500 kcal) | CREA 7-17 anni (tab. 9.2) | Manuale ATS 2016 |
+|---|---|---|---|---|
+| Frutta | ≥ 14 / sett. | 2-3 al giorno | 2-3 al giorno | ≥ 13 su 14 pasti |
+| Verdura | ≥ 14 / sett. | 2½-3 al giorno | 2 al giorno | ≥ 13 su 14 pasti |
+| Legumi | > 2 / sett. | 3 / sett.; nel testo «2-4, nulla vieta di più» | 3 / sett. («almeno 2-4») | ≥ 3 |
+| Pesce | ≥ 2 / sett. | 2-3 / sett. (+ 0-1 conservato) | **3 / sett.** | ≥ 2 |
+| Carne rossa | ≤ 1 / sett. | 1 / sett. | carne in tutto 3 / sett. | ≤ 2 |
+| Carne bianca | ≤ 3 / sett. | 1-3 / sett. | (compresa nelle 3) | 1-3 (0 punti se mai) |
+| Uova | ≤ 4 / sett. | 2-4 / sett. | **2 / sett.** | ≤ 1 |
+| Formaggio | ≤ 3 / sett. | 3 / sett. | 3 / sett. | ≤ 2 |
+| Affettati | ≤ 1 giorno / sett. | «consumo occasionale» | «consumo occasionale» | 0 |
+| Patate | < 4 / sett. | 1-2 / sett. | **1 (7-10 anni), 2 (11-17)** | ≤ 2 |
+| Cereali integrali | > 6 / sett. | nessun numero: alternare integrali e non | nessun numero | pane integrale ≥ 4 giorni |
+| Dolci | < 2,5 / sett. | occasionali | 3 (7-10), 4 (11-14), 5 (15-17) / sett. | non contati (c'è il junk food) |
+
+Esito: le soglie attuali sono coerenti con il CREA per frutta, verdura, legumi, carne rossa e bianca,
+formaggio e affettati. Le differenze:
+
+- [ ] **Patate**: l'app dà il massimo fino a 3 a settimana; CREA e manuale dicono al massimo 2.
+  Proposta: ≤ 2 per il massimo.
+- [ ] **Uova**: l'app dà il massimo fino a 4; per i ragazzi il CREA indica 2 (adulti 2-4, manuale ≤ 1).
+  Proposta: ≤ 3 per il massimo, ≤ 4 metà punti (le uova sono una proteina economica e pratica al campo).
+- [ ] **Pesce**: per i ragazzi il CREA indica 3 a settimana, l'app dà il massimo da 2. Proposta: lasciare 2
+  (al campo il pesce fresco è difficile) e citare nel testo che l'ideale è 3.
+- Dolci: l'app è più severa del CREA per i ragazzi; si può lasciare così.
+- Cereali integrali: la soglia viene dal manuale, il CREA non dà un numero; si può lasciare così.
 
 ### 1.2 Stagionalità nel voto
 Prima frutta e verdura fuori stagione generavano solo un avviso, senza togliere punti.

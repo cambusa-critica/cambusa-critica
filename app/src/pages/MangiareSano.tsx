@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+import { LINEE_GUIDA_CREA_URL, MANUALE_URL } from '../lib/fonti'
 
 const WCRF = [
   ['Mantieni un peso sano', 'Restare nella fascia di peso adatta alla propria età, per tutta la vita.'],
@@ -99,6 +100,18 @@ export default function MangiareSano() {
         fabbisogni energetici dei <em>LARN</em> 2024 (SINU): L/C ×1,05, E/G ×1,3, R/S ×1,4, Co.Ca. ×1,3. Al campo
         si aggiunge il 10%, in route il 20%.
       </p>
+      <h2>Per approfondire</h2>
+      <ul>
+        <li>
+          <a href={MANUALE_URL}>Manuale di cucina equa e solidale, salutare e sostenibile</a> (PDF, 16 MB): il
+          libretto di Cambusa Critica pubblicato con ATS Milano nel 2016, con il perché e il come di una cambusa
+          sana, le porzioni per branca e un ricettario.
+        </li>
+        <li>
+          <a href={LINEE_GUIDA_CREA_URL}>Linee guida per una sana alimentazione</a> del CREA (2018), con le
+          porzioni e le frequenze consigliate anche per bambini e ragazzi.
+        </li>
+      </ul>
     </article>
   )
 }

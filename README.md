@@ -13,6 +13,7 @@ per campi e uscite: crea il menù, lo valuta, calcola le dosi e la lista della s
 |---|---|
 | `app/` | Web app (Vite + React + TypeScript, PWA offline) |
 | `data/` | Ricette, ingredienti, listino e menù modello in JSON (generati da `tools/extract_qml_data.py`) |
+| `materiale/` | Il manuale di Cambusa Critica pubblicato con ATS Milano (2016), in PDF |
 | `legacy/qt-app/` | Sorgenti della vecchia app Qt 5 (solo riferimento) |
 | `tools/` | Script di supporto |
 

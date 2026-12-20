@@ -1,6 +1,7 @@
 import { Link } from 'react-router'
 import SulTelefono from '../components/SulTelefono'
 import { isNative } from '../lib/native'
+import { LINEE_GUIDA_CREA_URL, MANUALE_URL } from '../lib/fonti'
 
 export default function Info() {
   return (
@@ -30,13 +31,14 @@ export default function Info() {
       <p>
         ATS Milano ha sostenuto il progetto anche con la stampa del manuale <em>“Cambusa critica, manuale di
         cucina equa e solidale, salutare e sostenibile”</em>, distribuito a tutti i gruppi scout della Lombardia.
+        Puoi <a href={MANUALE_URL}>scaricare il manuale</a> (PDF, 16 MB).
       </p>
       <h2>Fonti</h2>
       <p>
         Le calorie degli ingredienti vengono dalle{' '}
         <a href="https://www.alimentinutrizione.it/tabelle-nutrizionali">Tabelle di composizione degli alimenti</a>{' '}
         del CREA – Centro di ricerca Alimenti e Nutrizione. La valutazione dei menù segue le{' '}
-        <em>Linee guida per una sana alimentazione</em> (CREA, 2018). Le kcal indicate per le ricette sono una
+        <a href={LINEE_GUIDA_CREA_URL}>Linee guida per una sana alimentazione</a> (CREA, 2018). Le kcal indicate per le ricette sono una
         stima per la dose di base, cioè per un bambino di 10 anni.
       </p>
       <h2>Contatti</h2>
