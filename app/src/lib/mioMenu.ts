@@ -1,8 +1,9 @@
 import { isNative, nativeShareFile } from './native'
 import { normalizeGroup } from './dosi'
 import { RECIPES, slug } from './data'
-import type { MenuOptions } from './genera'
-import { vegKey } from './dieta'
+import { DEFAULT_SLOTS, dayDate, eligible, type MenuOptions } from './genera'
+import { freezeVeg, vegAutoKey, vegKey } from './dieta'
+import type { Branca, Group } from './types'
 import { recipeById, SLOTS, type MenuDay } from './menu'
 
 /** Tutte le chiavi di un giorno: gli slot e le relative alternative vegetariane. */
@@ -27,10 +28,88 @@ export function newId(): string {
   return Date.now().toString(36) + Math.random().toString(36).slice(2, 6)
 }
 
+// --- controllo dei dati letti (dal dispositivo o da un file) ------------------
+// Un menù danneggiato o scritto a mano non deve bloccare l'app: ogni campo viene ricostruito
+// con il tipo giusto, e quello che non si può leggere prende il valore predefinito.
+
+const BRANCHE: Branca[] = ['lc', 'eg', 'rs', 'coca']
+const isObj = (x: unknown): x is Record<string, unknown> => typeof x === 'object' && x !== null && !Array.isArray(x)
+const str = (x: unknown, fallback: string, max = 200) => (typeof x === 'string' ? x.slice(0, max) : fallback)
+const int = (x: unknown, min: number, max: number, fallback: number) => {
+  const n = Math.round(Number(x))
+  return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : fallback
+}
+const isDate = (x: unknown): x is string => typeof x === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x) && !isNaN(dayDate(x, 0).getTime())
+
+function cleanGroup(raw: unknown): Group {
+  const g = normalizeGroup(isObj(raw) ? raw : {})
+  const persone = int(g.persone, 0, 9999, 0)
+  const out: Group = {
+    branca: BRANCHE.includes(g.branca) ? g.branca : 'eg',
+    // un numero si tiene com'è (così le dosi dei menù già salvati non cambiano), il resto diventa "campo"
+    activity: (typeof g.activity === 'number' && Number.isFinite(g.activity) ? g.activity : 1) as Group['activity'],
+    persone,
+  }
+  if (g.vegetariani !== undefined) out.vegetariani = int(g.vegetariani, 0, persone, 0)
+  if (g.celiaci !== undefined) out.celiaci = int(g.celiaci, 0, persone, 0)
+  return out
+}
+
+function cleanOpts(raw: unknown, days: number): MenuOptions {
+  const o = isObj(raw) ? raw : {}
+  const slots = isObj(o.slots)
+    ? Object.fromEntries(Object.keys(DEFAULT_SLOTS).map((k) => [k, typeof (o.slots as Record<string, unknown>)[k] === 'boolean'
+      ? (o.slots as Record<string, boolean>)[k] : DEFAULT_SLOTS[k]]))
+    : { ...DEFAULT_SLOTS }
+  const bool = (x: unknown, fallback: boolean) => (typeof x === 'boolean' ? x : fallback)
+  return {
+    ...o, // eventuali opzioni di versioni future restano dove sono
+    group: cleanGroup(o.group),
+    start: isDate(o.start) ? o.start : todayISO(),
+    days,
+    ele: bool(o.ele, true),
+    fresco: bool(o.fresco, true),
+    integrale: bool(o.integrale, false),
+    trapper: bool(o.trapper, false),
+    slots,
+  }
+}
+
+const KEEP_KEYS = new Set([...DAY_KEYS, ...SLOTS.map((s) => vegAutoKey(s.key))])
+function cleanDays(raw: unknown[]): MenuDay[] {
+  return raw.map((d) => (isObj(d)
+    ? Object.fromEntries(Object.entries(d).filter(([k, v]) => KEEP_KEYS.has(k) && (v === null || typeof v === 'string')))
+    : {})) as MenuDay[]
+}
+
+/** Un menù letto dal dispositivo, con i campi controllati; null se non è riconoscibile come menù. */
+function cleanMenu(raw: unknown): SavedMenu | null {
+  if (!isObj(raw) || !Array.isArray(raw.days)) return null
+  const days = cleanDays(raw.days)
+  const now = new Date().toISOString()
+  return {
+    ...raw,
+    id: str(raw.id, '', 100) || newId(),
+    name: str(raw.name, 'Menù'),
+    opts: cleanOpts(raw.opts, days.length),
+    days,
+    from: typeof raw.from === 'string' ? raw.from : undefined,
+    created: str(raw.created, now, 40),
+    updated: str(raw.updated, now, 40),
+  }
+}
+
+/** Fissa le alternative vegetariane scelte in automatico, con i criteri del menù (forno, stagione, route). */
+function freezeMenu(m: SavedMenu): SavedMenu {
+  const days = freezeVeg(m.days, (r, d) => eligible(r, m.opts, dayDate(m.opts.start, d).getMonth() + 1))
+  return days === m.days ? m : { ...m, days }
+}
+
 export function loadMenus(): SavedMenu[] {
   let list: SavedMenu[] = []
   try {
-    list = JSON.parse(localStorage.getItem(LIST_KEY) ?? '[]')
+    const raw: unknown = JSON.parse(localStorage.getItem(LIST_KEY) ?? '[]')
+    if (Array.isArray(raw)) list = raw as SavedMenu[]
   } catch { /* dati illeggibili: si riparte da zero */ }
   const old = localStorage.getItem(OLD_KEY)
   if (old) {
@@ -41,15 +120,21 @@ export function loadMenus(): SavedMenu[] {
     } catch { /* ignorato */ }
     localStorage.removeItem(OLD_KEY)
   }
-  return list.map((m) => ({ ...m, opts: { ...m.opts, group: normalizeGroup(m.opts.group) } }))
+  const clean = list.map(cleanMenu).filter((m): m is SavedMenu => m !== null)
+  const frozen = clean.map(freezeMenu)
+  if (frozen.some((m, i) => m !== clean[i])) localStorage.setItem(LIST_KEY, JSON.stringify(frozen))
+  return frozen
 }
 
 /** Evento della finestra: l'elenco dei menù salvati è cambiato (es. dopo l'importazione dalla 3.1). */
 export const MENUS_CHANGED = 'cc:menus-changed'
 
-export function saveMenus(list: SavedMenu[]) {
-  localStorage.setItem(LIST_KEY, JSON.stringify(list))
-  window.dispatchEvent(new Event(MENUS_CHANGED))
+/** Salva l'elenco e restituisce i menù come sono stati salvati (con le alternative vegetariane fissate). */
+export function saveMenus(list: SavedMenu[]): SavedMenu[] {
+  const frozen = list.map(freezeMenu)
+  localStorage.setItem(LIST_KEY, JSON.stringify(frozen))
+  if (typeof window !== 'undefined') window.dispatchEvent(new Event(MENUS_CHANGED))
+  return frozen
 }
 
 /** Chiave in cui si ricorda com'era il menù quando si è entrati in modifica (null: non in modifica). */
@@ -89,6 +174,8 @@ export function seasonStart(meseMin?: number, meseMax?: number): string {
 // --- esportazione / importazione ------------------------------------------
 
 const FORMAT = 'cambusa-critica/menu'
+/** Durata massima di un menù importato (in app si creano campi fino a 30 giorni). */
+const MAX_DAYS = 60
 
 interface ExportedDish { category: string; name: string }
 interface ExportFile {
@@ -117,21 +204,27 @@ export interface ImportResult { menu: Omit<SavedMenu, 'id' | 'created' | 'update
 /** Legge un file esportato. Lancia un errore con un messaggio leggibile se il file non è valido. */
 export function importMenu(text: string): ImportResult {
   let f: ExportFile
-  try { f = JSON.parse(text) } catch { throw new Error('Il file non è un menù di Cambusa Critica.') }
-  if (f?.format !== FORMAT || !Array.isArray(f.days) || !f.opts) throw new Error('Il file non è un menù di Cambusa Critica.')
-  if (f.version > 1) throw new Error("Il menù è stato creato con una versione più recente dell'app: aggiornala e riprova.")
+  const notMenu = () => new Error('Il file non è un menù di Cambusa Critica.')
+  if (text.length > 2_000_000) throw notMenu()
+  try { f = JSON.parse(text) } catch { throw notMenu() }
+  if (!isObj(f) || f.format !== FORMAT || !Array.isArray(f.days) || !isObj(f.opts)) throw notMenu()
+  if (typeof f.version !== 'number' || f.version > 1) throw new Error("Il menù è stato creato con una versione più recente dell'app: aggiornala e riprova.")
+  if (f.days.length < 1 || f.days.length > MAX_DAYS) throw new Error(`Il menù deve durare da 1 a ${MAX_DAYS} giorni.`)
   const byName = new Map(RECIPES.map((r) => [`${r.category}|${r.name.toLowerCase()}`, r]))
   const missing: string[] = []
-  const days: MenuDay[] = f.days.map((d) => Object.fromEntries(DAY_KEYS.filter((k) => k in d || !k.includes('~')).map((k) => {
+  const days: MenuDay[] = f.days.map((raw) => {
+    const d = isObj(raw) ? raw as Record<string, unknown> : {}
+    return Object.fromEntries(DAY_KEYS.filter((k) => k in d || !k.includes('~')).map((k) => {
     const dish = d[k]
-    if (!dish) return [k, null]
+    if (!isObj(dish) || typeof dish.name !== 'string' || typeof dish.category !== 'string') return [k, null]
     // per nome; se la ricetta è stata rinominata, tramite il suo vecchio id
     const r = byName.get(`${dish.category}|${dish.name.toLowerCase()}`) ?? recipeById(`${dish.category}--${slug(dish.name)}`)
     if (!r) missing.push(dish.name)
     return [k, r?.id ?? null]
-  })))
-  const opts = { ...f.opts, days: days.length, group: normalizeGroup(f.opts.group ?? {}) }
-  return { menu: { name: f.name || 'Menù importato', opts, days }, missing: [...new Set(missing)] }
+  }))
+  })
+  const opts = cleanOpts(f.opts, days.length)
+  return { menu: { name: str(f.name, '').trim() || 'Menù importato', opts, days }, missing: [...new Set(missing)] }
 }
 
 export function fileName(m: Pick<SavedMenu, 'name'>): string {

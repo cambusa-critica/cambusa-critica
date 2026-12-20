@@ -6,13 +6,13 @@ on:
   pull_request:
   workflow_dispatch:
 
+# permessi minimi: solo il job di pubblicazione può scrivere su GitHub Pages
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
+# una nuova modifica annulla le prove ancora in corso sullo stesso ramo (non quelle di altri rami)
 concurrency:
-  group: pages
+  group: ci-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -77,6 +77,9 @@ jobs:
   deploy:
     if: github.ref == 'refs/heads/main'
     needs: build
+    permissions:
+      pages: write
+      id-token: write
     runs-on: ubuntu-latest
     environment:
       name: github-pages

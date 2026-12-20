@@ -28,6 +28,14 @@ export type VegFilter = (r: Recipe, day: number) => boolean
 /** Chiave in MenuDay dell'alternativa vegetariana scelta per uno slot. */
 export const vegKey = (slot: string) => `${slot}~veg`
 
+/**
+ * Chiave in MenuDay dell'alternativa vegetariana scelta in automatico, fissata quando il menù viene salvato,
+ * nella forma "piatto>alternativa": così una versione nuova dell'app, con più ricette, non la cambia.
+ * Vale solo finché nello slot c'è lo stesso piatto.
+ */
+export const vegAutoKey = (slot: string) => `${slot}~vegauto`
+export const isVegAutoKey = (k: string) => k.endsWith('~vegauto')
+
 const VEG_BY_CATEGORY = new Map<string, Recipe[]>()
 for (const r of RECIPES) {
   if (!r.auto || !isVegetarian(r)) continue
@@ -53,6 +61,12 @@ export function vegAlternative(
   if (!r || isVegetarian(r)) return undefined
   const key = vegKey(slot)
   if (day[key] !== undefined) return recipeById(day[key])
+  const frozen = day[vegAutoKey(slot)]
+  if (frozen) {
+    const [main, alt] = frozen.split('>')
+    const f = main === r.id ? recipeById(alt) : undefined
+    if (f && f.category === r.category && isVegetarian(f)) return f
+  }
   if (r.alternativa_veg) {
     const alt = RECIPES.find((x) => x.category === r.category && x.name === r.alternativa_veg)
     if (alt) return alt
@@ -63,4 +77,33 @@ export function vegAlternative(
   if (pool.length === 0) return undefined
   const hash = [...`${i}|${slot}|${r.id}`].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7)
   return pool[hash % pool.length]
+}
+
+/**
+ * Fissa nei giorni le alternative vegetariane scelte in automatico (vedi vegAutoKey). Restituisce gli
+ * stessi oggetti se non cambia niente.
+ */
+export function freezeVeg(days: MenuDay[], ok: VegFilter = () => true): MenuDay[] {
+  let changed = false
+  const out = days.map((day, i) => {
+    let next = day
+    for (const s of SLOTS) {
+      const ak = vegAutoKey(s.key)
+      const r = recipeById(day[s.key])
+      const alt = r && day[vegKey(s.key)] === undefined ? vegAlternative(days, i, s.key, ok) : undefined
+      const value = r && alt ? `${r.id}>${alt.id}` : undefined
+      if (day[ak] === value || (value === undefined && !(ak in day))) continue
+      if (next === day) next = { ...day }
+      if (value === undefined) delete next[ak]
+      else next[ak] = value
+      changed = true
+    }
+    return next
+  })
+  return changed ? out : days
+}
+
+/** Toglie le alternative fissate (es. quando cambiano le date o le opzioni del menù). */
+export function unfreezeVeg(days: MenuDay[]): MenuDay[] {
+  return days.map((d) => Object.fromEntries(Object.entries(d).filter(([k]) => !isVegAutoKey(k))))
 }

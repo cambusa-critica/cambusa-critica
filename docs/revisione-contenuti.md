@@ -332,3 +332,10 @@ Pane e pomodoro, Mela cotta, Melagrana (solo a mano), More (solo a mano). Nuovi 
 completati Tonno, Sgombro (pesce, prezzo, sezione) e More (prezzo, calendario). Nuove voci nel calendario della
 frutta: Melagrane (set-dic), More (lug-set). Dalle Crocchette di patate e cavolfiore è stata tolta la frase sulla
 variante da secondo. Totale: 203 ricette.
+
+## Ricette che nominano il forno senza averne il segno (20/12/2026)
+
+- [x] Alternativa senza forno nel testo: Risotto alla zucca (zucca in padella; gratinatura facoltativa),
+  Melanzane alla pizzaiola, Crocchette estive, Polpettine di fave (in padella), Falafel (tritacarne o mezzaluna).
+- [x] Segnate «serve il forno»: Sformato di ceci (aggiunti tempo e temperatura: 200 °C, circa 35 minuti) e
+  Lasagne di ragù con carni bianche.

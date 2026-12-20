@@ -43,13 +43,14 @@ export function qtUnescape(raw: string): string {
 
 /** Legge un file INI di Qt: { sezione: { chiave: valore già "pulito" } }. */
 export function parseQtIni(text: string): Sections {
-  const sections: Sections = {}
-  let current: Record<string, string> = sections.General = {}
+  // oggetti senza prototipo: una sezione o chiave chiamata "__proto__" resta un dato qualunque
+  const sections: Sections = Object.create(null)
+  let current: Record<string, string> = sections.General = Object.create(null)
   for (const line of text.split(/\r?\n/)) {
     const t = line.trim()
     if (!t || t.startsWith(';') || t.startsWith('#')) continue
     const sec = t.match(/^\[(.+)\]$/)
-    if (sec) { current = sections[sec[1]] ??= {}; continue }
+    if (sec) { current = sections[sec[1]] ??= Object.create(null); continue }
     const eq = t.indexOf('=')
     if (eq > 0) current[t.slice(0, eq).trim()] = qtUnescape(t.slice(eq + 1))
   }

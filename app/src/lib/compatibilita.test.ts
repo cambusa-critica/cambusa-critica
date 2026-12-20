@@ -7,7 +7,8 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import publishedIds from '@data/ricette-pubblicate.json'
 import { RECIPES } from './data'
 import { RECIPE_ALIASES, recipeById, SLOTS } from './menu'
-import { importMenu, loadMenus } from './mioMenu'
+import { importMenu, loadMenus, saveMenus } from './mioMenu'
+import { vegAlternative, vegAutoKey, isVegetarian } from './dieta'
 import savedV40 from './fixtures/miei-menu-4.0.json?raw'
 import exportedV1 from './fixtures/menu-esportato-v1.cambusa.json?raw'
 
@@ -25,7 +26,9 @@ beforeEach(() => {
 
 /** Ogni piatto (e alternativa vegetariana) del menù corrisponde a una ricetta esistente. */
 const allDishesResolve = (days: Record<string, string | null>[]) =>
-  days.every((d) => Object.values(d).every((id) => id === null || recipeById(id) !== undefined))
+  days.every((d) => Object.entries(d).every(([k, v]) => k.endsWith('~vegauto')
+    ? v!.split('>').every((id) => recipeById(id) !== undefined)
+    : v === null || recipeById(v) !== undefined))
 
 describe('compatibilità con i menù salvati', () => {
   it('le ricette pubblicate esistono ancora (direttamente o tramite alias)', () => {
@@ -74,4 +77,29 @@ describe('compatibilità con i menù salvati', () => {
     expect(r.menu.days).toHaveLength(5)
     expect(allDishesResolve(r.menu.days)).toBe(true)
   })
+
+  it("fissa le alternative vegetariane automatiche: un'altra versione con più ricette non le cambia", () => {
+    store.set('cc:miei-menu', savedV40)
+    const [m] = loadMenus()
+    // al primo avvio le alternative vengono scritte nel menù salvato
+    const saved = JSON.parse(store.get('cc:miei-menu')!)[0]
+    const day = saved.days.findIndex((d: object) => Object.keys(d).some((k) => k.endsWith('~vegauto')))
+    expect(day).toBeGreaterThanOrEqual(0)
+    const frozen = Object.entries(saved.days[day]).filter(([k]) => k.endsWith('~vegauto'))
+    // un'alternativa fissata diversa da quella che si calcolerebbe oggi resta quella fissata
+    const [slotKey, value] = frozen[0] as [string, string]
+    const slot = slotKey.replace('~vegauto', '')
+    const [main, alt] = value.split('>')
+    const other = RECIPES.find((r) => r.category === recipeById(alt)!.category && isVegetarian(r) && r.id !== alt)!
+    const days = m.days.map((d, i) => (i === day ? { ...d, [vegAutoKey(slot)]: `${main}>${other.id}` } : d))
+    expect(vegAlternative(days, day, slot)?.id).toBe(other.id)
+    // e resta tale dopo un nuovo salvataggio e una nuova lettura
+    saveMenus([{ ...m, days }])
+    expect(vegAlternative(loadMenus()[0].days, day, slot)?.id).toBe(other.id)
+    // se nello slot si cambia piatto, l'alternativa fissata non vale più
+    const changed = days.map((d, i) => (i === day ? { ...d, [slot]: RECIPES.find((r) => r.category === recipeById(main)!.category && !isVegetarian(r) && r.id !== main)!.id } : d))
+    const fresh = saveMenus([{ ...m, days: changed }])[0]
+    expect(fresh.days[day][vegAutoKey(slot)]!.split('>')[0]).toBe(changed[day][slot])
+  })
 })
+

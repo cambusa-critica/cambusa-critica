@@ -2481,7 +2481,7 @@
     "unit": "gr"
    }
   ],
-  "recipe": "Pulire la zucca togliendo buccia e semi. Tagliare la zucca a fettine sottili e passarla in forno fino a cottura. Passare la zucca nello schiacciapatate per ottenere un puré di zucca. Nel frattempo tritare la cipolla e soffriggerla con un po d'olio. Unire il riso e lasciare insaporire. Salare, unire poi la noce moscata, il puré di zucca. Mescolare e unire il brodo di verdure fino a cottura completa. Prima di scodellare unire dell'emmenthal grattugiato. Il risotto può essere servito subito o versato in una profila. Nel secondo caso, cospargere del pane grattugiato sul risotto e gratinare in forno per 16 minuti."
+  "recipe": "Pulire la zucca togliendo buccia e semi. Tagliare la zucca a dadini e cuocerla in padella con un po' d'acqua finché è morbida (oppure a fettine sottili in forno). Passare la zucca nello schiacciapatate per ottenere un puré di zucca. Nel frattempo tritare la cipolla e soffriggerla con un po' d'olio. Unire il riso e lasciare insaporire. Salare, unire poi la noce moscata, il puré di zucca. Mescolare e unire il brodo di verdure fino a cottura completa. Prima di scodellare unire dell'emmenthal grattugiato. Il risotto può essere servito subito o, se c'è il forno, versato in una pirofila: in questo caso cospargere del pane grattugiato sul risotto e gratinare in forno per 16 minuti."
  },
  {
   "name": "Risotto giallo",
@@ -3126,7 +3126,7 @@
     "unit": "gr"
    }
   ],
-  "recipe": "Lessare le patate, passarle fino a ottenere una purea con qualche cucchiaio d’acqua. Nel frattempo, cuocere separatamente le carote e i piselli; poi ridurre al passaverdura le carote con circa metà dei piselli. Unire quanto ottenuto con la purea di patate e incorporarvi le uova, il parmigiano, il sale, il prezzemolo tritato e i piselli ancora interi. Formare le polpette e rivestirle di pan grattato. Adagiarle in una teglia antiaderente e infornare a 220°C per circa 10 minuti."
+  "recipe": "Lessare le patate, passarle fino a ottenere una purea con qualche cucchiaio d’acqua. Nel frattempo, cuocere separatamente le carote e i piselli; poi ridurre al passaverdura le carote con circa metà dei piselli. Unire quanto ottenuto con la purea di patate e incorporarvi le uova, il parmigiano, il sale, il prezzemolo tritato e i piselli ancora interi. Formare le polpette e rivestirle di pan grattato. Adagiarle in una teglia antiaderente e infornare a 220°C per circa 10 minuti (oppure cuocerle in padella con un filo d'olio, qualche minuto per lato)."
  },
  {
   "name": "Fagioli e cipolle",
@@ -3253,7 +3253,7 @@
     "unit": "gr"
    }
   ],
-  "recipe": "Ammollare i ceci il giorno prima, pelare le patate e la cipolla; quindi frullare insieme tutti gli ingredienti a crudo. Lasciare riposare in un luogo fresco almeno 15 minuti. Scaldare l'olio e friggervi le polpettine ottenute dal composto. Per eliminare l'olio in eccesso, asciugarle su carta assorbente. "
+  "recipe": "Ammollare i ceci il giorno prima, pelare le patate e la cipolla; quindi frullare insieme tutti gli ingredienti a crudo (oppure passarli al tritacarne a mano o tritarli molto finemente con la mezzaluna). Lasciare riposare in un luogo fresco almeno 15 minuti. Scaldare l'olio e friggervi le polpettine ottenute dal composto. Per eliminare l'olio in eccesso, asciugarle su carta assorbente. "
  },
  {
   "name": "Fave in umido",
@@ -3944,7 +3944,7 @@
     "unit": "gr"
    }
   ],
-  "recipe": "Cuocere le melanzane tagliate a fette large in una padella con un filo d'olio. Dopo averle cotte, sistemarle su una teglia e disporgli sopra una fetta di pomodoro ed una fetta di mozzarella. Ripassare in forno per un quarto d'ora. Servire con la foglia di basilico sopra."
+  "recipe": "Cuocere le melanzane tagliate a fette large in una padella con un filo d'olio. Dopo averle cotte, sistemarle su una teglia e disporgli sopra una fetta di pomodoro ed una fetta di mozzarella. Ripassare in forno per un quarto d'ora (oppure in padella con il coperchio, finché la mozzarella si scioglie). Servire con la foglia di basilico sopra."
  },
  {
   "name": "Merluzzo alla pizzaiola",
@@ -4415,7 +4415,7 @@
     "unit": "gr"
    }
   ],
-  "recipe": "Lessare le fave in acqua salata e ridurle al passaverdura. Grattugiare zucchine e carote, quindi sbollentarle per meno di 1 minuto in acqua salata, scolarle e unirle ai legumi. Aggiungere il parmigiano, metà dell’uovo, un pizzico di sale e amalgamare il composto. Formare le polpette, passarle nell'uovo rimasto già sbattuto con un pizzico di sale, quindi nel pangrattato misto ai semi di sesamo. Adagiarle in una teglia antiaderente e infornare a 220°C per circa 10 minuti."
+  "recipe": "Lessare le fave in acqua salata e ridurle al passaverdura. Grattugiare zucchine e carote, quindi sbollentarle per meno di 1 minuto in acqua salata, scolarle e unirle ai legumi. Aggiungere il parmigiano, metà dell’uovo, un pizzico di sale e amalgamare il composto. Formare le polpette, passarle nell'uovo rimasto già sbattuto con un pizzico di sale, quindi nel pangrattato misto ai semi di sesamo. Adagiarle in una teglia antiaderente e infornare a 220°C per circa 10 minuti (oppure cuocerle in padella con un filo d'olio, qualche minuto per lato)."
  },
  {
   "name": "Purè di patate",
@@ -4591,7 +4591,7 @@
    "LEGUMI",
    "PATATE"
   ],
-  "ele": 0,
+  "ele": 1,
   "route": 0,
   "auto": true,
   "time_min": 60,
@@ -4657,7 +4657,7 @@
     "unit": "gr"
    }
   ],
-  "recipe": "Scolare e sciacquare i ceci. Ridurli al passaverdura e aggiungere le uova e il parmigiano. In una pentola antiaderente fare aromatizzare l'olio con il rosmarino e l’aglio, poi aggiungere la purea di ceci, se necessario unire un po' di acqua. Sbucciare e tagliare le patate a fettine sottili, quindi utilizzarle per rivestire una teglia. Versare la purea di ceci sopra lo strato di patate, livellare bene e ricoprirla con uno strato di fette di patate. Spolverizzare la superficie con il pan grattato e il parmigiano, poi infornare."
+  "recipe": "Scolare e sciacquare i ceci. Ridurli al passaverdura e aggiungere le uova e il parmigiano. In una pentola antiaderente fare aromatizzare l'olio con il rosmarino e l’aglio, poi aggiungere la purea di ceci, se necessario unire un po' di acqua. Sbucciare e tagliare le patate a fettine sottili, quindi utilizzarle per rivestire una teglia. Versare la purea di ceci sopra lo strato di patate, livellare bene e ricoprirla con uno strato di fette di patate. Spolverizzare la superficie con il pan grattato e il parmigiano, poi infornare a 200 °C per circa 35 minuti, finché le patate sono cotte e la superficie è dorata."
  },
  {
   "name": "Straccetti di pollo agli aromi",
@@ -7192,7 +7192,7 @@
   "flags": [
    "CARNEBIANCA"
   ],
-  "ele": 0,
+  "ele": 1,
   "route": 0,
   "auto": false,
   "time_min": 60,

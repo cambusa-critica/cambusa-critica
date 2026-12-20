@@ -61,7 +61,6 @@ Item{
 
                     //short saving option
                     var my_folder = ("/sdcard/Download/");
-                    //var my_folder = ("");
                     PrintStuff.printPDF(my_folder);
                     comment.text = "Esportazione riuscita!\nIl file è stato salvato in \n  Download "// + my_folder
                     row_buttons_sure.visible = false

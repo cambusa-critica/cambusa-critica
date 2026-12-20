@@ -8,6 +8,7 @@ import Evidenzia from '../components/Evidenzia'
 import { useEvidenzia } from '../lib/useEvidenzia'
 import { dayDate, eligible, generateDay, generateMenu, rng } from '../lib/genera'
 import { BRANCA_LABEL, repeatDish } from '../lib/menu'
+import { unfreezeVeg } from '../lib/dieta'
 import { normalizeGroup } from '../lib/dosi'
 import { editKey, shareOrDownload, type SavedMenu } from '../lib/mioMenu'
 import { useMenus } from '../lib/useMenus'
@@ -33,8 +34,11 @@ export default function MioMenu() {
     )
   }
 
+  // se cambiano date o opzioni, le alternative vegetariane fissate si ricalcolano (stagione, forno…)
   const update = (patch: Partial<SavedMenu>) =>
-    setList(list.map((x) => (x.id === m.id ? { ...m, ...patch, updated: new Date().toISOString() } : x)))
+    setList(list.map((x) => (x.id === m.id
+      ? { ...m, ...patch, ...(patch.opts ? { days: unfreezeVeg(patch.days ?? m.days) } : {}), updated: new Date().toISOString() }
+      : x)))
   const dayLabel = (i: number) => `Giorno ${i + 1} · ${fmtDay(dayDate(m.opts.start, i))}`
   const monthOf = (i: number) => dayDate(m.opts.start, i).getMonth() + 1
   const dayShort = (i: number) => dayDate(m.opts.start, i).toLocaleDateString('it-IT', { weekday: 'short', day: 'numeric' })

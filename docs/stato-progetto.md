@@ -64,6 +64,15 @@ lavoro fatto e ciò che resta da fare. Le decisioni sui **contenuti** (ricette, 
 - «Mostra nel menù»: dalla valutazione si vedono i giorni e i piatti da cambiare, con proposte di ricette.
 - 15 ricette nuove (203 in tutto), 16 ricette impegnative solo a mano, fragole e nespole di nuovo automatiche.
 - Il segno sulle ricette e l'opzione del menù valgono solo per il **forno** (prima «forno/elettricità»).
+- Controllo di sicurezza e integrità prima della pubblicazione (20/12/2026):
+  - i menù letti dal dispositivo o da un file vengono controllati campo per campo (`cleanMenu`/`cleanOpts` in
+    `mioMenu.ts`): un file danneggiato non blocca più l'app; se una pagina va comunque in errore compare
+    «Qualcosa è andato storto» con il ritorno alla home (`ErroreApp.tsx`);
+  - le alternative vegetariane scelte in automatico si **fissano** nel menù salvato (`slot~vegauto` =
+    "piatto>alternativa", in `dieta.ts`): una versione nuova con più ricette non le cambia più. Si ricalcolano se
+    cambia il piatto, le date o le opzioni del menù. Non vanno nei file esportati;
+  - permessi minimi nelle procedure di GitHub, tolto l'accesso all'archivio condiviso dal FileProvider di Android,
+    tolto dal repository un profilo del browser finito lì per errore il 14/12.
 
 ### Grafica 4.0 (approvata il 17/12/2026)
 

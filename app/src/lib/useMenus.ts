@@ -5,8 +5,7 @@ import { loadMenus, saveMenus, type SavedMenu } from './mioMenu'
 export function useMenus(): [SavedMenu[], (list: SavedMenu[]) => void] {
   const [list, setList] = useState<SavedMenu[]>(loadMenus)
   const set = (next: SavedMenu[]) => {
-    saveMenus(next)
-    setList(next)
+    setList(saveMenus(next))
   }
   return [list, set]
 }
