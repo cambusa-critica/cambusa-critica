@@ -52,7 +52,7 @@ aggiunge cartella e formato, vedi l'intestazione dello script), lanciato dalla c
 >
 > Hai una ricetta collaudata? Proponila dall'app: la proveremo e, se funziona e rispetta i criteri di Cambusa Critica, la aggiungeremo.
 >
-> Cambusa Critica è un progetto open source realizzato da volontari del mondo scout, senza fini commerciali. È nato in collaborazione con Cambuse Critiche e con SMPC e SIAN della ASL Milano 2, e si è classificato terzo al concorso nazionale eHealth4All 2017. Il codice è su GitHub: github.com/cambusa-critica/cambusa-critica
+> Cambusa Critica è un progetto open source realizzato da volontari del mondo scout, senza fini commerciali. È nato in collaborazione con Cambuse Critiche e con i servizi SMPC e SIAN di ATS Milano, e si è classificato terzo al concorso nazionale eHealth4All 2017. Il codice è su GitHub: github.com/cambusa-critica/cambusa-critica
 >
 > Disponibile anche come web app da PC: cambusa-critica.github.io/cambusa-critica
 >
