@@ -35,9 +35,15 @@ export default function SulTelefono() {
         </>
       )}
       <p>
-        Su Android c'è anche l'<a href={PLAY_URL} target="_blank" rel="noopener">app su Google Play</a>: fa le stesse
-        cose e non è obbligatoria. In più tiene i menù al riparo dalla pulizia dei dati del browser e recupera
-        quelli salvati con la vecchia versione dell'app.
+        Su Android c'è anche l'app su Google Play: fa le stesse cose e non è obbligatoria. In più tiene i menù al
+        riparo dalla pulizia dei dati del browser e recupera quelli salvati con la vecchia versione dell'app.
+      </p>
+      {/* badge ufficiale di Google, da non modificare (altezza minima 28 px, margine di 1/4 dell'altezza) */}
+      <p className="play-badge">
+        <a href={PLAY_URL} target="_blank" rel="noopener">
+          <img src={`${import.meta.env.BASE_URL}google-play-badge-it.png`} alt="Disponibile su Google Play" width={168} height={65} />
+        </a>
+        <span className="muted small">Google Play e il logo Google Play sono marchi di Google LLC.</span>
       </p>
       <p className="muted small">
         I menù restano salvati nel browser di questo dispositivo: se cancelli i dati di navigazione si perdono.

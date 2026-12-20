@@ -79,7 +79,7 @@ lavoro fatto e ciò che resta da fare. Le decisioni sui **contenuti** (ricette, 
 Già su main e sulla web app, da includere nel prossimo aggiornamento Android:
 - Stampa su Android: i due pulsanti non si sovrappongono più.
 - Menù modello di Cologno e Segrate: descrizione nuova (sperimentati al campo, premiati al concorso 2016).
-- Web app: sezione «Sul telefono e senza rete», titolo e anteprima per i motori di ricerca, mappa del sito.
+- Web app: sezione «Sul telefono e senza rete» (con il badge ufficiale di Google Play), titolo e anteprima per i motori di ricerca, mappa del sito.
 - Manuale ATS 2016 in `materiale/`, scaricabile da «Cos'è Cambusa Critica» e da «Mangiare sano» («Per approfondire»).
 - Voto: soglie verificate sul testo ufficiale CREA 2018; patate al massimo 2 a settimana, uova al massimo 3.
   Il generatore resta nei limiti di carne, dolci, uova, formaggio e patate (vedi revisione-contenuti §1.1.1).
