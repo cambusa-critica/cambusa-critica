@@ -88,8 +88,9 @@ export default function MangiareSano() {
       <p>
         Il voto su 100 dei menù conta quante volte a settimana compare ogni gruppo di alimenti e lo confronta con le{' '}
         <em>Linee guida per una sana alimentazione</em> del CREA (2018). Prendono punti la frutta e la verdura
-        (almeno due porzioni al giorno ciascuna), i legumi, il pesce e i cereali integrali. Ne perdono la carne
-        rossa oltre una volta a settimana, troppe uova, formaggi, dolci e patate, e gli affettati: per questi
+        (almeno due porzioni al giorno ciascuna), i legumi, il pesce (almeno 2 volte a settimana; per i ragazzi
+        l'ideale è 3) e i cereali integrali. Ne perdono la carne rossa oltre una volta a settimana, le uova oltre
+        3, le patate oltre 2, troppi formaggi e dolci, e gli affettati: per questi
         contano i giorni in cui compaiono, perché al campo il panino per la gita ci sta, ma meglio pochi giorni.
         Se il menù ha delle date, ogni piatto fuori stagione toglie un punto (fino a 5), con un mese di
         tolleranza.

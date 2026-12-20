@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { RECIPES } from './data'
 import { DEFAULT_SLOTS, eligible, generateMenu, type MenuOptions } from './genera'
 import { recipeById, SLOTS, TEMPLATES } from './menu'
-import { evaluate, explain } from './valuta'
+import { evaluate, explain, pointsFor, WEEKLY_LIMITS } from './valuta'
 
 const base: MenuOptions = {
   group: { branca: 'eg', persone: 22, activity: 1 },
@@ -105,6 +105,34 @@ describe('criteri "al massimo" nei campi brevi', () => {
   it('la spiegazione non ripete la media quando coincide col totale', () => {
     expect(explain(cr(4, 3), 4)).toMatch(/^3 volte in 4 giorni\. Consigliato/)
     expect(explain(cr(14, 6), 14)).toMatch(/circa 3 a settimana/)
+  })
+})
+
+describe('soglie CREA 2018 verificate (20/12/2026)', () => {
+  it('patate: il massimo fino a 2 a settimana', () => {
+    expect(pointsFor('PATATE', 2)).toBe(5)
+    expect(pointsFor('PATATE', 3)).toBe(0)
+  })
+  it('uova: il massimo fino a 3, metà punti con 4', () => {
+    expect(pointsFor('UOVA', 3)).toBe(10)
+    expect(pointsFor('UOVA', 4)).toBe(5)
+    expect(pointsFor('UOVA', 5)).toBe(0)
+  })
+  it('pesce: il massimo da 2 a settimana', () => {
+    expect(pointsFor('PESCE', 2)).toBe(5)
+    expect(pointsFor('PESCE', 1)).toBe(3)
+  })
+  it('ogni limite del generatore dà il massimo, una volta in più no', () => {
+    for (const [flag, limit] of Object.entries(WEEKLY_LIMITS)) {
+      expect(pointsFor(flag, limit)).toBeGreaterThan(pointsFor(flag, limit + 1))
+      expect(pointsFor(flag, limit)).toBe(pointsFor(flag, 0))
+    }
+  })
+  it('i menù generati restano nei limiti di carne, dolci, uova, formaggio e patate', () => {
+    for (const seed of [1, 2, 3, 42, 1234]) {
+      const e = evaluate(generateMenu(base, seed))!
+      for (const c of e.criteria) if (c.flag in WEEKLY_LIMITS) expect(c.score, `${c.flag} (seed ${seed})`).toBe(c.max)
+    }
   })
 })
 

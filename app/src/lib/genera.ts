@@ -1,7 +1,7 @@
 import { RECIPES } from './data'
-import { SLOTS, type MenuDay } from './menu'
+import { recipeById, SLOTS, type MenuDay } from './menu'
 import type { Category, Group, Recipe } from './types'
-import { evaluate } from './valuta'
+import { evaluate, WEEKLY_LIMITS } from './valuta'
 
 export interface MenuOptions {
   group: Group
@@ -75,7 +75,8 @@ function conflicts(day: Record<string, Recipe | undefined>): boolean {
  * - ultimo giorno: niente cena;
  * - E/G (se richiesto): pranzo trapper il 5° giorno;
  * - lo stesso piatto non si ripete nei due giorni precedenti né nella stessa giornata;
- * - niente legumi, pesce o riso due volte nello stesso giorno (tranne in route).
+ * - niente legumi, pesce o riso due volte nello stesso giorno (tranne in route);
+ * - se si può, non si superano i limiti del voto per carne, dolci, uova, formaggio e patate.
  * Tra `candidates` menù generati restituisce quello con la valutazione più alta.
  */
 export function generateMenu(o: MenuOptions, seed = Date.now(), candidates = 30): MenuDay[] {
@@ -99,8 +100,21 @@ export function generateDay(o: MenuOptions, i: number, previous: MenuDay[], rand
   const trapper = o.trapper && o.group.branca === 'eg' && i === 4 && !last
   const recent = new Set(previous.slice(Math.max(0, i - 2), i).flatMap((d) => Object.values(d)))
 
+  // quante volte compaiono già, nei giorni precedenti, i gruppi con un limite nel voto (contati come in evaluate)
+  const used = new Map<string, number>()
+  const count = (r: Recipe | undefined) => {
+    if (!r || r.category === 'pane' || r.ingredients.length === 0) return
+    for (const f of new Set(r.flags)) if (f in WEEKLY_LIMITS) used.set(f, (used.get(f) ?? 0) + 1)
+  }
+  for (const d of previous) for (const s of SLOTS) count(recipeById(d[s.key]))
+  const usedBefore = new Map(used)
+  // un piatto ci sta se non fa superare il limite di nessun gruppo (riportato alla durata del campo, come nel voto)
+  const allowed = (f: string) => (WEEKLY_LIMITS[f] * Math.max(o.days, 7)) / 7
+  const fits = (r: Recipe) => r.flags.every((f) => !(f in WEEKLY_LIMITS) || (used.get(f) ?? 0) + 1 <= allowed(f))
+
   const pick = (category: Category, today: Set<string>): Recipe | undefined => {
     const pools = [
+      RECIPES.filter((r) => r.category === category && eligible(r, o, month) && !today.has(r.id) && !recent.has(r.id) && fits(r)),
       RECIPES.filter((r) => r.category === category && eligible(r, o, month) && !today.has(r.id) && !recent.has(r.id)),
       RECIPES.filter((r) => r.category === category && eligible(r, o, month) && !today.has(r.id)),
       RECIPES.filter((r) => r.category === category && eligible(r, o, month, true) && !today.has(r.id)),
@@ -113,6 +127,8 @@ export function generateDay(o: MenuOptions, i: number, previous: MenuDay[], rand
   for (let attempt = 0; attempt < 40; attempt++) {
     const day: Record<string, Recipe | undefined> = {}
     const today = new Set<string>()
+    used.clear()
+    usedBefore.forEach((v, k) => used.set(k, v))
     for (const s of SLOTS) {
       if (!o.slots[s.key]) continue
       if (s.meal === 'cena' && last) continue
@@ -130,6 +146,7 @@ export function generateDay(o: MenuOptions, i: number, previous: MenuDay[], rand
       if (r) {
         day[s.key] = r
         if (s.category !== 'pane') today.add(r.id)
+        count(r)
       }
     }
     best = day

@@ -76,12 +76,17 @@ ragazzi (cap. 10). Messe a confronto con il manuale ATS 2016 (scheda «Quanti pu
 Esito: le soglie attuali sono coerenti con il CREA per frutta, verdura, legumi, carne rossa e bianca,
 formaggio e affettati. Le differenze:
 
-- [ ] **Patate**: l'app dà il massimo fino a 3 a settimana; CREA e manuale dicono al massimo 2.
-  Proposta: ≤ 2 per il massimo.
-- [ ] **Uova**: l'app dà il massimo fino a 4; per i ragazzi il CREA indica 2 (adulti 2-4, manuale ≤ 1).
-  Proposta: ≤ 3 per il massimo, ≤ 4 metà punti (le uova sono una proteina economica e pratica al campo).
-- [ ] **Pesce**: per i ragazzi il CREA indica 3 a settimana, l'app dà il massimo da 2. Proposta: lasciare 2
-  (al campo il pesce fresco è difficile) e citare nel testo che l'ideale è 3.
+- [x] **Patate** (deciso il 20/12/2026): l'app dava il massimo fino a 3 a settimana; CREA e manuale dicono
+  al massimo 2. Ora: ≤ 2 → 5 punti, oltre → 0.
+- [x] **Uova** (deciso il 20/12/2026): l'app dava il massimo fino a 4; per i ragazzi il CREA indica 2 (adulti
+  2-4, manuale ≤ 1). Ora: ≤ 3 → 10 punti, ≤ 4 → 5, oltre → 0 (le uova restano una proteina economica e
+  pratica al campo).
+- [x] **Pesce** (deciso il 20/12/2026): per i ragazzi il CREA indica 3 a settimana. La soglia resta 2 (al campo
+  il pesce fresco è difficile); la pagina «Mangiare sano» e la spiegazione del voto dicono che l'ideale è 3.
+- [x] **Generatore** (20/12/2026): con le soglie nuove i menù generati scendevano (mediana 96 → 93), soprattutto
+  per le patate. Ora il generatore, se può, sceglie piatti che non fanno superare i limiti di carne, dolci,
+  uova, formaggio e patate: voti dei menù generati 98-100 (mediana 100). Menù modello: invariati tranne
+  Segrate, 87 → 82 (3 piatti con patate in 7 giorni).
 - Dolci: l'app è più severa del CREA per i ragazzi; si può lasciare così.
 - Cereali integrali: la soglia viene dal manuale, il CREA non dà un numero; si può lasciare così.
 

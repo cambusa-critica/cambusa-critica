@@ -21,29 +21,43 @@ export interface Criterion {
 
 /**
  * Soglie di valutazione (frequenze settimanali), aggiornate a dicembre 2026 sulle
- * Linee guida per una sana alimentazione CREA 2018: vedi docs/revisione-contenuti.md §1.1.
+ * Linee guida per una sana alimentazione CREA 2018: vedi docs/revisione-contenuti.md §1.1 e, per la verifica
+ * sul testo ufficiale e le soglie di patate e uova (20/12/2026), §1.1.1.
  * Ogni regola restituisce i punti dato il numero di volte a settimana.
  */
 const RULES: {
   flag: string; label: string; max: number; points: (w: number) => number; byDay?: boolean
   /** il massimo si ha con "almeno" (min) o "al massimo" (max) queste volte a settimana, in parole */
   more: boolean; goal: string
+  /** solo per i criteri "al massimo" contati sui piatti: quante volte a settimana si possono avere senza perdere punti */
+  limit?: number
 }[] = [
   { flag: 'FRUTTA', label: 'Frutta', max: 10, points: (w) => (w >= 14 ? 10 : w > 10 ? 8 : 0), more: true, goal: 'almeno 14 a settimana (2 al giorno)' },
   { flag: 'VERDURA', label: 'Verdura', max: 10, points: (w) => (w >= 14 ? 10 : w > 9.5 ? 8 : 0), more: true, goal: 'almeno 14 a settimana (2 al giorno)' },
   { flag: 'LEGUMI', label: 'Legumi', max: 10, points: (w) => (w > 2 ? 10 : w > 1 ? 7 : w > 0 ? 5 : 0), more: true, goal: 'più di 2 a settimana' },
-  { flag: 'PESCE', label: 'Pesce', max: 5, points: (w) => (w >= 2 ? 5 : w >= 1 ? 3 : 0), more: true, goal: 'almeno 2 a settimana' },
+  { flag: 'PESCE', label: 'Pesce', max: 5, points: (w) => (w >= 2 ? 5 : w >= 1 ? 3 : 0), more: true, goal: 'almeno 2 a settimana (meglio 3)' },
   { flag: 'CEREALI', label: 'Cereali integrali', max: 10, points: (w) => (w > 6 ? 10 : w > 4 ? 7 : 0), more: true, goal: 'più di 6 a settimana (quasi uno al giorno)' },
-  { flag: 'CARNEROSSA', label: 'Carne rossa', max: 10, points: (w) => (w <= 1 ? 10 : w <= 2 ? 5 : 0), more: false, goal: 'al massimo 1 a settimana' },
-  { flag: 'CARNEBIANCA', label: 'Carne bianca', max: 5, points: (w) => (w <= 3 ? 5 : 0), more: false, goal: 'al massimo 3 a settimana' },
-  { flag: 'DESSERT', label: 'Dolci', max: 10, points: (w) => (w < 2.5 ? 10 : w < 3.5 ? 5 : 0), more: false, goal: 'al massimo 2 a settimana' },
-  { flag: 'UOVA', label: 'Uova', max: 10, points: (w) => (w <= 4 ? 10 : w <= 5 ? 5 : 0), more: false, goal: 'al massimo 4 a settimana' },
-  { flag: 'FORMAGGIO', label: 'Formaggio', max: 5, points: (w) => (w <= 3 ? 5 : w <= 5 ? 3 : 0), more: false, goal: 'al massimo 3 a settimana' },
+  { flag: 'CARNEROSSA', label: 'Carne rossa', max: 10, points: (w) => (w <= 1 ? 10 : w <= 2 ? 5 : 0), more: false, goal: 'al massimo 1 a settimana', limit: 1 },
+  { flag: 'CARNEBIANCA', label: 'Carne bianca', max: 5, points: (w) => (w <= 3 ? 5 : 0), more: false, goal: 'al massimo 3 a settimana', limit: 3 },
+  { flag: 'DESSERT', label: 'Dolci', max: 10, points: (w) => (w < 2.5 ? 10 : w < 3.5 ? 5 : 0), more: false, goal: 'al massimo 2 a settimana', limit: 2 },
+  { flag: 'UOVA', label: 'Uova', max: 10, points: (w) => (w <= 3 ? 10 : w <= 4 ? 5 : 0), more: false, goal: 'al massimo 3 a settimana', limit: 3 },
+  { flag: 'FORMAGGIO', label: 'Formaggio', max: 5, points: (w) => (w <= 3 ? 5 : w <= 5 ? 3 : 0), more: false, goal: 'al massimo 3 a settimana', limit: 3 },
   // Affettati: si contano i GIORNI in cui compaiono, non le porzioni (al campo il panino con l'affettato per
   // la gita è normale: conta tenerlo a pochi giorni). Decisione del 15/12/2026, §1.1 di revisione-contenuti.
   { flag: 'AFFETTATO', label: 'Affettati', max: 10, byDay: true, points: (w) => (w <= 1 ? 10 : w <= 2 ? 7 : w <= 3 ? 3 : 0), more: false, goal: 'al massimo 1 giorno a settimana' },
-  { flag: 'PATATE', label: 'Patate', max: 5, points: (w) => (w < 4 ? 5 : 0), more: false, goal: 'meno di 4 a settimana' },
+  { flag: 'PATATE', label: 'Patate', max: 5, points: (w) => (w <= 2 ? 5 : 0), more: false, goal: 'al massimo 2 a settimana', limit: 2 },
 ]
+
+/**
+ * Per i criteri "al massimo" contati sui piatti (carne, dolci, uova, formaggio, patate): quante volte a settimana
+ * si possono avere senza perdere punti. Il generatore li usa per non superarli.
+ */
+export const WEEKLY_LIMITS: Record<string, number> = Object.fromEntries(
+  RULES.filter((r) => r.limit !== undefined).map((r) => [r.flag, r.limit!]),
+)
+
+/** Il massimo di punti di un criterio con `w` volte a settimana (per i test). */
+export const pointsFor = (flag: string, w: number): number => RULES.find((r) => r.flag === flag)!.points(w)
 
 /** I gruppi alimentari che contano nel voto (per esempio per chi propone una ricetta). */
 export const FOOD_GROUPS: { flag: string; label: string }[] = RULES.map(({ flag, label }) => ({ flag, label }))
