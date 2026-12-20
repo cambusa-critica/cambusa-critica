@@ -172,6 +172,12 @@ pagina dell'esecuzione, sezione **Artifacts**, alla voce `cambusa-critica-debug-
   `env(safe-area-inset-top)`, Capacitor 9 lascia la WebView a tutto schermo) e il tasto "indietro" chiudeva
   l'app (ora `@capacitor/app` torna alla pagina precedente). Da riprovare sul telefono.
 
+## Statistiche della web app
+
+- Nessun contatore di visite nell'app (scelta del 20/12/2026: niente tracciamento). Si usa solo **Google Search
+  Console** (account del progetto), proprietà «Prefisso URL» `https://cambusa-critica.github.io/cambusa-critica/`,
+  verificata con il file `app/public/google83c2ddac03d0d7c5.html`: **non cancellarlo**, o la verifica decade.
+
 ## Da fare / in sospeso
 
 - **Account Google Play di tipo «Personale»** (deciso il 20/12/2026 di lasciarlo così per ora): Google mostra
