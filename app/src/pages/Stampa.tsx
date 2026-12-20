@@ -83,8 +83,10 @@ function PrintDoc({ back, title, dates, days, group, dayLabel, vegOk }: {
           </div>
           {isNative ? (
             <>
-              <button className="primary" onClick={() => nativePrint(title).catch(share)}>Stampa o salva in PDF</button>{' '}
-              <button className="mini" onClick={share}>Condividi come pagina web</button>
+              <div className="print-buttons">
+                <button className="primary" onClick={() => nativePrint(title).catch(share)}>Stampa o salva in PDF</button>
+                <button className="mini" onClick={share}>Condividi come pagina web</button>
+              </div>
               <p className="muted small">
                 Per avere un PDF scegli «Salva come PDF» al posto della stampante, in alto nella finestra di stampa.
               </p>
