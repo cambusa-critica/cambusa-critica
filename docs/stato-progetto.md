@@ -174,6 +174,10 @@ pagina dell'esecuzione, sezione **Artifacts**, alla voce `cambusa-critica-debug-
 
 ## Da fare / in sospeso
 
+- **Account Google Play di tipo «Personale»** (deciso il 20/12/2026 di lasciarlo così per ora): Google mostra
+  sullo Store il nome legale del titolare, il paese e l'email dello sviluppatore; indirizzo e telefono no, perché
+  l'account è «non commerciante» e l'app non guadagna. Per non mostrare il nome serve un account «Organizzazione»
+  intestato a un ente (con codice D-U-N-S) e il trasferimento dell'app, che mantiene utenti, recensioni e chiave.
 - **Dopo l'uscita della 4.0 — passare un menù con un link o un codice QR** (deciso, primo aggiornamento):
   - il menù, compresso, sta nella parte del link dopo il `#`, che non arriva a nessun server: chi apre il link
     vede "Importa questo menù" e lo salva con un tocco; dal computer si mostra un QR da inquadrare col telefono;
