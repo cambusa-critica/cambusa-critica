@@ -322,3 +322,13 @@ l'app dalle sue finalità. Possibili paletti, se si decide di farlo:
   Falafel, con l'alternativa a mano scritta nel procedimento (passaverdura, mezzaluna, luogo fresco).
 - [x] Risotti: restano tutti nel menù automatico (decisione del 19/12/2026: non sono complicati).
 - [x] Fragole e nespole tornano nel menù automatico: di stagione costano poco (in aprile-maggio c'erano solo 2-3 frutti).
+
+## Nuove ricette inserite (20/12/2026)
+
+Rivedute dall'utente sul PDF delle proposte: Pasta al tonno e pomodoro, Polpette di tonno e patate, Insalata di riso
+con tonno e verdure, Sgombro con patate al forno (solo a mano), Porridge d'avena con mela e cannella (solo a mano),
+Latte/tè con pane integrale, ricotta e miele, Latte con fiocchi d'avena e frutta secca, Frittata di patate e cipolle,
+Pane e pomodoro, Mela cotta, Melagrana (solo a mano), More (solo a mano). Nuovi ingredienti: Cannella, Melagrana;
+completati Tonno, Sgombro (pesce, prezzo, sezione) e More (prezzo, calendario). Nuove voci nel calendario della
+frutta: Melagrane (set-dic), More (lug-set). Dalle Crocchette di patate e cavolfiore è stata tolta la frase sulla
+variante da secondo. Totale: 203 ricette.

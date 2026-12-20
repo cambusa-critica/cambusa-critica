@@ -11227,6 +11227,665 @@
     "unit": "gr"
    }
   ],
-  "recipe": "Lessare separatamente le patate e il cavolfiore (anche il torsolo, a pezzetti: cuoce qualche minuto in più). Schiacciarli e unire la cipolla tritata finemente, le uova e il sale. Lavorare l'impasto e formare le crocchette, passarle nel pan grattato e disporle su una teglia con carta da forno. Spennellarle con l'olio e cuocerle in forno a 220 °C per circa 20 minuti, girandole a metà cottura. Con più uova e un po' di parmigiano nell'impasto diventano un secondo."
+  "recipe": "Lessare separatamente le patate e il cavolfiore (anche il torsolo, a pezzetti: cuoce qualche minuto in più). Schiacciarli e unire la cipolla tritata finemente, le uova e il sale. Lavorare l'impasto e formare le crocchette, passarle nel pan grattato e disporle su una teglia con carta da forno. Spennellarle con l'olio e cuocerle in forno a 220 °C per circa 20 minuti, girandole a metà cottura."
+ },
+ {
+  "name": "Pasta al tonno e pomodoro",
+  "category": "primo",
+  "flags": [
+   "PASTA"
+  ],
+  "ele": 0,
+  "route": 1,
+  "auto": true,
+  "time_min": 30,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "pasta",
+    "dose": 70,
+    "unit": "gr"
+   },
+   {
+    "name": "tonno",
+    "dose": 30,
+    "unit": "gr"
+   },
+   {
+    "name": "pomodori pelati",
+    "dose": 50,
+    "unit": "gr"
+   },
+   {
+    "name": "aglio",
+    "dose": 0.2,
+    "unit": "spicchio"
+   },
+   {
+    "name": "prezzemolo",
+    "dose": 0.7,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 3,
+    "unit": "ml"
+   },
+   {
+    "name": "acqua",
+    "dose": 700,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.4,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Mettere a bollire l'acqua salata per la pasta. In una padella scaldare l'olio con l'aglio schiacciato, aggiungere i pelati schiacciati e cuocere per 10 minuti. Sgocciolare il tonno, sbriciolarlo nel sugo e scaldarlo per 2-3 minuti (non di più, se no si asciuga). Cuocere la pasta, scolarla e condirla con il sugo e il prezzemolo tritato."
+ },
+ {
+  "name": "Polpette di tonno e patate",
+  "category": "secondo",
+  "flags": [
+   "PESCE",
+   "PATATE"
+  ],
+  "ele": 0,
+  "route": 0,
+  "auto": true,
+  "time_min": 60,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "patate",
+    "dose": 100,
+    "unit": "gr"
+   },
+   {
+    "name": "tonno",
+    "dose": 50,
+    "unit": "gr"
+   },
+   {
+    "name": "uova",
+    "dose": 0.2,
+    "unit": "unità"
+   },
+   {
+    "name": "parmigiano",
+    "dose": 5,
+    "unit": "gr"
+   },
+   {
+    "name": "pan grattato",
+    "dose": 8,
+    "unit": "gr"
+   },
+   {
+    "name": "prezzemolo",
+    "dose": 0.7,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 5,
+    "unit": "ml"
+   },
+   {
+    "name": "acqua",
+    "dose": 300,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.5,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Lessare le patate con la buccia per circa 30 minuti, pelarle e schiacciarle. Unire il tonno sgocciolato e sbriciolato, le uova, il parmigiano, il prezzemolo tritato e un pizzico di sale, e impastare. Formare delle polpette, passarle nel pan grattato e cuocerle in padella con l'olio, 4-5 minuti per lato. Con gruppi grandi si cuociono più comodamente in forno, a 200 °C per circa 20 minuti."
+ },
+ {
+  "name": "Insalata di riso con tonno e verdure",
+  "category": "piatto_unico",
+  "flags": [
+   "RISO",
+   "PESCE",
+   "VERDURA"
+  ],
+  "ele": 0,
+  "route": 0,
+  "auto": true,
+  "time_min": 40,
+  "calorie": null,
+  "months_fresh": [
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "ingredients": [
+   {
+    "name": "riso parboiled",
+    "dose": 80,
+    "unit": "gr"
+   },
+   {
+    "name": "tonno",
+    "dose": 40,
+    "unit": "gr"
+   },
+   {
+    "name": "pomodori",
+    "dose": 50,
+    "unit": "gr"
+   },
+   {
+    "name": "cetrioli",
+    "dose": 30,
+    "unit": "gr"
+   },
+   {
+    "name": "olive nere snocciolate",
+    "dose": 10,
+    "unit": "gr"
+   },
+   {
+    "name": "basilico",
+    "dose": 0.8,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 8,
+    "unit": "ml"
+   },
+   {
+    "name": "acqua",
+    "dose": 800,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.4,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Cuocere il riso in abbondante acqua salata, scolarlo al dente e allargarlo su un vassoio a raffreddare, con un filo d'olio perché non si attacchi. Tagliare a dadini i pomodori e i cetrioli, le olive a rondelle. Unire al riso freddo le verdure, il tonno sgocciolato e sbriciolato e il basilico spezzettato; condire con l'olio rimasto e aggiustare di sale. Tenere al fresco fino al momento di servire."
+ },
+ {
+  "name": "Sgombro con patate al forno",
+  "category": "secondo",
+  "flags": [
+   "PESCE",
+   "PATATE"
+  ],
+  "ele": 1,
+  "route": 0,
+  "auto": false,
+  "time_min": 60,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "sgombro",
+    "dose": 120,
+    "unit": "gr"
+   },
+   {
+    "name": "patate",
+    "dose": 100,
+    "unit": "gr"
+   },
+   {
+    "name": "limone",
+    "dose": 0.1,
+    "unit": "unità"
+   },
+   {
+    "name": "rosmarino",
+    "dose": 0.35,
+    "unit": "gr"
+   },
+   {
+    "name": "aglio",
+    "dose": 0.2,
+    "unit": "spicchio"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 6,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.75,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Tagliare le patate a spicchi, condirle con metà dell'olio, il rosmarino e il sale e infornarle a 200 °C per 20 minuti. Disporre sopra i filetti di sgombro con la pelle verso il basso, l'aglio a fettine, il resto dell'olio e un pizzico di sale, e cuocere ancora 12-15 minuti. Servire con il succo di limone."
+ },
+ {
+  "name": "Porridge d'avena con mela e cannella",
+  "category": "colazione",
+  "flags": [
+   "CEREALI",
+   "FRUTTA"
+  ],
+  "ele": 0,
+  "route": 1,
+  "auto": false,
+  "time_min": 15,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "fiocchi d'avena",
+    "dose": 40,
+    "unit": "gr"
+   },
+   {
+    "name": "latte",
+    "dose": 200,
+    "unit": "ml"
+   },
+   {
+    "name": "mela",
+    "dose": 0.5,
+    "unit": "unità"
+   },
+   {
+    "name": "miele",
+    "dose": 5,
+    "unit": "gr"
+   },
+   {
+    "name": "cannella",
+    "dose": 0,
+    "unit": "qb"
+   }
+  ],
+  "recipe": "Scaldare il latte in una pentola, versare i fiocchi d'avena e cuocere a fuoco basso per 5-7 minuti, mescolando spesso, finché diventa una crema. Negli ultimi 2 minuti aggiungere la mela a dadini (o grattugiata) e la cannella. Servire nelle tazze con un filo di miele.",
+  "nota_stagione": "In estate al posto della mela si possono usare pesche, albicocche o frutti di bosco."
+ },
+ {
+  "name": "Latte/tè con pane integrale, ricotta e miele",
+  "category": "colazione",
+  "flags": [
+   "CEREALI",
+   "FORMAGGIO"
+  ],
+  "ele": 0,
+  "route": 0,
+  "auto": true,
+  "time_min": 15,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "latte",
+    "dose": 125,
+    "unit": "ml"
+   },
+   {
+    "name": "tè in bustine",
+    "dose": 0.5,
+    "unit": "bustina"
+   },
+   {
+    "name": "acqua",
+    "dose": 150,
+    "unit": "ml"
+   },
+   {
+    "name": "pane integrale",
+    "dose": 50,
+    "unit": "gr"
+   },
+   {
+    "name": "ricotta",
+    "dose": 30,
+    "unit": "gr"
+   },
+   {
+    "name": "miele",
+    "dose": 10,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Preparare il latte caldo o il tè. Tagliare il pane a fette, spalmarlo con la ricotta e completare con un filo di miele."
+ },
+ {
+  "name": "Latte con fiocchi d'avena e frutta secca",
+  "category": "colazione",
+  "flags": [
+   "CEREALI",
+   "FRUTTASECCA"
+  ],
+  "ele": 0,
+  "route": 1,
+  "auto": true,
+  "time_min": 10,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "latte",
+    "dose": 200,
+    "unit": "ml"
+   },
+   {
+    "name": "fiocchi d'avena",
+    "dose": 35,
+    "unit": "gr"
+   },
+   {
+    "name": "uvetta",
+    "dose": 10,
+    "unit": "gr"
+   },
+   {
+    "name": "noci",
+    "dose": 8,
+    "unit": "gr"
+   },
+   {
+    "name": "miele",
+    "dose": 5,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Versare i fiocchi d'avena nel latte, freddo o tiepido. Aggiungere l'uvetta, le noci spezzettate e il miele, mescolare e lasciare riposare 5 minuti prima di mangiare."
+ },
+ {
+  "name": "Frittata di patate e cipolle",
+  "category": "secondo",
+  "flags": [
+   "UOVA",
+   "PATATE"
+  ],
+  "ele": 0,
+  "route": 0,
+  "auto": true,
+  "time_min": 40,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "uova",
+    "dose": 1,
+    "unit": "unità"
+   },
+   {
+    "name": "patate",
+    "dose": 60,
+    "unit": "gr"
+   },
+   {
+    "name": "cipolla bianca",
+    "dose": 20,
+    "unit": "gr"
+   },
+   {
+    "name": "parmigiano",
+    "dose": 5,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 5,
+    "unit": "ml"
+   },
+   {
+    "name": "pepe",
+    "dose": 0,
+    "unit": "qb"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.75,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Tagliare le patate a fettine sottili e la cipolla ad anelli; cuocerle in padella con l'olio e un po' d'acqua, coperte, per circa 15 minuti, finché sono morbide. Sbattere le uova con il parmigiano, il sale e il pepe, versarle sulle patate e cuocere a fuoco basso con il coperchio. Girare la frittata aiutandosi con il coperchio e finire la cottura. Con gruppi grandi si cuoce in teglia, in forno a 180 °C per circa 20 minuti."
+ },
+ {
+  "name": "Pane e pomodoro",
+  "category": "merenda",
+  "flags": [
+   "VERDURA"
+  ],
+  "ele": 0,
+  "route": 1,
+  "auto": true,
+  "time_min": 10,
+  "calorie": null,
+  "months_fresh": [
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "ingredients": [
+   {
+    "name": "pane bianco",
+    "dose": 50,
+    "unit": "gr"
+   },
+   {
+    "name": "pomodori",
+    "dose": 60,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 5,
+    "unit": "ml"
+   },
+   {
+    "name": "origano",
+    "dose": 0.2,
+    "unit": "gr"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.2,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Tagliare il pane a fette (va benissimo quello del giorno prima). Coprirlo con i pomodori a fettine o schiacciati, condire con olio, sale e origano."
+ },
+ {
+  "name": "Mela cotta",
+  "category": "frutta",
+  "flags": [
+   "FRUTTA"
+  ],
+  "ele": 0,
+  "route": 0,
+  "auto": true,
+  "time_min": 30,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "mela",
+    "dose": 1,
+    "unit": "unità"
+   },
+   {
+    "name": "zucchero",
+    "dose": 5,
+    "unit": "gr"
+   },
+   {
+    "name": "cannella",
+    "dose": 0,
+    "unit": "qb"
+   },
+   {
+    "name": "acqua",
+    "dose": 30,
+    "unit": "ml"
+   }
+  ],
+  "recipe": "Lavare le mele, togliere il torsolo e tagliarle in quattro. Metterle in una pentola larga con un dito d'acqua, lo zucchero e la cannella, coprire e cuocere a fuoco basso per 15-20 minuti, finché sono morbide. Servire tiepide. Si possono cuocere anche in forno a 180 °C per 30 minuti, oppure intere sulla brace, avvolte nella stagnola."
+ },
+ {
+  "name": "Melagrana",
+  "category": "frutta",
+  "flags": [
+   "FRUTTA"
+  ],
+  "ele": 0,
+  "route": 0,
+  "auto": false,
+  "time_min": 10,
+  "calorie": null,
+  "months_fresh": [
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "melagrana",
+    "dose": 100,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Tagliare la melagrana in quattro e sgranarla in una ciotola, battendo sul dorso degli spicchi con un cucchiaio. Circa mezzo frutto a testa."
+ },
+ {
+  "name": "More",
+  "category": "frutta",
+  "flags": [
+   "FRUTTA"
+  ],
+  "ele": 0,
+  "route": 0,
+  "auto": false,
+  "time_min": 0,
+  "calorie": null,
+  "months_fresh": [
+   7,
+   8,
+   9
+  ],
+  "ingredients": [
+   {
+    "name": "more",
+    "dose": 150,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Lavare delicatamente le more e servirle subito. Se si raccolgono durante un'uscita, prenderle lontano da strade e campi coltivati e lavarle bene."
  }
 ]

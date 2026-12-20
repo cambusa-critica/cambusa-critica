@@ -129,6 +129,15 @@
    ]
   },
   {
+   "name": "Melagrane",
+   "mesi": [
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  {
    "name": "Mele",
    "mesi": [
     1,
@@ -156,6 +165,14 @@
    "name": "Mirtilli",
    "mesi": [
     6,
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "name": "More",
+   "mesi": [
     7,
     8,
     9

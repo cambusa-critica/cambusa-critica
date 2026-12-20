@@ -39,7 +39,7 @@ aggiunge cartella e formato, vedi l'intestazione dello script), lanciato dalla c
 > DOSI E LISTA DELLA SPESA
 > Le dosi si adattano all'età e all'attività del gruppo. La lista della spesa è pronta per tutto il campo o giorno per giorno, con costo stimato, peso da trasportare e prezzi modificabili. Puoi stampare menù e spesa o condividerli su WhatsApp, Telegram o per e-mail.
 >
-> OLTRE 180 RICETTE PER I CAMPI
+> OLTRE 200 RICETTE PER I CAMPI
 > Colazioni, pranzi al sacco, primi, secondi, contorni, merende: con dosi, ingredienti, preparazione, tempi, kcal, alternative vegetariane e indicazioni per celiaci. Ci sono anche menù modello già pronti per campi estivi e invernali di lupetti e reparto.
 >
 > STRUMENTI
@@ -60,18 +60,19 @@ aggiunge cartella e formato, vedi l'intestazione dello script), lanciato dalla c
 >
 > Lo staff di Cambusa Critica App
 
-## Note di rilascio della 4.0.0 (max 500 caratteri)
+## Note di rilascio della 4.0.1 (max 500 caratteri)
 
-Da incollare nel campo «Note di rilascio» quando si crea la release (test interno e produzione):
+Da incollare nel campo «Note di rilascio» quando si crea la release (test interno e produzione). Chi aggiorna
+dalla Play Store arriva dalla 3.1, quindi le note presentano tutta la versione nuova:
 
 ```
 <it-IT>
 Cambusa Critica rinasce! Versione tutta nuova:
 • crei un menù sano e di stagione in pochi secondi, poi lo modifichi piatto per piatto
-• valutazione del menù con i consigli per migliorarlo
+• valutazione del menù con i consigli per migliorarlo e «Mostra nel menù»
 • lista della spesa per tutto il campo o giorno per giorno
-• circa 200 ricette con le dosi per il tuo gruppo
-• condividi e stampi menù e spesa
+• oltre 200 ricette con le dosi per il tuo gruppo
+• condividi, stampi o salvi in PDF menù e spesa
 I menù salvati con la versione precedente vengono recuperati in automatico.
 </it-IT>
 ```

@@ -286,6 +286,13 @@
   "sezione": "Altro"
  },
  {
+  "name": "Cannella",
+  "kcal": 247,
+  "fonte": "valore tipico da etichetta",
+  "prezzo": 30,
+  "sezione": "Condimenti"
+ },
+ {
   "name": "Capperi",
   "kcal": 25,
   "fonte": "valore tipico da etichetta",
@@ -1080,6 +1087,14 @@
   "calendario": "Mele"
  },
  {
+  "name": "Melagrana",
+  "kcal": 63,
+  "fonte": "valore tipico",
+  "prezzo": 4,
+  "sezione": "Fresco",
+  "calendario": "Melagrane"
+ },
+ {
   "name": "Melanzana",
   "kcal": 23,
   "fonte": "CREA 005500 – Melanzane, crude",
@@ -1127,7 +1142,9 @@
  {
   "name": "More",
   "kcal": 44,
-  "sezione": "Altro"
+  "sezione": "Fresco",
+  "prezzo": 15,
+  "calendario": "More"
  },
  {
   "name": "Mortadella",
@@ -1914,7 +1931,12 @@
  {
   "name": "Sgombro",
   "kcal": 180,
-  "sezione": "Altro"
+  "sezione": "Carne-Pesce",
+  "vegetariano": false,
+  "allergeni": [
+   "pesce"
+  ],
+  "prezzo": 12
  },
  {
   "name": "Sogliola",
@@ -2030,7 +2052,12 @@
  {
   "name": "Tonno",
   "kcal": 226,
-  "sezione": "Altro"
+  "sezione": "Conserve",
+  "vegetariano": false,
+  "allergeni": [
+   "pesce"
+  ],
+  "prezzo": 16
  },
  {
   "name": "Tranci di palombo surgelato",

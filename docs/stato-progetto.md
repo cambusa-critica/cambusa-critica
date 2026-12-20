@@ -56,6 +56,15 @@ lavoro fatto e ciò che resta da fare. Le decisioni sui **contenuti** (ricette, 
   cancro 5ª ed.), Spesa critica.
 - Proponi una ricetta: modulo che prepara la mail a cambusecritiche.ricette@gmail.com.
 
+### Novità della 4.0.1 (20/12/2026)
+
+- La home mostra subito i menù recuperati dalla 3.1 (prima bisognava passare da «I miei menù»).
+- Android: «Stampa o salva in PDF» con la finestra di stampa del telefono, al posto della condivisione di un file HTML.
+- Valutazione: i criteri «al massimo» (carne rossa, affettati, dolci…) nei campi brevi non sono più troppo severi.
+- «Mostra nel menù»: dalla valutazione si vedono i giorni e i piatti da cambiare, con proposte di ricette.
+- 15 ricette nuove (203 in tutto), 16 ricette impegnative solo a mano, fragole e nespole di nuovo automatiche.
+- Il segno sulle ricette e l'opzione del menù valgono solo per il **forno** (prima «forno/elettricità»).
+
 ### Grafica 4.0 (approvata il 17/12/2026)
 
 - Home con i menù recenti e quattro riquadri; guida «Come funziona» aperta solo al primo avvio.
@@ -147,8 +156,8 @@ pagina dell'esecuzione, sezione **Artifacts**, alla voce `cambusa-critica-debug-
   originale), salvare due menù, poi aggiornare alla 4.0 dal canale di test interno di Google Play (firmata da Google
   con la stessa chiave). Un APK di prova della CI non va bene: ha un'altra firma e non si installa sopra la 3.1.
 
-- `window.print()` non funziona nella WebView: in Android il pulsante Stampa è nascosto e si usa
-  Condividi. Se serve la stampa, valutare un plugin nativo o la generazione di un PDF.
+- `window.print()` non funziona nella WebView: dalla 4.0.1 la stampa usa un piccolo plugin nativo
+  (`StampaPlugin.java`, PrintManager di Android) che apre la finestra di stampa con "Salva come PDF".
 - Provato dall'utente su telefono (14-15/12/2026): l'APK si installa; Condividi, importa/esporta e i link
   funzionano. Corretti dopo la prova: l'intestazione finiva sotto la barra di stato (ora padding con
   `env(safe-area-inset-top)`, Capacitor 9 lascia la WebView a tutto schermo) e il tasto "indietro" chiudeva
@@ -165,7 +174,7 @@ pagina dell'esecuzione, sezione **Artifacts**, alla voce `cambusa-critica-debug-
   - facoltativo: far aprire il link direttamente nell'app Android (App Links), pubblicando
     `.well-known/assetlinks.json` su `cambusa-critica.github.io` con l'impronta della chiave di firma di Google.
 - **Contenuti**: vedi `revisione-contenuti.md`. In particolare:
-  - 4 ricette proposte dagli utenti da provare;
+  - le 4 ricette proposte dagli utenti e 12 nuove ricette sono state inserite il 19-20/12/2026 (203 ricette);
   - varianti vegetariane dei pranzi al sacco e trapper, prezzi indicativi e abbinamenti CREA da rivedere;
   - frequenze CREA 2018 da verificare sul testo ufficiale.
 - **Tolleranza nel voto per i campi** (da pensare, nessuna proposta ancora): le soglie CREA sono giuste in
