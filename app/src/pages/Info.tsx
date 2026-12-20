@@ -1,4 +1,6 @@
 import { Link } from 'react-router'
+import SulTelefono from '../components/SulTelefono'
+import { isNative } from '../lib/native'
 
 export default function Info() {
   return (
@@ -10,6 +12,12 @@ export default function Info() {
         <strong>sprechi</strong>. È gratuita, senza pubblicità e non raccoglie dati: tutto quello che inserisci
         resta sul tuo dispositivo (<a href={`${import.meta.env.BASE_URL}privacy.html`}>informativa sulla privacy</a>).
       </p>
+      {!isNative && (
+        <>
+          <h2>Sul telefono e senza rete</h2>
+          <SulTelefono />
+        </>
+      )}
       <h2>Chi siamo</h2>
       <p>
         Cambusa Critica è un progetto dell'<strong>Associazione Pace e Scoutismo Segrate (APES)</strong>.
@@ -43,7 +51,7 @@ export default function Info() {
         <a href="https://github.com/cambusa-critica/cambusa-critica">github.com/cambusa-critica/cambusa-critica</a>.
         Codice con licenza GPL-3.0, contenuti con licenza CC BY-NC-SA 4.0.
       </p>
-      <p className="muted">Versione {__APP_VERSION__} (in sviluppo)</p>
+      <p className="muted">Versione {__APP_VERSION__}</p>
     </section>
   )
 }

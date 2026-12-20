@@ -534,3 +534,8 @@ article.editing { padding-bottom: 3rem; }
 .day-chip.marked::after { content: ''; position: absolute; top: 3px; right: 3px; width: 7px; height: 7px;
   border-radius: 50%; background: #d9822b; }
 .perche .mostra { font-weight: 600; white-space: nowrap; }
+
+/* Sul telefono e senza rete (solo nel browser) */
+.sul-telefono p { margin: .35rem 0 .6rem; }
+.sul-telefono ul { margin: .2rem 0 .6rem; padding-left: 1.1rem; }
+.sul-telefono li { margin: .25rem 0; }

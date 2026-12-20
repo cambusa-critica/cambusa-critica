@@ -4,6 +4,7 @@ import './index.css'
 import App from './App.tsx'
 import ErroreApp from './components/ErroreApp'
 import { initNative } from './lib/native'
+import './lib/installa' // prende subito l'avviso «si può installare» del browser
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

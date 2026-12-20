@@ -1,10 +1,12 @@
-import { useEffect, useReducer } from 'react'
+import { useEffect, useReducer, useState } from 'react'
 import { Link } from 'react-router'
 import { RECIPES } from '../lib/data'
 import { dayDate } from '../lib/genera'
 import { TEMPLATES } from '../lib/menu'
 import { loadMenus, MENUS_CHANGED } from '../lib/mioMenu'
 import Icon from '../components/Icon'
+import SulTelefono from '../components/SulTelefono'
+import { isNative } from '../lib/native'
 import { useStored } from '../lib/useStored'
 
 /** Le quattro sezioni: titolo e una riga brevissima; la spiegazione più lunga è nella guida (ⓘ Come funziona). */
@@ -27,6 +29,7 @@ export default function Home() {
   const recent = [...all].sort((a, b) => b.updated.localeCompare(a.updated)).slice(0, 3)
   // la guida è aperta la prima volta (finché non si chiude) e poi si riapre con ⓘ
   const [guida, setGuida] = useStored<boolean>('guida-home', all.length === 0)
+  const [telefono, setTelefono] = useState(false)
   // i menù possono arrivare dopo l'apertura della home (importazione dalla 3.1 al primo avvio): si mostrano
   // subito e la guida, aperta perché l'elenco era vuoto, si chiude
   const [, refresh] = useReducer((n: number) => n + 1, 0)
@@ -87,6 +90,14 @@ export default function Home() {
           </div>
         )}
       </div>
+      {!isNative && (
+        <div className="guida">
+          <button className="guida-btn" aria-expanded={telefono} onClick={() => setTelefono(!telefono)}>
+            <Icon name="zaino" size={18} /> Sul telefono e senza rete
+          </button>
+          {telefono && <div className="guida-testo"><SulTelefono /></div>}
+        </div>
+      )}
     </>
   )
 }
