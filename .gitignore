@@ -29,3 +29,7 @@ android/local.properties
 *.swp
 __pycache__/
 store/video/riprese/
+
+# profili del browser creati per errore dagli script di prova
+undefined/
+chrome-profile/
