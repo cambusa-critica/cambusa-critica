@@ -166,7 +166,7 @@ export default function CreaMenu() {
               <p className="muted small">In route i piatti con ingredienti da frigo sono già esclusi.</p>
             ) : (
               <Check icon="frigo" label="In cucina c'è il frigo" checked={o.frigo} onChange={(frigo) => set({ frigo })}>
-                Se togli la spunta, il menù non propone i piatti ❄️, cioè con ingredienti da tenere in frigo: carne e
+                Se togli la spunta, il menù non propone i piatti con il segno <Icon name="frigo" size={15} />, cioè con ingredienti da tenere in frigo: carne e
                 pesce freschi, mozzarella, ricotta, yogurt, affettati, pasta fresca. <strong>Non hai il frigo ma puoi
                 comprare questi prodotti giorno per giorno?</strong> Lascia pure la spunta.
               </Check>

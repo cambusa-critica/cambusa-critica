@@ -2,7 +2,8 @@ import { useMemo } from 'react'
 import { Link } from 'react-router'
 import { CATEGORIES, fridgeIngredients, RECIPES } from '../lib/data'
 import { ALLERGENS, isVegetarian, labelIngredients, recipeAllergens } from '../lib/dieta'
-import type { Category } from '../lib/types'
+import Icon from '../components/Icon'
+import type { Category, Recipe } from '../lib/types'
 import { useStored } from '../lib/useStored'
 
 interface Filters {
@@ -20,6 +21,18 @@ interface Filters {
 const EXCLUDABLE = ['glutine', 'latte', 'uova', 'pesce', 'frutta_guscio', 'sedano', 'sesamo']
 
 const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+
+/**
+ * Le icone accanto a una ricetta: quello che serve (forno, frigo) e se va bene in route. Non la stagione, che dipende
+ * dal mese, né vegetariana, che lo sono quasi tutte: per quelle ci sono i filtri.
+ */
+function marks(r: Recipe): { icon: string; text: string }[] {
+  return [
+    ...(r.ele === 1 ? [{ icon: 'forno', text: 'Serve il forno' }] : []),
+    ...(fridgeIngredients(r).length > 0 ? [{ icon: 'frigo', text: 'Ingredienti da frigo' }] : []),
+    ...(r.route === 1 ? [{ icon: 'zaino', text: 'Adatta alla route' }] : []),
+  ]
+}
 
 export default function Ricette() {
   const [f, setF] = useStored<Filters>('filtri-ricette', {
@@ -73,11 +86,11 @@ export default function Ricette() {
           ))}
         </div>
         <div className="toggles">
-          <label><input type="checkbox" checked={f.noOven} onChange={(e) => set({ noOven: e.target.checked })} /> Senza forno</label>
-          <label><input type="checkbox" checked={f.noFridge} onChange={(e) => set({ noFridge: e.target.checked })} /> Senza frigo</label>
-          <label><input type="checkbox" checked={f.route} onChange={(e) => set({ route: e.target.checked })} /> Adatte alla route</label>
-          <label><input type="checkbox" checked={f.seasonNow} onChange={(e) => set({ seasonNow: e.target.checked })} /> Di stagione ora</label>
-          <label><input type="checkbox" checked={f.veg} onChange={(e) => set({ veg: e.target.checked })} /> Vegetariane</label>
+          <label><input type="checkbox" checked={f.noOven} onChange={(e) => set({ noOven: e.target.checked })} /> <Icon name="forno" size={18} /> Senza forno</label>
+          <label><input type="checkbox" checked={f.noFridge} onChange={(e) => set({ noFridge: e.target.checked })} /> <Icon name="frigo" size={18} /> Senza frigo</label>
+          <label><input type="checkbox" checked={f.route} onChange={(e) => set({ route: e.target.checked })} /> <Icon name="zaino" size={18} /> Adatte alla route</label>
+          <label><input type="checkbox" checked={f.seasonNow} onChange={(e) => set({ seasonNow: e.target.checked })} /> <Icon name="stagione" size={18} /> Di stagione ora</label>
+          <label><input type="checkbox" checked={f.veg} onChange={(e) => set({ veg: e.target.checked })} /> <Icon name="vegetariana" size={18} /> Vegetariane</label>
         </div>
         <div className="chips" role="group" aria-label="Senza allergeni">
           <span className="chips-label">Senza:</span>
@@ -95,11 +108,14 @@ export default function Ricette() {
           <li key={r.id}>
             <Link to={`/ricette/${r.id}`} state={{ back: 'Ricette' }}>
               <span className="name">{r.name}</span>
+              <span className="ric-icone">
+                {marks(r).map((x) => (
+                  <span key={x.icon} title={x.text}><Icon name={x.icon} size={19} /><span className="sr-only">{x.text}</span></span>
+                ))}
+              </span>
               <span className="meta">
                 {CATEGORIES.find((c) => c.id === r.category)?.label}
                 {r.time_min > 0 && ` · ${r.time_min} min`}
-                {r.ele === 1 && ' · forno'}
-                {fridgeIngredients(r).length > 0 && ' · ❄️ frigo'}
                 {f.senza.length > 0 && labelIngredients(r).length > 0 && ` · controlla l'etichetta: ${labelIngredients(r).join(', ')}`}
               </span>
             </Link>

@@ -95,10 +95,14 @@ input[type=search] { width: 100%; font-size: 1.05rem; }
 .toggles input { accent-color: var(--green); }
 
 .recipe-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: .5rem; }
-.recipe-list a { display: flex; flex-direction: column; padding: .65rem .9rem; border-radius: 10px; background: var(--paper); border: 1px solid var(--line); text-decoration: none; color: inherit; height: 100%; }
+.recipe-list a { display: grid; grid-template-columns: 1fr auto; column-gap: .6rem; align-content: start; padding: .65rem .9rem; border-radius: 10px; background: var(--paper); border: 1px solid var(--line); text-decoration: none; color: inherit; height: 100%; }
 .recipe-list a:hover { border-color: var(--green); }
 .recipe-list .name { font-weight: 600; color: var(--green-dark); }
-.recipe-list .meta { font-size: .85rem; }
+.recipe-list .meta { font-size: .85rem; grid-column: 1; }
+.ric-icone { grid-column: 2; grid-row: 1 / span 2; align-self: center; display: flex; gap: .4rem; color: var(--green); }
+.ric-icone > span { display: inline-grid; }
+.tag svg, .check-note svg { vertical-align: -.18em; }
+.toggles label svg { color: var(--green); vertical-align: -.2em; }
 
 .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin-top: 1rem; align-items: start; }
 .form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }

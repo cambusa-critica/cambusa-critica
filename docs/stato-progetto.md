@@ -91,7 +91,7 @@ Sostituisce la 4.0.1 su Google Play (AAB rifatto il 22/12/2026 con le ultime nov
   - un elenco di menù illeggibile si mette da parte (`cc:miei-menu-danneggiati-…`) invece di essere sostituito;
   - aglio: al massimo 1 spicchio ogni 10 persone per piatto; aglio e olio non calano più nei gruppi grandi;
   - «Crea un menù» non ripropone le date di un campo passato;
-  - **frigo** (deciso il 22/12/2026): segno ❄️ e filtro «Senza frigo» sulle ricette, opzione «C'è il frigo» in «Crea un
+  - **frigo** (deciso il 22/12/2026): icona e filtro «Senza frigo» sulle ricette, opzione «C'è il frigo» in «Crea un
     menù» (chi fa la spesa ogni giorno può lasciarla anche senza frigo), nessuna ricetta da frigo tra
     quelle proposte in route. Si ricava dal campo `frigo` degli ingredienti: `false` per stagionati, uova, latte a
     lunga conservazione e lievito. I menù già salvati valgono come «con il frigo»;
@@ -113,6 +113,8 @@ Sostituisce la 4.0.1 su Google Play (AAB rifatto il 22/12/2026 con le ultime nov
   ricette non si duplicano.
 - «Crea un menù» con le icone: branche a riquadri (anche dove si modifica il gruppo), con i disegni
   rifatti a tratto in `BrancaIcon.tsx` (Co.Ca.: i tizzoni), spunte di «Cucina e preferenze», pasti con le stesse icone dei menù.
+- Elenco delle ricette: accanto a ognuna le icone di forno, frigo e route (la stagione, che dipende dal mese, e le
+  vegetariane, che sono quasi tutte, si scelgono con i filtri).
 
 ### Grafica 4.0 (approvata il 17/12/2026)
 
