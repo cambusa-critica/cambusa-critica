@@ -32,8 +32,9 @@ const base = `http://127.0.0.1:${server.address().port}/#`
 
 const profile = await mkdtemp(join(tmpdir(), 'cc-shots-'))
 const chrome = spawn(process.env.CHROME ?? 'google-chrome', ['--headless=new', '--disable-gpu', '--no-sandbox',
-  '--hide-scrollbars', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'],
-{ stdio: ['ignore', 'ignore', 'pipe'] })
+  '--hide-scrollbars', '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--lang=it', 'about:blank'],
+// in italiano, per le date nei campi
+{ stdio: ['ignore', 'ignore', 'pipe'], env: { ...process.env, LANGUAGE: 'it', LANG: 'it_IT.UTF-8' } })
 const wsUrl = await new Promise((resolve, reject) => {
   let buf = ''
   chrome.stderr.on('data', (d) => { buf += d; const m = buf.match(/ws:\/\/\S+/); if (m) resolve(m[0]) })

@@ -29,8 +29,9 @@ const base = `http://127.0.0.1:${server.address().port}/#`
 
 const profile = await mkdtemp(join(tmpdir(), 'cc-shots-'))
 const chrome = spawn(process.env.CHROME ?? 'google-chrome', ['--headless=new', '--disable-gpu', '--no-sandbox',
-  '--hide-scrollbars', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'],
-{ stdio: ['ignore', 'ignore', 'pipe'] })
+  '--hide-scrollbars', '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--lang=it', 'about:blank'],
+// in italiano, per le date nei campi
+{ stdio: ['ignore', 'ignore', 'pipe'], env: { ...process.env, LANGUAGE: 'it', LANG: 'it_IT.UTF-8' } })
 const wsUrl = await new Promise((resolve, reject) => {
   let buf = ''
   chrome.stderr.on('data', (d) => { buf += d; const m = buf.match(/ws:\/\/\S+/); if (m) resolve(m[0]) })
@@ -117,6 +118,9 @@ try {
     localStorage.setItem('cc:vista-giorni', '"tutti"')`)
   await ev('location.reload()'); await sleep(1200)
 
+  // «Sul telefono e senza rete» c'è solo sul sito, non nell'app Android
+  await ev(`[...document.querySelectorAll('.guida-btn')].filter((b) => b.innerText.includes('Sul telefono')).forEach((b) => { b.style.display = 'none' })`)
+
   t0 = Date.now() / 1000
   await send('Page.startScreencast', { format: 'jpeg', quality: 88, maxWidth: +vw * +scale, maxHeight: +vh * +scale, everyNthFrame: 1 })
 
@@ -135,7 +139,9 @@ try {
   scene('spesa'); await tap('Valutazione del menù', 'summary'); await sleep(400)
   await tap('Spesa totale', 'button[role=tab]'); await sleep(900); await scrollBy(380, 1400); await sleep(900)
   scene('ricetta'); await tap('Menù', 'button[role=tab]'); await sleep(700)
-  await tap('', '.dish'); await sleep(1500); await scrollBy(300, 1200); await sleep(600)
+  // il primo piatto del pranzo: più rappresentativo della colazione
+  const piatto = await ev(`[...document.querySelectorAll('.meal')].find((m) => /pranzo/i.test(m.querySelector('h4')?.innerText ?? ''))?.querySelector('.dish')?.innerText.trim() ?? ''`)
+  await tap(piatto, '.dish'); await sleep(1500); await scrollBy(300, 1200); await sleep(600)
   scene('condividi'); await ev('history.back()'); await sleep(1000); await ev('scrollTo(0, 0)'); await sleep(300)
   await tap('Condividi', 'button.tab'); await sleep(2200)
   scene('fine'); await sleep(400)
