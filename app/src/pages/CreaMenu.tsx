@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link, useNavigate } from 'react-router'
 import GroupForm, { BRANCHE } from '../components/GroupForm'
+import Icon from '../components/Icon'
 import { DEFAULT_SLOTS, generateMenu, type MenuOptions } from '../lib/genera'
 import { MEALS, SLOTS } from '../lib/menu'
 import { addMenu, todayISO } from '../lib/mioMenu'
@@ -11,6 +12,23 @@ const daysBetween = (a: string, b: string) =>
   Math.round((Date.parse(b) - Date.parse(a)) / 86_400_000) + 1
 const fmt = (iso: string) => new Date(`${iso}T12:00:00`).toLocaleDateString('it-IT', { day: 'numeric', month: 'short' })
 const ATTIVITA = ['attività sedentaria', 'campo', 'route']
+
+/** Una spunta con il pulsante ⓘ, che spiega come la usa il generatore. */
+function Check({ label, checked, onChange, children }: {
+  label: string; checked: boolean; onChange: (v: boolean) => void; children: ReactNode
+}) {
+  const [open, setOpen] = useState(false)
+  return (
+    <div className="check">
+      <div className="check-row">
+        <label><input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} /> {label}</label>
+        <button type="button" className="info-btn" aria-expanded={open} aria-label={`A cosa serve: ${label}`}
+          title="A cosa serve" onClick={() => setOpen(!open)}><Icon name="info" size={18} /></button>
+      </div>
+      {open && <p className="muted small check-note">{children}</p>}
+    </div>
+  )
+}
 
 /**
  * Una sezione del modulo. Sul telefono (`stepped`) si apre una sezione alla volta, con «Avanti»;
@@ -137,24 +155,31 @@ export default function CreaMenu() {
 
         <Step {...stepProps(2)} title="Cucina e preferenze">
           <div className="checks">
-            <label><input type="checkbox" checked={o.ele} onChange={(e) => set({ ele: e.target.checked })} /> In cucina c'è il forno</label>
+            <Check label="In cucina c'è il forno" checked={o.ele} onChange={(ele) => set({ ele })}>
+              Se togli la spunta, il menù non propone i piatti che si cuociono in forno.
+            </Check>
             {o.group.activity === 2 ? (
               <p className="muted small">In route i piatti con ingredienti da frigo sono già esclusi.</p>
             ) : (
-              <>
-                <label><input type="checkbox" checked={o.frigo} aria-describedby="nota-frigo"
-                  onChange={(e) => set({ frigo: e.target.checked })} /> C'è il frigo</label>
-                <p id="nota-frigo" className="muted small check-note">
-                  Se togli la spunta, il menù non propone piatti ❄️, cioè con ingredienti da tenere in frigo: carne e pesce
-                  freschi, mozzarella, ricotta, yogurt, affettati, pasta fresca. <strong>Non hai il frigo ma puoi comprare
-                  questi prodotti giorno per giorno?</strong> Lascia pure la spunta.
-                </p>
-              </>
+              <Check label="C'è il frigo" checked={o.frigo} onChange={(frigo) => set({ frigo })}>
+                Se togli la spunta, il menù non propone i piatti ❄️, cioè con ingredienti da tenere in frigo: carne e
+                pesce freschi, mozzarella, ricotta, yogurt, affettati, pasta fresca. <strong>Non hai il frigo ma puoi
+                comprare questi prodotti giorno per giorno?</strong> Lascia pure la spunta.
+              </Check>
             )}
-            <label><input type="checkbox" checked={o.fresco} onChange={(e) => set({ fresco: e.target.checked })} /> Solo frutta e verdura di stagione</label>
-            <label><input type="checkbox" checked={o.integrale} onChange={(e) => set({ integrale: e.target.checked })} /> Pane integrale a cena</label>
+            <Check label="Solo frutta e verdura di stagione" checked={o.fresco} onChange={(fresco) => set({ fresco })}>
+              Con la spunta, il menù propone solo i piatti di stagione nel mese del campo, in base alle date che hai
+              indicato. Se la togli propone anche gli altri, che però possono abbassare il voto del menù (fino a 5 punti).
+            </Check>
+            <Check label="Pane integrale a cena" checked={o.integrale} onChange={(integrale) => set({ integrale })}>
+              Con la spunta, il pane della cena è integrale; senza, è bianco come a pranzo. Il pane non conta nel voto, ma nel
+              menù ti segnaliamo i giorni senza pane integrale.
+            </Check>
             {o.group.branca === 'eg' && (
-              <label><input type="checkbox" checked={o.trapper} onChange={(e) => set({ trapper: e.target.checked })} /> Pranzo trapper il 5° giorno</label>
+              <Check label="Pranzo trapper il 5° giorno" checked={o.trapper} onChange={(trapper) => set({ trapper })}>
+                Con la spunta, il 5° giorno il pranzo è quello trapper, da cuocere sulla brace, con la frutta. Vale per i
+                campi di almeno 6 giorni. Se non c'è il frigo si propone la versione vegetariana.
+              </Check>
             )}
           </div>
         </Step>

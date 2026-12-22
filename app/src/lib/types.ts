@@ -41,6 +41,8 @@ export interface Ingredient {
   vegetariano?: boolean
   /** allergeni del Reg. UE 1169/2011 (glutine, latte, uova, pesce, frutta_guscio, …) */
   allergeni?: string[]
+  /** true = prodotto confezionato che secondo la marca può contenere glutine o altri allergeni: va letta l'etichetta */
+  etichetta?: boolean
   /** nome dell'ingrediente da usare al suo posto per i celiaci */
   senza_glutine?: string
   /** prezzo indicativo in € al kg (al litro per i liquidi) */

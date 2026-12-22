@@ -92,9 +92,13 @@ Già su main e sulla web app, da includere nel prossimo aggiornamento Android:
   - aglio: al massimo 1 spicchio ogni 10 persone per piatto; aglio e olio non calano più nei gruppi grandi;
   - «Crea un menù» non ripropone le date di un campo passato;
   - **frigo** (deciso il 22/12/2026): segno ❄️ e filtro «Senza frigo» sulle ricette, opzione «C'è il frigo» in «Crea un
-    menù» con una nota (chi fa la spesa ogni giorno può lasciarla anche senza frigo), nessuna ricetta da frigo tra
+    menù» (chi fa la spesa ogni giorno può lasciarla anche senza frigo), nessuna ricetta da frigo tra
     quelle proposte in route. Si ricava dal campo `frigo` degli ingredienti: `false` per stagionati, uova, latte a
     lunga conservazione e lievito. I menù già salvati valgono come «con il frigo»;
+  - «Crea un menù»: accanto a ogni spunta un pulsante ⓘ spiega come la usa il generatore;
+  - «controlla l'etichetta» per i prodotti confezionati che possono contenere glutine o altri allergeni (campo
+    `etichetta` degli ingredienti: brodo, affettato, salsiccia, cioccolato, curry), al posto di «Senza glutine»;
+  - avviso su iPhone e iPad: senza installare la web app, Safari può cancellare i menù dopo 7 giorni senza uso;
   - le ricette rinominate con un alias restano nei file esportati e nel menù in modifica.
 
 ### Grafica 4.0 (approvata il 17/12/2026)

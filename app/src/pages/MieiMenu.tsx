@@ -2,6 +2,8 @@ import { useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { dayDate } from '../lib/genera'
 import { editKey, importMenu, newId, shareOrDownload } from '../lib/mioMenu'
+import { isNative } from '../lib/native'
+import { isIosBrowser } from '../lib/installa'
 import { useMenus } from '../lib/useMenus'
 import { evaluate } from '../lib/valuta'
 import BrancaIcon from '../components/BrancaIcon'
@@ -41,6 +43,13 @@ export default function MieiMenu() {
       </div>
       <p className="muted">I menù restano salvati su questo dispositivo. Per passarli a un altro capo o su un altro
         dispositivo usa <strong>Esporta</strong> e poi <strong>Importa da file</strong>.</p>
+      {!isNative && list.length > 0 && isIosBrowser() && (
+        <p className="nota-scarti">
+          <span><strong>Su iPhone e iPad</strong> Safari può cancellare i menù se non usi Cambusa Critica per 7 giorni. Per
+            tenerli al sicuro aggiungila alla schermata Home (pulsante Condividi → «Aggiungi alla schermata Home») e
+            poi importa lì i menù che hai esportato da qui.</span>
+        </p>
+      )}
       {msg && <p className={msg.ok ? 'nota ok' : 'error'} role="alert">{msg.text}</p>}
 
       {list.length === 0 ? (

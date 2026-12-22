@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { Link } from 'react-router'
 import { CATEGORIES, fridgeIngredients, RECIPES } from '../lib/data'
-import { ALLERGENS, isVegetarian, recipeAllergens } from '../lib/dieta'
+import { ALLERGENS, isVegetarian, labelIngredients, recipeAllergens } from '../lib/dieta'
 import type { Category } from '../lib/types'
 import { useStored } from '../lib/useStored'
 
@@ -100,6 +100,7 @@ export default function Ricette() {
                 {r.time_min > 0 && ` · ${r.time_min} min`}
                 {r.ele === 1 && ' · forno'}
                 {fridgeIngredients(r).length > 0 && ' · ❄️ frigo'}
+                {f.senza.length > 0 && labelIngredients(r).length > 0 && ` · controlla l'etichetta: ${labelIngredients(r).join(', ')}`}
               </span>
             </Link>
           </li>

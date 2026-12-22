@@ -43,3 +43,10 @@ export const isInstalled = () =>
     || (navigator as Navigator & { standalone?: boolean }).standalone === true)
 
 export const PLAY_URL = 'https://play.google.com/store/apps/details?id=org.qtproject.example.CambusaCritica'
+
+/** true in un browser di iPhone o iPad, se la web app non è installata: lì i dati dei siti non usati si cancellano. */
+export function isIosBrowser(): boolean {
+  if (typeof navigator === 'undefined' || isInstalled()) return false
+  // gli iPad recenti si presentano come Mac, ma con lo schermo a tocco
+  return /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)
+}

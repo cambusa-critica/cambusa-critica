@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router'
 import { CATEGORIES, fridgeIngredients, ingredientOf, MONTHS, recipeCost } from '../lib/data'
-import { ALLERGENS, isGlutenFree, isVegetarian, recipeAllergens, vegAlternative } from '../lib/dieta'
+import { ALLERGENS, isGlutenFree, isVegetarian, labelIngredients, recipeAllergens, vegAlternative } from '../lib/dieta'
 import { BRANCA_LABEL, recipeById, SLOTS } from '../lib/menu'
 import { loadMenus } from '../lib/mioMenu'
 import { euro } from '../lib/spesa'
@@ -41,6 +41,7 @@ export default function Ricetta() {
 
   const allergens = recipeAllergens(r)
   const fridge = fridgeIngredients(r)
+  const label = labelIngredients(r)
   const veg = isVegetarian(r)
   const total = g.persone
   // per i vegetariani si propone un'altra ricetta: qui le dosi sono per gli altri
@@ -64,9 +65,12 @@ export default function Ricetta() {
         {fridge.length > 0 && <span className="tag">❄️ Da frigo: {fridge.join(', ')}</span>}
         {r.route === 1 && <span className="tag">Adatta alla route</span>}
         {veg && <span className="tag ok">Vegetariana</span>}
-        {isGlutenFree(r) && <span className="tag ok">Senza glutine</span>}
+        {isGlutenFree(r) && label.length === 0 && <span className="tag ok">Senza glutine</span>}
         {allergens.length > 0 && (
           <span className="tag warn">Contiene: {allergens.map((a) => ALLERGENS[a]).join(', ')}</span>
+        )}
+        {label.length > 0 && (
+          <span className="tag warn">Celiaci e allergici: controlla l'etichetta di {label.join(', ')}</span>
         )}
       </div>
 

@@ -1,5 +1,6 @@
 import { useMemo, type ReactNode } from 'react'
 import { Link, useSearchParams } from 'react-router'
+import { ingredientOf } from '../lib/data'
 import type { VegFilter } from '../lib/dieta'
 import type { MenuDay } from '../lib/menu'
 import { checkedItems, euro, itemKg, shoppingList, totalCost, type Checks } from '../lib/spesa'
@@ -44,6 +45,7 @@ export default function MenuTabs({ title, days, group, storageKey, dayLabel, veg
     [days, group, tab, day, vegOk],
   )
   const checked = checkedItems(items, checks)
+  const label = items.filter((x) => ingredientOf(x.name)?.etichetta).map((x) => x.name.toLowerCase())
   const people = group.persone
   const [prices, setPrices] = useStored<Record<string, number>>('prezzi', {})
   const [editPrices, setEditPrices] = useStored<boolean>('modifica-prezzi', false)
@@ -90,7 +92,7 @@ export default function MenuTabs({ title, days, group, storageKey, dayLabel, veg
           {people > 0 && (group.vegetariani || group.celiaci) ? (
             <p className="muted diet-note">
               {group.vegetariani ? `Comprende le porzioni vegetariane per ${group.vegetariani} ${group.vegetariani === 1 ? 'persona' : 'persone'}. ` : ''}
-              {group.celiaci ? `Per ${group.celiaci} ${group.celiaci === 1 ? 'celiaco' : 'celiaci'} sono indicati i prodotti senza glutine: per loro servono anche pentole, scolapasta e utensili separati, e prodotti con la spiga barrata.` : ''}
+              {group.celiaci ? `Per ${group.celiaci} ${group.celiaci === 1 ? 'celiaco' : 'celiaci'} sono indicati i prodotti senza glutine: per loro servono anche pentole, scolapasta e utensili separati, e prodotti con la spiga barrata.${label.length > 0 ? ` Controlla anche l'etichetta di: ${label.join(', ')}.` : ''}` : ''}
             </p>
           ) : null}
           {people === 0 ? <p className="muted">Indica quante persone partecipano.</p> : (

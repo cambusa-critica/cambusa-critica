@@ -14,6 +14,11 @@ export function recipeAllergens(r: Recipe): string[] {
   return Object.keys(ALLERGENS).filter((a) => found.has(a))
 }
 
+/** Prodotti confezionati della ricetta di cui controllare l'etichetta (es. il brodo può contenere glutine). */
+export function labelIngredients(r: Recipe): string[] {
+  return r.ingredients.filter((i) => ingredientOf(i.name)?.etichetta).map((i) => i.name.toLowerCase())
+}
+
 export function isVegetarian(r: Recipe): boolean {
   return r.ingredients.every((i) => ingredientOf(i.name)?.vegetariano !== false)
 }

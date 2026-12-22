@@ -33,7 +33,8 @@
   "vegetariano": false,
   "prezzo": 18,
   "sezione": "Frigo",
-  "frigo": true
+  "frigo": true,
+  "etichetta": true
  },
  {
   "name": "Aglio",
@@ -238,7 +239,8 @@
    "sedano"
   ],
   "sezione": "Condimenti",
-  "prezzo": 10
+  "prezzo": 10,
+  "etichetta": true
  },
  {
   "name": "Bulgur",
@@ -432,7 +434,8 @@
   "kcal": 531,
   "fonte": "CREA 203020 – Cioccolato, fondente",
   "prezzo": 12,
-  "sezione": "Secco"
+  "sezione": "Secco",
+  "etichetta": true
  },
  {
   "name": "Cipolla bianca",
@@ -540,7 +543,8 @@
   "kcal": 325,
   "fonte": "valore tipico da etichetta",
   "prezzo": 30,
-  "sezione": "Condimenti"
+  "sezione": "Condimenti",
+  "etichetta": true
  },
  {
   "name": "Datteri secchi",
@@ -1849,7 +1853,8 @@
   "vegetariano": false,
   "prezzo": 9,
   "sezione": "Carne-Pesce",
-  "frigo": true
+  "frigo": true,
+  "etichetta": true
  },
  {
   "name": "Salsiccia di pollo",

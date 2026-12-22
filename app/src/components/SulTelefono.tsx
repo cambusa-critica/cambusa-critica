@@ -47,6 +47,7 @@ export default function SulTelefono() {
       </p>
       <p className="muted small">
         I menù restano salvati nel browser di questo dispositivo: se cancelli i dati di navigazione si perdono.
+        Su iPhone e iPad, se non installi la web app, Safari può cancellarli da solo quando non la usi per 7 giorni.
         Per tenerne una copia, o per passarli dalla web app all'app e viceversa, usa «Esporta» e «Importa da file»
         in «I miei menù».
       </p>
