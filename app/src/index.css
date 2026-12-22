@@ -104,7 +104,7 @@ input[type=search] { width: 100%; font-size: 1.05rem; }
 .tag svg, .check-note svg { vertical-align: -.18em; }
 .toggles label svg { color: var(--green); vertical-align: -.2em; }
 
-.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin-top: 1rem; align-items: start; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1rem; margin-top: 1rem; align-items: start; }
 .form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
 .form input, .form select { width: 100%; min-width: 0; box-sizing: border-box; }
 .form label { display: grid; gap: .2rem; font-size: .88rem; color: var(--muted); }
@@ -221,7 +221,9 @@ input[type=text], input[type=date] { font: inherit; padding: .5rem .7rem; border
 .repeat .share-menu { min-width: 14rem; }
 .print-only { display: none; }
 
-.valutazione { display: flex; gap: 1.25rem; align-items: flex-start; }
+.valutazione { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; align-items: flex-start; }
+/* se non c'è posto accanto al voto (tablet in verticale), i criteri vanno sotto */
+.valutazione > div:last-child { flex: 1 1 15.5rem; min-width: 0; }
 .voto { display: flex; align-items: baseline; padding: .6rem .9rem; border-radius: var(--radius); color: white; flex: none; }
 .voto .num { font-size: 2.6rem; font-weight: 800; line-height: 1; }
 .voto .den { font-size: 1rem; opacity: .85; }
@@ -229,7 +231,7 @@ input[type=text], input[type=date] { font: inherit; padding: .5rem .7rem; border
 .voto.ok { background: #8a9a2e; }
 .voto.low { background: #b5532b; }
 .criteri { list-style: none; padding: 0; margin: .3rem 0 .5rem; display: grid; gap: .2rem; }
-.criteri li { display: grid; grid-template-columns: 10rem 1fr 2.6rem; gap: .5rem; align-items: center; font-size: .88rem; }
+.criteri li { display: grid; grid-template-columns: minmax(7rem, 10rem) minmax(1.5rem, 1fr) 2.6rem; gap: .5rem; align-items: center; font-size: .88rem; }
 .criteri .bar { height: .5rem; border-radius: 999px; background: #e6dfcc; overflow: hidden; }
 .criteri .bar span { display: block; height: 100%; background: var(--green); }
 .criteri .parziale .bar span { background: var(--olive); }

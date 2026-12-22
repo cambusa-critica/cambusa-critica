@@ -23,14 +23,13 @@ const EXCLUDABLE = ['glutine', 'latte', 'uova', 'pesce', 'frutta_guscio', 'sedan
 const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
 
 /**
- * Le icone accanto a una ricetta: quello che serve (forno, frigo) e se va bene in route. Non la stagione, che dipende
- * dal mese, né vegetariana, che lo sono quasi tutte: per quelle ci sono i filtri.
+ * Le icone accanto a una ricetta: solo quello che serve (forno, frigo). Non la stagione, che dipende dal mese, né
+ * route e vegetariana, che comparirebbero su troppe ricette: per quelle ci sono i filtri.
  */
 function marks(r: Recipe): { icon: string; text: string }[] {
   return [
     ...(r.ele === 1 ? [{ icon: 'forno', text: 'Serve il forno' }] : []),
     ...(fridgeIngredients(r).length > 0 ? [{ icon: 'frigo', text: 'Ingredienti da frigo' }] : []),
-    ...(r.route === 1 ? [{ icon: 'zaino', text: 'Adatta alla route' }] : []),
   ]
 }
 
@@ -88,7 +87,7 @@ export default function Ricette() {
         <div className="toggles">
           <label><input type="checkbox" checked={f.noOven} onChange={(e) => set({ noOven: e.target.checked })} /> <Icon name="forno" size={18} /> Senza forno</label>
           <label><input type="checkbox" checked={f.noFridge} onChange={(e) => set({ noFridge: e.target.checked })} /> <Icon name="frigo" size={18} /> Senza frigo</label>
-          <label><input type="checkbox" checked={f.route} onChange={(e) => set({ route: e.target.checked })} /> <Icon name="zaino" size={18} /> Adatte alla route</label>
+          <label><input type="checkbox" checked={f.route} onChange={(e) => set({ route: e.target.checked })} /> <Icon name="sentiero" size={18} /> Adatte alla route</label>
           <label><input type="checkbox" checked={f.seasonNow} onChange={(e) => set({ seasonNow: e.target.checked })} /> <Icon name="stagione" size={18} /> Di stagione ora</label>
           <label><input type="checkbox" checked={f.veg} onChange={(e) => set({ veg: e.target.checked })} /> <Icon name="vegetariana" size={18} /> Vegetariane</label>
         </div>

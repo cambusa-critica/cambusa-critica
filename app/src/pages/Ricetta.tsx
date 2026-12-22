@@ -66,7 +66,7 @@ export default function Ricetta() {
       <div className="diet-tags">
         {r.ele === 1 && <span className="tag"><Icon name="forno" size={15} /> Serve il forno</span>}
         {fridge.length > 0 && <span className="tag"><Icon name="frigo" size={15} /> Da frigo: {fridge.join(', ')}</span>}
-        {r.route === 1 && <span className="tag"><Icon name="zaino" size={15} /> {r.solo_route ? 'Pensata per la route' : 'Adatta alla route'}</span>}
+        {r.route === 1 && <span className="tag">{r.solo_route ? 'Pensata per la route' : 'Adatta alla route'}</span>}
         {veg && <span className="tag ok">Vegetariana</span>}
         {isGlutenFree(r) && label.length === 0 && <span className="tag ok">Senza glutine</span>}
         {allergens.length > 0 && (

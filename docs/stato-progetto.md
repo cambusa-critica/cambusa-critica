@@ -113,8 +113,8 @@ Sostituisce la 4.0.1 su Google Play (AAB rifatto il 22/12/2026 con le ultime nov
   ricette non si duplicano.
 - «Crea un menù» con le icone: branche a riquadri (anche dove si modifica il gruppo), con i disegni
   rifatti a tratto in `BrancaIcon.tsx` (Co.Ca.: i tizzoni), spunte di «Cucina e preferenze», pasti con le stesse icone dei menù.
-- Elenco delle ricette: accanto a ognuna le icone di forno, frigo e route (la stagione, che dipende dal mese, e le
-  vegetariane, che sono quasi tutte, si scelgono con i filtri).
+- Elenco delle ricette: accanto a ognuna solo le icone di forno e frigo; stagione, route e vegetariane si scelgono con i
+  filtri (lo zaino è l'icona del peso).
 
 ### Grafica 4.0 (approvata il 17/12/2026)
 
