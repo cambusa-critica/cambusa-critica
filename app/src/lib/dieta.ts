@@ -43,7 +43,8 @@ export const isVegAutoKey = (k: string) => k.endsWith('~vegauto')
 
 const VEG_BY_CATEGORY = new Map<string, Recipe[]>()
 for (const r of RECIPES) {
-  if (!r.auto || !isVegetarian(r)) continue
+  // quelle solo per la route si propongono solo se indicate da una ricetta (alternativa_veg)
+  if (!r.auto || r.solo_route || !isVegetarian(r)) continue
   VEG_BY_CATEGORY.set(r.category, [...(VEG_BY_CATEGORY.get(r.category) ?? []), r])
 }
 

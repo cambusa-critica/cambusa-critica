@@ -59,6 +59,7 @@ export function eligible(r: Recipe, o: MenuOptions, month: number, ignoreSeason 
     !(!o.ele && r.ele === 1) &&
     (o.frigo || fridgeIngredients(r).length === 0) &&
     !(o.group.activity === 2 && r.route !== 1) &&
+    !(r.solo_route && o.group.activity !== 2) &&
     (ignoreSeason || !o.fresco || r.months_fresh.includes(month))
   )
 }

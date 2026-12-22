@@ -58,6 +58,18 @@ describe('generateMenu', () => {
     expect(RECIPES.filter((r) => r.auto && r.route === 1 && fridgeIngredients(r).length > 0).map((r) => r.name)).toEqual([])
   })
 
+  it('le ricette pensate per la route si propongono solo in route', () => {
+    const solo = RECIPES.filter((r) => r.solo_route)
+    expect(solo.length).toBeGreaterThan(0)
+    const rs: MenuOptions = { ...base, group: { ...base.group, branca: 'rs', activity: 2 } }
+    for (const r of solo) {
+      expect(eligible(r, base, 7)).toBe(false)
+      expect(eligible(r, rs, 7)).toBe(true)
+    }
+    const ids = new Set(solo.map((r) => r.id))
+    expect(generateMenu(rs, 3).some((d) => Object.values(d).some((id) => id && ids.has(id)))).toBe(true)
+  })
+
   it('in route solo ricette adatte alla route', () => {
     const o: MenuOptions = { ...base, group: { ...base.group, branca: 'rs', activity: 2 }, fresco: false }
     const days = generateMenu(o, 9)

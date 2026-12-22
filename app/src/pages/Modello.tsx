@@ -32,7 +32,7 @@ export default function Modello() {
   }
 
   // alternative vegetariane coerenti con il modello: niente forno se il modello non lo usa
-  const vegOk = (r: Recipe) => t.ele !== 1 || r.ele !== 1
+  const vegOk = (r: Recipe) => !r.solo_route && (t.ele !== 1 || r.ele !== 1)
 
   const personalizza = () => {
     const newId = addMenu({

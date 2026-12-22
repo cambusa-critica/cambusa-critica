@@ -39,7 +39,7 @@ export function StampaModello() {
   if (!t) return <section className="panel"><h1>Menù non trovato</h1></section>
   return (
     <PrintDoc back={`/modelli/${t.id}`} title={`${t.nome} ${BRANCA_LABEL[t.branca]}`} days={t.days} group={normalizeGroup(stored)}
-      dayLabel={(i) => `Giorno ${i + 1}`} vegOk={(r) => t.ele !== 1 || r.ele !== 1} />
+      dayLabel={(i) => `Giorno ${i + 1}`} vegOk={(r) => !r.solo_route && (t.ele !== 1 || r.ele !== 1)} />
   )
 }
 

@@ -18,6 +18,8 @@ export interface Recipe {
   ele: number
   /** 1 = adatta alla route (cucina da campo minimale) */
   route: number
+  /** true = pensata per la route (prodotti in scatola, cucina minima): il generatore la propone solo in route */
+  solo_route?: boolean
   /** false = mai proposta dal generatore automatico (pranzi al sacco, trapper, frutta delicata) */
   auto: boolean
   time_min: number

@@ -11887,5 +11887,375 @@
    }
   ],
   "recipe": "Lavare delicatamente le more e servirle subito. Se si raccolgono durante un'uscita, prenderle lontano da strade e campi coltivati e lavarle bene."
+ },
+ {
+  "name": "Insalata di cannellini, tonno e cipolla",
+  "category": "secondo",
+  "flags": [
+   "PESCE",
+   "LEGUMI"
+  ],
+  "ele": 0,
+  "route": 1,
+  "solo_route": true,
+  "auto": true,
+  "time_min": 10,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "fagioli cannellini in scatola",
+    "dose": 100,
+    "unit": "gr"
+   },
+   {
+    "name": "tonno",
+    "dose": 40,
+    "unit": "gr"
+   },
+   {
+    "name": "cipolla rossa",
+    "dose": 15,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 5,
+    "unit": "ml"
+   },
+   {
+    "name": "aceto",
+    "dose": 3,
+    "unit": "ml"
+   },
+   {
+    "name": "pepe",
+    "dose": 0,
+    "unit": "qb"
+   }
+  ],
+  "recipe": "Non serve il fornello. Scolare i fagioli e il tonno. Affettare la cipolla molto sottile e, se è troppo forte, lasciarla qualche minuto nell'aceto. Mescolare tutto e condire con olio e pepe: il tonno e i fagioli sono già salati. Schiacciare le scatolette vuote e portarle via.",
+  "alternativa_veg": "Insalata di ceci, olive e pomodori secchi"
+ },
+ {
+  "name": "Insalata di ceci, olive e pomodori secchi",
+  "category": "secondo",
+  "flags": [
+   "LEGUMI"
+  ],
+  "ele": 0,
+  "route": 1,
+  "solo_route": true,
+  "auto": true,
+  "time_min": 10,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "ceci in scatola",
+    "dose": 120,
+    "unit": "gr"
+   },
+   {
+    "name": "olive nere snocciolate",
+    "dose": 10,
+    "unit": "gr"
+   },
+   {
+    "name": "pomodorini secchi",
+    "dose": 8,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 4,
+    "unit": "ml"
+   },
+   {
+    "name": "aceto",
+    "dose": 3,
+    "unit": "ml"
+   },
+   {
+    "name": "origano",
+    "dose": 0.35,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Non serve il fornello. Scolare i ceci. Tagliare a pezzetti i pomodori secchi (se sono molto duri, ammorbidirli per qualche minuto in un po' d'acqua) e le olive. Mescolare tutto e condire con olio, aceto e origano. È più buona se riposa un quarto d'ora. Schiacciare le scatolette vuote e portarle via."
+ },
+ {
+  "name": "Cannellini al pomodoro e salvia",
+  "category": "secondo",
+  "flags": [
+   "LEGUMI"
+  ],
+  "ele": 0,
+  "route": 1,
+  "solo_route": true,
+  "auto": true,
+  "time_min": 20,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "fagioli cannellini in scatola",
+    "dose": 130,
+    "unit": "gr"
+   },
+   {
+    "name": "pomodori pelati",
+    "dose": 70,
+    "unit": "gr"
+   },
+   {
+    "name": "aglio",
+    "dose": 0.2,
+    "unit": "spicchio"
+   },
+   {
+    "name": "salvia",
+    "dose": 0.35,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 4,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.4,
+    "unit": "gr"
+   },
+   {
+    "name": "pepe",
+    "dose": 0,
+    "unit": "qb"
+   }
+  ],
+  "recipe": "Scaldare l'olio con l'aglio e la salvia. Aggiungere i pomodori pelati schiacciati con una forchetta e cuocere per circa 10 minuti. Unire i fagioli scolati, salare, pepare e lasciare insaporire altri 5 minuti a fuoco basso. Buoni con il pane. Schiacciare le scatolette vuote e portarle via."
+ },
+ {
+  "name": "Ceci al curry",
+  "category": "secondo",
+  "flags": [
+   "LEGUMI"
+  ],
+  "ele": 0,
+  "route": 1,
+  "solo_route": true,
+  "auto": true,
+  "time_min": 20,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "ceci in scatola",
+    "dose": 120,
+    "unit": "gr"
+   },
+   {
+    "name": "pomodori pelati",
+    "dose": 50,
+    "unit": "gr"
+   },
+   {
+    "name": "cipolla bianca",
+    "dose": 20,
+    "unit": "gr"
+   },
+   {
+    "name": "curry",
+    "dose": 1,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 4,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.4,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Tagliare la cipolla a pezzetti e farla appassire nell'olio. Aggiungere il curry e mescolare per mezzo minuto, poi unire i pomodori pelati schiacciati e cuocere per 5 minuti. Aggiungere i ceci scolati e il sale e cuocere altri 5-10 minuti, con un goccio d'acqua se si asciugano. Schiacciare le scatolette vuote e portarle via."
+ },
+ {
+  "name": "Tonno in umido con olive e capperi",
+  "category": "secondo",
+  "flags": [
+   "PESCE"
+  ],
+  "ele": 0,
+  "route": 1,
+  "solo_route": true,
+  "auto": true,
+  "time_min": 15,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "tonno",
+    "dose": 60,
+    "unit": "gr"
+   },
+   {
+    "name": "pomodori pelati",
+    "dose": 70,
+    "unit": "gr"
+   },
+   {
+    "name": "olive",
+    "dose": 10,
+    "unit": "gr"
+   },
+   {
+    "name": "capperi",
+    "dose": 3,
+    "unit": "gr"
+   },
+   {
+    "name": "cipolla bianca",
+    "dose": 20,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 2,
+    "unit": "ml"
+   },
+   {
+    "name": "origano",
+    "dose": 0.35,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Tagliare la cipolla a pezzetti e farla appassire nell'olio. Aggiungere i pomodori pelati schiacciati, le olive e i capperi e cuocere per circa 8 minuti. Unire il tonno scolato e l'origano e scaldare per un paio di minuti senza mescolare troppo. Non serve sale. Schiacciare le scatolette vuote e portarle via.",
+  "alternativa_veg": "Cannellini al pomodoro e salvia"
+ },
+ {
+  "name": "Piselli e tonno in padella",
+  "category": "secondo",
+  "flags": [
+   "PESCE",
+   "LEGUMI"
+  ],
+  "ele": 0,
+  "route": 1,
+  "solo_route": true,
+  "auto": true,
+  "time_min": 15,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "piselli in scatola",
+    "dose": 120,
+    "unit": "gr"
+   },
+   {
+    "name": "tonno",
+    "dose": 40,
+    "unit": "gr"
+   },
+   {
+    "name": "cipolla bianca",
+    "dose": 20,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 3,
+    "unit": "ml"
+   },
+   {
+    "name": "pepe",
+    "dose": 0,
+    "unit": "qb"
+   }
+  ],
+  "recipe": "Tagliare la cipolla a pezzetti e farla appassire nell'olio. Aggiungere i piselli scolati e cuocere per 5 minuti, poi unire il tonno scolato e scaldare per un paio di minuti. Pepare e assaggiare prima di salare. Schiacciare le scatolette vuote e portarle via.",
+  "alternativa_veg": "Ceci al curry"
  }
 ]

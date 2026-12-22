@@ -74,6 +74,8 @@ def main():
         if i.get("sezione") in ("Frigo", "Carne-Pesce") and not isinstance(i.get("frigo"), bool):
             errors.append(f"ingrediente '{i['name']}': indica se va tenuto in frigo (campo frigo: true o false)")
     for r in recipes:
+        if r.get("solo_route") and r["route"] != 1:
+            errors.append(f"ricetta '{r['name']}': solo_route ma non adatta alla route")
         if r["auto"] and r["route"] == 1:
             cold = [i["name"] for i in r["ingredients"] if by_name.get(i["name"].lower(), {}).get("frigo")]
             if cold:
