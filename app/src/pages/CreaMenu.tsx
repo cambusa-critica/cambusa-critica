@@ -211,7 +211,7 @@ export default function CreaMenu() {
           <div className="struttura">
             {MEALS.map((m) => (
               <fieldset key={m.id}>
-                <legend>{m.label}</legend>
+                <legend><Icon name={m.id} size={18} /> {m.label}</legend>
                 {SLOTS.filter((s) => s.meal === m.id).map((s) => (
                   <label key={s.key}>
                     <input type="checkbox" checked={!!o.slots[s.key]}

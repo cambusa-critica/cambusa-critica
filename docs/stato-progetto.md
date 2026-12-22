@@ -111,7 +111,8 @@ Sostituisce la 4.0.1 su Google Play (AAB rifatto il 22/12/2026 con le ultime nov
 - **Pasta integrale**: spunta in «Crea un menù» (in tutti i piatti di pasta, o in uno sì e uno no) e sotto ogni piatto di pasta
   nel menù in modifica. La scelta sta nel giorno (`slot~int` = "si", vedi `integrale.ts`), anche nei file esportati; le
   ricette non si duplicano.
-- «Cucina e preferenze»: un'icona accanto a ogni spunta (forno, frigo, stagione, pane, pasta, trapper).
+- «Crea un menù» con le icone: branche a riquadri (anche dove si modifica il gruppo), con i disegni
+  rifatti a tratto in `BrancaIcon.tsx` (Co.Ca.: i tizzoni), spunte di «Cucina e preferenze», pasti con le stesse icone dei menù.
 
 ### Grafica 4.0 (approvata il 17/12/2026)
 
