@@ -166,7 +166,7 @@ try {
   where = '/crea'; await click('Genera il menù'); await sleep(700)
   const menu = (await ev('location.hash')).replace(/^#/, ''); where = menu
   if (!menu.startsWith('/menu/')) errors.push(`"Genera il menù" non apre il menù (${menu})`)
-  if (await ev(`document.querySelector('.edit-bar')?.innerText.includes('Modifiche salvate')`)) errors.push(`${menu}: un menù appena creato risulta già modificato`)
+  if (await ev(`document.querySelector('.edit-bar')?.innerText.includes('Menù modificato')`)) errors.push(`${menu}: un menù appena creato risulta già modificato`)
   const selects0 = await ev(`document.querySelectorAll('select').length`)
   await setInput('vegetarian', 3); await sleep(250)
   await setInput('celiac', 1); await sleep(250)
@@ -236,21 +236,21 @@ try {
   where = `${menu} [stampa]`; await click('Stampa', 'a.tab'); await sleep(300)
   if (!(await ev(`location.hash.endsWith('/stampa')`))) errors.push(`${where}: "Stampa" non apre la pagina di stampa`)
 
-  // consultazione e modifica: "Fine" toglie le tendine, "Modifica" le rimette, "Annulla modifiche" ripristina
+  // consultazione e modifica: "Salva" toglie le tendine, "Modifica" le rimette, "Annulla modifiche" ripristina
   await visit(menu, 400); where = `${menu} [modifica]`
   if (!(await ev(`!!document.querySelector('.edit-bar')`))) errors.push(`${where}: un menù appena creato non si apre in modifica`)
-  await click('Fine'); await sleep(200)
+  await click('Salva'); await sleep(200)
   if (await ev(`document.querySelectorAll('.days select').length`) !== 0 || !(await ev(`!!document.querySelector('.days .dish')`)))
-    errors.push(`${where}: dopo "Fine" il menù non è in consultazione`)
+    errors.push(`${where}: dopo "Salva" il menù non è in consultazione`)
   await click('✏️ Modifica'); await sleep(200)
   const before = await ev(`document.querySelector('.days select').value`)
   await ev(`(() => { const s = document.querySelector('.days select'); const o = [...s.options].find(o => o.value && o.value !== s.value);
     s.value = o.value; s.dispatchEvent(new Event('change', { bubbles: true })) })()`); await sleep(200)
-  if (!/salvate/.test(await ev(`document.querySelector('.edit-bar').innerText`))) errors.push(`${where}: la barra non dice che le modifiche sono salvate`)
+  if (!/modificato/.test(await ev(`document.querySelector('.edit-bar').innerText`))) errors.push(`${where}: la barra non dice che il menù è modificato`)
   await click('Annulla'); await sleep(200)
   await click('✏️ Modifica'); await sleep(200)
   if (await ev(`document.querySelector('.days select').value`) !== before) errors.push(`${where}: "Annulla modifiche" non ripristina il piatto`)
-  await click('Fine'); await sleep(100)
+  await click('Salva'); await sleep(100)
 
   // proponi: i gruppi alimentari finiscono nel testo della mail
   await visit('/proponi')

@@ -117,7 +117,7 @@ Sostituisce la 4.0.1 su Google Play (AAB rifatto il 22/12/2026 con le ultime nov
 ### Grafica 4.0 (approvata il 17/12/2026)
 
 - Home con i menù recenti e quattro riquadri; guida «Come funziona» aperta solo al primo avvio.
-- Menù in consultazione (predefinita) o in modifica, con salvataggio automatico, «Annulla» e «Fine»; giorni in
+- Menù in consultazione (predefinita) o in modifica, con salvataggio automatico, «Annulla modifiche» e «Salva» (in alto e nella barra in basso; conferma e torna alla consultazione); giorni in
   striscia con vista «Tutti» / «Un giorno» e scorrimento laterale.
 - «Crea un menù» a passi sul telefono; valutazione con «troppo» / «troppo poco» e spiegazione dietro ⓘ.
 - Ricetta: tempo, kcal e peso in una fascia (dettagli al tocco); in consultazione dosi per il gruppo dell'ultimo

@@ -6,6 +6,7 @@
   --cream: #eee5d0;
   --paper: #fbf8f1;
   --orange: #c8743a;
+  --orange-dark: #a8541d; /* pulsanti con testo bianco: contrasto 5,3:1 */
   --ink: #26301f;
   --muted: #6b7262;
   --line: #ddd3bb;
@@ -437,12 +438,15 @@ article.editing { padding-bottom: 3rem; }
 .edit-bar {
   position: fixed; left: 0; right: 0; bottom: var(--nav-bottom-h, 0px); z-index: 15;
   display: flex; align-items: center; gap: .75rem;
-  padding: .3rem max(1rem, env(safe-area-inset-left)); background: var(--green-dark); color: white;
+  padding: .4rem max(1rem, env(safe-area-inset-left), calc((100vw - 1040px) / 2 + 1rem)); background: var(--green-dark); color: white;
   font-size: .88rem; box-shadow: 0 -2px 8px rgb(0 0 0 / .15);
 }
 .edit-bar > span { margin-right: auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .edit-bar .link { font: inherit; background: none; border: none; color: white; text-decoration: underline; padding: .3rem; cursor: pointer; }
-.edit-bar .fine { background: white; color: var(--green-dark); border-color: white; font-weight: 700; padding: .15rem .9rem; }
+.mini.salva { background: var(--orange-dark); border-color: var(--orange-dark); color: white; font-weight: 700; padding: .3rem 1.2rem; }
+.edit-bar .salva { border-color: white; }
+.saved-toast { position: fixed; left: 50%; bottom: calc(var(--nav-bottom-h, 0px) + 1rem); transform: translateX(-50%); z-index: 20; margin: 0;
+  background: var(--green-dark); color: white; font-weight: 600; padding: .6rem 1.3rem; border-radius: 999px; box-shadow: 0 3px 12px rgb(0 0 0 / .3); }
 @media print { .edit-bar { display: none; } article.editing { padding-bottom: 0; } }
 
 /* kcal del giorno: dato secondario, senza troppo rilievo */

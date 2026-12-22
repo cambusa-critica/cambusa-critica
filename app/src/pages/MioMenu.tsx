@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import EditableMenu from '../components/EditableMenu'
 import GroupForm from '../components/GroupForm'
@@ -23,6 +24,13 @@ export default function MioMenu() {
   const m = list.find((x) => x.id === id)
   // in modifica si ricorda com'era il menù all'inizio, per "Annulla modifiche"; null = consultazione
   const [snapshot, setSnapshot] = useStored<SavedMenu | null>(editKey(id ?? ''), null)
+  // conferma per qualche secondo dopo «Salva»
+  const [saved, setSaved] = useState(false)
+  useEffect(() => {
+    if (!saved) return
+    const t = setTimeout(() => setSaved(false), 3000)
+    return () => clearTimeout(t)
+  }, [saved])
   const ev = useEvidenzia(`menu-${id}`, m?.days ?? [])
 
   if (!m) {
@@ -70,6 +78,8 @@ export default function MioMenu() {
     if (changed) setList((all) => all.map((x) => (x.id === m.id ? snapshot : x)))
     setSnapshot(null)
   }
+  // le modifiche sono già sul dispositivo (si salvano mentre si fanno): «Salva» conferma e torna alla consultazione
+  const salva = () => { setSnapshot(null); setSaved(true) }
   const voto = evaluate(m.days, monthOf)
   const g = m.opts.group
   const vegOk = (r: Parameters<typeof eligible>[0], d: number) => eligible(r, m.opts, monthOf(d))
@@ -99,6 +109,7 @@ export default function MioMenu() {
           <MenuTable name={m.name} group={g} days={m.days} vegOk={vegOk} dayLabel={dayLabel} dayShort={dayShort} today={today}
             storageId={`menu-${m.id}`} highlight={ev.highlight} jump={ev.jump} />
         </MenuTabs>
+        {saved && <p className="saved-toast no-print" role="status">Menù salvato ✓</p>}
       </article>
     )
   }
@@ -114,6 +125,7 @@ export default function MioMenu() {
               update({ days: generateMenu(m.opts) })
           }}>Rigenera tutto</button>
           <button className="mini" onClick={() => shareOrDownload(m)}>Esporta</button>
+          <button className="mini salva" onClick={salva}>Salva</button>
         </div>
       </div>
       <p className="meta">
@@ -155,9 +167,9 @@ export default function MioMenu() {
         />
       </MenuTabs>
       <div className="edit-bar no-print" role="status">
-        <span>✏️ {changed ? 'Modifiche salvate ✓' : 'Stai modificando'}</span>
-        {changed && <button className="link" onClick={annulla}>Annulla</button>}
-        <button className="mini fine" onClick={() => setSnapshot(null)}>Fine</button>
+        <span>✏️ {changed ? 'Menù modificato' : 'Stai modificando'}</span>
+        {changed && <button className="link" onClick={annulla}>Annulla modifiche</button>}
+        <button className="mini salva" onClick={salva}>Salva</button>
       </div>
     </article>
   )

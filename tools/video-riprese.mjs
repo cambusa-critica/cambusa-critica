@@ -125,7 +125,7 @@ try {
   await type('Partecipanti', 24); await type('di cui vegetariani', 3)
   await tap('Avanti'); await sleep(500); await tap('Avanti'); await sleep(400); await tap('Avanti'); await sleep(500)
   await tap('Genera il menù'); await sleep(1300)
-  scene('menu'); await tap('Fine'); await sleep(700)
+  scene('menu'); await tap('Salva'); await sleep(700)
   await scrollBy(420, 1300); await tap('Un giorno'); await sleep(900)
   await ev(`document.querySelector('.day-pager button:last-child, .day-pager a:last-child')?.click()`); await sleep(1100)
   scene('voto'); await ev('scrollTo({ top: 0, behavior: "smooth" })'); await sleep(700)
