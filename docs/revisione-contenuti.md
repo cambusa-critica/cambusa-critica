@@ -381,3 +381,12 @@ variante da secondo. Totale: 203 ricette.
   Melanzane alla pizzaiola, Crocchette estive, Polpettine di fave (in padella), Falafel (tritacarne o mezzaluna).
 - [x] Segnate «serve il forno»: Sformato di ceci (aggiunti tempo e temperatura: 200 °C, circa 35 minuti) e
   Lasagne di ragù con carni bianche.
+
+## Secondi per la route (22/12/2026)
+
+- [x] Sei secondi con prodotti in scatola, senza frigo e tutto l'anno: *Insalata di cannellini, tonno e cipolla*,
+  *Insalata di ceci, olive e pomodori secchi*, *Cannellini al pomodoro e salvia*, *Ceci al curry*, *Tonno in umido con
+  olive e capperi*, *Piselli e tonno in padella*. Il generatore li propone solo in route (`solo_route`).
+- [x] *Lenticchie al pomodoro*: 120 g di lenticchie in scatola a testa (prima 50 g), procedimento per quelle in scatola e
+  dose per quelle secche (circa 45 g).
+- [x] Aglio: al massimo 1 spicchio ogni 10 persone per piatto.

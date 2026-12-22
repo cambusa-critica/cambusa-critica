@@ -3844,7 +3844,7 @@
   "ele": 0,
   "route": 1,
   "auto": true,
-  "time_min": 30,
+  "time_min": 20,
   "calorie": null,
   "months_fresh": [
    1,
@@ -3863,7 +3863,7 @@
   "ingredients": [
    {
     "name": "lenticchie in scatola",
-    "dose": 50,
+    "dose": 120,
     "unit": "gr"
    },
    {
@@ -3883,7 +3883,7 @@
    },
    {
     "name": "acqua",
-    "dose": 100,
+    "dose": 30,
     "unit": "ml"
    },
    {
@@ -3892,7 +3892,7 @@
     "unit": "gr"
    }
   ],
-  "recipe": "Sciacquare le lenticchie secche e metterle a cuocere in una pentola per mezz'ora o finché non sono cotte, aggiungendo acqua se necessario. A parte soffriggere l'aglio, il rosmarino e il pomodoro. Quando le lenticchie sono cotte unire il soffritto e mescolare. Lasciar riposare qualche minuto."
+  "recipe": "Soffriggere l'aglio e il rosmarino nell'olio, aggiungere i pomodori pelati schiacciati e cuocere per circa 10 minuti. Unire le lenticchie scolate e un goccio d'acqua, aggiustare di sale e lasciare insaporire altri 5 minuti. Lasciar riposare qualche minuto prima di servire. Con le lenticchie secche ne bastano circa 45 grammi a testa: vanno sciacquate e cotte prima in acqua per mezz'ora, o finché sono morbide."
  },
  {
   "name": "Melanzane alla pizzaiola",

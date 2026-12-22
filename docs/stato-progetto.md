@@ -1,6 +1,6 @@
 # Stato del progetto e decisioni (per riprendere il lavoro)
 
-Ultimo aggiornamento: 14 dicembre 2026.
+Ultimo aggiornamento: 22 dicembre 2026.
 
 Questo documento riassume le decisioni prese durante il rilancio di Cambusa Critica (dicembre 2026), il
 lavoro fatto e ciò che resta da fare. Le decisioni sui **contenuti** (ricette, soglie, testi) sono in
@@ -74,9 +74,9 @@ lavoro fatto e ciò che resta da fare. Le decisioni sui **contenuti** (ricette, 
   - permessi minimi nelle procedure di GitHub, tolto l'accesso all'archivio condiviso dal FileProvider di Android,
     tolto dal repository un profilo del browser finito lì per errore il 14/12.
 
-### Per la prossima versione (dopo l'AAB della 4.0.1)
+### Novità della 4.0.2 (22/12/2026)
 
-Già su main e sulla web app, da includere nel prossimo aggiornamento Android:
+Sostituisce la 4.0.1 su Google Play:
 - Stampa su Android: i due pulsanti non si sovrappongono più.
 - Menù modello di Cologno e Segrate: descrizione nuova (sperimentati al campo, premiati al concorso 2016).
 - Web app: sezione «Sul telefono e senza rete» (con il badge ufficiale di Google Play), titolo e anteprima per i motori di ricerca, mappa del sito.
@@ -99,6 +99,8 @@ Già su main e sulla web app, da includere nel prossimo aggiornamento Android:
   - «controlla l'etichetta» per i prodotti confezionati che possono contenere glutine o altri allergeni (campo
     `etichetta` degli ingredienti: brodo, affettato, salsiccia, cioccolato, curry), al posto di «Senza glutine»;
   - avviso su iPhone e iPad: senza installare la web app, Safari può cancellare i menù dopo 7 giorni senza uso;
+  - 6 secondi con prodotti in scatola per la route (209 ricette in tutto), con il campo `solo_route`: il generatore li
+    propone solo in route. Lenticchie al pomodoro: 120 g di lenticchie in scatola (prima 50 g, dose da secche);
   - le ricette rinominate con un alias restano nei file esportati e nel menù in modifica.
 
 ### Grafica 4.0 (approvata il 17/12/2026)
@@ -227,8 +229,9 @@ pagina dell'esecuzione, sezione **Artifacts**, alla voce `cambusa-critica-debug-
   generale, ma al campo sono normali e a volte inevitabili i panini con affettato per le gite. L'importante è
   ridurli al minimo come numero di giorni. Possibili strade: non contare l'affettato del pranzo al sacco, o
   contare i giorni con affettato invece delle porzioni.
-- **Secondi per la route**: senza le ricette da frigo, d'estate e d'inverno ne restano due (fagioli e cipolle, lenticchie
-  al pomodoro), che nelle route lunghe si ripetono. Servono ricette nuove.
+- **Campi tipici** (indicati il 22/12/2026), da usare nelle prove del generatore: estivo E/G 14 giorni, estivo L/C 7,
+  route estiva 7-8, invernali 4; più di 100 persone è improbabile. Con queste durate i menù generati prendono 98-100.
+- **Route, piatti rapidi**: cous cous e bulgur che chiedono di scaldare solo l'acqua che assorbono (proposte da approvare).
 - **"Le mie ricette"**: decisione aperta (vedi `revisione-contenuti.md` §6.1). Va bene solo se le ricette
   usano ingredienti dell'elenco e sono classificabili in termini di salute. Prerequisito utile in ogni caso:
   assegnare i gruppi alimentari agli ingredienti.

@@ -60,7 +60,7 @@ aggiunge cartella e formato, vedi l'intestazione dello script), lanciato dalla c
 >
 > Lo staff di Cambusa Critica App
 
-## Note di rilascio della 4.0.1 (max 500 caratteri)
+## Note di rilascio della 4.0.2 (max 500 caratteri)
 
 Da incollare nel campo «Note di rilascio» quando si crea la release (test interno e produzione). Chi aggiorna
 dal Play Store arriva dalla 3.1, quindi le note presentano tutta la versione nuova:
@@ -68,10 +68,10 @@ dal Play Store arriva dalla 3.1, quindi le note presentano tutta la versione nuo
 ```
 <it-IT>
 Cambusa Critica rinasce! Versione tutta nuova:
-• crei un menù sano e di stagione in pochi secondi, poi lo modifichi piatto per piatto
+• crei un menù sano e di stagione in pochi secondi, anche se non hai il forno o il frigo, e lo modifichi piatto per piatto
 • valutazione del menù con i consigli per migliorarlo e «Mostra nel menù»
 • lista della spesa per tutto il campo o giorno per giorno
-• oltre 200 ricette con le dosi per il tuo gruppo
+• oltre 200 ricette con le dosi per il tuo gruppo, anche per la route
 • condividi, stampi o salvi in PDF menù e spesa
 I menù salvati con la versione precedente vengono recuperati in automatico.
 </it-IT>
