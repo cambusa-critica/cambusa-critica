@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { DEFAULT_SLOTS, generateMenu, type MenuOptions } from './genera'
-import { exportMenu, importMenu, loadMenus, type SavedMenu } from './mioMenu'
+import { RECIPE_ALIASES } from './menu'
+import { addMenu, exportMenu, importMenu, loadMenus, updateMenus, type SavedMenu } from './mioMenu'
 
 const opts: MenuOptions = {
   group: { branca: 'lc', persone: 17, activity: 1 }, start: '2027-07-01', days: 6,
@@ -73,3 +74,40 @@ describe('file e dati danneggiati non bloccano l\'app', () => {
   })
 })
 
+
+describe('nessun menù va perso', () => {
+  const store = new Map<string, string>()
+  beforeEach(() => {
+    store.clear()
+    globalThis.localStorage = {
+      getItem: (k: string) => store.get(k) ?? null,
+      setItem: (k: string, v: string) => void store.set(k, v),
+      removeItem: (k: string) => void store.delete(k),
+      clear: () => store.clear(), key: () => null, length: 0,
+    } as Storage
+  })
+  it('una modifica parte dai menù salvati in quel momento (altra scheda aperta)', () => {
+    const a = addMenu({ name: 'A', opts, days: menu.days })
+    addMenu({ name: 'B, da un\'altra scheda', opts, days: menu.days })
+    updateMenus((all) => all.map((m) => (m.id === a ? { ...m, name: 'A modificato' } : m)))
+    expect(loadMenus().map((m) => m.name)).toEqual(['B, da un\'altra scheda', 'A modificato'])
+  })
+  it('un elenco illeggibile si mette da parte prima di salvarne uno nuovo', () => {
+    const rotto = '[{"id":"a","name":"Campo 2026"'
+    store.set('cc:miei-menu', rotto)
+    expect(loadMenus()).toEqual([])
+    addMenu({ name: 'Nuovo', opts, days: menu.days })
+    loadMenus()
+    expect([...store].filter(([k]) => k.startsWith('cc:miei-menu-danneggiati')).map(([, v]) => v)).toEqual([rotto])
+  })
+  it('una ricetta rinominata resta nel menù e nel file esportato', () => {
+    const nuovo = menu.days[1].pr1!
+    RECIPE_ALIASES['primo--vecchio-nome'] = nuovo
+    try {
+      const vecchio = { ...menu, days: menu.days.map((d, i) => (i === 1 ? { ...d, pr1: 'primo--vecchio-nome' } : d)) }
+      expect(importMenu(exportMenu(vecchio)).menu.days[1].pr1).toBe(nuovo)
+      store.set('cc:miei-menu', JSON.stringify([vecchio]))
+      expect(loadMenus()[0].days[1].pr1).toBe(nuovo)
+    } finally { delete RECIPE_ALIASES['primo--vecchio-nome'] }
+  })
+})

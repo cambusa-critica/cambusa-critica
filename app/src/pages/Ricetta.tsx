@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router'
-import { CATEGORIES, ingredientOf, MONTHS, RECIPES, recipeCost } from '../lib/data'
+import { CATEGORIES, ingredientOf, MONTHS, recipeCost } from '../lib/data'
 import { ALLERGENS, isGlutenFree, isVegetarian, recipeAllergens, vegAlternative } from '../lib/dieta'
-import { BRANCA_LABEL, SLOTS } from '../lib/menu'
+import { BRANCA_LABEL, recipeById, SLOTS } from '../lib/menu'
 import { loadMenus } from '../lib/mioMenu'
 import { euro } from '../lib/spesa'
 import { formatDose, normalizeGroup, totalDose } from '../lib/dosi'
@@ -15,7 +15,7 @@ import { useStored } from '../lib/useStored'
 
 export default function Ricetta() {
   const { id } = useParams()
-  const r = RECIPES.find((x) => x.id === id)
+  const r = recipeById(id)
   const nav = useLocation().state as RecipeNav | null
   const navigate = useNavigate()
   // consultazione: dosi per il gruppo dell'ultimo menù su cui hai lavorato (o per uno di esempio),

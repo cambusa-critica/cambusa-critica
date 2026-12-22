@@ -3,7 +3,7 @@ import { Link } from 'react-router'
 import { RECIPES } from '../lib/data'
 import { dayDate } from '../lib/genera'
 import { TEMPLATES } from '../lib/menu'
-import { loadMenus, MENUS_CHANGED } from '../lib/mioMenu'
+import { loadMenus, onMenusChange } from '../lib/mioMenu'
 import Icon from '../components/Icon'
 import SulTelefono from '../components/SulTelefono'
 import { isNative } from '../lib/native'
@@ -35,8 +35,7 @@ export default function Home() {
   const [, refresh] = useReducer((n: number) => n + 1, 0)
   useEffect(() => {
     const onChange = () => { if (all.length === 0 && loadMenus().length > 0) setGuida(false); refresh() }
-    window.addEventListener(MENUS_CHANGED, onChange)
-    return () => window.removeEventListener(MENUS_CHANGED, onChange)
+    return onMenusChange(onChange)
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <>

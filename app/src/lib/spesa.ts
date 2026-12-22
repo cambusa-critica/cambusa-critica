@@ -98,6 +98,20 @@ export function totalCost(items: ShoppingItem[], overrides: Record<string, numbe
   return items.reduce((sum, x) => sum + (itemCost(x, overrides) ?? 0), 0)
 }
 
+/**
+ * Spunte della spesa: per ogni voce la quantità che c'era quando è stata spuntata (true per i q.b. e per le spunte
+ * salvate fino alla 4.0.1).
+ */
+export type Checks = Record<string, boolean | number>
+
+/** Le voci già prese: se poi la quantità aumenta (più persone, altri piatti) la voce torna da prendere. */
+export function checkedItems(items: ShoppingItem[], checks: Checks): Record<string, boolean> {
+  return Object.fromEntries(items.map((x) => {
+    const c = checks[x.key]
+    return [x.key, typeof c === 'number' ? x.dose <= c + 1e-6 : !!c]
+  }))
+}
+
 export const euro = (n: number) => n.toLocaleString('it-IT', { style: 'currency', currency: 'EUR' })
 
 const PLURAL: Record<string, string> = { bustina: 'bustine', spicchio: 'spicchi' }

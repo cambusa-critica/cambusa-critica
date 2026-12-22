@@ -36,8 +36,8 @@ export default function MioMenu() {
 
   // se cambiano date o opzioni, le alternative vegetariane fissate si ricalcolano (stagione, forno…)
   const update = (patch: Partial<SavedMenu>) =>
-    setList(list.map((x) => (x.id === m.id
-      ? { ...m, ...patch, ...(patch.opts ? { days: unfreezeVeg(patch.days ?? m.days) } : {}), updated: new Date().toISOString() }
+    setList((all) => all.map((x) => (x.id === m.id
+      ? { ...x, ...patch, ...(patch.opts ? { days: unfreezeVeg(patch.days ?? x.days) } : {}), updated: new Date().toISOString() }
       : x)))
   const dayLabel = (i: number) => `Giorno ${i + 1} · ${fmtDay(dayDate(m.opts.start, i))}`
   const monthOf = (i: number) => dayDate(m.opts.start, i).getMonth() + 1
@@ -66,7 +66,7 @@ export default function MioMenu() {
   const changed = editing && !same(snapshot, m)
   const annulla = () => {
     if (changed && !confirm('Annullare tutte le modifiche fatte da quando hai premuto "Modifica"?')) return
-    if (changed) setList(list.map((x) => (x.id === m.id ? snapshot : x)))
+    if (changed) setList((all) => all.map((x) => (x.id === m.id ? snapshot : x)))
     setSnapshot(null)
   }
   const voto = evaluate(m.days, monthOf)

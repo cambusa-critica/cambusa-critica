@@ -121,6 +121,21 @@ try {
     where = `${m} [condividi]`; await click('Condividi'); await sleep(100)
   }
 
+  // le spunte della spesa restano separate tra un giorno e l'altro e dalla spesa totale
+  where = `${models[0]} [spunte]`; await visit(models[0], 350)
+  const spunte = `document.querySelectorAll('.spesa input[type=checkbox]:checked').length`
+  const giorno = (d) => ev(`(() => { const s = document.querySelector('.spesa-head select');
+    Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value').set.call(s, '${d}'); s.dispatchEvent(new Event('change', { bubbles: true })) })()`)
+  await click('Spesa del giorno', 'button[role=tab]'); await sleep(150); await giorno(1); await sleep(150)
+  await ev(`document.querySelector('.spesa input[type=checkbox]').click()`); await sleep(100)
+  if (await ev(spunte) !== 1) errors.push(`${where}: la spunta non resta`)
+  await giorno(2); await sleep(150)
+  if (await ev(spunte) !== 0) errors.push(`${where}: le spunte del giorno 2 compaiono nel giorno 3`)
+  await click('Spesa totale', 'button[role=tab]'); await sleep(150)
+  if (await ev(spunte) !== 0) errors.push(`${where}: le spunte del giorno 2 compaiono nella spesa totale`)
+  await click('Spesa del giorno', 'button[role=tab]'); await sleep(150); await giorno(1); await sleep(150)
+  if (await ev(spunte) !== 1) errors.push(`${where}: le spunte del giorno 2 si sono perse`)
+
   // valutazione → «Mostra nel menù»: piatti evidenziati e giorni segnati; «Chiudi» toglie tutto
   where = '/modelli/campo-estivo-segrate-s-bovio-lc [mostra nel menù]'; await visit('/modelli/campo-estivo-segrate-s-bovio-lc', 400)
   await ev(`[...document.querySelectorAll('.criteri button.lbl')].find(b => b.innerText.includes('Carne rossa')).click()`); await sleep(150)

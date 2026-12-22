@@ -4,7 +4,7 @@ import { RECIPES, slug } from './data'
 import { DEFAULT_SLOTS, dayDate, eligible, type MenuOptions } from './genera'
 import { freezeVeg, vegAutoKey, vegKey } from './dieta'
 import type { Branca, Group } from './types'
-import { recipeById, SLOTS, type MenuDay } from './menu'
+import { RECIPE_ALIASES, recipeById, SLOTS, type MenuDay } from './menu'
 
 /** Tutte le chiavi di un giorno: gli slot e le relative alternative vegetariane. */
 const DAY_KEYS = SLOTS.flatMap((s) => [s.key, vegKey(s.key)])
@@ -22,6 +22,7 @@ export interface SavedMenu {
 }
 
 const LIST_KEY = 'cc:miei-menu'
+const DAMAGED_KEY = 'cc:miei-menu-danneggiati' // copie dei dati illeggibili (vedi setAside)
 const OLD_KEY = 'cc:menu-corrente' // versione precedente: un solo menù
 
 export function newId(): string {
@@ -75,10 +76,14 @@ function cleanOpts(raw: unknown, days: number): MenuOptions {
   }
 }
 
+/** Id attuale di una ricetta rinominata (anche nella forma "piatto>alternativa" delle alternative fissate). */
+const currentId = (v: string) => v.split('>').map((id) => RECIPE_ALIASES[id] ?? id).join('>')
+
 const KEEP_KEYS = new Set([...DAY_KEYS, ...SLOTS.map((s) => vegAutoKey(s.key))])
 function cleanDays(raw: unknown[]): MenuDay[] {
   return raw.map((d) => (isObj(d)
-    ? Object.fromEntries(Object.entries(d).filter(([k, v]) => KEEP_KEYS.has(k) && (v === null || typeof v === 'string')))
+    ? Object.fromEntries(Object.entries(d).filter(([k, v]) => KEEP_KEYS.has(k) && (v === null || typeof v === 'string'))
+      .map(([k, v]) => [k, typeof v === 'string' ? currentId(v) : v]))
     : {})) as MenuDay[]
 }
 
@@ -105,12 +110,22 @@ function freezeMenu(m: SavedMenu): SavedMenu {
   return days === m.days ? m : { ...m, days }
 }
 
+/** Mette da parte i dati che non si riescono a leggere, prima che un salvataggio li sostituisca. */
+function setAside(text: string, readable: SavedMenu[]) {
+  localStorage.setItem(LIST_KEY, JSON.stringify(readable))
+  try { localStorage.setItem(`${DAMAGED_KEY}-${newId()}`, text) } catch { /* memoria piena */ }
+}
+
 export function loadMenus(): SavedMenu[] {
   let list: SavedMenu[] = []
+  const text = localStorage.getItem(LIST_KEY) ?? '[]'
   try {
-    const raw: unknown = JSON.parse(localStorage.getItem(LIST_KEY) ?? '[]')
-    if (Array.isArray(raw)) list = raw as SavedMenu[]
-  } catch { /* dati illeggibili: si riparte da zero */ }
+    const raw: unknown = JSON.parse(text)
+    if (!Array.isArray(raw)) throw new Error('non è un elenco')
+    list = raw as SavedMenu[]
+    const readable = list.filter((m) => cleanMenu(m) !== null)
+    if (readable.length < list.length) setAside(text, list = readable)
+  } catch { setAside(text, []) }
   const old = localStorage.getItem(OLD_KEY)
   if (old) {
     try {
@@ -135,6 +150,22 @@ export function saveMenus(list: SavedMenu[]): SavedMenu[] {
   localStorage.setItem(LIST_KEY, JSON.stringify(frozen))
   if (typeof window !== 'undefined') window.dispatchEvent(new Event(MENUS_CHANGED))
   return frozen
+}
+
+/** Cambia l'elenco partendo sempre da quello salvato in questo momento, non da una copia letta prima. */
+export function updateMenus(change: (list: SavedMenu[]) => SavedMenu[]) {
+  saveMenus(change(loadMenus()))
+}
+
+/** Avvisa quando l'elenco dei menù cambia, da questa scheda o da un'altra; restituisce la funzione per smettere. */
+export function onMenusChange(f: () => void): () => void {
+  const onStorage = (e: StorageEvent) => { if (e.key === LIST_KEY || e.key === null) f() }
+  window.addEventListener(MENUS_CHANGED, f)
+  window.addEventListener('storage', onStorage)
+  return () => {
+    window.removeEventListener(MENUS_CHANGED, f)
+    window.removeEventListener('storage', onStorage)
+  }
 }
 
 /** Chiave in cui si ricorda com'era il menù quando si è entrati in modifica (null: non in modifica). */
@@ -188,11 +219,10 @@ interface ExportFile {
 }
 
 export function exportMenu(m: SavedMenu): string {
-  const byId = new Map(RECIPES.map((r) => [r.id, r]))
   const file: ExportFile = {
     format: FORMAT, version: 1, name: m.name, opts: m.opts,
     days: m.days.map((d) => Object.fromEntries(DAY_KEYS.filter((k) => k in d).map((k) => {
-      const r = d[k] ? byId.get(d[k]!) : undefined
+      const r = recipeById(d[k])
       return [k, r ? { category: r.category, name: r.name } : null]
     }))),
   }

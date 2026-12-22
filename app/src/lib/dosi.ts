@@ -25,6 +25,12 @@ export function normalizeGroup(raw: Partial<Group> & { male?: number; female?: n
 
 export const UNIT_ITEMS = new Set(['unità', 'bustina', 'spicchio'])
 
+/** Persone "equivalenti" per gli ingredienti che crescono meno del gruppo; da `n` persone in su non cambia più. */
+const damped = (people: number, n: number) => {
+  const p = Math.min(people, n)
+  return p * Math.exp(-(p - 1) / n)
+}
+
 /** Dose totale (non arrotondata) di un ingrediente per tutto il gruppo. */
 export function totalDose(baseDose: number, unit: string, ingredient: string, g: Group): number {
   const people = g.persone
@@ -39,17 +45,18 @@ export function totalDose(baseDose: number, unit: string, ingredient: string, g:
     coeffActivity = 1
   }
   // olio e aglio crescono meno che linearmente con il numero di persone
-  // (olio: con 150 persone in più se ne usa 1/e ≈ 37% pro capite; aglio: lo stesso con 30)
+  // (olio: con 150 persone in più se ne usa 1/e ≈ 37% pro capite; aglio: lo stesso con 30). Oltre quel numero di
+  // persone la formula calerebbe: la quantità resta quella massima. Aglio: mai più di 1 spicchio ogni 10 persone
+  // per piatto (22/12/2026).
   const name = ingredient.toLowerCase()
   if (name === 'olio evo') {
-    coeffNumbers = people * Math.exp(-(people - 1) / 150)
+    coeffNumbers = damped(people, 150)
     coeffBranca = 1
     coeffActivity = 1
   }
   if (name === 'aglio') {
-    coeffNumbers = people * Math.exp(-(people - 1) / 30)
-    coeffBranca = 1
-    coeffActivity = 1
+    const dose = baseDose * damped(people, 30)
+    return unit === 'spicchio' ? Math.min(dose, people / 10) : dose
   }
   return baseDose * coeffActivity * coeffNumbers * coeffBranca
 }

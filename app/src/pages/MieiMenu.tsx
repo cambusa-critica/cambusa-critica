@@ -19,7 +19,7 @@ export default function MieiMenu() {
       const { menu, missing } = importMenu(await file.text())
       const now = new Date().toISOString()
       const id = newId()
-      setList([{ ...menu, id, created: now, updated: now }, ...list])
+      setList((all) => [{ ...menu, id, created: now, updated: now }, ...all])
       if (missing.length) {
         setMsg({ ok: false, text: `Menù importato, ma questi piatti non esistono più e sono stati tolti: ${missing.join(', ')}.` })
       } else navigate(`/menu/${id}`)
@@ -67,11 +67,11 @@ export default function MieiMenu() {
                   <button className="mini" onClick={() => shareOrDownload(m)}>Esporta</button>
                   <button className="mini" onClick={() => {
                     const now = new Date().toISOString()
-                    setList([{ ...m, id: newId(), name: `${m.name} (copia)`, created: now, updated: now }, ...list])
+                    setList((all) => [{ ...m, id: newId(), name: `${m.name} (copia)`, created: now, updated: now }, ...all])
                   }}>Duplica</button>
                   <button className="mini danger" onClick={() => {
                     if (confirm(`Eliminare il menù "${m.name}"? Non si può annullare.`)) {
-                      setList(list.filter((x) => x.id !== m.id))
+                      setList((all) => all.filter((x) => x.id !== m.id))
                       localStorage.removeItem(`cc:${editKey(m.id)}`)
                     }
                   }}>Elimina</button>

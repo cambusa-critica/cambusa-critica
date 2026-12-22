@@ -1,4 +1,4 @@
-import { useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link, useNavigate } from 'react-router'
 import GroupForm, { BRANCHE } from '../components/GroupForm'
 import { DEFAULT_SLOTS, generateMenu, type MenuOptions } from '../lib/genera'
@@ -60,6 +60,10 @@ export default function CreaMenu() {
   const [error, setError] = useState('')
   const set = (patch: Partial<typeof o>) => setO({ ...o, ...patch })
   const n = o.start && o.end ? daysBetween(o.start, o.end) : 0
+  // le scelte restano da una volta all'altra, ma non le date di un campo già passato: si ripropone la stessa durata
+  useEffect(() => {
+    if (o.start && o.start < todayISO()) set({ start: todayISO(7), end: todayISO(6 + (n >= 1 && n <= 30 ? n : 7)) })
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
   // telefono: una domanda alla volta (sul computer c'è spazio per vedere tutto insieme)
   const stepped = useMediaQuery('(max-width: 760px)')
   const [step, setStep] = useState(0)

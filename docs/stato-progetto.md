@@ -83,6 +83,15 @@ Già su main e sulla web app, da includere nel prossimo aggiornamento Android:
 - Manuale ATS 2016 in `materiale/`, scaricabile da «Cos'è Cambusa Critica» e da «Mangiare sano» («Per approfondire»).
 - Voto: soglie verificate sul testo ufficiale CREA 2018; patate al massimo 2 a settimana, uova al massimo 3.
   Il generatore resta nei limiti di carne, dolci, uova, formaggio e patate (vedi revisione-contenuti §1.1.1).
+- Correzioni dopo la revisione del 22/12/2026:
+  - spunte della spesa separate per ogni giorno e per il totale (prima si copiavano da una scheda all'altra); se dopo
+    la spunta la quantità aumenta, la voce torna da prendere;
+  - con l'app aperta in due schede del browser i menù non si sovrascrivono più: ogni modifica parte dall'elenco salvato
+    in quel momento (`updateMenus` in `mioMenu.ts`) e le schede si aggiornano tra loro;
+  - un elenco di menù illeggibile si mette da parte (`cc:miei-menu-danneggiati-…`) invece di essere sostituito;
+  - aglio: al massimo 1 spicchio ogni 10 persone per piatto; aglio e olio non calano più nei gruppi grandi;
+  - «Crea un menù» non ripropone le date di un campo passato;
+  - le ricette rinominate con un alias restano nei file esportati e nel menù in modifica.
 
 ### Grafica 4.0 (approvata il 17/12/2026)
 
@@ -210,6 +219,8 @@ pagina dell'esecuzione, sezione **Artifacts**, alla voce `cambusa-critica-debug-
   generale, ma al campo sono normali e a volte inevitabili i panini con affettato per le gite. L'importante è
   ridurli al minimo come numero di giorni. Possibili strade: non contare l'affettato del pranzo al sacco, o
   contare i giorni con affettato invece delle porzioni.
+- **Frigo** (proposta, da decidere): segno sulle ricette con ingredienti da frigo, opzione «c'è il frigo» in «Crea un
+  menù», niente ricette da frigo in route. Parmigiano e stagionati, uova e latte a lunga conservazione non contano.
 - **"Le mie ricette"**: decisione aperta (vedi `revisione-contenuti.md` §6.1). Va bene solo se le ricette
   usano ingredienti dell'elenco e sono classificabili in termini di salute. Prerequisito utile in ogni caso:
   assegnare i gruppi alimentari agli ingredienti.

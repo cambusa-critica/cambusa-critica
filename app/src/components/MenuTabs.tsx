@@ -2,7 +2,7 @@ import { useMemo, type ReactNode } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import type { VegFilter } from '../lib/dieta'
 import type { MenuDay } from '../lib/menu'
-import { euro, itemKg, shoppingList, totalCost } from '../lib/spesa'
+import { checkedItems, euro, itemKg, shoppingList, totalCost, type Checks } from '../lib/spesa'
 import { formatKg } from '../lib/nutrizione'
 import type { Group } from '../lib/types'
 import { useStored } from '../lib/useStored'
@@ -37,12 +37,13 @@ export default function MenuTabs({ title, days, group, storageKey, dayLabel, veg
     setParams(t === 'menu' ? {} : t === 'spesa' ? { vista: 'spesa' } : { vista: 'giorno', giorno: String(d + 1) },
       { replace: t === tab })
 
-  const [checked, setChecked] = useStored<Record<string, boolean>>(
+  const [checks, setChecks] = useStored<Checks>(
     `spunte-${storageKey}-${tab === 'giorno' ? day : 'tot'}`, {})
   const items = useMemo(
     () => (tab === 'menu' ? [] : shoppingList(days, group, tab === 'giorno' ? day : undefined, vegOk)),
     [days, group, tab, day, vegOk],
   )
+  const checked = checkedItems(items, checks)
   const people = group.persone
   const [prices, setPrices] = useStored<Record<string, number>>('prezzi', {})
   const [editPrices, setEditPrices] = useStored<boolean>('modifica-prezzi', false)
@@ -123,7 +124,7 @@ export default function MenuTabs({ title, days, group, storageKey, dayLabel, veg
                 </div>
               )}
               <ShoppingList items={items} checked={checked} prices={prices} editPrices={editPrices}
-                onToggle={(k) => setChecked({ ...checked, [k]: !checked[k] })}
+                onToggle={(k) => setChecks({ ...checks, [k]: !checked[k] && (items.find((x) => x.key === k)?.dose || true) })}
                 onPrice={(name, p) => {
                   const next = { ...prices }
                   if (p === undefined) delete next[name.toLowerCase()]
