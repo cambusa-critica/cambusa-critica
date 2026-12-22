@@ -91,6 +91,10 @@ Già su main e sulla web app, da includere nel prossimo aggiornamento Android:
   - un elenco di menù illeggibile si mette da parte (`cc:miei-menu-danneggiati-…`) invece di essere sostituito;
   - aglio: al massimo 1 spicchio ogni 10 persone per piatto; aglio e olio non calano più nei gruppi grandi;
   - «Crea un menù» non ripropone le date di un campo passato;
+  - **frigo** (deciso il 22/12/2026): segno ❄️ e filtro «Senza frigo» sulle ricette, opzione «C'è il frigo» in «Crea un
+    menù» con una nota (chi fa la spesa ogni giorno può lasciarla anche senza frigo), nessuna ricetta da frigo tra
+    quelle proposte in route. Si ricava dal campo `frigo` degli ingredienti: `false` per stagionati, uova, latte a
+    lunga conservazione e lievito. I menù già salvati valgono come «con il frigo»;
   - le ricette rinominate con un alias restano nei file esportati e nel menù in modifica.
 
 ### Grafica 4.0 (approvata il 17/12/2026)
@@ -219,8 +223,8 @@ pagina dell'esecuzione, sezione **Artifacts**, alla voce `cambusa-critica-debug-
   generale, ma al campo sono normali e a volte inevitabili i panini con affettato per le gite. L'importante è
   ridurli al minimo come numero di giorni. Possibili strade: non contare l'affettato del pranzo al sacco, o
   contare i giorni con affettato invece delle porzioni.
-- **Frigo** (proposta, da decidere): segno sulle ricette con ingredienti da frigo, opzione «c'è il frigo» in «Crea un
-  menù», niente ricette da frigo in route. Parmigiano e stagionati, uova e latte a lunga conservazione non contano.
+- **Secondi per la route**: senza le ricette da frigo, d'estate e d'inverno ne restano due (fagioli e cipolle, lenticchie
+  al pomodoro), che nelle route lunghe si ripetono. Servono ricette nuove.
 - **"Le mie ricette"**: decisione aperta (vedi `revisione-contenuti.md` §6.1). Va bene solo se le ricette
   usano ingredienti dell'elenco e sono classificabili in termini di salute. Prerequisito utile in ogni caso:
   assegnare i gruppi alimentari agli ingredienti.

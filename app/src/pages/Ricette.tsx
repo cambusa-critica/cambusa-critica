@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { Link } from 'react-router'
-import { CATEGORIES, RECIPES } from '../lib/data'
+import { CATEGORIES, fridgeIngredients, RECIPES } from '../lib/data'
 import { ALLERGENS, isVegetarian, recipeAllergens } from '../lib/dieta'
 import type { Category } from '../lib/types'
 import { useStored } from '../lib/useStored'
@@ -9,6 +9,7 @@ interface Filters {
   q: string
   category: Category | ''
   noOven: boolean
+  noFridge: boolean
   route: boolean
   seasonNow: boolean
   veg: boolean
@@ -22,7 +23,7 @@ const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,
 
 export default function Ricette() {
   const [f, setF] = useStored<Filters>('filtri-ricette', {
-    q: '', category: '', noOven: false, route: false, seasonNow: false, veg: false, senza: [],
+    q: '', category: '', noOven: false, noFridge: false, route: false, seasonNow: false, veg: false, senza: [],
   })
   const month = new Date().getMonth() + 1
 
@@ -32,6 +33,7 @@ export default function Ricette() {
       (r) =>
         (!f.category || r.category === f.category) &&
         (!f.noOven || r.ele !== 1) &&
+        (!f.noFridge || fridgeIngredients(r).length === 0) &&
         (!f.route || r.route === 1) &&
         (!f.seasonNow || r.months_fresh.includes(month)) &&
         (!f.veg || isVegetarian(r)) &&
@@ -72,6 +74,7 @@ export default function Ricette() {
         </div>
         <div className="toggles">
           <label><input type="checkbox" checked={f.noOven} onChange={(e) => set({ noOven: e.target.checked })} /> Senza forno</label>
+          <label><input type="checkbox" checked={f.noFridge} onChange={(e) => set({ noFridge: e.target.checked })} /> Senza frigo</label>
           <label><input type="checkbox" checked={f.route} onChange={(e) => set({ route: e.target.checked })} /> Adatte alla route</label>
           <label><input type="checkbox" checked={f.seasonNow} onChange={(e) => set({ seasonNow: e.target.checked })} /> Di stagione ora</label>
           <label><input type="checkbox" checked={f.veg} onChange={(e) => set({ veg: e.target.checked })} /> Vegetariane</label>
@@ -96,6 +99,7 @@ export default function Ricette() {
                 {CATEGORIES.find((c) => c.id === r.category)?.label}
                 {r.time_min > 0 && ` · ${r.time_min} min`}
                 {r.ele === 1 && ' · forno'}
+                {fridgeIngredients(r).length > 0 && ' · ❄️ frigo'}
               </span>
             </Link>
           </li>

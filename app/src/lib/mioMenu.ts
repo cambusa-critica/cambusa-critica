@@ -69,6 +69,7 @@ function cleanOpts(raw: unknown, days: number): MenuOptions {
     start: isDate(o.start) ? o.start : todayISO(),
     days,
     ele: bool(o.ele, true),
+    frigo: bool(o.frigo, true), // i menù fino alla 4.0.1 non lo indicavano
     fresco: bool(o.fresco, true),
     integrale: bool(o.integrale, false),
     trapper: bool(o.trapper, false),

@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { RECIPES } from './data'
+import { fridgeIngredients, RECIPES } from './data'
 import { DEFAULT_SLOTS, eligible, generateMenu, type MenuOptions } from './genera'
 import { recipeById, SLOTS, TEMPLATES } from './menu'
 import { evaluate, explain, pointsFor, WEEKLY_LIMITS } from './valuta'
 
 const base: MenuOptions = {
   group: { branca: 'eg', persone: 22, activity: 1 },
-  start: '2026-07-20', days: 10, ele: true, fresco: true, integrale: true, trapper: true,
+  start: '2026-07-20', days: 10, ele: true, frigo: true, fresco: true, integrale: true, trapper: true,
   slots: DEFAULT_SLOTS,
 }
 const name = (id: string | null) => recipeById(id)?.name
@@ -43,6 +43,19 @@ describe('generateMenu', () => {
   it('senza forno non propone ricette che lo richiedono', () => {
     const days = generateMenu({ ...base, ele: false }, 7)
     for (const d of days) for (const id of Object.values(d)) expect(recipeById(id)?.ele ?? 0).toBe(0)
+  })
+
+  it('senza frigo non propone ricette con ingredienti da frigo, nemmeno il pranzo trapper', () => {
+    for (const seed of [1, 2, 3, 42, 1234]) {
+      const days = generateMenu({ ...base, frigo: false }, seed)
+      for (const d of days) for (const id of Object.values(d)) expect(id ? fridgeIngredients(recipeById(id)!) : []).toEqual([])
+      expect(name(days[4].pr1)).toBe('Pranzo Trapper vegetariano')
+      expect(evaluate(days)!.score).toBeGreaterThanOrEqual(90)
+    }
+  })
+
+  it('in route niente ricette da frigo tra quelle proposte', () => {
+    expect(RECIPES.filter((r) => r.auto && r.route === 1 && fridgeIngredients(r).length > 0).map((r) => r.name)).toEqual([])
   })
 
   it('in route solo ricette adatte alla route', () => {

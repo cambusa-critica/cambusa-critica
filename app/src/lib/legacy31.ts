@@ -138,6 +138,7 @@ export function convertLegacy(sections: Sections, today = new Date()): LegacyImp
       start: startDate(int(s.n_g_in), int(s.n_m_in), today),
       days: nDays,
       ele: int(s.n_forno) !== 1,
+      frigo: true,
       fresco: int(s.n_verdura) !== 1,
       integrale: true,
       trapper: false,

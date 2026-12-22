@@ -5,7 +5,7 @@ import { addMenu, exportMenu, importMenu, loadMenus, updateMenus, type SavedMenu
 
 const opts: MenuOptions = {
   group: { branca: 'lc', persone: 17, activity: 1 }, start: '2027-07-01', days: 6,
-  ele: true, fresco: true, integrale: true, trapper: false, slots: DEFAULT_SLOTS,
+  ele: true, frigo: true, fresco: true, integrale: true, trapper: false, slots: DEFAULT_SLOTS,
 }
 const menu: SavedMenu = { id: 'x', name: 'Prova', opts, days: generateMenu(opts, 3), created: '', updated: '' }
 
@@ -110,4 +110,11 @@ describe('nessun menù va perso', () => {
       expect(loadMenus()[0].days[1].pr1).toBe(nuovo)
     } finally { delete RECIPE_ALIASES['primo--vecchio-nome'] }
   })
+})
+
+it('i menù salvati fino alla 4.0.1, senza l\'opzione del frigo, valgono come con il frigo', () => {
+  const { frigo: _frigo, ...vecchie } = opts
+  void _frigo
+  expect(importMenu(exportMenu({ ...menu, opts: vecchie as MenuOptions })).menu.opts.frigo).toBe(true)
+  expect(importMenu(exportMenu({ ...menu, opts: { ...opts, frigo: false } })).menu.opts.frigo).toBe(false)
 })

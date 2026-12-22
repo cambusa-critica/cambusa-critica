@@ -54,7 +54,7 @@ export default function CreaMenu() {
     name: 'Il mio campo',
     group: { branca: 'eg', persone: 20, activity: 1 },
     start: todayISO(7), end: todayISO(13), days: 7,
-    ele: true, fresco: true, integrale: true, trapper: true,
+    ele: true, frigo: true, fresco: true, integrale: true, trapper: true,
     slots: DEFAULT_SLOTS,
   })
   const [error, setError] = useState('')
@@ -84,7 +84,7 @@ export default function CreaMenu() {
   const summaries = [
     [branca, `${g.persone} persone`, ...diete, ATTIVITA[g.activity]].join(' · '),
     n >= 1 ? `${o.name} · ${fmt(o.start)}–${fmt(o.end)} · ${n} ${n === 1 ? 'giorno' : 'giorni'}` : 'Date da controllare',
-    [o.ele ? 'forno' : 'senza forno', o.fresco && 'di stagione', o.integrale && 'pane integrale',
+    [o.ele ? 'forno' : 'senza forno', o.frigo && g.activity !== 2 ? 'frigo' : 'senza frigo', o.fresco && 'di stagione', o.integrale && 'pane integrale',
       g.branca === 'eg' && o.trapper && 'pranzo trapper'].filter(Boolean).join(' · '),
     MEALS.map((m) => {
       const k = SLOTS.filter((s) => s.meal === m.id && o.slots[s.key]).length
@@ -138,6 +138,19 @@ export default function CreaMenu() {
         <Step {...stepProps(2)} title="Cucina e preferenze">
           <div className="checks">
             <label><input type="checkbox" checked={o.ele} onChange={(e) => set({ ele: e.target.checked })} /> In cucina c'è il forno</label>
+            {o.group.activity === 2 ? (
+              <p className="muted small">In route i piatti con ingredienti da frigo sono già esclusi.</p>
+            ) : (
+              <>
+                <label><input type="checkbox" checked={o.frigo} aria-describedby="nota-frigo"
+                  onChange={(e) => set({ frigo: e.target.checked })} /> C'è il frigo</label>
+                <p id="nota-frigo" className="muted small check-note">
+                  Se togli la spunta, il menù non propone piatti ❄️, cioè con ingredienti da tenere in frigo: carne e pesce
+                  freschi, mozzarella, ricotta, yogurt, affettati, pasta fresca. <strong>Non hai il frigo ma puoi comprare
+                  questi prodotti giorno per giorno?</strong> Lascia pure la spunta.
+                </p>
+              </>
+            )}
             <label><input type="checkbox" checked={o.fresco} onChange={(e) => set({ fresco: e.target.checked })} /> Solo frutta e verdura di stagione</label>
             <label><input type="checkbox" checked={o.integrale} onChange={(e) => set({ integrale: e.target.checked })} /> Pane integrale a cena</label>
             {o.group.branca === 'eg' && (

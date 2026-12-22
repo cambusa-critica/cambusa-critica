@@ -1,4 +1,4 @@
-import { RECIPES } from './data'
+import { fridgeIngredients, RECIPES } from './data'
 import { recipeById, SLOTS, type MenuDay } from './menu'
 import type { Category, Group, Recipe } from './types'
 import { evaluate, WEEKLY_LIMITS } from './valuta'
@@ -10,6 +10,8 @@ export interface MenuOptions {
   days: number
   /** in cucina c'è il forno */
   ele: boolean
+  /** c'è il frigo, o si fa la spesa ogni giorno: vanno bene anche i piatti con ingredienti da frigo (dalla 4.0.2) */
+  frigo: boolean
   /** solo frutta e verdura di stagione */
   fresco: boolean
   /** pane integrale a cena */
@@ -46,14 +48,16 @@ const byName = (category: Category, name: string) =>
   RECIPES.find((r) => r.category === category && r.name === name)
 const SACCO = byName('primo', 'Pranzo al sacco da casa')
 const TRAPPER = byName('primo', 'Pranzo Trapper')
+const TRAPPER_SENZA_FRIGO = byName('primo', 'Pranzo Trapper vegetariano') // niente carne e pesce freschi
 const PANE_BIANCO = byName('pane', 'Pane bianco')
 const PANE_INTEGRALE = byName('pane', 'Pane integrale')
 
-/** Le esclusioni della 3.1: forno, stagionalità, route. */
+/** Le esclusioni della 3.1 (forno, stagionalità, route) e il frigo; in route i piatti da frigo sono già esclusi nei dati. */
 export function eligible(r: Recipe, o: MenuOptions, month: number, ignoreSeason = false): boolean {
   return (
     r.auto &&
     !(!o.ele && r.ele === 1) &&
+    (o.frigo || fridgeIngredients(r).length === 0) &&
     !(o.group.activity === 2 && r.route !== 1) &&
     (ignoreSeason || !o.fresco || r.months_fresh.includes(month))
   )
@@ -136,7 +140,7 @@ export function generateDay(o: MenuOptions, i: number, previous: MenuDay[], rand
       let r: Recipe | undefined
       if (s.meal === 'pranzo' && (first || trapper)) {
         // pranzo al sacco o trapper: solo il primo, più la frutta
-        if (s.key === 'pr1') r = first ? SACCO : TRAPPER
+        if (s.key === 'pr1') r = first ? SACCO : o.frigo ? TRAPPER : TRAPPER_SENZA_FRIGO
         else if (s.key === 'prf') r = pick('frutta', today)
       } else if (s.category === 'pane') {
         r = s.key === 'cep' && o.integrale ? PANE_INTEGRALE : PANE_BIANCO

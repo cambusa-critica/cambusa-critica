@@ -34,6 +34,11 @@ export function ingredientOf(name: string): Ingredient | undefined {
   return ingredientByName.get(name.toLowerCase())
 }
 
+/** Gli ingredienti della ricetta da tenere in frigo (vuoto = si può fare anche senza). */
+export function fridgeIngredients(r: Recipe): string[] {
+  return r.ingredients.filter((i) => ingredientOf(i.name)?.frigo).map((i) => i.name.toLowerCase())
+}
+
 /**
  * kcal di una porzione di ricetta (dosi di base, L/C). Gli ingredienti a pezzi
  * (unità, spicchi, bustine) si convertono in grammi con il loro peso medio.

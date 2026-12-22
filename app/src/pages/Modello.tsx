@@ -39,7 +39,7 @@ export default function Modello() {
       name: `${t.nome} ${BRANCA_LABEL[t.branca]}`,
       from: t.id,
       opts: {
-        group: g, start: seasonStart(t.mese_min, t.mese_max), days: t.durata, ele: t.ele === 0, fresco: true, integrale: true,
+        group: g, start: seasonStart(t.mese_min, t.mese_max), days: t.durata, ele: t.ele === 0, frigo: true, fresco: true, integrale: true,
         trapper: false, slots: Object.fromEntries(SLOTS.map((s) => [s.key, t.days.some((d) => d[s.key])])),
       },
       days: t.days,

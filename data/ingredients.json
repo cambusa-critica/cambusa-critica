@@ -32,7 +32,8 @@
   "fonte": "CREA 110400 – Prosciutto cotto",
   "vegetariano": false,
   "prezzo": 18,
-  "sezione": "Frigo"
+  "sezione": "Frigo",
+  "frigo": true
  },
  {
   "name": "Aglio",
@@ -142,7 +143,8 @@
    "pesce"
   ],
   "prezzo": 16,
-  "sezione": "Carne-Pesce"
+  "sezione": "Carne-Pesce",
+  "frigo": true
  },
  {
   "name": "Baguette",
@@ -257,7 +259,8 @@
    "latte"
   ],
   "prezzo": 10,
-  "sezione": "Frigo"
+  "sezione": "Frigo",
+  "frigo": true
  },
  {
   "name": "Burro fuso",
@@ -313,7 +316,8 @@
   "fonte": "CREA 101230 – Bovino adulto o vitellone, copertina di sotto, copertina di spalla, sottospalla e collo, crudo",
   "vegetariano": false,
   "prezzo": 11,
-  "sezione": "Carne-Pesce"
+  "sezione": "Carne-Pesce",
+  "frigo": true
  },
  {
   "name": "Carote",
@@ -348,7 +352,8 @@
    "latte"
   ],
   "prezzo": 14,
-  "sezione": "Frigo"
+  "sezione": "Frigo",
+  "frigo": false
  },
  {
   "name": "Castagne",
@@ -468,7 +473,8 @@
   "fonte": "CREA 106400 – Pollo, fuso, con pelle, crudo",
   "vegetariano": false,
   "prezzo": 6,
-  "sezione": "Carne-Pesce"
+  "sezione": "Carne-Pesce",
+  "frigo": true
  },
  {
   "name": "Coscia di pollo con pelle",
@@ -514,7 +520,8 @@
    "latte"
   ],
   "prezzo": 10,
-  "sezione": "Frigo"
+  "sezione": "Frigo",
+  "frigo": true
  },
  {
   "name": "Crusca di grano",
@@ -548,7 +555,8 @@
    "latte"
   ],
   "prezzo": 13,
-  "sezione": "Frigo"
+  "sezione": "Frigo",
+  "frigo": false
  },
  {
   "name": "Erba cipollina",
@@ -704,7 +712,8 @@
   "fonte": "CREA 106850 – Tacchino, fesa, crudo",
   "vegetariano": false,
   "prezzo": 12,
-  "sezione": "Carne-Pesce"
+  "sezione": "Carne-Pesce",
+  "frigo": true
  },
  {
   "name": "Fichi",
@@ -729,7 +738,8 @@
    "pesce"
   ],
   "prezzo": 12,
-  "sezione": "Carne-Pesce"
+  "sezione": "Carne-Pesce",
+  "frigo": true
  },
  {
   "name": "Filetti di pesce",
@@ -740,7 +750,8 @@
    "pesce"
   ],
   "prezzo": 10,
-  "sezione": "Carne-Pesce"
+  "sezione": "Carne-Pesce",
+  "frigo": true
  },
  {
   "name": "Finocchi",
@@ -844,14 +855,16 @@
   ],
   "senza_glutine": "Gnocchi senza glutine",
   "prezzo": 3,
-  "sezione": "Frigo"
+  "sezione": "Frigo",
+  "frigo": true
  },
  {
   "name": "Gnocchi senza glutine",
   "kcal": 160,
   "fonte": "valore tipico da etichetta",
   "prezzo": 6,
-  "sezione": "Frigo"
+  "sezione": "Frigo",
+  "frigo": true
  },
  {
   "name": "Gorgonzola",
@@ -866,7 +879,8 @@
    "latte"
   ],
   "prezzo": 16,
-  "sezione": "Frigo"
+  "sezione": "Frigo",
+  "frigo": false
  },
  {
   "name": "Impasto lievitato per pizza",
@@ -877,14 +891,16 @@
   ],
   "senza_glutine": "Impasto per pizza senza glutine",
   "prezzo": 4,
-  "sezione": "Frigo"
+  "sezione": "Frigo",
+  "frigo": true
  },
  {
   "name": "Impasto per pizza senza glutine",
   "kcal": 250,
   "fonte": "valore tipico da etichetta",
   "prezzo": 10,
-  "sezione": "Frigo"
+  "sezione": "Frigo",
+  "frigo": true
  },
  {
   "name": "Indivia belga",
@@ -956,7 +972,8 @@
    "latte"
   ],
   "prezzo": 1.5,
-  "sezione": "Frigo"
+  "sezione": "Frigo",
+  "frigo": false
  },
  {
   "name": "Latte magro",
@@ -1003,7 +1020,8 @@
   "kcal": 70,
   "fonte": "CREA 503100 – Lievito di birra, compresso",
   "prezzo": 8,
-  "sezione": "Frigo"
+  "sezione": "Frigo",
+  "frigo": false
  },
  {
   "name": "Lievito per dolci",
@@ -1159,7 +1177,8 @@
    "latte"
   ],
   "prezzo": 9,
-  "sezione": "Frigo"
+  "sezione": "Frigo",
+  "frigo": true
  },
  {
   "name": "Mozzarella di bufala",
@@ -1185,7 +1204,8 @@
    "pesce"
   ],
   "prezzo": 12,
-  "sezione": "Carne-Pesce"
+  "sezione": "Carne-Pesce",
+  "frigo": true
  },
  {
   "name": "Nespole",
@@ -1283,7 +1303,8 @@
    "pesce"
   ],
   "prezzo": 14,
-  "sezione": "Carne-Pesce"
+  "sezione": "Carne-Pesce",
+  "frigo": true
  },
  {
   "name": "Origano",
@@ -1398,7 +1419,8 @@
    "latte"
   ],
   "prezzo": 22,
-  "sezione": "Frigo"
+  "sezione": "Frigo",
+  "frigo": false
  },
  {
   "name": "Pasta",
@@ -1443,7 +1465,8 @@
    "latte"
   ],
   "prezzo": 18,
-  "sezione": "Frigo"
+  "sezione": "Frigo",
+  "frigo": false
  },
  {
   "name": "Pecorino fresco",
@@ -1501,7 +1524,8 @@
   "fonte": "CREA 106500 – Pollo, petto, crudo",
   "vegetariano": false,
   "prezzo": 10,
-  "sezione": "Carne-Pesce"
+  "sezione": "Carne-Pesce",
+  "frigo": true
  },
  {
   "name": "Petto di tacchino macinato",
@@ -1509,7 +1533,8 @@
   "fonte": "CREA 106850 – Tacchino, fesa, crudo",
   "vegetariano": false,
   "prezzo": 11,
-  "sezione": "Frigo"
+  "sezione": "Frigo",
+  "frigo": true
  },
  {
   "name": "Pinoli",
@@ -1555,7 +1580,8 @@
   "fonte": "CREA 106210 – Pollo, intero, senza pelle, crudo",
   "vegetariano": false,
   "prezzo": 6.5,
-  "sezione": "Carne-Pesce"
+  "sezione": "Carne-Pesce",
+  "frigo": true
  },
  {
   "name": "Pollo arrosto",
@@ -1655,7 +1681,8 @@
    "latte"
   ],
   "prezzo": 12,
-  "sezione": "Frigo"
+  "sezione": "Frigo",
+  "frigo": false
  },
  {
   "name": "Prugna secca",
@@ -1704,7 +1731,8 @@
    "latte"
   ],
   "prezzo": 18,
-  "sezione": "Frigo"
+  "sezione": "Frigo",
+  "frigo": true
  },
  {
   "name": "Ravioli spinaci e ricotta",
@@ -1717,7 +1745,8 @@
   ],
   "senza_glutine": "Ravioli senza glutine",
   "prezzo": 9,
-  "sezione": "Frigo"
+  "sezione": "Frigo",
+  "frigo": true
  },
  {
   "name": "Ribes",
@@ -1732,7 +1761,8 @@
    "latte"
   ],
   "prezzo": 6,
-  "sezione": "Frigo"
+  "sezione": "Frigo",
+  "frigo": true
  },
  {
   "name": "Ricotta di capra",
@@ -1747,7 +1777,8 @@
    "latte"
   ],
   "prezzo": 10,
-  "sezione": "Frigo"
+  "sezione": "Frigo",
+  "frigo": true
  },
  {
   "name": "Ricotta salata",
@@ -1757,7 +1788,8 @@
    "latte"
   ],
   "prezzo": 14,
-  "sezione": "Frigo"
+  "sezione": "Frigo",
+  "frigo": false
  },
  {
   "name": "Riso",
@@ -1816,7 +1848,8 @@
   "fonte": "CREA 110710 – Salsiccia di suino, fresca",
   "vegetariano": false,
   "prezzo": 9,
-  "sezione": "Carne-Pesce"
+  "sezione": "Carne-Pesce",
+  "frigo": true
  },
  {
   "name": "Salsiccia di pollo",
@@ -1936,7 +1969,8 @@
   "allergeni": [
    "pesce"
   ],
-  "prezzo": 12
+  "prezzo": 12,
+  "frigo": true
  },
  {
   "name": "Sogliola",
@@ -1947,7 +1981,8 @@
    "pesce"
   ],
   "prezzo": 18,
-  "sezione": "Carne-Pesce"
+  "sezione": "Carne-Pesce",
+  "frigo": true
  },
  {
   "name": "Soia",
@@ -2017,7 +2052,8 @@
   "fonte": "CREA 106850 – Tacchino, fesa, crudo",
   "vegetariano": false,
   "prezzo": 12,
-  "sezione": "Carne-Pesce"
+  "sezione": "Carne-Pesce",
+  "frigo": true
  },
  {
   "name": "Taralli",
@@ -2068,7 +2104,8 @@
    "pesce"
   ],
   "prezzo": 12,
-  "sezione": "Carne-Pesce"
+  "sezione": "Carne-Pesce",
+  "frigo": true
  },
  {
   "name": "Trota affumicata",
@@ -2102,7 +2139,8 @@
    "uova"
   ],
   "prezzo": 6,
-  "sezione": "Frigo"
+  "sezione": "Frigo",
+  "frigo": false
  },
  {
   "name": "Uva",
@@ -2155,7 +2193,8 @@
   "fonte": "CREA 101230 – Bovino adulto o vitellone, copertina di sotto, copertina di spalla, sottospalla e collo, crudo",
   "vegetariano": false,
   "prezzo": 14,
-  "sezione": "Carne-Pesce"
+  "sezione": "Carne-Pesce",
+  "frigo": true
  },
  {
   "name": "Vitellone magro tritato",
@@ -2163,7 +2202,8 @@
   "fonte": "CREA 101180 – Bovino adulto o vitellone, girello, crudo",
   "vegetariano": false,
   "prezzo": 12,
-  "sezione": "Carne-Pesce"
+  "sezione": "Carne-Pesce",
+  "frigo": true
  },
  {
   "name": "Yogurt magro",
@@ -2178,7 +2218,8 @@
    "latte"
   ],
   "prezzo": 3,
-  "sezione": "Frigo"
+  "sezione": "Frigo",
+  "frigo": true
  },
  {
   "name": "Zafferano",

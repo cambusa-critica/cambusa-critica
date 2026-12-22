@@ -70,6 +70,14 @@ def main():
             errors.append(f"ingrediente '{i['name']}': alternativa senza glutine '{alt}' assente o con glutine")
         if alt is None and "glutine" in i.get("allergeni", []):
             errors.append(f"ingrediente '{i['name']}': contiene glutine ma manca senza_glutine")
+        # frigo: true = va tenuto in frigo; false = al fresco in dispensa resiste (stagionati, uova, latte a lunga conservazione)
+        if i.get("sezione") in ("Frigo", "Carne-Pesce") and not isinstance(i.get("frigo"), bool):
+            errors.append(f"ingrediente '{i['name']}': indica se va tenuto in frigo (campo frigo: true o false)")
+    for r in recipes:
+        if r["auto"] and r["route"] == 1:
+            cold = [i["name"] for i in r["ingredients"] if by_name.get(i["name"].lower(), {}).get("frigo")]
+            if cold:
+                errors.append(f"ricetta '{r['name']}': adatta alla route ma con ingredienti da frigo ({', '.join(cold)})")
     for r in recipes:
         alt = r.get("alternativa_veg")
         if alt:

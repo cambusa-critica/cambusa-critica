@@ -757,7 +757,7 @@
    "PATATE"
   ],
   "ele": 0,
-  "route": 1,
+  "route": 0,
   "auto": true,
   "time_min": 45,
   "calorie": null,
@@ -1056,7 +1056,7 @@
    "FORMAGGIO"
   ],
   "ele": 0,
-  "route": 1,
+  "route": 0,
   "auto": true,
   "time_min": 45,
   "calorie": null,
@@ -2959,7 +2959,7 @@
    "FORMAGGIO"
   ],
   "ele": 0,
-  "route": 1,
+  "route": 0,
   "auto": true,
   "time_min": 30,
   "calorie": null,
@@ -3902,7 +3902,7 @@
    "FORMAGGIO"
   ],
   "ele": 0,
-  "route": 1,
+  "route": 0,
   "auto": true,
   "time_min": 30,
   "calorie": null,
@@ -7463,7 +7463,7 @@
    "CEREALI"
   ],
   "ele": 0,
-  "route": 1,
+  "route": 0,
   "auto": true,
   "time_min": 45,
   "calorie": 480,
@@ -7689,7 +7689,7 @@
    "CEREALI"
   ],
   "ele": 0,
-  "route": 1,
+  "route": 0,
   "auto": true,
   "time_min": 60,
   "calorie": null,

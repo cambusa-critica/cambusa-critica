@@ -50,6 +50,8 @@ export interface Ingredient {
   note?: string
   /** 'materiale' = non alimentare; 'non_acquistare' = escluso dalla spesa (es. acqua) */
   tipo?: string
+  /** true = va tenuto in frigo (carne e pesce freschi, latticini freschi, affettati, pasta fresca) */
+  frigo?: boolean
   /** reparto della lista della spesa */
   sezione: string
   /** voce del calendario di stagionalità (data/stagionalita.json) per frutta e verdura fresche */
