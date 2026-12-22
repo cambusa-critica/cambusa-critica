@@ -22,9 +22,12 @@ describe('testi da condividere', () => {
     const all = shoppingText('Spesa', items)
     expect(all).toContain('FRESCO')
     const first = items[0]
-    const rest = shoppingText('Spesa', items, { [first.key]: true })
+    const rest = shoppingText('Spesa', items, { [first.key]: { done: true, taken: first.dose, left: 0, days: 1, daysDone: 1 } })
     expect(rest).toContain('(esclusi 1 prodotti già presi)')
     expect(rest).not.toContain(`- ${first.name}:`)
+    const part = shoppingText('Spesa', [{ ...first, unit: 'gr', dose: 4200 }], { [first.key]: { done: false, taken: 1100, left: 3100, days: 3, daysDone: 1 } })
+    expect(part).toContain(`- ${first.name}: 3,1 kg`)
+    expect(part).toContain('solo quanto manca')
   })
   it('link per WhatsApp e Telegram', () => {
     expect(whatsappLink('a b')).toBe('https://wa.me/?text=a%20b')

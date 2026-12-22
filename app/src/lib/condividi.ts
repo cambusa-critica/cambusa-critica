@@ -2,6 +2,7 @@ import { vegAlternative, type VegFilter } from './dieta'
 import { dishName } from './integrale'
 import { MEALS, recipeById, SLOTS, type MenuDay } from './menu'
 import { formatShopping, SECTIONS, type ShoppingItem } from './spesa'
+import type { ItemStatus } from './spunte'
 
 /** Indirizzo dell'app, da mettere in fondo ai messaggi. */
 export const appUrl = () =>
@@ -30,11 +31,13 @@ export function menuText(title: string, days: MenuDay[], dayLabel: (i: number) =
   return lines.join('\n').trimEnd() + '\n' + footer()
 }
 
-/** La lista della spesa come testo, per reparto; se alcune voci sono già spuntate, solo quelle che mancano. */
-export function shoppingText(title: string, items: ShoppingItem[], checked: Record<string, boolean> = {}): string {
-  const todo = items.filter((x) => !checked[x.key])
+/** La lista della spesa come testo, per reparto; se qualcosa è già stato preso, solo quello che manca. */
+export function shoppingText(title: string, items: ShoppingItem[], status: Record<string, ItemStatus> = {}): string {
+  const todo = items.filter((x) => !status[x.key]?.done)
+    .map((x) => (status[x.key]?.taken > 0 ? { ...x, dose: status[x.key].left } : x))
   const lines = [title]
   if (todo.length < items.length) lines.push(`(esclusi ${items.length - todo.length} prodotti già presi)`)
+  if (todo.some((x) => status[x.key]?.taken > 0)) lines.push('(dei prodotti presi in parte è indicato solo quanto manca)')
   for (const sec of SECTIONS) {
     const list = todo.filter((x) => x.section === sec)
     if (list.length === 0) continue

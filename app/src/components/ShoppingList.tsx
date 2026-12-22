@@ -1,9 +1,18 @@
 import { euro, formatShopping, itemCost, itemKg, priceOf, SECTIONS, type ShoppingItem } from '../lib/spesa'
+import type { ItemStatus } from '../lib/spunte'
+
+/** Per le voci prese solo in parte: quanto è già stato preso. */
+function partText(x: ShoppingItem, s: ItemStatus | undefined): string | undefined {
+  if (!s || s.done) return undefined
+  if (x.dose === 0) return s.daysDone > 0 ? `già preso per ${s.daysDone} ${s.daysDone === 1 ? 'giorno' : 'giorni'} su ${s.days}` : undefined
+  return s.taken > 0 ? `già presi ${formatShopping({ ...x, dose: s.taken })} su ${formatShopping(x)}` : undefined
+}
 
 /** Lista della spesa divisa per reparto, con le spunte e il costo stimato di ogni voce. */
-export default function ShoppingList({ items, checked, onToggle, prices, onPrice, editPrices }: {
+export default function ShoppingList({ items, status, onToggle, prices, onPrice, editPrices }: {
   items: ShoppingItem[]
-  checked: Record<string, boolean>
+  /** cosa è già stato preso, per voce */
+  status: Record<string, ItemStatus>
   onToggle: (key: string) => void
   /** prezzi al kg/l modificati dall'utente, per nome in minuscolo */
   prices: Record<string, number>
@@ -22,13 +31,16 @@ export default function ShoppingList({ items, checked, onToggle, prices, onPrice
             <ul>
               {list.map((x) => {
                 const cost = itemCost(x, prices)
+                const s = status[x.key]
+                const part = partText(x, s)
                 const unit = x.unit === 'ml' ? 'l' : 'kg'
                 return (
-                  <li key={x.key} className={checked[x.key] ? 'done' : ''}>
+                  <li key={x.key} className={s?.done ? 'done' : ''}>
                     <label>
-                      <input type="checkbox" checked={!!checked[x.key]} onChange={() => onToggle(x.key)} />
-                      <span className="name">{x.name}</span>
-                      <span className="qty">{formatShopping(x)}</span>
+                      <input type="checkbox" checked={!!s?.done} ref={(el) => { if (el) el.indeterminate = !!part }}
+                        onChange={() => onToggle(x.key)} />
+                      <span className="name">{x.name}{part && <small className="part">{part}</small>}</span>
+                      <span className="qty">{formatShopping(part ? { ...x, dose: s.left } : x)}</span>
                     </label>
                     {editPrices && itemKg(x) !== undefined ? (
                       <span className="price-edit no-print">

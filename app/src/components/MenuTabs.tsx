@@ -3,10 +3,11 @@ import { Link, useSearchParams } from 'react-router'
 import { ingredientOf } from '../lib/data'
 import type { VegFilter } from '../lib/dieta'
 import type { MenuDay } from '../lib/menu'
-import { checkedItems, euro, itemKg, shoppingList, totalCost, type Checks } from '../lib/spesa'
+import { euro, itemKg, shoppingList, totalCost } from '../lib/spesa'
+import { dayLists, importOldChecks, itemStatus, needsOf, toggleItem, type Taken } from '../lib/spunte'
 import { formatKg } from '../lib/nutrizione'
 import type { Group } from '../lib/types'
-import { useStored } from '../lib/useStored'
+import { hasStored, readStored, useStored } from '../lib/useStored'
 import ShoppingList from './ShoppingList'
 import ShareMenu from './ShareMenu'
 import { menuText, shoppingText } from '../lib/condividi'
@@ -38,13 +39,21 @@ export default function MenuTabs({ title, days, group, storageKey, dayLabel, veg
     setParams(t === 'menu' ? {} : t === 'spesa' ? { vista: 'spesa' } : { vista: 'giorno', giorno: String(d + 1) },
       { replace: t === tab })
 
-  const [checks, setChecks] = useStored<Checks>(
-    `spunte-${storageKey}-${tab === 'giorno' ? day : 'tot'}`, {})
+  // spunte collegate tra i giorni e il totale; la prima volta si riprendono quelle salvate fino alla 4.0.2
+  const takenKey = `spesa-presa-${storageKey}`
+  const needs = useMemo(() => (tab === 'menu' ? {} : needsOf(dayLists(days, group, vegOk))), [days, group, tab, vegOk])
+  const oldTaken = useMemo<Taken>(() => {
+    const old = (list: string) => `spunte-${storageKey}-${list}`
+    if (hasStored(takenKey) || !['tot', ...days.keys()].some((k) => hasStored(old(String(k))))) return {}
+    return importOldChecks((list) => readStored(old(list), {}), needsOf(dayLists(days, group, vegOk)), days.length)
+  }, [takenKey]) // eslint-disable-line react-hooks/exhaustive-deps
+  const [taken, setTaken] = useStored<Taken>(takenKey, oldTaken)
   const items = useMemo(
     () => (tab === 'menu' ? [] : shoppingList(days, group, tab === 'giorno' ? day : undefined, vegOk)),
     [days, group, tab, day, vegOk],
   )
-  const checked = checkedItems(items, checks)
+  const onlyDay = tab === 'giorno' ? day : undefined
+  const status = Object.fromEntries(items.map((x) => [x.key, itemStatus(needs[x.key], taken[x.key], onlyDay)]))
   const label = items.filter((x) => ingredientOf(x.name)?.etichetta).map((x) => x.name.toLowerCase())
   const people = group.persone
   const [prices, setPrices] = useStored<Record<string, number>>('prezzi', {})
@@ -68,7 +77,7 @@ export default function MenuTabs({ title, days, group, storageKey, dayLabel, veg
             label={tab === 'menu' ? 'Condividi il menù' : 'Condividi la lista della spesa'}
             getText={() => tab === 'menu'
               ? menuText(`Menù: ${title}`, days, dayLabel, { vegetarians: (group.vegetariani ?? 0) > 0, vegOk })
-              : shoppingText(`Spesa per ${tab === 'giorno' ? dayLabel(day) : `${title} (${days.length} giorni)`} · ${people} persone`, items, checked)} />
+              : shoppingText(`Spesa per ${tab === 'giorno' ? dayLabel(day) : `${title} (${days.length} giorni)`} · ${people} persone`, items, status)} />
           {/* pagina di stampa con menù e liste (nell'app Android stampa con il plugin Stampa) */}
           <Link className="tab print" to={printTo}>Stampa</Link>
         </div>
@@ -125,14 +134,19 @@ export default function MenuTabs({ title, days, group, storageKey, dayLabel, veg
                   <button className="mini no-print" onClick={() => setHideScarti(true)}>Ho capito, non ricordarmelo</button>
                 </div>
               )}
-              <ShoppingList items={items} checked={checked} prices={prices} editPrices={editPrices}
-                onToggle={(k) => setChecks({ ...checks, [k]: !checked[k] && (items.find((x) => x.key === k)?.dose || true) })}
+              <ShoppingList items={items} status={status} prices={prices} editPrices={editPrices}
+                onToggle={(k) => setTaken({ ...taken, [k]: toggleItem(needs[k], taken[k], onlyDay) })}
                 onPrice={(name, p) => {
                   const next = { ...prices }
                   if (p === undefined) delete next[name.toLowerCase()]
                   else next[name.toLowerCase()] = p
                   setPrices(next)
                 }} />
+              <p className="muted small no-print">
+                {tab === 'giorno'
+                  ? 'Quello che spunti qui si toglie anche dalla spesa totale.'
+                  : 'Quello che spunti qui risulta preso anche nella spesa dei singoli giorni, e viceversa.'}
+              </p>
               <p className="muted small">Costo esclusi gli ingredienti "quanto basta" (sale, spezie…).</p>
             </>
           )}

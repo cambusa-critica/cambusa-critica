@@ -74,6 +74,17 @@ lavoro fatto e ciò che resta da fare. Le decisioni sui **contenuti** (ricette, 
   - permessi minimi nelle procedure di GitHub, tolto l'accesso all'archivio condiviso dal FileProvider di Android,
     tolto dal repository un profilo del browser finito lì per errore il 14/12.
 
+### Novità della 4.0.3 (22/12/2026)
+
+La 4.0.2 è stata caricata solo nel test interno: in produzione va la 4.0.3.
+- **Spunte della spesa collegate** (`spunte.ts`): quello che si prende in un giorno si toglie dalla spesa totale, che mostra
+  quanto manca e «già presi … su …»; una voce spuntata nel totale risulta presa in tutti i giorni, e viceversa. Se la
+  quantità aumenta manca solo la differenza; se un piatto cambia giorno la spesa fatta resta valida. Per i q.b. la voce è
+  presa nel totale quando lo è in ogni giorno. Costo e peso restano quelli di tutto il campo.
+- Si salva in `cc:spesa-presa-…` (quantità presa per voce e per giorno); le spunte delle versioni precedenti
+  (`cc:spunte-…`) si riprendono alla prima apertura.
+- «Condividi» la spesa: per le voci prese in parte indica solo quanto manca.
+
 ### Novità della 4.0.2 (22/12/2026)
 
 Sostituisce la 4.0.1 su Google Play (AAB rifatto il 22/12/2026 con le ultime novità):

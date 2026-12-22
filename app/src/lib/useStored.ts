@@ -15,13 +15,17 @@ export function readStored<T>(key: string, initial: T): T {
   }
 }
 
+export function hasStored(key: string): boolean {
+  try { return localStorage.getItem(`cc:${key}`) !== null } catch { return false }
+}
+
 function write(key: string, value: unknown) {
   try { localStorage.setItem(`cc:${key}`, JSON.stringify(value)) } catch { /* memoria piena o non disponibile */ }
 }
 
 /**
  * Come useState, ma il valore resta salvato sul dispositivo (localStorage). Se cambia la chiave (per esempio le
- * spunte della spesa di un altro giorno) si legge il valore di quella nuova; se il valore cambia in un'altra
+ * spunte della spesa di un altro menù) si legge il valore di quella nuova; se il valore cambia in un'altra
  * scheda del browser, si aggiorna anche qui.
  */
 export function useStored<T>(key: string, initial: T): [T, (v: T) => void] {

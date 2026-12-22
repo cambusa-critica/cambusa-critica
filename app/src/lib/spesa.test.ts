@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { recipeById, SLOTS, TEMPLATES } from './menu'
 import { ingredientOf as info } from './data'
-import { checkedItems, formatShopping, shoppingList, totalCost } from './spesa'
+import { formatShopping, shoppingList, totalCost } from './spesa'
 import type { Group } from './types'
 
 const group: Group = { branca: 'lc', persone: 20, activity: 1 }
@@ -70,20 +70,5 @@ describe('vegetariani, celiaci e costi', () => {
     const perPersonDay = totalCost(items) / 20 / t.days.length
     expect(perPersonDay).toBeGreaterThan(2)
     expect(perPersonDay).toBeLessThan(15)
-  })
-})
-
-describe('spunte della spesa', () => {
-  const item = (dose: number, unit = 'gr') => ({ key: 'x', name: 'x', unit, dose, section: 'Altro' as const })
-  it('una voce presa torna da prendere se la quantità aumenta', () => {
-    expect(checkedItems([item(500)], { x: 500 }).x).toBe(true)
-    expect(checkedItems([item(400)], { x: 500 }).x).toBe(true)
-    expect(checkedItems([item(600)], { x: 500 }).x).toBe(false)
-  })
-  it('valgono ancora le spunte salvate fino alla 4.0.1 (true) e quelle dei q.b.', () => {
-    expect(checkedItems([item(600)], { x: true }).x).toBe(true)
-    expect(checkedItems([item(0, 'qb')], { x: true }).x).toBe(true)
-    expect(checkedItems([item(600)], { x: false }).x).toBe(false)
-    expect(checkedItems([item(600)], {}).x).toBe(false)
   })
 })

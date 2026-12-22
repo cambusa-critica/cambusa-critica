@@ -121,7 +121,7 @@ try {
     where = `${m} [condividi]`; await click('Condividi'); await sleep(100)
   }
 
-  // le spunte della spesa restano separate tra un giorno e l'altro e dalla spesa totale
+  // spunte della spesa: separate tra un giorno e l'altro, collegate alla spesa totale
   where = `${models[0]} [spunte]`; await visit(models[0], 350)
   const spunte = `document.querySelectorAll('.spesa input[type=checkbox]:checked').length`
   const giorno = (d) => ev(`(() => { const s = document.querySelector('.spesa-head select');
@@ -132,9 +132,22 @@ try {
   await giorno(2); await sleep(150)
   if (await ev(spunte) !== 0) errors.push(`${where}: le spunte del giorno 2 compaiono nel giorno 3`)
   await click('Spesa totale', 'button[role=tab]'); await sleep(150)
-  if (await ev(spunte) !== 0) errors.push(`${where}: le spunte del giorno 2 compaiono nella spesa totale`)
+  const inParte = `[...document.querySelectorAll('.spesa input[type=checkbox]')].filter((x) => x.indeterminate).length`
+  if (await ev(spunte) + await ev(inParte) !== 1) errors.push(`${where}: quello preso nel giorno 2 non risulta nella spesa totale`)
+  if (await ev(inParte) !== await ev(`document.querySelectorAll('.spesa .part').length`)) errors.push(`${where}: manca la quantità già presa`)
   await click('Spesa del giorno', 'button[role=tab]'); await sleep(150); await giorno(1); await sleep(150)
   if (await ev(spunte) !== 1) errors.push(`${where}: le spunte del giorno 2 si sono perse`)
+  await click('Spesa totale', 'button[role=tab]'); await sleep(150)
+  await ev(`document.querySelectorAll('.spesa input[type=checkbox]:not(:checked)').forEach((x) => x.click())`); await sleep(200)
+  await click('Spesa del giorno', 'button[role=tab]'); await sleep(150); await giorno(2); await sleep(150)
+  if (await ev(`document.querySelectorAll('.spesa li:not(.done)').length`) !== 0) errors.push(`${where}: la spesa totale presa non vale per il giorno 3`)
+
+  // le spunte salvate fino alla 4.0.2 (una lista per giorno e una totale) restano valide
+  where = `${models[1]} [spunte 4.0.2]`; await visit(models[0], 200)
+  const modello = `modello-${models[1].split('/').pop()}`
+  await ev(`(() => { localStorage.removeItem('cc:spesa-presa-${modello}'); localStorage.setItem('cc:spunte-${modello}-tot', JSON.stringify({ 'olio evo|ml': true })) })()`)
+  await visit(models[1], 350); await click('Spesa totale', 'button[role=tab]'); await sleep(150)
+  if (await ev(spunte) !== 1) errors.push(`${where}: la spunta della versione precedente si è persa`)
 
   // valutazione → «Mostra nel menù»: piatti evidenziati e giorni segnati; «Chiudi» toglie tutto
   where = '/modelli/campo-estivo-segrate-s-bovio-lc [mostra nel menù]'; await visit('/modelli/campo-estivo-segrate-s-bovio-lc', 400)

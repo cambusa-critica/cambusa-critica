@@ -60,7 +60,7 @@ aggiunge cartella e formato, vedi l'intestazione dello script), lanciato dalla c
 >
 > Lo staff di Cambusa Critica App
 
-## Note di rilascio della 4.0.2 (max 500 caratteri)
+## Note di rilascio della 4.0.3 (max 500 caratteri)
 
 Da incollare nel campo «Note di rilascio» quando si crea la release (test interno e produzione). Chi aggiorna
 dal Play Store arriva dalla 3.1, quindi le note presentano tutta la versione nuova:
