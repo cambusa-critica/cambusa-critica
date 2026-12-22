@@ -1,5 +1,6 @@
-// Riprese per il video promozionale di Google Play: percorre l'app come un utente, su un telefono simulato,
-// e registra i fotogrammi (Page.startScreencast) con i tempi e l'inizio di ogni scena.
+// Riprese per il video promozionale di Google Play: percorre l'app come un utente, su un telefono simulato.
+// Il tempo del video è finto: si prepara ogni fotogramma (dito, scorrimento) e lo si fotografa, così il movimento è
+// fluido a 30 al secondo anche se fotografare è lento. Salva anche l'inizio di ogni scena e gli zoom.
 // uso (dalla cartella app, dopo `npm run build`):  node ../tools/video-riprese.mjs dist ../store/video/riprese
 // poi:  python3 ../tools/video-monta.py ../store/video/riprese ../store/video/cambusa-critica-promo.mp4
 // Serve Node ≥ 22 e Google Chrome (o CHROME=/percorso/del/browser).
@@ -60,55 +61,90 @@ await send('Page.enable'); await send('Runtime.enable')
 await send('Emulation.setDeviceMetricsOverride', { width: +vw, height: +vh, deviceScaleFactor: +scale, mobile: true })
 
 
-// fotogrammi del telefono, con il tempo di ciascuno
-const frames = []
-let t0 = 0, nFrame = 0
-browser.addEventListener('message', async (e) => {
-  const m = JSON.parse(e.data)
-  if (m.method !== 'Page.screencastFrame') return
-  const name = `f${String(nFrame++).padStart(5, '0')}.jpg`
-  frames.push({ name, t: m.params.metadata.timestamp - t0 })
-  await writeFile(join(out, name), Buffer.from(m.params.data, 'base64'))
-  browser.send(JSON.stringify({ id: ++id, method: 'Page.screencastFrameAck', params: { sessionId: m.params.sessionId }, sessionId }))
-})
-const now = () => Date.now() / 1000 - t0
-const scenes = []
-const scene = (caption) => scenes.push({ t: now(), caption })
-
-// un "tocco" visibile (cerchio) sull'elemento, poi il clic
-const tap = async (text, sel = 'button, a') => {
-  const ok = await ev(`(() => {
-    const el = [...document.querySelectorAll(${JSON.stringify(sel)})].find(x => x.innerText.trim().startsWith(${JSON.stringify(text)}) && x.offsetParent);
-    if (!el) return false
-    el.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
-    return true })()`)
-  if (!ok) throw new Error(`manca "${text}" (${sel})`)
-  await sleep(450)
-  await ev(`(() => {
-    const el = [...document.querySelectorAll(${JSON.stringify(sel)})].find(x => x.innerText.trim().startsWith(${JSON.stringify(text)}) && x.offsetParent);
-    const r = el.getBoundingClientRect(), d = document.createElement('div')
-    d.style.cssText = 'position:fixed;z-index:9999;pointer-events:none;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;' +
-      'background:rgba(200,116,58,.45);border:3px solid rgba(200,116,58,.9);transition:transform .35s,opacity .35s;left:' + (r.left + r.width / 2) + 'px;top:' + (r.top + r.height / 2) + 'px'
-    document.body.append(d)
-    setTimeout(() => { d.style.transform = 'scale(1.6)'; d.style.opacity = '0' }, 250)
-    setTimeout(() => d.remove(), 700)
-    setTimeout(() => el.click(), 280) })()`)
-  await sleep(900)
-  await log(`tap ${text}`)
+const FPS = 30
+// fotogrammi del telefono, con il tempo di ciascuno nel video
+const frames = [], scenes = [], cams = [], taps = []
+let n = 0
+const now = () => n / FPS
+const snap = async () => {
+  const { result } = await send('Page.captureScreenshot', { format: 'jpeg', quality: 90, optimizeForSpeed: true })
+  const name = `f${String(frames.length).padStart(5, '0')}.jpg`
+  await writeFile(join(out, name), Buffer.from(result.data, 'base64'))
+  frames.push({ name, t: now() })
 }
-const scrollBy = async (dy, ms = 900) => { await ev(`scrollBy({ top: ${dy}, behavior: 'smooth' })`); await sleep(ms) }
+/** fotografa di continuo (animazioni, messaggi che compaiono) */
+const live = async (sec) => { for (let k = 0; k < sec * FPS; k++) { await snap(); n++ } }
+/** ferma l'immagine */
+const hold = async (sec) => { await snap(); n += Math.round(sec * FPS) }
+const scene = (caption) => scenes.push({ t: now(), caption })
+/** zoom sul telefono: quanto, e a che altezza dello schermo (0 = in alto, 1 = in basso) */
+const cam = (zoom, y = .5) => cams.push({ t: now(), zoom, y })
+// parte dello schermo che si vede con l'inquadratura attuale (stessi conti di video-monta.py: schermo alto 930 su 1080)
+const visible = () => {
+  const { zoom, y } = cams.at(-1), half = 1080 / (930 * zoom) / 2
+  const c = half >= .5 ? .5 : Math.min(1 - half, Math.max(half, y))
+  return [c - half, c + half]
+}
+const ease = (k) => (k < .5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2)
+
+let fx = +vw * .8, fy = +vh * .75, shown = 0
+const finger = (x, y, scale = 1, opacity = 1) => ev(`(() => { let d = document.getElementById('dito');
+  if (!d) { d = document.createElement('div'); d.id = 'dito'; document.body.append(d) }
+  d.style.cssText = 'position:fixed;z-index:9999;pointer-events:none;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;' +
+    'background:rgba(200,116,58,.38);border:3px solid rgba(168,84,29,.9);box-shadow:0 3px 10px rgba(0,0,0,.25);box-sizing:border-box;' +
+    'left:${x}px;top:${y}px;transform:scale(${scale});opacity:${opacity}' })()`)
+const scrollToY = async (y, sec = .9) => {
+  const [y0, max] = await ev('[scrollY, document.documentElement.scrollHeight - innerHeight]')
+  const y1 = Math.max(0, Math.min(max, y))
+  if (Math.abs(y1 - y0) < 4) return
+  const steps = Math.round(sec * FPS)
+  for (let k = 1; k <= steps; k++) { await ev(`scrollTo(0, ${y0 + (y1 - y0) * ease(k / steps)})`); await snap(); n++ }
+}
+const scrollBy = async (dy, sec) => scrollToY(await ev('scrollY') + dy, sec)
+
+/** tocca un elemento (espressione JavaScript): lo porta in una zona libera dello schermo, ci va col dito e preme */
+const tapEl = async (expr, what, keep = false) => {
+  const box = () => ev(`(() => { const el = ${expr}; if (!el) return null; const r = el.getBoundingClientRect();
+    return { x: r.left + r.width / 2, y: r.top + r.height / 2 } })()`)
+  let b = await box()
+  if (!b) throw new Error(`manca ${what}`)
+  // sotto l'intestazione e la striscia dei giorni, sopra la barra di navigazione
+  if (b.y < 130 || b.y > +vh - 150) { await scrollToY(await ev('scrollY') + b.y - +vh * .42); b = await box() }
+  const hit = await ev(`(() => { const el = ${expr}, h = document.elementFromPoint(${b.x}, ${b.y}); return !!h && (el.contains(h) || h.contains(el)) })()`)
+  if (!hit || b.y < 0 || b.y > +vh) throw new Error(`"${what}" è coperto o fuori dallo schermo (${Math.round(b.x)}, ${Math.round(b.y)})`)
+  // l'inquadratura segue il dito, se il punto da toccare è fuori o troppo vicino al bordo
+  const [v0, v1] = visible(), at = b.y / +vh
+  const moved = at < v0 + .1 || at > v1 - .1
+  if (moved) cam(cams.at(-1).zoom, at)
+  const dist = Math.hypot(b.x - fx, b.y - fy), steps = Math.round(FPS * Math.min(.75, .3 + dist / 1100)), [x0, y0] = [fx, fy]
+  for (let k = 1; k <= steps; k++) { const e = ease(k / steps); shown = Math.min(1, shown + .15); await finger(x0 + (b.x - x0) * e, y0 + (b.y - y0) * e, 1, shown); await snap(); n++ }
+  fx = b.x; fy = b.y
+  await hold(moved ? .4 : .12)
+  taps.push({ t: now(), x: b.x / +vw, y: at, what })
+  for (const s of [.88, .74, .68]) { await finger(fx, fy, s); await snap(); n++ }
+  await ev(`(${expr}).click()`)
+  for (const s of [.72, .85, .95, 1]) { await finger(fx, fy, s); await snap(); n++ }
+  await live(.2)
+  // il dito sparisce quando ha finito, per non coprire il testo
+  if (!keep) for (shown = .8; shown > -.1; shown -= .2) { await finger(fx, fy, 1, Math.max(0, shown)); await snap(); n++ }
+  shown = keep ? 1 : 0
+  if (process.env.DEBUG) console.log(now().toFixed(1), what, Math.round(fx), Math.round(fy))
+}
+const byText = (text, sel) => `[...document.querySelectorAll(${JSON.stringify(sel)})].find((x) => x.innerText.trim().startsWith(${JSON.stringify(text)}) && x.offsetParent)`
+const tap = (text, sel = 'button, a') => tapEl(byText(text, sel), text)
 const type = async (label, value) => {
   // scrive cifra per cifra, come una persona (il valore cresce: "2", "24")
-  const find = `[...document.querySelectorAll('label')].find(x => x.innerText.trim().startsWith(${JSON.stringify(label)})).querySelector('input')`
+  const find = `[...document.querySelectorAll('label')].find((x) => x.innerText.trim().startsWith(${JSON.stringify(label)})).querySelector('input')`
+  await tapEl(find, label)
   const str = String(value)
   for (let k = 1; k <= str.length; k++) {
     await ev(`(() => { const i = ${find}; i.focus(); const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set;
       set.call(i, ${JSON.stringify(str)}.slice(0, ${k})); i.dispatchEvent(new Event('input', { bubbles: true })) })()`)
-    await sleep(220)
+    await hold(.22)
   }
-  await ev('document.activeElement.blur()'); await sleep(400)
+  await ev('document.activeElement.blur()'); await hold(.2)
 }
-const log = async (what) => { if (process.env.DEBUG) console.log(what, await ev(`location.hash + ' | ' + ([...document.querySelectorAll('[role=tab][aria-selected=true]')].map(x => x.innerText).join(','))`)) }
+const nameOf = `(li) => li.querySelector('.name').firstChild.textContent`
 
 try {
   await rm(out, { recursive: true, force: true }); await mkdir(out, { recursive: true })
@@ -117,37 +153,55 @@ try {
   await ev(`localStorage.clear(); localStorage.setItem('cc:guida-home', 'false'); localStorage.setItem('cc:nota-scarti-nascosta', 'true');
     localStorage.setItem('cc:vista-giorni', '"tutti"')`)
   await ev('location.reload()'); await sleep(1200)
+  // «Sul telefono e senza rete» c'è solo sul sito, non nell'app Android; lo scorrimento lo guida questo script
+  await ev(`[...document.querySelectorAll('.guida-btn')].filter((b) => b.innerText.includes('Sul telefono')).forEach((b) => { b.style.display = 'none' })
+    const st = document.createElement('style'); st.textContent = '* { scroll-behavior: auto !important } .swipe-area .day { animation-duration: 1s !important }'; document.head.append(st)
+    const to = window.scrollTo.bind(window); window.scrollTo = (a, b) => (typeof a === 'object' ? to(a.left ?? scrollX, a.top ?? scrollY) : to(a, b))`)
 
-  // «Sul telefono e senza rete» c'è solo sul sito, non nell'app Android
-  await ev(`[...document.querySelectorAll('.guida-btn')].filter((b) => b.innerText.includes('Sul telefono')).forEach((b) => { b.style.display = 'none' })`)
-
-  t0 = Date.now() / 1000
-  await send('Page.startScreencast', { format: 'jpeg', quality: 88, maxWidth: +vw * +scale, maxHeight: +vh * +scale, everyNthFrame: 1 })
-
-  scene('home'); await sleep(2600)
-  scene('crea'); await tap('Crea un menù', 'a'); await sleep(600)
+  scene('home'); cam(1); await finger(fx, fy, 1, 0); await hold(1.6)
+  await tap('Crea un menù', 'a')
+  scene('crea'); cam(1.4, .3); await hold(.7)
   await type('Partecipanti', 24); await type('di cui vegetariani', 3)
-  await tap('Avanti'); await sleep(500); await tap('Avanti'); await sleep(400); await tap('Avanti'); await sleep(500)
-  await tap('Genera il menù'); await sleep(1300)
-  scene('menu'); await tap('Salva'); await sleep(700)
-  await scrollBy(420, 1300); await tap('Un giorno'); await sleep(900)
-  await ev(`document.querySelector('.day-pager button:last-child, .day-pager a:last-child')?.click()`); await sleep(1100)
-  scene('voto'); await ev('scrollTo({ top: 0, behavior: "smooth" })'); await sleep(700)
-  await tap('Valutazione del menù', 'summary'); await sleep(900); await scrollBy(260, 1100)
-  const flag = await ev(`document.querySelector('.criteri button.lbl')?.innerText.split(' ')[0] ?? ''`)
-  if (flag) { await tap(flag, '.criteri button.lbl'); await sleep(1600) }
-  scene('spesa'); await tap('Valutazione del menù', 'summary'); await sleep(400)
-  await tap('Spesa totale', 'button[role=tab]'); await sleep(900); await scrollBy(380, 1400); await sleep(900)
-  scene('ricetta'); await tap('Menù', 'button[role=tab]'); await sleep(700)
+  await tap('Avanti'); await hold(.5); await tap('Avanti'); await hold(1.1)
+  await tap('Avanti'); await hold(.4); cam(1.2, .7); await tap('Genera il menù'); await sleep(700); await hold(.5)
+  scene('menu'); cam(1.25, .2); await hold(.6); await tap('Salva'); await hold(.4)
+  cam(1.35, .5); await scrollToY(await ev(`document.querySelector('.day-strip').getBoundingClientRect().top + scrollY - 70`), 1); await scrollBy(260, 1.1); await hold(.3)
+  await tap('Un giorno'); await hold(.5)
+  await tapEl(`document.querySelectorAll('.day-strip .day-chip')[1]`, 'giorno 2'); await live(.5); await hold(.7)
+  scene('voto'); cam(1.3, .35); await scrollToY(0, .8)
+  await tap('Valutazione del menù', 'summary'); await hold(.8)
+  // se un criterio ha un consiglio lo si apre, altrimenti si scorre la valutazione
+  if (await ev(`!!document.querySelector('.criteri button.lbl')`)) await tapEl(`document.querySelector('.criteri button.lbl')`, 'criterio')
+  else await scrollBy(170, 1.2)
+  await hold(1.5)
+  scene('spesa'); cam(1.4, .45)
+  await tap('Spesa totale', 'button[role=tab]'); await hold(.6)
+  const total = await ev(`Object.fromEntries([...document.querySelectorAll('.spesa li')].map((li) => [(${nameOf})(li), li.querySelector('.qty').innerText]))`)
+  await scrollToY(await ev(`document.querySelector('.spesa').getBoundingClientRect().top + scrollY - 190`), 1); await scrollBy(300, 1.3); await hold(.6)
+  // si spuntano voci che servono anche in altri giorni, per vedere quanto manca nella spesa totale
+  scene('spunte'); await scrollToY(await ev(`document.querySelector('.tabs').getBoundingClientRect().top + scrollY - 90`), .8)
+  await tap('Spesa del giorno', 'button[role=tab]'); await hold(.4)
+  await tapEl(`document.querySelectorAll('.day-strip .day-chip')[1]`, 'giorno 2'); await hold(.4)
+  const items = await ev(`(() => { const t = ${JSON.stringify(total)}; const all = [...document.querySelectorAll('.spesa .reparto')][0].querySelectorAll('li');
+    const list = [...all].map((li) => [(${nameOf})(li), li.querySelector('.qty').innerText]); const part = list.filter(([n, q]) => t[n] !== q && q !== 'q.b.');
+    return (part.length >= 2 ? part : list).slice(0, 4).map(([n]) => n) })()`)
+  const li = (name) => `[...document.querySelectorAll('.spesa li')].find((li) => (${nameOf})(li) === ${JSON.stringify(name)})`
+  await scrollToY(await ev(`${li(items[0])}.getBoundingClientRect().top + scrollY - 300`), .8)
+  cam(1.6, .45)
+  for (const name of items) { await tapEl(`${li(name)}.querySelector('input')`, name, name !== items.at(-1)); await hold(.12) }
+  await hold(.6)
+  cam(1.4, .4); await tap('Spesa totale', 'button[role=tab]'); await hold(.3)
+  await scrollToY(await ev(`(document.querySelector('.spesa .part') ?? document.querySelector('.spesa li')).closest('li').getBoundingClientRect().top + scrollY - 300`), .9)
+  cam(1.65, .45); await hold(2.4)
+  scene('ricetta'); cam(1.35, .4)
+  await tap('Menù', 'button[role=tab]'); await hold(.4)
   // il primo piatto del pranzo: più rappresentativo della colazione
-  const piatto = await ev(`[...document.querySelectorAll('.meal')].find((m) => /pranzo/i.test(m.querySelector('h4')?.innerText ?? ''))?.querySelector('.dish')?.innerText.trim() ?? ''`)
-  await tap(piatto, '.dish'); await sleep(1500); await scrollBy(300, 1200); await sleep(600)
-  scene('condividi'); await ev('history.back()'); await sleep(1000); await ev('scrollTo(0, 0)'); await sleep(300)
-  await tap('Condividi', 'button.tab'); await sleep(2200)
-  scene('fine'); await sleep(400)
+  await tapEl(`[...document.querySelectorAll('.meal')].find((m) => /pranzo/i.test(m.querySelector('h4')?.innerText ?? ''))?.querySelector('.dish')`, 'primo piatto del pranzo')
+  await sleep(300); await hold(1.3); await scrollBy(320, 1.2); await hold(1)
+  scene('condividi'); await ev('history.back()'); await sleep(500); await ev('scrollTo(0, 0)'); await hold(.4)
+  await tap('Condividi', 'button.tab'); await hold(2)
 
-  await send('Page.stopScreencast'); await sleep(300)
-  await writeFile(join(out, 'timeline.json'), JSON.stringify({ size: [+vw * +scale, +vh * +scale], frames, scenes, end: now() }, null, 1))
+  await writeFile(join(out, 'timeline.json'), JSON.stringify({ size: [+vw * +scale, +vh * +scale], frames, scenes, cams, taps, end: now() }, null, 1))
   console.log(`${frames.length} fotogrammi, ${scenes.length} scene, ${now().toFixed(1)} s → ${out}`)
 } finally {
   browser.close(); chrome.kill(); server.close()

@@ -18,7 +18,7 @@ GREEN, GREEN_DARK, CREAM, YELLOW = (76, 111, 58), (54, 80, 42), (238, 229, 208),
 FONTS = Path("/usr/share/fonts/truetype/noto")
 BOLD = str(FONTS / "NotoSans-Bold.ttf")
 REG = str(FONTS / "NotoSans-Regular.ttf")
-INTRO, OUTRO = 3.0, 4.5
+INTRO, OUTRO = 2.4, 4.0
 
 # testo di ogni scena (chiave = nome della scena nelle riprese)
 CAPTIONS = {
@@ -27,6 +27,7 @@ CAPTIONS = {
     "menu": ("Ecco il menù,\ngiorno per giorno", "Equilibrato e di stagione,\nda cambiare piatto per piatto."),
     "voto": ("Sai subito se\nè equilibrato", "La valutazione segue le linee guida\nCREA e ti dice cosa migliorare."),
     "spesa": ("La lista della spesa\nè già pronta", "Quantità calcolate per il tuo gruppo,\ndivise per reparto."),
+    "spunte": ("Spunta quello\nche hai preso", "Quello che compri un giorno\nsi toglie dalla spesa totale."),
     "ricetta": ("Ricette da campo\ncon le dosi giuste", "Pensate per cucinare per tanti."),
     "condividi": ("Condividila\ncon lo staff", "Su WhatsApp, Telegram o stampata."),
 }
@@ -82,36 +83,50 @@ OUTRO_CARD = card([("Cambusa Critica App", font(BOLD, 96), "white", 40),
                    ("Su Google Play e sul web", font(REG, 42), CREAM, 24)])
 
 
-def phone_frame(screen_w: int, screen_h: int):
-    """Cornice del telefono (scura, angoli arrotondati) e maschera dello schermo."""
-    pad = 18
+def phone_frame(screen_w: int, screen_h: int, k: float):
+    """Cornice del telefono (scura, angoli arrotondati) e maschera dello schermo, alla scala k."""
+    pad, edge = round(18 * k), round(40 * k)
     fw, fh = screen_w + 2 * pad, screen_h + 2 * pad
-    frame = Image.new("RGBA", (fw + 80, fh + 80), (0, 0, 0, 0))
-    shadow = Image.new("L", frame.size, 0)
-    ImageDraw.Draw(shadow).rounded_rectangle((40, 52, 40 + fw, 52 + fh), radius=64, fill=150)
-    frame.putalpha(shadow.filter(ImageFilter.GaussianBlur(22)))
-    frame = Image.composite(Image.new("RGBA", frame.size, (0, 0, 0, 255)), Image.new("RGBA", frame.size, (0, 0, 0, 0)), frame.split()[3])
-    ImageDraw.Draw(frame).rounded_rectangle((40, 40, 40 + fw, 40 + fh), radius=64, fill=(24, 30, 21, 255))
+    size = (fw + 2 * edge, fh + 2 * edge)
+    shadow = Image.new("L", size, 0)
+    ImageDraw.Draw(shadow).rounded_rectangle((edge, edge + 12 * k, edge + fw, edge + 12 * k + fh), radius=64 * k, fill=150)
+    frame = Image.new("RGBA", size, (0, 0, 0, 255))
+    frame.putalpha(shadow.filter(ImageFilter.GaussianBlur(22 * k)))
+    ImageDraw.Draw(frame).rounded_rectangle((edge, edge, edge + fw, edge + fh), radius=64 * k, fill=(24, 30, 21, 255))
     mask = Image.new("L", (screen_w, screen_h), 0)
-    ImageDraw.Draw(mask).rounded_rectangle((0, 0, screen_w - 1, screen_h - 1), radius=46, fill=255)
-    return frame, mask, 40 + pad
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, screen_w - 1, screen_h - 1), radius=46 * k, fill=255)
+    return frame, mask, edge + pad
+
+
+def ease(k: float) -> float:
+    k = max(0.0, min(1.0, k))
+    return 4 * k ** 3 if k < .5 else 1 - (-2 * k + 2) ** 3 / 2
 
 
 def main():
     src, dest = Path(sys.argv[1]), Path(sys.argv[2])
     tl = json.loads((src / "timeline.json").read_text())
-    frames, scenes, end = tl["frames"], tl["scenes"], tl["end"]
-    sh = 930
-    sw = round(tl["size"][0] * sh / tl["size"][1])
-    frame, mask, off = phone_frame(sw, sh)
-    px, py = 1240, (H - frame.height) // 2
+    frames, scenes, cams, end = tl["frames"], tl["scenes"], tl["cams"], tl["end"]
+    sw, sh = tl["size"]          # schermo alla risoluzione delle riprese
+    base = 930 / sh              # senza zoom lo schermo è alto 930 pixel
+    frame, mask, off = phone_frame(sw, sh, 1 / base)
+    cx = 1500                    # centro del telefono
+
+    @lru_cache(maxsize=2)
+    def phone(name):
+        im = frame.copy()
+        im.paste(Image.open(src / name).convert("RGB"), (off, off), mask)
+        return im
 
     @lru_cache(maxsize=4)
-    def phone(name):
-        shot = Image.open(src / name).convert("RGB").resize((sw, sh), Image.LANCZOS)
-        im = frame.copy()
-        im.paste(shot, (off, off), mask)
-        return im
+    def placed(name, zoom, y):
+        """Il telefono ingrandito, con il punto y dello schermo verso il centro del video: (immagine, posizione)."""
+        k = base * zoom
+        im = phone(name)
+        w, h = round(im.width * k), round(im.height * k)
+        top = H / 2 - (off + y * sh) * k
+        top = (H - h) / 2 if h <= H + 10 else min(-10, max(H - h + 10, top))
+        return im.resize((w, h), Image.LANCZOS), (round(cx - w / 2), round(top))
 
     @lru_cache(maxsize=None)
     def caption(key):
@@ -121,15 +136,28 @@ def main():
         lo, hi = 0, len(frames) - 1
         while lo < hi:
             mid = (lo + hi + 1) // 2
-            lo, hi = (mid, hi) if frames[mid]["t"] <= t else (lo, mid - 1)
+            lo, hi = (mid, hi) if frames[mid]["t"] <= t + 1e-6 else (lo, mid - 1)
         return frames[lo]["name"]
 
-    def scene_at(t):
-        cur = scenes[0]
-        for s in scenes:
-            if s["t"] <= t:
-                cur = s
-        return cur
+    def cam_at(t):  # zoom e altezza, con un passaggio morbido dall'uno all'altro
+        z, y = 1.0, .5
+        for c in cams:
+            if c["t"] > t:
+                break
+            k = ease((t - c["t"]) / .9)
+            z, y = z + (c["zoom"] - z) * k, y + (c["y"] - y) * k
+        return round(z, 4), round(y, 4)
+
+    def draw_caption(im, key, alpha, dx):
+        if key not in CAPTIONS or alpha <= 0:
+            return
+        cap = caption(key)
+        if alpha < 1:
+            cap = cap.copy()
+            cap.putalpha(cap.split()[3].point(lambda a: int(a * alpha)))
+        layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        layer.paste(cap, (round(dx), 0))
+        im.alpha_composite(layer)
 
     total = INTRO + end + OUTRO
     dest.parent.mkdir(parents=True, exist_ok=True)
@@ -137,6 +165,24 @@ def main():
                            "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "slow", "-crf", "20",
                            "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(dest)], stdin=subprocess.PIPE)
     fade = .35
+
+    def body(tt):
+        im = BG.copy().convert("RGBA")
+        cur = max(i for i, s in enumerate(scenes) if s["t"] <= tt + 1e-6)
+        dt = tt - scenes[cur]["t"]
+        # la didascalia di prima esce verso sinistra, poi entra quella nuova
+        if cur > 0 and dt < .25:
+            draw_caption(im, scenes[cur - 1]["caption"], 1 - dt / .25, -60 * dt / .25)
+        else:
+            k = ease((dt - (.25 if cur else 0)) / .5)
+            draw_caption(im, scenes[cur]["caption"], k, 60 * (1 - k))
+        shot, (x, y) = placed(frame_at(tt), *cam_at(tt))
+        rise = max(0, 1 - tt / .7)  # il telefono sale dal basso all'inizio
+        layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        layer.paste(shot, (x, y + round(260 * rise ** 3)))
+        im.alpha_composite(layer)
+        return im.convert("RGB")
+
     for i in range(round(total * FPS)):
         t = i / FPS
         if t < INTRO:
@@ -144,23 +190,9 @@ def main():
             if t > INTRO - fade:  # dissolvenza verso la prima scena
                 im = Image.blend(im, BG, (t - INTRO + fade) / fade)
         elif t >= INTRO + end:
-            k = min(1, (t - INTRO - end) / fade)
-            im = Image.blend(BG, OUTRO_CARD.convert("RGB"), k)
+            im = Image.blend(body(end - 1 / FPS), OUTRO_CARD.convert("RGB"), min(1, (t - INTRO - end) / fade))
         else:
-            tt = t - INTRO
-            s = scene_at(tt)
-            im = BG.copy().convert("RGBA")
-            if s["caption"] in CAPTIONS:
-                cap = caption(s["caption"])
-                k = min(1, (tt - s["t"]) / fade)
-                if k < 1:
-                    cap = cap.copy()
-                    cap.putalpha(cap.split()[3].point(lambda a: int(a * k)))
-                im.alpha_composite(cap)
-            # il telefono sale dal basso all'inizio
-            rise = max(0, 1 - tt / .6)
-            im.alpha_composite(phone(frame_at(tt)), (px, py + round(160 * rise ** 2)))
-            im = im.convert("RGB")
+            im = body(t - INTRO)
         ff.stdin.write(im.tobytes())
     ff.stdin.close()
     ff.wait()

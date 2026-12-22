@@ -108,7 +108,7 @@ I menù salvati con la versione precedente vengono recuperati in automatico.
 
 ## Video promozionale
 
-`video/cambusa-critica-promo.mp4` (1920×1080, circa 53 s, senza audio). Google Play vuole un link a YouTube: video
+`video/cambusa-critica-promo.mp4` (1920×1080, circa 69 s, senza audio). Google Play vuole un link a YouTube: video
 pubblico o "non in elenco", senza pubblicità né monetizzazione; il link va in Scheda dello Store → Video.
 Per rifarlo dopo una modifica all'app (dalla cartella `app`, dopo `npm run build`):
 
