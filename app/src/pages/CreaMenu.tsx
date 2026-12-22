@@ -14,8 +14,8 @@ const fmt = (iso: string) => new Date(`${iso}T12:00:00`).toLocaleDateString('it-
 const ATTIVITA = ['attività sedentaria', 'campo', 'route']
 
 /** Una spunta con il pulsante ⓘ, che spiega come la usa il generatore. */
-function Check({ label, checked, onChange, extra, children }: {
-  label: string; checked: boolean; onChange: (v: boolean) => void; children: ReactNode
+function Check({ icon, label, checked, onChange, extra, children }: {
+  icon: string; label: string; checked: boolean; onChange: (v: boolean) => void; children: ReactNode
   /** una scelta in più, sotto la spunta */
   extra?: ReactNode
 }) {
@@ -23,7 +23,8 @@ function Check({ label, checked, onChange, extra, children }: {
   return (
     <div className="check">
       <div className="check-row">
-        <label><input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} /> {label}</label>
+        <label><input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} />
+          <span className="check-icon"><Icon name={icon} size={22} /></span> {label}</label>
         <button type="button" className="info-btn" aria-expanded={open} aria-label={`A cosa serve: ${label}`}
           title="A cosa serve" onClick={() => setOpen(!open)}><Icon name="info" size={18} /></button>
       </div>
@@ -158,23 +159,23 @@ export default function CreaMenu() {
 
         <Step {...stepProps(2)} title="Cucina e preferenze">
           <div className="checks">
-            <Check label="In cucina c'è il forno" checked={o.ele} onChange={(ele) => set({ ele })}>
+            <Check icon="forno" label="In cucina c'è il forno" checked={o.ele} onChange={(ele) => set({ ele })}>
               Se togli la spunta, il menù non propone i piatti che si cuociono in forno.
             </Check>
             {o.group.activity === 2 ? (
               <p className="muted small">In route i piatti con ingredienti da frigo sono già esclusi.</p>
             ) : (
-              <Check label="In cucina c'è il frigo" checked={o.frigo} onChange={(frigo) => set({ frigo })}>
+              <Check icon="frigo" label="In cucina c'è il frigo" checked={o.frigo} onChange={(frigo) => set({ frigo })}>
                 Se togli la spunta, il menù non propone i piatti ❄️, cioè con ingredienti da tenere in frigo: carne e
                 pesce freschi, mozzarella, ricotta, yogurt, affettati, pasta fresca. <strong>Non hai il frigo ma puoi
                 comprare questi prodotti giorno per giorno?</strong> Lascia pure la spunta.
               </Check>
             )}
-            <Check label="Solo frutta e verdura di stagione" checked={o.fresco} onChange={(fresco) => set({ fresco })}>
+            <Check icon="stagione" label="Solo frutta e verdura di stagione" checked={o.fresco} onChange={(fresco) => set({ fresco })}>
               Con la spunta, il menù propone solo i piatti di stagione nel mese del campo, in base alle date che hai
               indicato. Se la togli propone anche gli altri, che però possono abbassare il voto del menù (fino a 5 punti).
             </Check>
-            <Check label="Pane integrale" checked={o.integrale} onChange={(integrale) => set({ integrale })}
+            <Check icon="pane" label="Pane integrale" checked={o.integrale} onChange={(integrale) => set({ integrale })}
               extra={o.integrale && (
                 <select className="check-select" aria-label="Quando il pane è integrale" value={o.pane ?? 'cena'}
                   onChange={(e) => set({ pane: e.target.value as MenuOptions['pane'] })}>
@@ -185,7 +186,7 @@ export default function CreaMenu() {
               Con la spunta, il pane è integrale solo a cena o anche a pranzo; senza, è sempre bianco. Conta nel voto: i 10 punti dei
               cereali integrali si prendono con qualcosa di integrale ogni giorno, e il pane è il modo più semplice.
             </Check>
-            <Check label="Pasta integrale" checked={o.pasta !== 'no'} onChange={(si) => set({ pasta: si ? 'sempre' : 'no' })}
+            <Check icon="pasta" label="Pasta integrale" checked={o.pasta !== 'no'} onChange={(si) => set({ pasta: si ? 'sempre' : 'no' })}
               extra={o.pasta !== 'no' && (
                 <select className="check-select" aria-label="In quali piatti la pasta è integrale" value={o.pasta}
                   onChange={(e) => set({ pasta: e.target.value as MenuOptions['pasta'] })}>
@@ -198,7 +199,7 @@ export default function CreaMenu() {
               integrale ci si arriva. Per i più piccoli va bene alternare. Nel menù puoi cambiare idea piatto per piatto.
             </Check>
             {o.group.branca === 'eg' && (
-              <Check label="Pranzo trapper il 5° giorno" checked={o.trapper} onChange={(trapper) => set({ trapper })}>
+              <Check icon="brace" label="Pranzo trapper il 5° giorno" checked={o.trapper} onChange={(trapper) => set({ trapper })}>
                 Con la spunta, il 5° giorno il pranzo è quello trapper, da cuocere sulla brace, con la frutta. Vale per i
                 campi di almeno 6 giorni. Se non c'è il frigo si propone la versione vegetariana.
               </Check>

@@ -76,7 +76,7 @@ lavoro fatto e ciò che resta da fare. Le decisioni sui **contenuti** (ricette, 
 
 ### Novità della 4.0.2 (22/12/2026)
 
-Sostituisce la 4.0.1 su Google Play:
+Sostituisce la 4.0.1 su Google Play (AAB rifatto il 22/12/2026 con le ultime novità):
 - Stampa su Android: i due pulsanti non si sovrappongono più.
 - Menù modello di Cologno e Segrate: descrizione nuova (sperimentati al campo, premiati al concorso 2016).
 - Web app: sezione «Sul telefono e senza rete» (con il badge ufficiale di Google Play), titolo e anteprima per i motori di ricerca, mappa del sito.
@@ -102,10 +102,6 @@ Sostituisce la 4.0.1 su Google Play:
   - 6 secondi con prodotti in scatola e 5 piatti unici con cous cous o bulgur per la route (214 ricette in tutto), con il campo `solo_route`: il generatore li
     propone solo in route. Lenticchie al pomodoro: 120 g di lenticchie in scatola (prima 50 g, dose da secche);
   - le ricette rinominate con un alias restano nei file esportati e nel menù in modifica.
-
-### Per la prossima versione (dopo l'AAB della 4.0.2)
-
-Già su main e sulla web app:
 - **Cereali integrali** nel voto: contano i giorni con qualcosa di integrale, pane compreso (più di 6 a settimana: 10 punti; più
   di 4: 7). Il gruppo `CEREALI` delle ricette vale ora solo per gli integrali e si ricava dal campo `integrale` degli
   ingredienti (lo controlla `check_data.py`).
@@ -115,6 +111,7 @@ Già su main e sulla web app:
 - **Pasta integrale**: spunta in «Crea un menù» (in tutti i piatti di pasta, o in uno sì e uno no) e sotto ogni piatto di pasta
   nel menù in modifica. La scelta sta nel giorno (`slot~int` = "si", vedi `integrale.ts`), anche nei file esportati; le
   ricette non si duplicano.
+- «Cucina e preferenze»: un'icona accanto a ogni spunta (forno, frigo, stagione, pane, pasta, trapper).
 
 ### Grafica 4.0 (approvata il 17/12/2026)
 

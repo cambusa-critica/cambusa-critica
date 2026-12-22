@@ -17,9 +17,9 @@ export interface MenuOptions {
   fresco: boolean
   /** pane integrale (a cena, o sempre: vedi `pane`) */
   integrale: boolean
-  /** con `integrale`: solo a cena (predefinito, come fino alla 4.0.2) o anche a pranzo */
+  /** con `integrale`: solo a cena (predefinito, come fino alla 4.0.1) o anche a pranzo */
   pane?: 'cena' | 'sempre'
-  /** pasta integrale (dopo la 4.0.2); nei singoli piatti è la chiave `~int` del giorno, vedi integrale.ts */
+  /** pasta integrale (dalla 4.0.2); nei singoli piatti è la chiave `~int` del giorno, vedi integrale.ts */
   pasta?: PastaMode
   /** solo E/G: pranzo trapper il 5° giorno */
   trapper: boolean

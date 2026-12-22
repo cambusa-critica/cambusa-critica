@@ -402,7 +402,7 @@ variante da secondo. Totale: 203 ricette.
 
 ## Cereali integrali (22/12/2026)
 
-Fino alla 4.0.2 il gruppo «Cereali integrali» comprendeva ogni cereale (pasta, riso, polenta, pizza…) e non il pane: quei 10
+Fino alla 4.0.1 il gruppo «Cereali integrali» comprendeva ogni cereale (pasta, riso, polenta, pizza…) e non il pane: quei 10
 punti li prendevano quasi tutti i menù.
 
 - CREA 2018 (p. 54): «quotidianamente almeno metà delle porzioni di cereali consumati sia del tipo integrale»; per i bambini
