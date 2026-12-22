@@ -390,3 +390,12 @@ variante da secondo. Totale: 203 ricette.
 - [x] *Lenticchie al pomodoro*: 120 g di lenticchie in scatola a testa (prima 50 g), procedimento per quelle in scatola e
   dose per quelle secche (circa 45 g).
 - [x] Aglio: al massimo 1 spicchio ogni 10 persone per piatto.
+
+## Piatti unici rapidi per la route (22/12/2026)
+
+- [x] Cinque piatti unici con una sola pentola e solo l'acqua che il cereale assorbe: *Cous cous con ceci, uvetta e mandorle*,
+  *Cous cous con tonno, olive e pomodori secchi*, *Cous cous con piselli e pecorino*, *Bulgur con lenticchie e pomodori
+  secchi*, *Bulgur con cannellini, olive e semi di girasole* (`solo_route`).
+- Criteri: cereale 80 g (manuale ATS: 80-90 g L/C), legumi 90-100 g (CREA 7-10 anni: 90 g), tonno 40 g (CREA: porzione di
+  pesce conservato 50 g, qui già aumentata dai coefficienti della route), poco o niente sale aggiunto. La verdura non
+  c'è: il testo di ogni ricetta dice di aggiungere una verdura e un frutto, e il generatore a cena mette il contorno.

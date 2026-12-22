@@ -99,7 +99,7 @@ Sostituisce la 4.0.1 su Google Play:
   - «controlla l'etichetta» per i prodotti confezionati che possono contenere glutine o altri allergeni (campo
     `etichetta` degli ingredienti: brodo, affettato, salsiccia, cioccolato, curry), al posto di «Senza glutine»;
   - avviso su iPhone e iPad: senza installare la web app, Safari può cancellare i menù dopo 7 giorni senza uso;
-  - 6 secondi con prodotti in scatola per la route (209 ricette in tutto), con il campo `solo_route`: il generatore li
+  - 6 secondi con prodotti in scatola e 5 piatti unici con cous cous o bulgur per la route (214 ricette in tutto), con il campo `solo_route`: il generatore li
     propone solo in route. Lenticchie al pomodoro: 120 g di lenticchie in scatola (prima 50 g, dose da secche);
   - le ricette rinominate con un alias restano nei file esportati e nel menù in modifica.
 
@@ -231,7 +231,8 @@ pagina dell'esecuzione, sezione **Artifacts**, alla voce `cambusa-critica-debug-
   contare i giorni con affettato invece delle porzioni.
 - **Campi tipici** (indicati il 22/12/2026), da usare nelle prove del generatore: estivo E/G 14 giorni, estivo L/C 7,
   route estiva 7-8, invernali 4; più di 100 persone è improbabile. Con queste durate i menù generati prendono 98-100.
-- **Route, piatti rapidi**: cous cous e bulgur che chiedono di scaldare solo l'acqua che assorbono (proposte da approvare).
+- **«Cereali integrali» nel voto**: oggi contano anche i piatti di pasta normale (24 ricette con il gruppo `CEREALI`), quindi
+  quei 10 punti sono troppo facili. Correggerlo abbassa il voto di molti menù: da decidere.
 - **"Le mie ricette"**: decisione aperta (vedi `revisione-contenuti.md` §6.1). Va bene solo se le ricette
   usano ingredienti dell'elenco e sono classificabili in termini di salute. Prerequisito utile in ogni caso:
   assegnare i gruppi alimentari agli ingredienti.

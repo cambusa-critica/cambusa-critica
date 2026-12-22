@@ -12257,5 +12257,356 @@
   ],
   "recipe": "Tagliare la cipolla a pezzetti e farla appassire nell'olio. Aggiungere i piselli scolati e cuocere per 5 minuti, poi unire il tonno scolato e scaldare per un paio di minuti. Pepare e assaggiare prima di salare. Schiacciare le scatolette vuote e portarle via.",
   "alternativa_veg": "Ceci al curry"
+ },
+ {
+  "name": "Cous cous con ceci, uvetta e mandorle",
+  "category": "piatto_unico",
+  "flags": [
+   "CEREALI",
+   "LEGUMI"
+  ],
+  "ele": 0,
+  "route": 1,
+  "solo_route": true,
+  "auto": true,
+  "time_min": 15,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "cous cous",
+    "dose": 80,
+    "unit": "gr"
+   },
+   {
+    "name": "acqua",
+    "dose": 90,
+    "unit": "ml"
+   },
+   {
+    "name": "ceci in scatola",
+    "dose": 90,
+    "unit": "gr"
+   },
+   {
+    "name": "uvetta",
+    "dose": 10,
+    "unit": "gr"
+   },
+   {
+    "name": "mandorle",
+    "dose": 8,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 5,
+    "unit": "ml"
+   },
+   {
+    "name": "curry",
+    "dose": 0.7,
+    "unit": "gr"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.25,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Portare a ebollizione solo l'acqua indicata, con il sale e l'olio. Spegnere, versare il cous cous (meglio se integrale), coprire e lasciar riposare 5 minuti senza fuoco, poi sgranarlo con una forchetta. L'uvetta e il curry si mettono nell'acqua, così l'uvetta si ammorbidisce. Alla fine unire i ceci scolati e le mandorle spezzettate. Per un pasto completo aggiungere una verdura, anche cruda, e un frutto. Serve una sola pentola. Schiacciare le scatolette vuote e portarle via."
+ },
+ {
+  "name": "Cous cous con tonno, olive e pomodori secchi",
+  "category": "piatto_unico",
+  "flags": [
+   "CEREALI",
+   "PESCE"
+  ],
+  "ele": 0,
+  "route": 1,
+  "solo_route": true,
+  "auto": true,
+  "time_min": 15,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "cous cous",
+    "dose": 80,
+    "unit": "gr"
+   },
+   {
+    "name": "acqua",
+    "dose": 90,
+    "unit": "ml"
+   },
+   {
+    "name": "tonno",
+    "dose": 40,
+    "unit": "gr"
+   },
+   {
+    "name": "olive nere snocciolate",
+    "dose": 10,
+    "unit": "gr"
+   },
+   {
+    "name": "pomodorini secchi",
+    "dose": 8,
+    "unit": "gr"
+   },
+   {
+    "name": "capperi",
+    "dose": 2,
+    "unit": "gr"
+   },
+   {
+    "name": "origano",
+    "dose": 0.35,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 4,
+    "unit": "ml"
+   }
+  ],
+  "recipe": "Portare a ebollizione solo l'acqua indicata, con l'olio e senza sale: gli altri ingredienti sono già salati. Spegnere, versare il cous cous (meglio se integrale), coprire e lasciar riposare 5 minuti senza fuoco, poi sgranarlo con una forchetta. I pomodori secchi, tagliati a pezzetti, si mettono nell'acqua mentre si scalda. Alla fine unire il tonno scolato, le olive, i capperi e l'origano. Per un pasto completo aggiungere una verdura, anche cruda, e un frutto. Serve una sola pentola. Schiacciare le scatolette vuote e portarle via.",
+  "alternativa_veg": "Cous cous con ceci, uvetta e mandorle"
+ },
+ {
+  "name": "Cous cous con piselli e pecorino",
+  "category": "piatto_unico",
+  "flags": [
+   "CEREALI",
+   "LEGUMI"
+  ],
+  "ele": 0,
+  "route": 1,
+  "solo_route": true,
+  "auto": true,
+  "time_min": 15,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "cous cous",
+    "dose": 80,
+    "unit": "gr"
+   },
+   {
+    "name": "acqua",
+    "dose": 90,
+    "unit": "ml"
+   },
+   {
+    "name": "piselli in scatola",
+    "dose": 100,
+    "unit": "gr"
+   },
+   {
+    "name": "pecorino",
+    "dose": 10,
+    "unit": "gr"
+   },
+   {
+    "name": "scorza limone",
+    "dose": 0,
+    "unit": "qb"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 5,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.2,
+    "unit": "gr"
+   },
+   {
+    "name": "pepe",
+    "dose": 0,
+    "unit": "qb"
+   }
+  ],
+  "recipe": "Portare a ebollizione solo l'acqua indicata, con il sale e l'olio. Spegnere, versare il cous cous (meglio se integrale), coprire e lasciar riposare 5 minuti senza fuoco, poi sgranarlo con una forchetta. Unire i piselli scolati, il pecorino a scaglie o grattugiato, un po' di scorza di limone e il pepe. Per un pasto completo aggiungere una verdura, anche cruda, e un frutto. Serve una sola pentola. Schiacciare le scatolette vuote e portarle via."
+ },
+ {
+  "name": "Bulgur con lenticchie e pomodori secchi",
+  "category": "piatto_unico",
+  "flags": [
+   "CEREALI",
+   "LEGUMI"
+  ],
+  "ele": 0,
+  "route": 1,
+  "solo_route": true,
+  "auto": true,
+  "time_min": 20,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "bulgur",
+    "dose": 80,
+    "unit": "gr"
+   },
+   {
+    "name": "acqua",
+    "dose": 160,
+    "unit": "ml"
+   },
+   {
+    "name": "lenticchie in scatola",
+    "dose": 90,
+    "unit": "gr"
+   },
+   {
+    "name": "pomodorini secchi",
+    "dose": 8,
+    "unit": "gr"
+   },
+   {
+    "name": "cumino",
+    "dose": 0.35,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 6,
+    "unit": "ml"
+   },
+   {
+    "name": "sale marino",
+    "dose": 0.25,
+    "unit": "gr"
+   }
+  ],
+  "recipe": "Portare a ebollizione solo l'acqua indicata, con il sale. Versare il bulgur, coprire e cuocere a fuoco basso per circa 10 minuti, o per il tempo scritto sulla confezione, finché ha assorbito tutta l'acqua: non va scolato. I pomodori secchi a pezzetti e il cumino si aggiungono insieme al bulgur. A fine cottura unire le lenticchie scolate e l'olio, coprire e lasciar riposare 5 minuti. Per un pasto completo aggiungere una verdura, anche cruda, e un frutto. Serve una sola pentola. Schiacciare le scatolette vuote e portarle via."
+ },
+ {
+  "name": "Bulgur con cannellini, olive e semi di girasole",
+  "category": "piatto_unico",
+  "flags": [
+   "CEREALI",
+   "LEGUMI"
+  ],
+  "ele": 0,
+  "route": 1,
+  "solo_route": true,
+  "auto": true,
+  "time_min": 20,
+  "calorie": null,
+  "months_fresh": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ingredients": [
+   {
+    "name": "bulgur",
+    "dose": 80,
+    "unit": "gr"
+   },
+   {
+    "name": "acqua",
+    "dose": 160,
+    "unit": "ml"
+   },
+   {
+    "name": "fagioli cannellini in scatola",
+    "dose": 90,
+    "unit": "gr"
+   },
+   {
+    "name": "olive",
+    "dose": 10,
+    "unit": "gr"
+   },
+   {
+    "name": "semi di girasole",
+    "dose": 6,
+    "unit": "gr"
+   },
+   {
+    "name": "limone",
+    "dose": 0.1,
+    "unit": "unità"
+   },
+   {
+    "name": "origano",
+    "dose": 0.35,
+    "unit": "gr"
+   },
+   {
+    "name": "olio EVO",
+    "dose": 5,
+    "unit": "ml"
+   }
+  ],
+  "recipe": "Portare a ebollizione solo l'acqua indicata, senza sale: gli altri ingredienti sono già salati. Versare il bulgur, coprire e cuocere a fuoco basso per circa 10 minuti, o per il tempo scritto sulla confezione, finché ha assorbito tutta l'acqua: non va scolato. A fine cottura unire i cannellini scolati, le olive a pezzetti, i semi di girasole, l'origano, l'olio e il succo di limone. È buono anche freddo. Per un pasto completo aggiungere una verdura, anche cruda, e un frutto. Serve una sola pentola. Schiacciare le scatolette vuote e portarle via."
  }
 ]
