@@ -541,15 +541,17 @@ article.editing { padding-bottom: 3rem; }
 .steps:has(.passo) { gap: .6rem; }
 
 /* Ricetta: i numeri chiave in una fascia con le icone (come nella 3.1); toccandola si apre la spiegazione */
-.stats-box { margin: .6rem 0 .9rem; background: #f6ecc4; border: 1px solid #e6d79c; border-radius: var(--radius); }
-.stats { font: inherit; color: var(--ink); width: 100%; display: flex; align-items: center; gap: .5rem; flex-wrap: nowrap; justify-content: space-between;
-  padding: .55rem .9rem; background: none; border: 0; cursor: pointer; text-align: left; }
-.stat { display: inline-flex; align-items: center; gap: .35rem; white-space: nowrap; }
-.stat svg, .stats-dettagli svg { color: var(--green-dark); flex: none; }
-.stat strong { font-size: 1.02rem; font-variant-numeric: tabular-nums; }
-.stats-info { color: var(--green); display: inline-flex; }
-.stats[aria-expanded="true"] .stats-info { color: var(--green-dark); }
-.stats-dettagli { list-style: none; margin: 0; padding: .1rem .9rem .7rem; display: grid; gap: .35rem; font-size: .88rem; }
+.stats-box { margin: -.6rem 0 .5rem; }
+.stats { font: inherit; color: var(--ink); display: inline-flex; align-items: center; flex-wrap: wrap; gap: .2rem 1.1rem;
+  padding: .4rem 0; background: none; border: 0; cursor: pointer; text-align: left; }
+.stat { display: inline-flex; align-items: center; gap: .3rem; white-space: nowrap; }
+.stat svg, .stats-dettagli svg { color: var(--green); flex: none; }
+.stat strong { font-weight: 600; font-variant-numeric: tabular-nums; }
+.stats-info { color: var(--green); display: inline-flex; margin-left: -.4rem; }
+.stats:hover .stats-info, .stats[aria-expanded="true"] .stats-info { color: var(--green-dark); }
+@media (max-width: 350px) { .stats { column-gap: .7rem; } .stats-info { margin-left: -.2rem; } }
+.stats-dettagli { list-style: none; margin: .2rem 0 0; padding: .7rem .9rem; display: grid; gap: .35rem; font-size: .88rem;
+  width: fit-content; max-width: 100%; box-sizing: border-box; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); }
 .stats-dettagli li { display: flex; gap: .45rem; align-items: flex-start; }
 .stats-dettagli svg { margin-top: .15rem; }
 .dosi-per { margin: -.3rem 0 .6rem; }

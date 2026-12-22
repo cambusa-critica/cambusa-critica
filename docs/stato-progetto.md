@@ -88,6 +88,7 @@ La 4.0.2 è stata caricata solo nel test interno: in produzione va la 4.0.3.
 - Regola grafica in tutta l'app: i pulsanti che **fanno qualcosa** sono rettangoli arrotondati, quasi tutti con icona (`.mini`,
   `.primary`, `.tab.azione`); schede, giorni e filtri, che **scelgono cosa vedere**, sono a pillola (`.tab`, `.chip`, `.day-chip`).
 - Spesa del giorno: il giorno si sceglie con la stessa striscia della scheda Menù (`DayChips.tsx`), non più con la tendina.
+- Ricetta: tempo, kcal e peso in una riga leggera sotto la categoria, al posto della fascia gialla; al tocco si aprono i dettagli.
 - «Proponi una ricetta»: sistemate le caselle «Serve il forno» e «Adatta alla route», che erano fuori posto.
 
 ### Novità della 4.0.2 (22/12/2026)
@@ -138,7 +139,7 @@ Sostituisce la 4.0.1 su Google Play (AAB rifatto il 22/12/2026 con le ultime nov
 - Menù in consultazione (predefinita) o in modifica, con salvataggio automatico, «Annulla modifiche» e «Salva» (in alto e nella barra in basso; conferma e torna alla consultazione); giorni in
   striscia con vista «Tutti» / «Un giorno» e scorrimento laterale.
 - «Crea un menù» a passi sul telefono; valutazione con «troppo» / «troppo poco» e spiegazione dietro ⓘ.
-- Ricetta: tempo, kcal e peso in una fascia (dettagli al tocco); in consultazione dosi per il gruppo dell'ultimo
+- Ricetta: tempo, kcal e peso in una riga (dettagli al tocco); in consultazione dosi per il gruppo dell'ultimo
   menù, con «Ricalcola dosi».
 - Logo: disegno della 3.1 in nero pieno con faccia pensosa, sorgente `app/assets/logo.svg`; `tools/icone.py`
   rigenera icone, schermate di avvio e immagini per lo Store.

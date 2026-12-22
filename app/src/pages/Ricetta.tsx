@@ -63,25 +63,12 @@ export default function Ricetta() {
         : <Link to="/ricette" className="back">← Ricette</Link>}
       <h1>{r.name}</h1>
       <p className="meta">{CATEGORIES.find((c) => c.id === r.category)?.label}</p>
-      <div className="diet-tags">
-        {r.ele === 1 && <span className="tag"><Icon name="forno" size={15} /> Serve il forno</span>}
-        {fridge.length > 0 && <span className="tag"><Icon name="frigo" size={15} /> Da frigo: {fridge.join(', ')}</span>}
-        {r.route === 1 && <span className="tag">{r.solo_route ? 'Pensata per la route' : 'Adatta alla route'}</span>}
-        {veg && <span className="tag ok">Vegetariana</span>}
-        {isGlutenFree(r) && label.length === 0 && <span className="tag ok">Senza glutine</span>}
-        {allergens.length > 0 && (
-          <span className="tag warn">Contiene: {allergens.map((a) => ALLERGENS[a]).join(', ')}</span>
-        )}
-        {label.length > 0 && (
-          <span className="tag warn">Celiaci e allergici: controlla l'etichetta di {label.join(', ')}</span>
-        )}
-      </div>
-
       {(() => {
         const w = people > 0 ? recipeWeight(r, g, share) : { kg: 0, acqua: 0 }
         const kcalP = people > 0 && r.ingredients.length > 0 ? recipeKcalFor(r, g) : 0
-        const ore = `${Math.floor(r.time_min / 60)}h${String(r.time_min % 60).padStart(2, '0')}`
-        // in fascia: tempo, kcal e peso; toccandola si leggono il significato e i dati in più (acqua, costo)
+        const h = Math.floor(r.time_min / 60), min = r.time_min % 60
+        const ore = h > 0 ? `${h}h${String(min).padStart(2, '0')}` : `${min} min`
+        // in una riga: tempo, kcal e peso; toccandola si leggono il significato e i dati in più (acqua, costo)
         const items: { icon: string; value: string; text: string }[] = [
           ...(r.time_min > 0 ? [{ icon: 'tempo', value: ore, text: 'tempo di preparazione' }] : []),
           ...(kcalP > 0 ? [{ icon: 'fuoco', value: formatKcal(kcalP), text: 'a testa, con le dosi di questo gruppo' }] : []),
@@ -111,6 +98,20 @@ export default function Ricetta() {
           </div>
         )
       })()}
+
+      <div className="diet-tags">
+        {r.ele === 1 && <span className="tag"><Icon name="forno" size={15} /> Serve il forno</span>}
+        {fridge.length > 0 && <span className="tag"><Icon name="frigo" size={15} /> Da frigo: {fridge.join(', ')}</span>}
+        {r.route === 1 && <span className="tag">{r.solo_route ? 'Pensata per la route' : 'Adatta alla route'}</span>}
+        {veg && <span className="tag ok">Vegetariana</span>}
+        {isGlutenFree(r) && label.length === 0 && <span className="tag ok">Senza glutine</span>}
+        {allergens.length > 0 && (
+          <span className="tag warn">Contiene: {allergens.map((a) => ALLERGENS[a]).join(', ')}</span>
+        )}
+        {label.length > 0 && (
+          <span className="tag warn">Celiaci e allergici: controlla l'etichetta di {label.join(', ')}</span>
+        )}
+      </div>
 
       <div className="grid2">
         <section className="panel">
