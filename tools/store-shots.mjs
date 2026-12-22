@@ -88,7 +88,10 @@ try {
     .map(([name, d], i) => ({ ...esempio, id: `esempio${i}`, name, updated: `${d}T10:00:00Z` }))
   await go('/', 600)
   await ev(`localStorage.setItem('cc:guida-home', 'false'); localStorage.setItem('cc:miei-menu', ${JSON.stringify(JSON.stringify(menus))}); location.reload()`)
-  await go('/', 1200); await shot('1-home')
+  await go('/', 1200)
+  // «Sul telefono e senza rete» c'è solo sul sito, non nell'app Android
+  await ev(`[...document.querySelectorAll('.guida-btn')].filter((b) => b.innerText.includes('Sul telefono')).forEach((b) => { b.style.display = 'none' })`)
+  await shot('1-home')
   await ev(`localStorage.removeItem('cc:miei-menu')`)
 
   await go('/crea'); await shot('2-crea-menu')

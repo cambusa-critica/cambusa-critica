@@ -76,7 +76,7 @@ lavoro fatto e ciò che resta da fare. Le decisioni sui **contenuti** (ricette, 
 
 ### Novità della 4.0.3 (22/12/2026)
 
-La 4.0.2 è stata caricata solo nel test interno: in produzione va la 4.0.3.
+**In produzione su Google Play dal 22/12/2026.** La 4.0.2 è stata solo nel test interno.
 - **Spunte della spesa collegate** (`spunte.ts`): quello che si prende in un giorno si toglie dalla spesa totale, che mostra
   quanto manca e «già presi … su …»; una voce spuntata nel totale risulta presa in tutti i giorni, e viceversa. Se la
   quantità aumenta manca solo la differenza; se un piatto cambia giorno la spesa fatta resta valida. Per i q.b. la voce è

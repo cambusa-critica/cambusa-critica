@@ -13,6 +13,7 @@ Materiale per la scheda dello Store e per i moduli della Play Console. Le immagi
 
 Gli screenshot si rigenerano con `node ../tools/store-shots.mjs dist ../store/screenshots` (per i tablet si
 aggiunge cartella e formato, vedi l'intestazione dello script), lanciato dalla cartella `app` dopo `npm run build`.
+Caricali **uno alla volta, nell'ordine dei numeri**: tutti insieme, la Play Console li mette in ordine sparso.
 
 ## Scheda principale dello Store
 
