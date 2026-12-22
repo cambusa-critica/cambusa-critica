@@ -129,7 +129,6 @@ input[type=search] { width: 100%; font-size: 1.05rem; }
 .tab { font: inherit; padding: .45rem 1rem; border-radius: 999px; border: 1px solid var(--green); background: var(--paper); color: var(--green-dark); cursor: pointer; }
 .tab.on { background: var(--green); color: white; }
 .tabs-right { margin-left: auto; display: flex; gap: .4rem; }
-.tab.print, .share > .tab { border-color: var(--line); }
 
 .days { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: .75rem; }
 .day h3 { margin: 0 0 .4rem; color: var(--green-dark); }
@@ -381,6 +380,9 @@ button.link { background: none; border: none; padding: 0; color: var(--green-dar
   border-radius: 8px; padding: .5rem .75rem; margin: .5rem 0 .75rem; font-size: .9rem; }
 .nota-scarti p { margin: 0; flex: 1 1 18rem; }
 a.tab { text-decoration: none; display: inline-block; }
+/* Condividi e Stampa: azioni, non schede */
+.tab.azione { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; border-radius: 10px; border-color: var(--line); background: none; }
+.tab.azione svg { flex: none; color: var(--green); }
 .stampa-opzioni { max-width: 40rem; }
 .stampa-opzioni .checks { margin: .5rem 0 .9rem; }
 .anteprima { font-size: .9rem; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin: 1.2rem 0 .4rem; }

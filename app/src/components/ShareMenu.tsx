@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { telegramLink, whatsappLink } from '../lib/condividi'
 import { isNative, nativeShareText } from '../lib/native'
+import Icon from './Icon'
 
 /**
  * Pulsante "Condividi": il testo leggibile a WhatsApp, Telegram, altre app (se il dispositivo lo permette) o negli
@@ -31,7 +32,9 @@ export default function ShareMenu({ label, getText, shareFile }: {
 
   return (
     <div className="share" ref={box}>
-      <button className="tab" aria-expanded={open} aria-haspopup="menu" onClick={() => setOpen(!open)}>Condividi</button>
+      <button className="tab azione" aria-expanded={open} aria-haspopup="menu" onClick={() => setOpen(!open)}>
+        <Icon name="condividi" size={18} />Condividi
+      </button>
       {open && (
         <div className="share-menu" role="menu" aria-label={label}>
           <p className="muted small">{label} come testo</p>

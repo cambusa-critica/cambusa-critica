@@ -8,6 +8,7 @@ import { dayLists, importOldChecks, itemStatus, needsOf, toggleItem, type Taken 
 import { formatKg } from '../lib/nutrizione'
 import type { Group } from '../lib/types'
 import { hasStored, readStored, useStored } from '../lib/useStored'
+import Icon from './Icon'
 import ShoppingList from './ShoppingList'
 import ShareMenu from './ShareMenu'
 import { menuText, shoppingText } from '../lib/condividi'
@@ -79,7 +80,7 @@ export default function MenuTabs({ title, days, group, storageKey, dayLabel, veg
               ? menuText(`Menù: ${title}`, days, dayLabel, { vegetarians: (group.vegetariani ?? 0) > 0, vegOk })
               : shoppingText(`Spesa per ${tab === 'giorno' ? dayLabel(day) : `${title} (${days.length} giorni)`} · ${people} persone`, items, status)} />
           {/* pagina di stampa con menù e liste (nell'app Android stampa con il plugin Stampa) */}
-          <Link className="tab print" to={printTo}>Stampa</Link>
+          <Link className="tab azione" to={printTo}><Icon name="stampa" size={18} />Stampa</Link>
         </div>
       </div>
 

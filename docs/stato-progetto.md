@@ -84,6 +84,7 @@ La 4.0.2 è stata caricata solo nel test interno: in produzione va la 4.0.3.
 - Si salva in `cc:spesa-presa-…` (quantità presa per voce e per giorno); le spunte delle versioni precedenti
   (`cc:spunte-…`) si riprendono alla prima apertura.
 - «Condividi» la spesa: per le voci prese in parte indica solo quanto manca.
+- «Condividi» e «Stampa» con icona e forma diversa dalle schede Menù / Spesa (classe `.tab.azione`).
 
 ### Novità della 4.0.2 (22/12/2026)
 
