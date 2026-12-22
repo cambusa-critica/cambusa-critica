@@ -3,9 +3,12 @@
 App gratuita che aiuta i capi scout a comporre **menù sani, equilibrati ed etici**
 per campi e uscite: crea il menù, lo valuta, calcola le dosi e la lista della spesa.
 
-> 🚧 Nuova versione in sviluppo (web app + Android). La vecchia app Qt (2014–2019) è in `legacy/`.
+Questo è il **codice sorgente ufficiale dell'app Cambusa Critica**, libero e open source (licenza GPL-3.0).
 
-**Prova la web app:** https://cambusa-critica.github.io/cambusa-critica/
+- **App Android:** https://play.google.com/store/apps/details?id=org.qtproject.example.CambusaCritica
+- **Web app** (computer, iPhone e iPad): https://cambusa-critica.github.io/cambusa-critica/
+
+Gratuita, senza pubblicità e senza registrazione; funziona anche senza rete. La vecchia app Qt (2014–2019) è in `legacy/`.
 
 ## Struttura
 
