@@ -85,6 +85,9 @@ La 4.0.2 è stata caricata solo nel test interno: in produzione va la 4.0.3.
   (`cc:spunte-…`) si riprendono alla prima apertura.
 - «Condividi» la spesa: per le voci prese in parte indica solo quanto manca.
 - «Condividi» e «Stampa» con icona e forma diversa dalle schede Menù / Spesa (classe `.tab.azione`).
+- Regola grafica in tutta l'app: i pulsanti che **fanno qualcosa** sono rettangoli arrotondati, quasi tutti con icona (`.mini`,
+  `.primary`, `.tab.azione`); schede, giorni e filtri, che **scelgono cosa vedere**, sono a pillola (`.tab`, `.chip`, `.day-chip`).
+- «Proponi una ricetta»: sistemate le caselle «Serve il forno» e «Adatta alla route», che erano fuori posto.
 
 ### Novità della 4.0.2 (22/12/2026)
 

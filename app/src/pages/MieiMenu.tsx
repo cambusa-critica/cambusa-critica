@@ -7,6 +7,7 @@ import { isIosBrowser } from '../lib/installa'
 import { useMenus } from '../lib/useMenus'
 import { evaluate } from '../lib/valuta'
 import BrancaIcon from '../components/BrancaIcon'
+import Icon from '../components/Icon'
 
 const fmt = (d: Date) => d.toLocaleDateString('it-IT', { day: 'numeric', month: 'short', year: 'numeric' })
 
@@ -36,7 +37,7 @@ export default function MieiMenu() {
         <h1>I miei menù</h1>
         <div className="actions">
           <Link className="primary" to="/crea">Crea un menù</Link>
-          <button className="mini" onClick={() => input.current?.click()}>Importa da file</button>
+          <button className="mini" onClick={() => input.current?.click()}><Icon name="importa" size={16} />Importa da file</button>
           <input ref={input} type="file" accept=".json,application/json,application/octet-stream,text/plain" hidden
             onChange={(e) => { const f = e.target.files?.[0]; if (f) importa(f); e.target.value = '' }} />
         </div>
@@ -73,17 +74,17 @@ export default function MieiMenu() {
                 </Link>
                 {score !== undefined && <span className={`voto-mini ${score >= 90 ? 'top' : score >= 80 ? 'ok' : 'low'}`}>{score}</span>}
                 <div className="actions">
-                  <button className="mini" onClick={() => shareOrDownload(m)}>Esporta</button>
+                  <button className="mini" onClick={() => shareOrDownload(m)}><Icon name="esporta" size={16} />Esporta</button>
                   <button className="mini" onClick={() => {
                     const now = new Date().toISOString()
                     setList((all) => [{ ...m, id: newId(), name: `${m.name} (copia)`, created: now, updated: now }, ...all])
-                  }}>Duplica</button>
+                  }}><Icon name="duplica" size={16} />Duplica</button>
                   <button className="mini danger" onClick={() => {
                     if (confirm(`Eliminare il menù "${m.name}"? Non si può annullare.`)) {
                       setList((all) => all.filter((x) => x.id !== m.id))
                       localStorage.removeItem(`cc:${editKey(m.id)}`)
                     }
-                  }}>Elimina</button>
+                  }}><Icon name="elimina" size={16} />Elimina</button>
                 </div>
               </li>
             )

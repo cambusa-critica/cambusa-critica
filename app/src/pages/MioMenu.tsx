@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router'
 import EditableMenu from '../components/EditableMenu'
 import GroupForm from '../components/GroupForm'
 import MenuTable from '../components/MenuTable'
+import Icon from '../components/Icon'
 import MenuTabs from '../components/MenuTabs'
 import Valutazione from '../components/Valutazione'
 import Evidenzia from '../components/Evidenzia'
@@ -89,7 +90,7 @@ export default function MioMenu() {
       <article>
         <div className="title-row">
           <h1>{m.name}</h1>
-          <button className="mini edit-btn no-print" onClick={() => setSnapshot(m)}>✏️ Modifica</button>
+          <button className="mini edit-btn no-print" onClick={() => setSnapshot(m)}><Icon name="modifica" size={16} />Modifica</button>
         </div>
         <p className="meta">
           {BRANCA_LABEL[g.branca]} · {people} persone
@@ -123,8 +124,8 @@ export default function MioMenu() {
           <button className="mini" onClick={() => {
             if (confirm('Rigenerare tutto il menù? Le modifiche fatte a mano andranno perse.'))
               update({ days: generateMenu(m.opts) })
-          }}>Rigenera tutto</button>
-          <button className="mini" onClick={() => shareOrDownload(m)}>Esporta</button>
+          }}><Icon name="rigenera" size={16} />Rigenera tutto</button>
+          <button className="mini" onClick={() => shareOrDownload(m)}><Icon name="esporta" size={16} />Esporta</button>
           <button className="mini salva" onClick={salva}>Salva</button>
         </div>
       </div>
@@ -167,7 +168,7 @@ export default function MioMenu() {
         />
       </MenuTabs>
       <div className="edit-bar no-print" role="status">
-        <span>✏️ {changed ? 'Menù modificato' : 'Stai modificando'}</span>
+        <span className="with-mini-icon"><Icon name="modifica" size={16} />{changed ? 'Menù modificato' : 'Stai modificando'}</span>
         {changed && <button className="link" onClick={annulla}>Annulla modifiche</button>}
         <button className="mini salva" onClick={salva}>Salva</button>
       </div>

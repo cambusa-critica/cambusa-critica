@@ -40,7 +40,7 @@ export default function Evidenzia({ c, editing, modello, ok, onClose }: {
 }) {
   const label = c.label.toLowerCase()
   const cat = (r: Recipe) => CATEGORIES.find((x) => x.id === r.category)?.label.toLowerCase()
-  const start = modello ? 'premi «Personalizza questo menù» e' : 'premi «✏️ Modifica» e'
+  const start = modello ? 'premi «Personalizza questo menù» e' : 'premi «Modifica» e'
   const how = editing ? 'cambiali nei menu a tendina dei pasti' : `${start} cambiali nei pasti`
   return (
     <div id="evidenzia" className="evidenzia no-print" role="status">

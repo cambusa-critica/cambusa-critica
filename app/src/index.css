@@ -160,12 +160,14 @@ input[type=search] { width: 100%; font-size: 1.05rem; }
 
 /* --- crea menù / mio menù --- */
 button.primary, a.primary {
-  font: inherit; font-weight: 600; font-size: 1.05rem; padding: .7rem 1.4rem; border-radius: 999px; border: none;
+  font: inherit; font-weight: 600; font-size: 1.05rem; padding: .7rem 1.4rem; border-radius: 12px; border: none;
   background: var(--orange); color: white; cursor: pointer; text-decoration: none; display: inline-block;
 }
 button.primary:hover { filter: brightness(1.08); }
+/* i pulsanti che fanno qualcosa sono rettangoli arrotondati; schede e filtri (.tab, .chip, .day-chip) sono a pillola */
 .mini {
-  font: inherit; font-size: .85rem; padding: .3rem .8rem; border-radius: 999px; border: 1px solid var(--green);
+  display: inline-flex; align-items: center; justify-content: center; gap: .35rem;
+  font: inherit; font-size: .85rem; padding: .3rem .8rem; border-radius: 8px; border: 1px solid var(--green);
   background: var(--paper); color: var(--green-dark); cursor: pointer; text-decoration: none; white-space: nowrap;
 }
 .title-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: .25rem; }
@@ -270,6 +272,8 @@ label.inline input { padding: .2rem .4rem; font-size: .9rem; }
 .menu-list .actions { grid-column: 1 / -1; flex-wrap: wrap; }
 .voto-mini { font-weight: 800; font-size: 1.3rem; color: white; border-radius: 10px; padding: .25rem .6rem; }
 .voto-mini.top { background: var(--green); } .voto-mini.ok { background: #8a9a2e; } .voto-mini.low { background: #b5532b; }
+.mini svg, .with-mini-icon svg { flex: none; }
+.with-mini-icon { display: inline-flex; align-items: center; gap: .4rem; }
 .mini.danger { border-color: #b5532b; color: #a12d1d; }
 .title-row .actions { flex-wrap: wrap; align-items: center; }
 a.primary { font-size: .95rem; padding: .45rem 1.1rem; }
@@ -363,7 +367,8 @@ button.link { background: none; border: none; padding: 0; color: var(--green-dar
   .ing-row > :first-child { grid-column: 1 / -1; }
 }
 .proposal input:not([type=checkbox]), .proposal select, .proposal textarea { width: 100%; box-sizing: border-box; min-width: 0; }
-.proposal .checks label { display: flex; color: var(--ink); font-size: .95rem; }
+.proposal .checks input { width: auto; flex: none; margin: 0; }
+.proposal .checks label { display: flex; padding: .2rem 0; color: var(--ink); font-size: .95rem; }
 .proposal .actions { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
 .proposal .chips .chip { padding: .25rem .65rem; }
 .share { position: relative; }
@@ -531,7 +536,7 @@ article.editing { padding-bottom: 3rem; }
 .passo-riepilogo small { color: var(--muted); font-size: .82rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .passo-riepilogo .step { flex: none; background: var(--green-light); color: var(--green-dark); }
 .passo-avanti { margin: .8rem 0 0; text-align: right; }
-.passo-avanti .avanti { font: inherit; font-weight: 600; padding: .4rem 1.1rem; border-radius: 999px; border: 1px solid var(--green);
+.passo-avanti .avanti { font: inherit; font-weight: 600; padding: .4rem 1.1rem; border-radius: 8px; border: 1px solid var(--green);
   background: var(--green); color: white; cursor: pointer; }
 .steps:has(.passo) { gap: .6rem; }
 
@@ -573,3 +578,8 @@ article.editing { padding-bottom: 3rem; }
 .sul-telefono p { margin: .35rem 0 .6rem; }
 .sul-telefono ul { margin: .2rem 0 .6rem; padding-left: 1.1rem; }
 .sul-telefono li { margin: .25rem 0; }
+@media (max-width: 480px) {
+  .actions { gap: .3rem; }
+  .actions .mini { padding-left: .55rem; padding-right: .55rem; gap: .25rem; }
+  .actions .mini.salva { padding-left: .9rem; padding-right: .9rem; }
+}

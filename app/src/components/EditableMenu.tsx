@@ -52,7 +52,7 @@ export default function EditableMenu({ name, storageId, days, opts, dayLabel, da
               <DayKcal day={day} group={opts.group} />
             </div>
             <button className="mini no-print" onClick={() => onRegenerateDay(i)} title="Proponi altri piatti per questo giorno">
-              Rigenera
+              <Icon name="rigenera" size={16} />Rigenera
             </button>
           </div>
           {MEALS.map((m) => {

@@ -255,13 +255,13 @@ try {
   await click('Salva'); await sleep(200)
   if (await ev(`document.querySelectorAll('.days select').length`) !== 0 || !(await ev(`!!document.querySelector('.days .dish')`)))
     errors.push(`${where}: dopo "Salva" il menù non è in consultazione`)
-  await click('✏️ Modifica'); await sleep(200)
+  await click('Modifica'); await sleep(200)
   const before = await ev(`document.querySelector('.days select').value`)
   await ev(`(() => { const s = document.querySelector('.days select'); const o = [...s.options].find(o => o.value && o.value !== s.value);
     s.value = o.value; s.dispatchEvent(new Event('change', { bubbles: true })) })()`); await sleep(200)
   if (!/modificato/.test(await ev(`document.querySelector('.edit-bar').innerText`))) errors.push(`${where}: la barra non dice che il menù è modificato`)
   await click('Annulla'); await sleep(200)
-  await click('✏️ Modifica'); await sleep(200)
+  await click('Modifica'); await sleep(200)
   if (await ev(`document.querySelector('.days select').value`) !== before) errors.push(`${where}: "Annulla modifiche" non ripristina il piatto`)
   await click('Salva'); await sleep(100)
 

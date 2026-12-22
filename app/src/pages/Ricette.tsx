@@ -60,7 +60,7 @@ export default function Ricette() {
     <section>
       <div className="title-row">
         <h1>Ricette</h1>
-        <Link className="mini" to="/proponi">Proponi una ricetta</Link>
+        <Link className="mini" to="/proponi"><Icon name="crea" size={16} />Proponi una ricetta</Link>
       </div>
       <div className="filters">
         <input
