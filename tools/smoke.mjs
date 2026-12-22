@@ -166,6 +166,7 @@ try {
   where = '/crea'; await click('Genera il menù'); await sleep(700)
   const menu = (await ev('location.hash')).replace(/^#/, ''); where = menu
   if (!menu.startsWith('/menu/')) errors.push(`"Genera il menù" non apre il menù (${menu})`)
+  if (await ev(`document.querySelector('.edit-bar')?.innerText.includes('Modifiche salvate')`)) errors.push(`${menu}: un menù appena creato risulta già modificato`)
   const selects0 = await ev(`document.querySelectorAll('select').length`)
   await setInput('vegetarian', 3); await sleep(250)
   await setInput('celiac', 1); await sleep(250)

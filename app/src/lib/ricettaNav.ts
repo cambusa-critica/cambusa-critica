@@ -11,6 +11,8 @@ export interface RecipeNav {
   menu?: string
   /** gruppo del menù */
   group?: Group
+  /** il piatto è con la pasta integrale */
+  integrale?: boolean
   /** per quante persone è il piatto (es. solo i vegetariani per l'alternativa 🌱) */
   people?: number
 }

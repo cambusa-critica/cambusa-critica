@@ -1,4 +1,5 @@
 import { vegAlternative, type VegFilter } from './dieta'
+import { dishName } from './integrale'
 import { MEALS, recipeById, SLOTS, type MenuDay } from './menu'
 import { formatShopping, SECTIONS, type ShoppingItem } from './spesa'
 
@@ -19,7 +20,7 @@ export function menuText(title: string, days: MenuDay[], dayLabel: (i: number) =
         const r = recipeById(day[s.key])
         if (!r) return []
         const alt = opts.vegetarians ? vegAlternative(days, i, s.key, opts.vegOk) : undefined
-        return [alt ? `${r.name} (🌱 ${alt.name})` : r.name]
+        return [dishName(day, s.key) + (alt ? ` (🌱 ${dishName(day, s.key, alt)})` : '')]
       })
       if (dishes.length) lines.push(`${m.label}: ${dishes.join(', ')}`)
     }

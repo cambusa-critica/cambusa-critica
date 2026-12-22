@@ -56,12 +56,13 @@ export default function MioMenu() {
       ? { ok: true, text: 'Frutta e verdura sono tutte di stagione.' }
       : { ok: false, text: `Fuori stagione: ${elenco([...new Set(fuori.map((x) => `${x.name} (g. ${x.day + 1})`))])}.` },
     senzaIntegrale.length === 0
-      ? { ok: true, text: 'Pane integrale almeno una volta al giorno.' }
-      : { ok: false, text: `Niente pane integrale nei giorni ${senzaIntegrale.map((i) => i + 1).join(', ')}.` },
+      ? { ok: true, text: 'Qualcosa di integrale ogni giorno.' }
+      : { ok: false, text: `Niente di integrale nei giorni ${senzaIntegrale.map((i) => i + 1).join(', ')}.` },
   ]
   const editing = snapshot !== null
-  // confronto senza la data di modifica e con il gruppo nella forma attuale
-  const plain = ({ updated: _, ...x }: SavedMenu) => JSON.stringify({ ...x, opts: { ...x.opts, group: normalizeGroup(x.opts.group) } })
+  // confronto senza la data di modifica, con il gruppo nella forma attuale e senza le alternative vegetariane
+  // fissate dal salvataggio (non sono modifiche di chi usa l'app)
+  const plain = ({ updated: _, ...x }: SavedMenu) => JSON.stringify({ ...x, days: unfreezeVeg(x.days), opts: { ...x.opts, group: normalizeGroup(x.opts.group) } })
   const same = (a: SavedMenu, b: SavedMenu) => plain(a) === plain(b)
   const changed = editing && !same(snapshot, m)
   const annulla = () => {

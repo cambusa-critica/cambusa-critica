@@ -9,14 +9,17 @@ import { formatDose, normalizeGroup, totalDose } from '../lib/dosi'
 import { formatKcal, formatKg, recipeKcalFor, recipeWeight } from '../lib/nutrizione'
 import GroupForm from '../components/GroupForm'
 import Icon from '../components/Icon'
+import { wholeRecipe } from '../lib/integrale'
 import type { RecipeNav } from '../lib/ricettaNav'
 import type { Group } from '../lib/types'
 import { useStored } from '../lib/useStored'
 
 export default function Ricetta() {
   const { id } = useParams()
-  const r = recipeById(id)
   const nav = useLocation().state as RecipeNav | null
+  const plain = recipeById(id)
+  // aperta da un menù con la pasta integrale: ingredienti, kcal e costo di quella
+  const r = plain && nav?.integrale ? wholeRecipe(plain) : plain
   const navigate = useNavigate()
   // consultazione: dosi per il gruppo dell'ultimo menù su cui hai lavorato (o per uno di esempio),
   // finché non scegli un altro gruppo con «Ricalcola dosi»

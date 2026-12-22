@@ -4,6 +4,7 @@ import { RECIPES, slug } from './data'
 import { DEFAULT_SLOTS, dayDate, eligible, type MenuOptions } from './genera'
 import { freezeVeg, vegAutoKey, vegKey } from './dieta'
 import type { Branca, Group } from './types'
+import { PASTA_SLOTS, wholeKey } from './integrale'
 import { RECIPE_ALIASES, recipeById, SLOTS, type MenuDay } from './menu'
 
 /** Tutte le chiavi di un giorno: gli slot e le relative alternative vegetariane. */
@@ -72,6 +73,7 @@ function cleanOpts(raw: unknown, days: number): MenuOptions {
     frigo: bool(o.frigo, true), // i menù fino alla 4.0.1 non lo indicavano
     fresco: bool(o.fresco, true),
     integrale: bool(o.integrale, false),
+    ...('pasta' in o && { pasta: o.pasta === 'alterni' || o.pasta === 'sempre' ? o.pasta : 'no' as const }),
     trapper: bool(o.trapper, false),
     slots,
   }
@@ -80,7 +82,8 @@ function cleanOpts(raw: unknown, days: number): MenuOptions {
 /** Id attuale di una ricetta rinominata (anche nella forma "piatto>alternativa" delle alternative fissate). */
 const currentId = (v: string) => v.split('>').map((id) => RECIPE_ALIASES[id] ?? id).join('>')
 
-const KEEP_KEYS = new Set([...DAY_KEYS, ...SLOTS.map((s) => vegAutoKey(s.key))])
+const WHOLE_KEYS = PASTA_SLOTS.map(wholeKey)
+const KEEP_KEYS = new Set([...DAY_KEYS, ...WHOLE_KEYS, ...SLOTS.map((s) => vegAutoKey(s.key))])
 function cleanDays(raw: unknown[]): MenuDay[] {
   return raw.map((d) => (isObj(d)
     ? Object.fromEntries(Object.entries(d).filter(([k, v]) => KEEP_KEYS.has(k) && (v === null || typeof v === 'string'))
@@ -216,13 +219,14 @@ interface ExportFile {
   name: string
   opts: MenuOptions
   /** per ogni giorno, i piatti per nome: così il file resta leggibile anche se gli id cambiano */
-  days: Record<string, ExportedDish | null>[]
+  days: Record<string, ExportedDish | 'si' | null>[]
 }
 
 export function exportMenu(m: SavedMenu): string {
   const file: ExportFile = {
     format: FORMAT, version: 1, name: m.name, opts: m.opts,
-    days: m.days.map((d) => Object.fromEntries(DAY_KEYS.filter((k) => k in d).map((k) => {
+    days: m.days.map((d) => Object.fromEntries([...DAY_KEYS, ...WHOLE_KEYS].filter((k) => k in d).map((k) => {
+      if (WHOLE_KEYS.includes(k)) return [k, d[k] === 'si' ? 'si' : null]
       const r = recipeById(d[k])
       return [k, r ? { category: r.category, name: r.name } : null]
     }))),
@@ -245,14 +249,15 @@ export function importMenu(text: string): ImportResult {
   const missing: string[] = []
   const days: MenuDay[] = f.days.map((raw) => {
     const d = isObj(raw) ? raw as Record<string, unknown> : {}
-    return Object.fromEntries(DAY_KEYS.filter((k) => k in d || !k.includes('~')).map((k) => {
+    const whole = WHOLE_KEYS.filter((k) => d[k] === 'si').map((k) => [k, 'si'])
+    return Object.fromEntries([...whole, ...DAY_KEYS.filter((k) => k in d || !k.includes('~')).map((k) => {
     const dish = d[k]
     if (!isObj(dish) || typeof dish.name !== 'string' || typeof dish.category !== 'string') return [k, null]
     // per nome; se la ricetta è stata rinominata, tramite il suo vecchio id
     const r = byName.get(`${dish.category}|${dish.name.toLowerCase()}`) ?? recipeById(`${dish.category}--${slug(dish.name)}`)
     if (!r) missing.push(dish.name)
     return [k, r?.id ?? null]
-  }))
+  })])
   })
   const opts = cleanOpts(f.opts, days.length)
   return { menu: { name: str(f.name, '').trim() || 'Menù importato', opts, days }, missing: [...new Set(missing)] }

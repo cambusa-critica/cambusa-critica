@@ -333,7 +333,8 @@
   "name": "Yogurt e muesli",
   "category": "colazione",
   "flags": [
-   "YOGURT"
+   "YOGURT",
+   "CEREALI"
   ],
   "ele": 0,
   "route": 0,
@@ -605,8 +606,7 @@
   "category": "primo",
   "flags": [
    "MINESTRA",
-   "PATATE",
-   "CEREALI"
+   "PATATE"
   ],
   "ele": 0,
   "route": 0,
@@ -996,8 +996,7 @@
   "name": "Pasta in bianco",
   "category": "primo",
   "flags": [
-   "PASTA",
-   "CEREALI"
+   "PASTA"
   ],
   "ele": 0,
   "route": 1,
@@ -1052,7 +1051,6 @@
   "category": "primo",
   "flags": [
    "PASTA",
-   "CEREALI",
    "FORMAGGIO"
   ],
   "ele": 0,
@@ -1127,8 +1125,7 @@
   "name": "Pasta aglio, olio, peperoncino",
   "category": "primo",
   "flags": [
-   "PASTA",
-   "CEREALI"
+   "PASTA"
   ],
   "ele": 0,
   "route": 1,
@@ -1193,7 +1190,6 @@
   "category": "primo",
   "flags": [
    "PASTA",
-   "CEREALI",
    "VERDURA"
   ],
   "ele": 0,
@@ -1260,8 +1256,7 @@
   "category": "primo",
   "flags": [
    "PASTA",
-   "VERDURA",
-   "CEREALI"
+   "VERDURA"
   ],
   "ele": 0,
   "route": 1,
@@ -1325,8 +1320,7 @@
   "name": "Pasta alla norma",
   "category": "primo",
   "flags": [
-   "PASTA",
-   "CEREALI"
+   "PASTA"
   ],
   "ele": 0,
   "route": 0,
@@ -1387,8 +1381,7 @@
   "name": "Pasta alla vesuviana",
   "category": "primo",
   "flags": [
-   "PASTA",
-   "CEREALI"
+   "PASTA"
   ],
   "ele": 0,
   "route": 1,
@@ -1462,8 +1455,7 @@
   "name": "Pasta al pesto di rughetta",
   "category": "primo",
   "flags": [
-   "PASTA",
-   "CEREALI"
+   "PASTA"
   ],
   "ele": 0,
   "route": 0,
@@ -1542,8 +1534,7 @@
   "name": "Pasta al pomodoro",
   "category": "primo",
   "flags": [
-   "PASTA",
-   "CEREALI"
+   "PASTA"
   ],
   "ele": 0,
   "route": 1,
@@ -1603,8 +1594,7 @@
   "category": "primo",
   "flags": [
    "PASTA",
-   "VERDURA",
-   "CEREALI"
+   "VERDURA"
   ],
   "ele": 0,
   "route": 1,
@@ -1684,7 +1674,6 @@
   "category": "primo",
   "flags": [
    "PASTA",
-   "CEREALI",
    "VERDURA"
   ],
   "ele": 0,
@@ -1750,7 +1739,6 @@
   "category": "primo",
   "flags": [
    "PASTA",
-   "CEREALI",
    "PATATE"
   ],
   "ele": 0,
@@ -1825,8 +1813,7 @@
   "name": "Pasta in crema",
   "category": "primo",
   "flags": [
-   "PASTA",
-   "CEREALI"
+   "PASTA"
   ],
   "ele": 0,
   "route": 1,
@@ -2041,9 +2028,7 @@
  {
   "name": "Polenta semplice",
   "category": "primo",
-  "flags": [
-   "CEREALI"
-  ],
+  "flags": [],
   "ele": 0,
   "route": 0,
   "auto": true,
@@ -2096,8 +2081,7 @@
   "name": "Ravioli di magro",
   "category": "primo",
   "flags": [
-   "PASTA",
-   "CEREALI"
+   "PASTA"
   ],
   "ele": 0,
   "route": 0,
@@ -2149,8 +2133,7 @@
   "name": "Riso in bianco",
   "category": "primo",
   "flags": [
-   "RISO",
-   "CEREALI"
+   "RISO"
   ],
   "ele": 0,
   "route": 0,
@@ -2210,8 +2193,7 @@
   "category": "primo",
   "flags": [
    "RISO",
-   "VERDURA",
-   "CEREALI"
+   "VERDURA"
   ],
   "ele": 0,
   "route": 0,
@@ -2282,8 +2264,7 @@
   "name": "Risotto al radicchio",
   "category": "primo",
   "flags": [
-   "RISO",
-   "CEREALI"
+   "RISO"
   ],
   "ele": 0,
   "route": 1,
@@ -2346,8 +2327,7 @@
   "name": "Risotto ai funghi",
   "category": "primo",
   "flags": [
-   "RISO",
-   "CEREALI"
+   "RISO"
   ],
   "ele": 0,
   "route": 1,
@@ -2414,8 +2394,7 @@
   "category": "primo",
   "flags": [
    "RISO",
-   "VERDURA",
-   "CEREALI"
+   "VERDURA"
   ],
   "ele": 0,
   "route": 0,
@@ -2487,8 +2466,7 @@
   "name": "Risotto giallo",
   "category": "primo",
   "flags": [
-   "RISO",
-   "CEREALI"
+   "RISO"
   ],
   "ele": 0,
   "route": 1,
@@ -2557,8 +2535,7 @@
   "name": "Risotto verde",
   "category": "primo",
   "flags": [
-   "RISO",
-   "CEREALI"
+   "RISO"
   ],
   "ele": 0,
   "route": 1,
@@ -2625,8 +2602,7 @@
   "category": "primo",
   "flags": [
    "RISO",
-   "VERDURA",
-   "CEREALI"
+   "VERDURA"
   ],
   "ele": 0,
   "route": 0,
@@ -2701,8 +2677,7 @@
   "category": "primo",
   "flags": [
    "RISO",
-   "VERDURA",
-   "CEREALI"
+   "VERDURA"
   ],
   "ele": 0,
   "route": 1,
@@ -6932,7 +6907,6 @@
   "name": "Cous cous con verdure",
   "category": "piatto_unico",
   "flags": [
-   "CEREALI",
    "LEGUMI"
   ],
   "ele": 0,
@@ -7011,7 +6985,6 @@
   "name": "Gnocchetti sardi, pomodoro e ricotta",
   "category": "piatto_unico",
   "flags": [
-   "CEREALI",
    "FORMAGGIO"
   ],
   "ele": 0,
@@ -7124,7 +7097,6 @@
   "name": "Insalata di riso",
   "category": "piatto_unico",
   "flags": [
-   "CEREALI",
    "FORMAGGIO",
    "RISO"
   ],
@@ -7459,8 +7431,7 @@
   "category": "piatto_unico",
   "flags": [
    "PASTA",
-   "FORMAGGIO",
-   "CEREALI"
+   "FORMAGGIO"
   ],
   "ele": 0,
   "route": 0,
@@ -7534,8 +7505,7 @@
   "name": "Pasta al pesto, fagiolini e patate",
   "category": "piatto_unico",
   "flags": [
-   "PASTA",
-   "CEREALI"
+   "PASTA"
   ],
   "ele": 0,
   "route": 1,
@@ -7609,7 +7579,6 @@
   "name": "Pasta al ragù",
   "category": "piatto_unico",
   "flags": [
-   "CEREALI",
    "CARNEROSSA"
   ],
   "ele": 0,
@@ -7685,8 +7654,7 @@
   "category": "piatto_unico",
   "flags": [
    "PASTA",
-   "CARNEROSSA",
-   "CEREALI"
+   "CARNEROSSA"
   ],
   "ele": 0,
   "route": 0,
@@ -7757,8 +7725,7 @@
   "flags": [
    "PASTA",
    "LEGUMI",
-   "VERDURA",
-   "CEREALI"
+   "VERDURA"
   ],
   "ele": 0,
   "route": 1,
@@ -7844,7 +7811,6 @@
   "category": "piatto_unico",
   "flags": [
    "PASTA",
-   "CEREALI",
    "PESCE"
   ],
   "ele": 0,
@@ -7924,8 +7890,7 @@
   "category": "piatto_unico",
   "flags": [
    "LEGUMI",
-   "PASTA",
-   "CEREALI"
+   "PASTA"
   ],
   "ele": 0,
   "route": 1,
@@ -8000,8 +7965,7 @@
   "category": "piatto_unico",
   "flags": [
    "LEGUMI",
-   "PASTA",
-   "CEREALI"
+   "PASTA"
   ],
   "ele": 0,
   "route": 1,
@@ -8076,8 +8040,7 @@
   "category": "piatto_unico",
   "flags": [
    "LEGUMI",
-   "PASTA",
-   "CEREALI"
+   "PASTA"
   ],
   "ele": 0,
   "route": 1,
@@ -8162,7 +8125,6 @@
   "category": "piatto_unico",
   "flags": [
    "PASTA",
-   "CEREALI",
    "LEGUMI"
   ],
   "ele": 0,
@@ -8228,8 +8190,7 @@
   "category": "piatto_unico",
   "flags": [
    "PASTA",
-   "LEGUMI",
-   "CEREALI"
+   "LEGUMI"
   ],
   "ele": 0,
   "route": 1,
@@ -8309,8 +8270,7 @@
   "category": "piatto_unico",
   "flags": [
    "PIZZA",
-   "FORMAGGIO",
-   "CEREALI"
+   "FORMAGGIO"
   ],
   "ele": 1,
   "route": 0,
@@ -8381,7 +8341,6 @@
   "flags": [
    "PIZZA",
    "FORMAGGIO",
-   "CEREALI",
    "VERDURA"
   ],
   "ele": 1,
@@ -8460,7 +8419,6 @@
   "flags": [
    "PASTA",
    "FORMAGGIO",
-   "CEREALI",
    "PATATE"
   ],
   "ele": 0,
@@ -8531,8 +8489,7 @@
   "name": "Pizzoccheri con broccoli e acciughe",
   "category": "piatto_unico",
   "flags": [
-   "VERDURA",
-   "CEREALI"
+   "VERDURA"
   ],
   "ele": 0,
   "route": 1,
@@ -8607,7 +8564,6 @@
   "name": "Polenta e brasato",
   "category": "piatto_unico",
   "flags": [
-   "CEREALI",
    "CARNEROSSA"
   ],
   "ele": 0,
@@ -8677,7 +8633,6 @@
   "name": "Polenta e spezzatino",
   "category": "piatto_unico",
   "flags": [
-   "CEREALI",
    "CARNEROSSA"
   ],
   "ele": 0,
@@ -8757,7 +8712,6 @@
   "name": "Polenta infagiolata",
   "category": "piatto_unico",
   "flags": [
-   "CEREALI",
    "LEGUMI"
   ],
   "ele": 0,
@@ -8823,8 +8777,7 @@
   "category": "piatto_unico",
   "flags": [
    "RISO",
-   "LEGUMI",
-   "CEREALI"
+   "LEGUMI"
   ],
   "ele": 0,
   "route": 1,
@@ -8890,7 +8843,6 @@
   "category": "piatto_unico",
   "flags": [
    "RISO",
-   "CEREALI",
    "LEGUMI"
   ],
   "ele": 0,
@@ -8955,8 +8907,7 @@
   "name": "Riso gratinato",
   "category": "piatto_unico",
   "flags": [
-   "RISO",
-   "CEREALI"
+   "RISO"
   ],
   "ele": 1,
   "route": 0,
@@ -9023,8 +8974,7 @@
   "flags": [
    "RISO",
    "FORMAGGIO",
-   "VERDURA",
-   "CEREALI"
+   "VERDURA"
   ],
   "ele": 0,
   "route": 0,
@@ -9687,8 +9637,7 @@
   "name": "Pane bianco",
   "category": "pane",
   "flags": [
-   "PANE",
-   "CEREALI"
+   "PANE"
   ],
   "ele": 0,
   "route": 1,
@@ -9757,8 +9706,7 @@
   "name": "Pane bianco fatto in casa",
   "category": "pane",
   "flags": [
-   "PANE",
-   "CEREALI"
+   "PANE"
   ],
   "ele": 1,
   "route": 0,
@@ -9867,8 +9815,7 @@
   "name": "Focaccia rustica",
   "category": "pane",
   "flags": [
-   "PANE",
-   "CEREALI"
+   "PANE"
   ],
   "ele": 1,
   "route": 0,
@@ -10231,7 +10178,6 @@
   "name": "Fresella condita",
   "category": "merenda",
   "flags": [
-   "CEREALI",
    "VERDURA"
   ],
   "ele": 0,
@@ -10500,8 +10446,7 @@
   "name": "Spremuta e tarallini",
   "category": "merenda",
   "flags": [
-   "FRUTTA",
-   "CEREALI"
+   "FRUTTA"
   ],
   "ele": 0,
   "route": 1,
@@ -10535,8 +10480,7 @@
   "name": "Succo e pop-corn",
   "category": "merenda",
   "flags": [
-   "FRUTTA",
-   "CEREALI"
+   "FRUTTA"
   ],
   "ele": 0,
   "route": 1,
@@ -12262,7 +12206,6 @@
   "name": "Cous cous con ceci, uvetta e mandorle",
   "category": "piatto_unico",
   "flags": [
-   "CEREALI",
    "LEGUMI"
   ],
   "ele": 0,
@@ -12333,7 +12276,6 @@
   "name": "Cous cous con tonno, olive e pomodori secchi",
   "category": "piatto_unico",
   "flags": [
-   "CEREALI",
    "PESCE"
   ],
   "ele": 0,
@@ -12405,7 +12347,6 @@
   "name": "Cous cous con piselli e pecorino",
   "category": "piatto_unico",
   "flags": [
-   "CEREALI",
    "LEGUMI"
   ],
   "ele": 0,

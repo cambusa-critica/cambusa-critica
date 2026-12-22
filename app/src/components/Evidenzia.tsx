@@ -9,10 +9,12 @@ const ORDER = ['secondo', 'piatto_unico', 'primo', 'contorno', 'frutta', 'merend
 
 /** Fino a 4 ricette del menù con il gruppo alimentare che manca, di categorie diverse quando si può. */
 export function suggest(flag: string, ok: (r: Recipe) => boolean = () => true): Recipe[] {
-  const fit = RECIPES.filter((r) => r.flags.includes(flag) && r.ingredients.length > 0 && ORDER.includes(r.category) && ok(r))
-    .sort((a, b) => ORDER.indexOf(a.category) - ORDER.indexOf(b.category) || a.name.localeCompare(b.name, 'it'))
+  // per gli integrali il modo più semplice è il pane
+  const order = flag === 'CEREALI' ? ['pane', 'colazione', 'piatto_unico', 'primo'] : ORDER
+  const fit = RECIPES.filter((r) => r.flags.includes(flag) && r.ingredients.length > 0 && order.includes(r.category) && ok(r))
+    .sort((a, b) => order.indexOf(a.category) - order.indexOf(b.category) || a.name.localeCompare(b.name, 'it'))
   const out: Recipe[] = []
-  for (const c of ORDER) { const r = fit.find((x) => x.category === c); if (r) out.push(r) }
+  for (const c of order) { const r = fit.find((x) => x.category === c); if (r) out.push(r) }
   for (const r of fit) if (out.length < 4 && !out.includes(r)) out.push(r)
   return out.slice(0, 4)
 }
@@ -54,7 +56,7 @@ export default function Evidenzia({ c, editing, modello, ok, onClose }: {
           Per avere più <strong>{label}</strong> (consigliato {c.goal}) puoi mettere per esempio:{' '}
           {suggest(c.flag, ok).map((r, i, a) => (
             <span key={r.id}><Link to={`/ricette/${r.id}`}>{r.name}</Link> <span className="muted">({cat(r)})</span>{i < a.length - 1 ? ', ' : ''}</span>
-          ))}. {editing ? 'Sceglile nei menu a tendina dei pasti.' : `${start[0].toUpperCase()}${start.slice(1)} sceglile nei pasti.`}
+          ))}. {editing ? `Sceglile nei menu a tendina dei pasti${c.flag === 'CEREALI' ? ', o metti la spunta «pasta integrale» sotto un piatto di pasta' : ''}.` : `${start[0].toUpperCase()}${start.slice(1)} sceglile nei pasti.`}
         </p>
       )}
       <button className="linklike" onClick={onClose}>{c.problem ? 'Chiudi' : 'Ok'}</button>

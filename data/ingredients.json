@@ -251,7 +251,8 @@
   ],
   "senza_glutine": "Riso",
   "prezzo": 4,
-  "sezione": "Secco"
+  "sezione": "Secco",
+  "integrale": true
  },
  {
   "name": "Burro",
@@ -677,7 +678,8 @@
   ],
   "senza_glutine": "Farina senza glutine",
   "prezzo": 2,
-  "sezione": "Secco"
+  "sezione": "Secco",
+  "integrale": true
  },
  {
   "name": "Farro",
@@ -688,7 +690,8 @@
   ],
   "senza_glutine": "Riso",
   "prezzo": 4,
-  "sezione": "Secco"
+  "sezione": "Secco",
+  "integrale": true
  },
  {
   "name": "Fave fresche",
@@ -774,14 +777,16 @@
   ],
   "senza_glutine": "Fiocchi d'avena senza glutine",
   "prezzo": 3,
-  "sezione": "Secco"
+  "sezione": "Secco",
+  "integrale": true
  },
  {
   "name": "Fiocchi d'avena senza glutine",
   "kcal": 370,
   "fonte": "valore tipico da etichetta",
   "prezzo": 6,
-  "sezione": "Secco"
+  "sezione": "Secco",
+  "integrale": true
  },
  {
   "name": "Fontina",
@@ -1326,7 +1331,8 @@
   ],
   "senza_glutine": "Riso",
   "prezzo": 3,
-  "sezione": "Secco"
+  "sezione": "Secco",
+  "integrale": true
  },
  {
   "name": "Ostriche",
@@ -1381,7 +1387,8 @@
   ],
   "senza_glutine": "Pane senza glutine",
   "prezzo": 4.5,
-  "sezione": "Pane"
+  "sezione": "Pane",
+  "integrale": true
  },
  {
   "name": "Pane senza glutine",
@@ -1444,8 +1451,15 @@
  },
  {
   "name": "Pasta integrale",
-  "kcal": 137,
-  "sezione": "Altro"
+  "kcal": 330,
+  "fonte": "CREA 000850 – Pasta di semola, integrale",
+  "allergeni": [
+   "glutine"
+  ],
+  "senza_glutine": "Pasta senza glutine",
+  "prezzo": 2.4,
+  "sezione": "Secco",
+  "integrale": true
  },
  {
   "name": "Pasta senza glutine",

@@ -1,4 +1,5 @@
 import { fridgeIngredients, RECIPES } from './data'
+import { setPasta, type PastaMode } from './integrale'
 import { recipeById, SLOTS, type MenuDay } from './menu'
 import type { Category, Group, Recipe } from './types'
 import { evaluate, WEEKLY_LIMITS } from './valuta'
@@ -16,6 +17,8 @@ export interface MenuOptions {
   fresco: boolean
   /** pane integrale a cena */
   integrale: boolean
+  /** pasta integrale (dopo la 4.0.2); nei singoli piatti è la chiave `~int` del giorno, vedi integrale.ts */
+  pasta?: PastaMode
   /** solo E/G: pranzo trapper il 5° giorno */
   trapper: boolean
   /** quali dei 14 pasti includere */
@@ -157,5 +160,5 @@ export function generateDay(o: MenuOptions, i: number, previous: MenuDay[], rand
     best = day
     if (o.group.activity === 2 || !conflicts(day)) break
   }
-  return Object.fromEntries(SLOTS.map((s) => [s.key, best[s.key]?.id ?? null]))
+  return setPasta(Object.fromEntries(SLOTS.map((s) => [s.key, best[s.key]?.id ?? null])), o.pasta ?? 'no', previous.slice(0, i))
 }

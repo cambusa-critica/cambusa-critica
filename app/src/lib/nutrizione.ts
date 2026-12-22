@@ -1,6 +1,7 @@
 import { ingredientOf } from './data'
 import { totalDose } from './dosi'
-import { recipeById, SLOTS, type MenuDay } from './menu'
+import { dishAt } from './integrale'
+import { SLOTS, type MenuDay } from './menu'
 import type { Group, Ingredient, Recipe } from './types'
 
 /** Grammi di una quantità: g e ml (1 ml ≈ 1 g) o pezzi con il loro peso medio; 0 se non si sa. */
@@ -25,7 +26,7 @@ export function recipeKcalFor(r: Recipe, g: Group): number {
 /** kcal a persona di una giornata del menù (piatti principali, senza le alternative vegetariane). */
 export function dayKcal(day: MenuDay, g: Group): number {
   return SLOTS.reduce((sum, s) => {
-    const r = recipeById(day[s.key])
+    const r = dishAt(day, s.key)
     return r ? sum + recipeKcalFor(r, g) : sum
   }, 0)
 }

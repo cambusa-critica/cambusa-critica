@@ -1,5 +1,6 @@
 import { Link } from 'react-router'
 import { vegAlternative, type VegFilter } from '../lib/dieta'
+import { dishName, isWhole } from '../lib/integrale'
 import { markedDays, MEALS, recipeById, SLOTS, type MenuDay } from '../lib/menu'
 import type { RecipeNav } from '../lib/ricettaNav'
 import type { Group } from '../lib/types'
@@ -27,7 +28,7 @@ export default function MenuTable({ name, group, days, vegOk, dayLabel, dayShort
 }) {
   const veg = group.vegetariani ?? 0
   const vegetarians = veg > 0
-  const nav = (people: number): RecipeNav => ({ back: 'Torna al menù', menu: name, group, people })
+  const nav = (people: number, integrale: boolean): RecipeNav => ({ back: 'Torna al menù', menu: name, group, people, integrale })
   return (
     <DaysView id={storageId ?? name} count={days.length} short={dayShort ?? ((i) => `G${i + 1}`)} today={today}
       marked={highlight ? markedDays(days, highlight.flag) : undefined} jump={jump} render={(show) => (
@@ -51,14 +52,14 @@ export default function MenuTable({ name, group, days, vegOk, dayLabel, dayShort
                       const alt = vegetarians ? vegAlternative(days, i, s.key, vegOk) : undefined
                       return (
                         <li key={s.key} className={highlight && r!.flags.includes(highlight.flag) ? 'evid' : undefined}>
-                          <Link className="dish" to={`/ricette/${r!.id}`} state={nav(alt ? group.persone - veg : group.persone)}>
-                            <span>{r!.name}{highlight && r!.flags.includes(highlight.flag) && <em className="evid-tag">{highlight.label.toLowerCase()}</em>}</span>
+                          <Link className="dish" to={`/ricette/${r!.id}`} state={nav(alt ? group.persone - veg : group.persone, isWhole(day, s.key))}>
+                            <span>{dishName(day, s.key)}{highlight && r!.flags.includes(highlight.flag) && <em className="evid-tag">{highlight.label.toLowerCase()}</em>}</span>
                             <span className="chev" aria-hidden="true">›</span>
                           </Link>
                           {alt && (
-                            <Link className="dish veg" to={`/ricette/${alt.id}`} state={nav(Math.min(veg, group.persone))}
+                            <Link className="dish veg" to={`/ricette/${alt.id}`} state={nav(Math.min(veg, group.persone), isWhole(day, s.key, alt))}
                               title="Alternativa per i vegetariani">
-                              <span>🌱 {alt.name}</span><span className="chev" aria-hidden="true">›</span>
+                              <span>🌱 {dishName(day, s.key, alt)}</span><span className="chev" aria-hidden="true">›</span>
                             </Link>
                           )}
                         </li>

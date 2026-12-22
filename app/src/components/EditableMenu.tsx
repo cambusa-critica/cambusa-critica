@@ -2,6 +2,7 @@ import { Link } from 'react-router'
 import { RECIPES } from '../lib/data'
 import { vegAlternative, vegetarianOptions, vegKey } from '../lib/dieta'
 import { eligible, type MenuOptions } from '../lib/genera'
+import { dishName, isPastaDish, isWhole, wholeKey } from '../lib/integrale'
 import { markedDays, MEALS, recipeById, SLOTS, type MenuDay, type Slot } from '../lib/menu'
 import type { RecipeNav } from '../lib/ricettaNav'
 import RepeatMenu from './RepeatMenu'
@@ -37,7 +38,7 @@ export default function EditableMenu({ name, storageId, days, opts, dayLabel, da
   const veg = opts.group.vegetariani ?? 0
   const total = opts.group.persone
   // la ricetta aperta dal menù usa il gruppo del menù, e torna qui
-  const nav = (people: number): RecipeNav => ({ back: 'Torna al menù', menu: name, group: opts.group, people })
+  const nav = (people: number, integrale: boolean): RecipeNav => ({ back: 'Torna al menù', menu: name, group: opts.group, people, integrale })
 
   return (
     <DaysView id={storageId} count={days.length} short={dayShort} today={today}
@@ -87,14 +88,20 @@ export default function EditableMenu({ name, storageId, days, opts, dayLabel, da
                           )}
                         </select>
                         {current && (
-                          <Link to={`/ricette/${current.id}`} state={nav(alt ? total - veg : total)} className="go" title="Apri la ricetta">↗</Link>
+                          <Link to={`/ricette/${current.id}`} state={nav(alt ? total - veg : total, isWhole(day, s.key))} className="go" title="Apri la ricetta">↗</Link>
                         )}
                         {current && days.length > 1 && (
                           <RepeatMenu dish={current.name} onRepeat={(mode) => onRepeat(i, s.key, mode)} />
                         )}
                       </div>
                       {highlight && current?.flags.includes(highlight.flag) && <em className="evid-tag no-print">{highlight.label.toLowerCase()}</em>}
-                      <span className="print-only">{current?.name}</span>
+                      <span className="print-only">{dishName(day, s.key)}</span>
+                      {(isPastaDish(current) || isPastaDish(alt)) && (
+                        <label className="pasta-int no-print">
+                          <input type="checkbox" checked={day[wholeKey(s.key)] === 'si'}
+                            onChange={(e) => onChange(i, wholeKey(s.key), e.target.checked ? 'si' : null)} /> pasta integrale
+                        </label>
+                      )}
                       {veg > 0 && current && (() => {
                         if (!alt && days[i][vegKey(s.key)] === undefined) return null
                         return (
@@ -105,8 +112,8 @@ export default function EditableMenu({ name, storageId, days, opts, dayLabel, da
                               <option value={NONE}>— nessuna alternativa</option>
                               {vegetarianOptions(s.category).map((r) => <option key={r.id} value={r.id}>{r.name}</option>)}
                             </select>
-                            {alt && <Link to={`/ricette/${alt.id}`} state={nav(Math.min(veg, total))} className="go" title="Apri la ricetta">↗</Link>}
-                            <span className="print-only">🌱 {alt?.name}</span>
+                            {alt && <Link to={`/ricette/${alt.id}`} state={nav(Math.min(veg, total), isWhole(day, s.key, alt))} className="go" title="Apri la ricetta">↗</Link>}
+                            <span className="print-only">🌱 {alt && dishName(day, s.key, alt)}</span>
                           </div>
                         )
                       })()}

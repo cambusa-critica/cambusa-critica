@@ -103,6 +103,16 @@ Sostituisce la 4.0.1 su Google Play:
     propone solo in route. Lenticchie al pomodoro: 120 g di lenticchie in scatola (prima 50 g, dose da secche);
   - le ricette rinominate con un alias restano nei file esportati e nel menù in modifica.
 
+### Per la prossima versione (dopo l'AAB della 4.0.2)
+
+Già su main e sulla web app:
+- **Cereali integrali** nel voto: contano i giorni con qualcosa di integrale, pane compreso (più di 6 a settimana: 10 punti; più
+  di 4: 7). Il gruppo `CEREALI` delle ricette vale ora solo per gli integrali e si ricava dal campo `integrale` degli
+  ingredienti (lo controlla `check_data.py`).
+- **Pasta integrale**: spunta in «Crea un menù» (in tutti i piatti di pasta, o in uno sì e uno no) e sotto ogni piatto di pasta
+  nel menù in modifica. La scelta sta nel giorno (`slot~int` = "si", vedi `integrale.ts`), anche nei file esportati; le
+  ricette non si duplicano.
+
 ### Grafica 4.0 (approvata il 17/12/2026)
 
 - Home con i menù recenti e quattro riquadri; guida «Come funziona» aperta solo al primo avvio.
@@ -231,8 +241,8 @@ pagina dell'esecuzione, sezione **Artifacts**, alla voce `cambusa-critica-debug-
   contare i giorni con affettato invece delle porzioni.
 - **Campi tipici** (indicati il 22/12/2026), da usare nelle prove del generatore: estivo E/G 14 giorni, estivo L/C 7,
   route estiva 7-8, invernali 4; più di 100 persone è improbabile. Con queste durate i menù generati prendono 98-100.
-- **«Cereali integrali» nel voto**: oggi contano anche i piatti di pasta normale (24 ricette con il gruppo `CEREALI`), quindi
-  quei 10 punti sono troppo facili. Correggerlo abbassa il voto di molti menù: da decidere.
+- **Pane di Cologno e Segrate**: con il nuovo voto sugli integrali scendono a 70 e 79; con il pane integrale fatto in casa al
+  posto di quello bianco in 4 pasti (Cologno) e in 1 (Segrate) tornerebbero a 80 e 82. Da decidere.
 - **"Le mie ricette"**: decisione aperta (vedi `revisione-contenuti.md` §6.1). Va bene solo se le ricette
   usano ingredienti dell'elenco e sono classificabili in termini di salute. Prerequisito utile in ogni caso:
   assegnare i gruppi alimentari agli ingredienti.

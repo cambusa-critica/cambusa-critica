@@ -3,6 +3,7 @@ import { useLocation, useNavigate, useParams } from 'react-router'
 import { slug } from '../lib/data'
 import { vegAlternative, type VegFilter } from '../lib/dieta'
 import { normalizeGroup } from '../lib/dosi'
+import { dishName } from '../lib/integrale'
 import { dayDate, eligible } from '../lib/genera'
 import { BRANCA_LABEL, MEALS, recipeById, SLOTS, TEMPLATES, type MenuDay } from '../lib/menu'
 import { isNative, nativePrint, nativeShareFile } from '../lib/native'
@@ -130,8 +131,8 @@ function PrintDoc({ back, title, dates, days, group, dayLabel, vegOk }: {
                           const alt = veg > 0 ? vegAlternative(days, i, s.key, vegOk) : undefined
                           return (
                             <span key={s.key}>
-                              {k > 0 && ' · '}{recipeById(day[s.key])!.name}
-                              {alt && <span className="pd-veg"> (🌱 {alt.name})</span>}
+                              {k > 0 && ' · '}{dishName(day, s.key)}
+                              {alt && <span className="pd-veg"> (🌱 {dishName(day, s.key, alt)})</span>}
                             </span>
                           )
                         })}

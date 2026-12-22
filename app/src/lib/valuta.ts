@@ -1,3 +1,4 @@
+import { dishAt } from './integrale'
 import { recipeById, SLOTS, type MenuDay } from './menu'
 
 export interface Criterion {
@@ -36,7 +37,9 @@ const RULES: {
   { flag: 'VERDURA', label: 'Verdura', max: 10, points: (w) => (w >= 14 ? 10 : w > 9.5 ? 8 : 0), more: true, goal: 'almeno 14 a settimana (2 al giorno)' },
   { flag: 'LEGUMI', label: 'Legumi', max: 10, points: (w) => (w > 2 ? 10 : w > 1 ? 7 : w > 0 ? 5 : 0), more: true, goal: 'più di 2 a settimana' },
   { flag: 'PESCE', label: 'Pesce', max: 5, points: (w) => (w >= 2 ? 5 : w >= 1 ? 3 : 0), more: true, goal: 'almeno 2 a settimana (meglio 3)' },
-  { flag: 'CEREALI', label: 'Cereali integrali', max: 10, points: (w) => (w > 6 ? 10 : w > 4 ? 7 : 0), more: true, goal: 'più di 6 a settimana (quasi uno al giorno)' },
+  // Integrali: si contano i GIORNI con qualcosa di integrale, pane compreso (pane, pasta, avena, farro, orzo, bulgur).
+  // Prima contava qualunque cereale, tranne il pane. Decisione del 22/12/2026, «Cereali integrali» in revisione-contenuti.
+  { flag: 'CEREALI', label: 'Cereali integrali', max: 10, byDay: true, points: (w) => (w > 6 ? 10 : w > 4 ? 7 : 0), more: true, goal: 'qualcosa di integrale ogni giorno (per esempio il pane)' },
   { flag: 'CARNEROSSA', label: 'Carne rossa', max: 10, points: (w) => (w <= 1 ? 10 : w <= 2 ? 5 : 0), more: false, goal: 'al massimo 1 a settimana', limit: 1 },
   { flag: 'CARNEBIANCA', label: 'Carne bianca', max: 5, points: (w) => (w <= 3 ? 5 : 0), more: false, goal: 'al massimo 3 a settimana', limit: 3 },
   { flag: 'DESSERT', label: 'Dolci', max: 10, points: (w) => (w < 2.5 ? 10 : w < 3.5 ? 5 : 0), more: false, goal: 'al massimo 2 a settimana', limit: 2 },
@@ -109,12 +112,13 @@ export function evaluate(days: MenuDay[], monthOf?: (day: number) => number): Ev
   days.forEach((day, i) => {
     const today = new Set<string>()
     for (const s of SLOTS) {
-      if (s.category === 'pane') continue
-      const r = recipeById(day[s.key])
-      if (r) dishes++
+      const r = dishAt(day, s.key)
+      const pane = s.category === 'pane'
+      if (r && !pane) dishes++
       // il pranzo al sacco portato da casa il primo giorno (senza ingredienti) non lo sceglie la cambusa: non conta
       if (!r || r.ingredients.length === 0) continue
       for (const f of new Set(r.flags)) {
+        if (pane && f !== 'CEREALI') continue // il pane conta solo se è integrale
         counts.set(f, (counts.get(f) ?? 0) + 1)
         today.add(f)
         const byDish = where.get(f) ?? where.set(f, new Map()).get(f)!
@@ -172,10 +176,10 @@ export function outOfSeason(days: MenuDay[], monthOf: (day: number) => number, t
   return out
 }
 
-/** Giorni interi (esclusi primo e ultimo) senza pane integrale né a pranzo né a cena. */
+/** Giorni interi (esclusi primo e ultimo) senza niente di integrale. */
 export function daysWithoutWholegrain(days: MenuDay[]): number[] {
-  const integrale = (id: string | null) => !!recipeById(id)?.name.toLowerCase().includes('integrale')
+  const integrale = (d: MenuDay) => SLOTS.some((s) => dishAt(d, s.key)?.flags.includes('CEREALI'))
   return days
-    .map((d, i) => (i > 0 && i < days.length - 1 && !integrale(d.prp) && !integrale(d.cep) ? i : -1))
+    .map((d, i) => (i > 0 && i < days.length - 1 && !integrale(d) ? i : -1))
     .filter((i) => i >= 0)
 }

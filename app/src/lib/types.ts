@@ -54,6 +54,8 @@ export interface Ingredient {
   note?: string
   /** 'materiale' = non alimentare; 'non_acquistare' = escluso dalla spesa (es. acqua) */
   tipo?: string
+  /** true = cereale integrale o in chicchi: conta per i «Cereali integrali» del voto */
+  integrale?: boolean
   /** true = va tenuto in frigo (carne e pesce freschi, latticini freschi, affettati, pasta fresca) */
   frigo?: boolean
   /** reparto della lista della spesa */

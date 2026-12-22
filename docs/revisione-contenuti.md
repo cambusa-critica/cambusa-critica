@@ -22,7 +22,7 @@ nella direzione opposta.
 | Verdura | 10 | > 11,5 / sett. | 2½-3 porzioni al giorno | ≥ 14 (2 al giorno) |
 | Legumi | 10 | > 2 / sett. | 2-4 / sett. | invariata |
 | Pesce | 5 | > 0,5 / sett. | 2-3 / sett. | ≥ 2 per il massimo, ≥ 1 metà punti |
-| Cereali integrali | 10 | > 6 / sett. | preferire gli integrali | invariata |
+| Cereali integrali | 10 | > 6 giorni / sett. | almeno metà delle porzioni, ogni giorno | dal 22/12/2026 solo integrali veri, pane compreso |
 | Carne rossa | 10 | < 2,1 / sett. | 1 / sett. | ≤ 1 il massimo, ≤ 2 metà punti |
 | Carne bianca | 5 | < 5 / sett. | 1-3 / sett. | ≤ 3 |
 | Dolci | 10 | < 2,5 / sett. | occasionali | invariata |
@@ -399,3 +399,15 @@ variante da secondo. Totale: 203 ricette.
 - Criteri: cereale 80 g (manuale ATS: 80-90 g L/C), legumi 90-100 g (CREA 7-10 anni: 90 g), tonno 40 g (CREA: porzione di
   pesce conservato 50 g, qui già aumentata dai coefficienti della route), poco o niente sale aggiunto. La verdura non
   c'è: il testo di ogni ricetta dice di aggiungere una verdura e un frutto, e il generatore a cena mette il contorno.
+
+## Cereali integrali (22/12/2026)
+
+Fino alla 4.0.2 il gruppo «Cereali integrali» comprendeva ogni cereale (pasta, riso, polenta, pizza…) e non il pane: quei 10
+punti li prendevano quasi tutti i menù.
+
+- CREA 2018 (p. 54): «quotidianamente almeno metà delle porzioni di cereali consumati sia del tipo integrale»; per i bambini
+  si alternano integrali e non. Farro, avena e orzo in chicchi contribuiscono alla quota.
+- Manuale ATS 2016: pane integrale almeno 4 giorni a settimana.
+- [x] Regola scelta: qualcosa di integrale ogni giorno (pane, pasta, avena, farro, orzo, bulgur).
+- [x] Pasta integrale a scelta, senza duplicare le ricette. Con il pane integrale a cena e la pasta sempre integrale le
+  porzioni integrali sono circa la metà.

@@ -94,8 +94,11 @@ export function repeatDish(days: MenuDay[], i: number, slot: string, mode: 'tutt
     if (j === i || d[slot] == null || isPackedLunch(d[slot])) return d
     if (mode === 'alterni' && Math.abs(j - i) % 2 === 1) return d
     const next: MenuDay = { ...d, [slot]: id }
-    if (days[i][vk] !== undefined) next[vk] = days[i][vk]
-    else delete next[vk]
+    // con la sua alternativa vegetariana e la scelta della pasta integrale
+    for (const k of [vk, `${slot}~int`]) {
+      if (days[i][k] !== undefined) next[k] = days[i][k]
+      else delete next[k]
+    }
     return next
   })
 }

@@ -14,8 +14,10 @@ const fmt = (iso: string) => new Date(`${iso}T12:00:00`).toLocaleDateString('it-
 const ATTIVITA = ['attività sedentaria', 'campo', 'route']
 
 /** Una spunta con il pulsante ⓘ, che spiega come la usa il generatore. */
-function Check({ label, checked, onChange, children }: {
+function Check({ label, checked, onChange, extra, children }: {
   label: string; checked: boolean; onChange: (v: boolean) => void; children: ReactNode
+  /** una scelta in più, sotto la spunta */
+  extra?: ReactNode
 }) {
   const [open, setOpen] = useState(false)
   return (
@@ -25,6 +27,7 @@ function Check({ label, checked, onChange, children }: {
         <button type="button" className="info-btn" aria-expanded={open} aria-label={`A cosa serve: ${label}`}
           title="A cosa serve" onClick={() => setOpen(!open)}><Icon name="info" size={18} /></button>
       </div>
+      {extra}
       {open && <p className="muted small check-note">{children}</p>}
     </div>
   )
@@ -72,7 +75,7 @@ export default function CreaMenu() {
     name: 'Il mio campo',
     group: { branca: 'eg', persone: 20, activity: 1 },
     start: todayISO(7), end: todayISO(13), days: 7,
-    ele: true, frigo: true, fresco: true, integrale: true, trapper: true,
+    ele: true, frigo: true, fresco: true, integrale: true, pasta: 'no', trapper: true,
     slots: DEFAULT_SLOTS,
   })
   const [error, setError] = useState('')
@@ -102,7 +105,7 @@ export default function CreaMenu() {
   const summaries = [
     [branca, `${g.persone} persone`, ...diete, ATTIVITA[g.activity]].join(' · '),
     n >= 1 ? `${o.name} · ${fmt(o.start)}–${fmt(o.end)} · ${n} ${n === 1 ? 'giorno' : 'giorni'}` : 'Date da controllare',
-    [o.ele ? 'forno' : 'senza forno', o.frigo && g.activity !== 2 ? 'frigo' : 'senza frigo', o.fresco && 'di stagione', o.integrale && 'pane integrale',
+    [o.ele ? 'forno' : 'senza forno', o.frigo && g.activity !== 2 ? 'frigo' : 'senza frigo', o.fresco && 'di stagione', o.integrale && 'pane integrale', o.pasta !== 'no' && 'pasta integrale',
       g.branca === 'eg' && o.trapper && 'pranzo trapper'].filter(Boolean).join(' · '),
     MEALS.map((m) => {
       const k = SLOTS.filter((s) => s.meal === m.id && o.slots[s.key]).length
@@ -172,8 +175,20 @@ export default function CreaMenu() {
               indicato. Se la togli propone anche gli altri, che però possono abbassare il voto del menù (fino a 5 punti).
             </Check>
             <Check label="Pane integrale a cena" checked={o.integrale} onChange={(integrale) => set({ integrale })}>
-              Con la spunta, il pane della cena è integrale; senza, è bianco come a pranzo. Il pane non conta nel voto, ma nel
-              menù ti segnaliamo i giorni senza pane integrale.
+              Con la spunta, il pane della cena è integrale; senza, è bianco come a pranzo. Conta nel voto: i 10 punti dei
+              cereali integrali si prendono con qualcosa di integrale ogni giorno, e il pane è il modo più semplice.
+            </Check>
+            <Check label="Pasta integrale" checked={o.pasta !== 'no'} onChange={(si) => set({ pasta: si ? 'sempre' : 'no' })}
+              extra={o.pasta !== 'no' && (
+                <select className="check-select" aria-label="In quali piatti la pasta è integrale" value={o.pasta}
+                  onChange={(e) => set({ pasta: e.target.value as MenuOptions['pasta'] })}>
+                  <option value="sempre">in tutti i piatti di pasta</option>
+                  <option value="alterni">in un piatto sì e uno no</option>
+                </select>
+              )}>
+              Con la spunta, i piatti di pasta si fanno con la pasta integrale, anche nella lista della spesa. Le linee guida
+              CREA consigliano che almeno metà dei cereali sia integrale: con il pane integrale a cena e la pasta sempre
+              integrale ci si arriva. Per i più piccoli va bene alternare. Nel menù puoi cambiare idea piatto per piatto.
             </Check>
             {o.group.branca === 'eg' && (
               <Check label="Pranzo trapper il 5° giorno" checked={o.trapper} onChange={(trapper) => set({ trapper })}>

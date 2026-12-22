@@ -73,6 +73,12 @@ def main():
         # frigo: true = va tenuto in frigo; false = al fresco in dispensa resiste (stagionati, uova, latte a lunga conservazione)
         if i.get("sezione") in ("Frigo", "Carne-Pesce") and not isinstance(i.get("frigo"), bool):
             errors.append(f"ingrediente '{i['name']}': indica se va tenuto in frigo (campo frigo: true o false)")
+    # gruppo CEREALI = cereali integrali: ce l'hanno le ricette con almeno 20 g a testa di un ingrediente integrale
+    for r in recipes:
+        whole = any(i["unit"] == "gr" and i["dose"] >= 20 and by_name.get(i["name"].lower(), {}).get("integrale")
+                    for i in r["ingredients"])
+        if whole != ("CEREALI" in r["flags"]):
+            errors.append(f"ricetta '{r['name']}': il gruppo CEREALI {'manca' if whole else 'va tolto'} (vale solo per gli integrali)")
     for r in recipes:
         if r.get("solo_route") and r["route"] != 1:
             errors.append(f"ricetta '{r['name']}': solo_route ma non adatta alla route")

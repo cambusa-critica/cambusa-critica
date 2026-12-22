@@ -1,7 +1,8 @@
 import { INGREDIENTS } from './data'
 import { vegAlternative, type VegFilter } from './dieta'
 import { totalDose, UNIT_ITEMS } from './dosi'
-import { recipeById, SLOTS, type MenuDay } from './menu'
+import { dishAt } from './integrale'
+import { SLOTS, type MenuDay } from './menu'
 import type { Group, Recipe } from './types'
 
 export const SECTIONS = ['Fresco', 'Frigo', 'Carne-Pesce', 'Secco', 'Conserve', 'Condimenti', 'Pane', 'Altro'] as const
@@ -61,9 +62,9 @@ export function shoppingList(days: MenuDay[], g: Group, dayIndex?: number, vegOk
   for (const i of indexes) {
     const day = days[i]
     for (const slot of SLOTS) {
-      const r = recipeById(day?.[slot.key])
+      const r = dishAt(day, slot.key)
       if (!r) continue
-      const alt = veg > 0 ? vegAlternative(days, i, slot.key, vegOk) : undefined
+      const alt = veg > 0 ? dishAt(day, slot.key, vegAlternative(days, i, slot.key, vegOk) ?? null) : undefined
       if (alt && people > 0) {
         if (people > veg) addRecipe(r, (people - veg) / people)
         addRecipe(alt, veg / people)
