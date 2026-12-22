@@ -75,7 +75,7 @@ export default function CreaMenu() {
     name: 'Il mio campo',
     group: { branca: 'eg', persone: 20, activity: 1 },
     start: todayISO(7), end: todayISO(13), days: 7,
-    ele: true, frigo: true, fresco: true, integrale: true, pasta: 'no', trapper: true,
+    ele: true, frigo: true, fresco: true, integrale: true, pane: 'cena', pasta: 'no', trapper: true,
     slots: DEFAULT_SLOTS,
   })
   const [error, setError] = useState('')
@@ -164,7 +164,7 @@ export default function CreaMenu() {
             {o.group.activity === 2 ? (
               <p className="muted small">In route i piatti con ingredienti da frigo sono già esclusi.</p>
             ) : (
-              <Check label="C'è il frigo" checked={o.frigo} onChange={(frigo) => set({ frigo })}>
+              <Check label="In cucina c'è il frigo" checked={o.frigo} onChange={(frigo) => set({ frigo })}>
                 Se togli la spunta, il menù non propone i piatti ❄️, cioè con ingredienti da tenere in frigo: carne e
                 pesce freschi, mozzarella, ricotta, yogurt, affettati, pasta fresca. <strong>Non hai il frigo ma puoi
                 comprare questi prodotti giorno per giorno?</strong> Lascia pure la spunta.
@@ -174,8 +174,15 @@ export default function CreaMenu() {
               Con la spunta, il menù propone solo i piatti di stagione nel mese del campo, in base alle date che hai
               indicato. Se la togli propone anche gli altri, che però possono abbassare il voto del menù (fino a 5 punti).
             </Check>
-            <Check label="Pane integrale a cena" checked={o.integrale} onChange={(integrale) => set({ integrale })}>
-              Con la spunta, il pane della cena è integrale; senza, è bianco come a pranzo. Conta nel voto: i 10 punti dei
+            <Check label="Pane integrale" checked={o.integrale} onChange={(integrale) => set({ integrale })}
+              extra={o.integrale && (
+                <select className="check-select" aria-label="Quando il pane è integrale" value={o.pane ?? 'cena'}
+                  onChange={(e) => set({ pane: e.target.value as MenuOptions['pane'] })}>
+                  <option value="cena">solo a cena</option>
+                  <option value="sempre">sempre, a pranzo e a cena</option>
+                </select>
+              )}>
+              Con la spunta, il pane è integrale solo a cena o anche a pranzo; senza, è sempre bianco. Conta nel voto: i 10 punti dei
               cereali integrali si prendono con qualcosa di integrale ogni giorno, e il pane è il modo più semplice.
             </Check>
             <Check label="Pasta integrale" checked={o.pasta !== 'no'} onChange={(si) => set({ pasta: si ? 'sempre' : 'no' })}

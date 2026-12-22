@@ -15,8 +15,10 @@ export interface MenuOptions {
   frigo: boolean
   /** solo frutta e verdura di stagione */
   fresco: boolean
-  /** pane integrale a cena */
+  /** pane integrale (a cena, o sempre: vedi `pane`) */
   integrale: boolean
+  /** con `integrale`: solo a cena (predefinito, come fino alla 4.0.2) o anche a pranzo */
+  pane?: 'cena' | 'sempre'
   /** pasta integrale (dopo la 4.0.2); nei singoli piatti è la chiave `~int` del giorno, vedi integrale.ts */
   pasta?: PastaMode
   /** solo E/G: pranzo trapper il 5° giorno */
@@ -147,7 +149,7 @@ export function generateDay(o: MenuOptions, i: number, previous: MenuDay[], rand
         if (s.key === 'pr1') r = first ? SACCO : o.frigo ? TRAPPER : TRAPPER_SENZA_FRIGO
         else if (s.key === 'prf') r = pick('frutta', today)
       } else if (s.category === 'pane') {
-        r = s.key === 'cep' && o.integrale ? PANE_INTEGRALE : PANE_BIANCO
+        r = o.integrale && (s.key === 'cep' || o.pane === 'sempre') ? PANE_INTEGRALE : PANE_BIANCO
       } else {
         r = pick(s.category, today)
       }

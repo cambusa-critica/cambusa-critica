@@ -551,7 +551,7 @@
   "stagione": "Giugno-Settembre",
   "mese_min": 6,
   "mese_max": 9,
-  "descrizione": "Menù del campo estivo per branca LC, realizzato e sperimentato al campo dal gruppo scout Cologno Monzese I e premiato al Concorso Cambusa Critica App 2016. Il punteggio è calcolato con le linee guida di oggi (CREA 2018), più severe di quelle in uso al tempo del concorso.",
+  "descrizione": "Menù del campo estivo per branca LC, realizzato e sperimentato al campo dal gruppo scout Cologno Monzese I e premiato al Concorso Cambusa Critica App 2016. Il punteggio è calcolato con le linee guida di oggi (CREA 2018), più severe di quelle in uso al tempo del concorso. Rispetto all'originale, parte del pane è integrale.",
   "activity": 1,
   "ele": 0,
   "fresco": 0,
@@ -571,7 +571,7 @@
     "cec": "Pasta ai 3 formaggi",
     "ce3": "Lattuga e carote julienne",
     "cef": "Pesca",
-    "cep": "Pane bianco fatto in casa"
+    "cep": "Pane integrale fatto in casa"
    },
    {
     "br": "Latte/tè con biscotti",
@@ -635,7 +635,7 @@
     "cec": "Pasta al ragù bianco",
     "ce3": "Lattuga e pomodori",
     "cef": "Prugne",
-    "cep": "Pane bianco fatto in casa"
+    "cep": "Pane integrale fatto in casa"
    },
    {
     "br": "Yogurt/tè e biscotti",
@@ -644,7 +644,7 @@
     "prc": "NIENTE",
     "pr3": "Spaghetti di carote",
     "prf": "Melone",
-    "prp": "Pane bianco fatto in casa",
+    "prp": "Pane integrale fatto in casa",
     "sn": "Succo e pop-corn",
     "ce1": "Passato di verdure",
     "ce2": "Mozzarella",
@@ -660,7 +660,7 @@
     "prc": "NIENTE",
     "pr3": "Peperoni trifolati",
     "prf": "Anguria",
-    "prp": "Pane bianco fatto in casa",
+    "prp": "Pane integrale fatto in casa",
     "sn": "Spremuta e tarallini",
     "ce1": "NIENTE",
     "ce2": "NIENTE",
@@ -695,7 +695,7 @@
   "stagione": "Agosto",
   "mese_min": 8,
   "mese_max": 8,
-  "descrizione": "Menù del campo estivo per branca LC, realizzato e sperimentato al campo dal gruppo scout Segrate-S.Bovio I e premiato al Concorso Cambusa Critica App 2016. Il punteggio è calcolato con le linee guida di oggi (CREA 2018), più severe di quelle in uso al tempo del concorso.",
+  "descrizione": "Menù del campo estivo per branca LC, realizzato e sperimentato al campo dal gruppo scout Segrate-S.Bovio I e premiato al Concorso Cambusa Critica App 2016. Il punteggio è calcolato con le linee guida di oggi (CREA 2018), più severe di quelle in uso al tempo del concorso. Rispetto all'originale, parte del pane è integrale.",
   "activity": 1,
   "ele": 0,
   "fresco": 0,
@@ -740,7 +740,7 @@
     "prc": "NIENTE",
     "pr3": "Fagiolini ripassati",
     "prf": "Prugne",
-    "prp": "Pane bianco fatto in casa",
+    "prp": "Pane integrale fatto in casa",
     "sn": "Melone",
     "ce1": "NIENTE",
     "ce2": "NIENTE",

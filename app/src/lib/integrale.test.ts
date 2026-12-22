@@ -48,6 +48,21 @@ describe('pasta integrale', () => {
   })
 })
 
+describe('pane integrale', () => {
+  const pani = (o: Partial<MenuOptions>) => {
+    const days = generateMenu({ ...opts, ...o }, 4)
+    const of = (k: string) => [...new Set(days.map((d) => d[k]).filter(Boolean))]
+    return [of('prp'), of('cep')]
+  }
+  const B = ['pane--pane-bianco'], I = ['pane--pane-integrale']
+  it('mai, solo a cena (anche per i menù che non lo indicano), sempre', () => {
+    expect(pani({ integrale: false, pane: 'sempre' })).toEqual([B, B])
+    expect(pani({ integrale: true })).toEqual([B, I])
+    expect(pani({ integrale: true, pane: 'cena' })).toEqual([B, I])
+    expect(pani({ integrale: true, pane: 'sempre' })).toEqual([I, I])
+  })
+})
+
 describe('cereali integrali nel voto: qualcosa di integrale ogni giorno', () => {
   const cer = (days: MenuDay[]) => evaluate(days)!.criteria.find((c) => c.flag === 'CEREALI')!
   const menu = (d: MenuDay) => Array.from({ length: 7 }, (_, i) => (i === 6 ? { pr1: pasta } : { pr1: pasta, ...d }))

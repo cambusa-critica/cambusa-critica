@@ -73,6 +73,7 @@ function cleanOpts(raw: unknown, days: number): MenuOptions {
     frigo: bool(o.frigo, true), // i menù fino alla 4.0.1 non lo indicavano
     fresco: bool(o.fresco, true),
     integrale: bool(o.integrale, false),
+    ...('pane' in o && { pane: o.pane === 'sempre' ? 'sempre' as const : 'cena' as const }),
     ...('pasta' in o && { pasta: o.pasta === 'alterni' || o.pasta === 'sempre' ? o.pasta : 'no' as const }),
     trapper: bool(o.trapper, false),
     slots,
