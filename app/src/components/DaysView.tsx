@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useStored } from '../lib/useStored'
+import DayChips from './DayChips'
 
 /**
  * Navigazione tra i giorni di un menù: una striscia di giorni che resta in alto mentre si scorre, e la
@@ -28,7 +29,6 @@ export default function DaysView({ id, count, short, today, marked, jump, render
   // un giorno alla volta: si cambia giorno anche scorrendo col dito verso destra o sinistra
   const touch = useRef<{ x: number; y: number } | null>(null)
   const [dir, setDir] = useState<'' | 'next' | 'prev'>('')
-  const chips = useRef<HTMLDivElement>(null)
   const single = mode === 'giorno' && count > 1
   const current = single ? Math.min(sel, count - 1) : active
 
@@ -69,16 +69,6 @@ export default function DaysView({ id, count, short, today, marked, jump, render
     return () => window.removeEventListener('scroll', onScroll)
   }, [single, count])
 
-  // tiene visibile nella striscia il giorno corrente
-  useEffect(() => {
-    const box = chips.current
-    const chip = box?.children[current] as HTMLElement | undefined
-    if (!box || !chip) return
-    if (chip.offsetLeft < box.scrollLeft) box.scrollLeft = chip.offsetLeft - 8
-    else if (chip.offsetLeft + chip.offsetWidth > box.scrollLeft + box.clientWidth)
-      box.scrollLeft = chip.offsetLeft + chip.offsetWidth - box.clientWidth + 8
-  }, [current])
-
   const goTo = (i: number) => {
     if (single) {
       setDir(i > current ? 'next' : i < current ? 'prev' : '')
@@ -102,15 +92,7 @@ export default function DaysView({ id, count, short, today, marked, jump, render
   return (
     <>
       <div className="day-strip no-print" ref={strip}>
-        <div className="day-chips" ref={chips} role="tablist" aria-label="Giorni del menù">
-          {Array.from({ length: count }, (_, i) => (
-            <button key={i} role="tab" aria-selected={i === current}
-              className={`day-chip${i === current ? ' on' : ''}${i === today ? ' today' : ''}${marked?.includes(i) ? ' marked' : ''}`}
-              title={i === today ? 'Oggi' : undefined} onClick={() => goTo(i)}>
-              {short(i)}
-            </button>
-          ))}
-        </div>
+        <DayChips count={count} current={current} short={short} today={today} marked={marked} label="Giorni del menù" onSelect={goTo} />
         <div className="view-toggle" role="group" aria-label="Come vedere i giorni">
           <button className={single ? '' : 'on'} aria-pressed={!single} onClick={() => setMode('tutti')}>Tutti</button>
           <button className={single ? 'on' : ''} aria-pressed={single} onClick={() => setMode('giorno')}>Un giorno</button>

@@ -1,4 +1,4 @@
-import { useMemo, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, type ReactNode } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { ingredientOf } from '../lib/data'
 import type { VegFilter } from '../lib/dieta'
@@ -8,6 +8,7 @@ import { dayLists, importOldChecks, itemStatus, needsOf, toggleItem, type Taken 
 import { formatKg } from '../lib/nutrizione'
 import type { Group } from '../lib/types'
 import { hasStored, readStored, useStored } from '../lib/useStored'
+import DayChips from './DayChips'
 import Icon from './Icon'
 import ShoppingList from './ShoppingList'
 import ShareMenu from './ShareMenu'
@@ -16,7 +17,7 @@ import { menuText, shoppingText } from '../lib/condividi'
 type Tab = 'menu' | 'spesa' | 'giorno'
 
 /** Schede Menù / Spesa totale / Spesa del giorno, con la scheda scelta nell'indirizzo (?vista=…). */
-export default function MenuTabs({ title, days, group, storageKey, dayLabel, vegOk, printTo, shareFile, children }: {
+export default function MenuTabs({ title, days, group, storageKey, dayLabel, dayShort, today, vegOk, printTo, shareFile, children }: {
   /** condivide il file del menù salvato (Esporta), offerto nel menù "Condividi" della scheda Menù */
   shareFile?: () => void
   /** pagina di stampa (menù, spesa totale e di ogni giorno) */
@@ -28,6 +29,10 @@ export default function MenuTabs({ title, days, group, storageKey, dayLabel, veg
   /** prefisso per salvare le spunte della spesa */
   storageKey: string
   dayLabel: (i: number) => string
+  /** etichetta breve per la striscia dei giorni, come nella scheda Menù */
+  dayShort: (i: number) => string
+  /** indice del giorno di oggi, se il campo è in corso */
+  today?: number
   /** criterio per le alternative vegetariane, lo stesso usato per mostrarle */
   vegOk?: VegFilter
   /** contenuto della scheda Menù */
@@ -64,6 +69,16 @@ export default function MenuTabs({ title, days, group, storageKey, dayLabel, veg
   const [hideScarti, setHideScarti] = useStored<boolean>('nota-scarti-nascosta', false)
   const nDays = tab === 'giorno' ? 1 : days.length
 
+  // cambiando giorno a metà lista si riparte dall'inizio di quella nuova
+  const strip = useRef<HTMLDivElement>(null)
+  const panel = useRef<HTMLElement>(null)
+  useEffect(() => {
+    if (tab !== 'giorno' || !strip.current || !panel.current) return
+    const top = strip.current.getBoundingClientRect().bottom + 8
+    const y = panel.current.getBoundingClientRect().top
+    if (y < top - 12) window.scrollBy({ top: y - top })
+  }, [day]) // eslint-disable-line react-hooks/exhaustive-deps
+
   return (
     <>
       <div className="tabs no-print" role="tablist">
@@ -86,18 +101,19 @@ export default function MenuTabs({ title, days, group, storageKey, dayLabel, veg
 
       {tab === 'menu' && children}
 
+      {tab === 'giorno' && days.length > 1 && (
+        <div className="day-strip no-print" ref={strip}>
+          <DayChips count={days.length} current={day} short={dayShort} today={today} label="Giorno della spesa" onSelect={(i) => go('giorno', i)} />
+        </div>
+      )}
+
       {tab !== 'menu' && (
-        <section className="panel">
+        <section className="panel" ref={panel}>
           <div className="spesa-head">
             <h2>
               {tab === 'spesa' ? `Spesa per ${days.length} giorni` : `Spesa: ${dayLabel(day)}`}
               {' '}· {people} {people === 1 ? 'persona' : 'persone'}
             </h2>
-            {tab === 'giorno' && (
-              <select className="no-print" value={day} onChange={(e) => go('giorno', Number(e.target.value))} aria-label="Giorno">
-                {days.map((_, i) => <option key={i} value={i}>{dayLabel(i)}</option>)}
-              </select>
-            )}
           </div>
           {people > 0 && (group.vegetariani || group.celiaci) ? (
             <p className="muted diet-note">

@@ -124,8 +124,7 @@ try {
   // spunte della spesa: separate tra un giorno e l'altro, collegate alla spesa totale
   where = `${models[0]} [spunte]`; await visit(models[0], 350)
   const spunte = `document.querySelectorAll('.spesa input[type=checkbox]:checked').length`
-  const giorno = (d) => ev(`(() => { const s = document.querySelector('.spesa-head select');
-    Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value').set.call(s, '${d}'); s.dispatchEvent(new Event('change', { bubbles: true })) })()`)
+  const giorno = (d) => ev(`document.querySelectorAll('.day-strip .day-chip')[${d}].click()`)
   await click('Spesa del giorno', 'button[role=tab]'); await sleep(150); await giorno(1); await sleep(150)
   await ev(`document.querySelector('.spesa input[type=checkbox]').click()`); await sleep(100)
   if (await ev(spunte) !== 1) errors.push(`${where}: la spunta non resta`)

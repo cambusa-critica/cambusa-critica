@@ -87,6 +87,7 @@ La 4.0.2 è stata caricata solo nel test interno: in produzione va la 4.0.3.
 - «Condividi» e «Stampa» con icona e forma diversa dalle schede Menù / Spesa (classe `.tab.azione`).
 - Regola grafica in tutta l'app: i pulsanti che **fanno qualcosa** sono rettangoli arrotondati, quasi tutti con icona (`.mini`,
   `.primary`, `.tab.azione`); schede, giorni e filtri, che **scelgono cosa vedere**, sono a pillola (`.tab`, `.chip`, `.day-chip`).
+- Spesa del giorno: il giorno si sceglie con la stessa striscia della scheda Menù (`DayChips.tsx`), non più con la tendina.
 - «Proponi una ricetta»: sistemate le caselle «Serve il forno» e «Adatta alla route», che erano fuori posto.
 
 ### Novità della 4.0.2 (22/12/2026)
