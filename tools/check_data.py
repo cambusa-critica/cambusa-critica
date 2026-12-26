@@ -13,6 +13,9 @@ DATA = Path(__file__).resolve().parent.parent / "data"
 ALLERGENS = {"glutine", "crostacei", "uova", "pesce", "arachidi", "soia", "latte", "frutta_guscio",
              "sedano", "senape", "sesamo", "solfiti", "lupini", "molluschi"}
 SECTIONS = {"Fresco", "Frigo", "Carne-Pesce", "Secco", "Conserve", "Condimenti", "Pane", "Altro"}
+# gruppo alimentare degli ingredienti: serve a ricavare i gruppi delle ricette personali (app/src/lib/personali.ts)
+GROUPS = {"FRUTTA", "VERDURA", "LEGUMI", "PESCE", "CARNEROSSA", "CARNEBIANCA", "AFFETTATO", "UOVA", "FORMAGGIO", "PATATE", "DESSERT"}
+MEAT_FISH = {"PESCE", "CARNEROSSA", "CARNEBIANCA", "AFFETTATO"}
 
 
 def slug(s):
@@ -73,6 +76,23 @@ def main():
         # frigo: true = va tenuto in frigo; false = al fresco in dispensa resiste (stagionati, uova, latte a lunga conservazione)
         if i.get("sezione") in ("Frigo", "Carne-Pesce") and not isinstance(i.get("frigo"), bool):
             errors.append(f"ingrediente '{i['name']}': indica se va tenuto in frigo (campo frigo: true o false)")
+    # ingredienti completi (hanno il prezzo): sono quelli che si possono scegliere nelle ricette personali, quindi devono
+    # avere tutti i dati. Gli altri (residui della 3.1) restano in archivio ma non si possono scegliere.
+    for i in ingredients:
+        if i.get("tipo") or "prezzo" not in i:
+            continue
+        name, group = i["name"], i.get("gruppo")
+        if not i.get("fonte"):
+            errors.append(f"ingrediente '{name}': manca la fonte delle kcal")
+        if i.get("sezione") == "Altro":
+            errors.append(f"ingrediente '{name}': manca il reparto della spesa")
+        if group is not None and group not in GROUPS:
+            errors.append(f"ingrediente '{name}': gruppo sconosciuto '{group}'")
+        if (group in MEAT_FISH) != (i.get("vegetariano") is False):
+            errors.append(f"ingrediente '{name}': gruppo ({group}) e campo vegetariano non vanno d'accordo")
+        for g, allergen in (("PESCE", "pesce"), ("FORMAGGIO", "latte"), ("UOVA", "uova")):
+            if group == g and allergen not in i.get("allergeni", []):
+                errors.append(f"ingrediente '{name}': gruppo {g} ma manca l'allergene {allergen}")
     # gruppo CEREALI = cereali integrali: ce l'hanno le ricette con almeno 20 g a testa di un ingrediente integrale
     for r in recipes:
         whole = any(i["unit"] == "gr" and i["dose"] >= 20 and by_name.get(i["name"].lower(), {}).get("integrale")
