@@ -3,6 +3,7 @@ import { normalizeGroup } from './dosi'
 import { RECIPES, slug } from './data'
 import { DEFAULT_SLOTS, dayDate, eligible, type MenuOptions } from './genera'
 import { freezeVeg, vegAutoKey, vegKey } from './dieta'
+import { mergePersonals, personalById, type Personal } from './personali'
 import type { Branca, Group } from './types'
 import { PASTA_SLOTS, wholeKey } from './integrale'
 import { RECIPE_ALIASES, recipeById, SLOTS, type MenuDay } from './menu'
@@ -213,7 +214,7 @@ const FORMAT = 'cambusa-critica/menu'
 /** Durata massima di un menù importato (in app si creano campi fino a 30 giorni). */
 const MAX_DAYS = 60
 
-interface ExportedDish { category: string; name: string }
+interface ExportedDish { category: string; name: string; /** id di una ricetta personale, che è in `ricette` */ mia?: string }
 interface ExportFile {
   format: typeof FORMAT
   version: 1
@@ -221,21 +222,29 @@ interface ExportFile {
   opts: MenuOptions
   /** per ogni giorno, i piatti per nome: così il file resta leggibile anche se gli id cambiano */
   days: Record<string, ExportedDish | 'si' | null>[]
+  /** le ricette personali usate nel menù (dalla 4.1.0); le versioni precedenti le ignorano e segnalano quei piatti come mancanti */
+  ricette?: Personal[]
 }
 
 export function exportMenu(m: SavedMenu): string {
+  const mine = [...new Set(m.days.flatMap((d) => DAY_KEYS.map((k) => d[k])))]
+    .map((id) => personalById(id ?? undefined)).filter((p): p is Personal => p !== undefined)
+    .map(({ eliminata: _, ...p }) => p)
   const file: ExportFile = {
     format: FORMAT, version: 1, name: m.name, opts: m.opts,
     days: m.days.map((d) => Object.fromEntries([...DAY_KEYS, ...WHOLE_KEYS].filter((k) => k in d).map((k) => {
       if (WHOLE_KEYS.includes(k)) return [k, d[k] === 'si' ? 'si' : null]
       const r = recipeById(d[k])
-      return [k, r ? { category: r.category, name: r.name } : null]
+      return [k, r ? { category: r.category, name: r.name, ...(r.mia && { mia: r.id }) } : null]
     }))),
+    ...(mine.length > 0 && { ricette: mine }),
   }
   return JSON.stringify(file, null, 1)
 }
 
-export interface ImportResult { menu: Omit<SavedMenu, 'id' | 'created' | 'updated'>; missing: string[] }
+export interface ImportResult { menu: Omit<SavedMenu, 'id' | 'created' | 'updated'>; missing: string[]
+  /** ricette personali arrivate con il menù: vanno salvate prima del menù (addPersonals) */
+  ricette: Personal[] }
 
 /** Legge un file esportato. Lancia un errore con un messaggio leggibile se il file non è valido. */
 export function importMenu(text: string): ImportResult {
@@ -248,12 +257,15 @@ export function importMenu(text: string): ImportResult {
   if (f.days.length < 1 || f.days.length > MAX_DAYS) throw new Error(`Il menù deve durare da 1 a ${MAX_DAYS} giorni.`)
   const byName = new Map(RECIPES.map((r) => [`${r.category}|${r.name.toLowerCase()}`, r]))
   const missing: string[] = []
+  const { add, ids } = mergePersonals(f.ricette)
   const days: MenuDay[] = f.days.map((raw) => {
     const d = isObj(raw) ? raw as Record<string, unknown> : {}
     const whole = WHOLE_KEYS.filter((k) => d[k] === 'si').map((k) => [k, 'si'])
     return Object.fromEntries([...whole, ...DAY_KEYS.filter((k) => k in d || !k.includes('~')).map((k) => {
     const dish = d[k]
     if (!isObj(dish) || typeof dish.name !== 'string' || typeof dish.category !== 'string') return [k, null]
+    const mia = typeof dish.mia === 'string' ? ids.get(dish.mia) : undefined
+    if (mia) return [k, mia]
     // per nome; se la ricetta è stata rinominata, tramite il suo vecchio id
     const r = byName.get(`${dish.category}|${dish.name.toLowerCase()}`) ?? recipeById(`${dish.category}--${slug(dish.name)}`)
     if (!r) missing.push(dish.name)
@@ -261,7 +273,7 @@ export function importMenu(text: string): ImportResult {
   })])
   })
   const opts = cleanOpts(f.opts, days.length)
-  return { menu: { name: str(f.name, '').trim() || 'Menù importato', opts, days }, missing: [...new Set(missing)] }
+  return { menu: { name: str(f.name, '').trim() || 'Menù importato', opts, days }, missing: [...new Set(missing)], ricette: add }
 }
 
 export function fileName(m: Pick<SavedMenu, 'name'>): string {

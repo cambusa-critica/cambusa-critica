@@ -1,9 +1,10 @@
-import { CATEGORIES, MONTHS } from './data'
+import { CATEGORIES, MONTHS, UNITS } from './data'
+import { toDraft, toRecipe, type Personal } from './personali'
 import { FOOD_GROUPS } from './valuta'
 import type { Category } from './types'
 
 export const CONTACT = 'cambusecritiche.ricette@gmail.com'
-export const UNITS = ['gr', 'ml', 'unità', 'spicchio', 'bustina', 'qb'] as const
+export { UNITS }
 
 export interface Proposal {
   name: string
@@ -26,6 +27,18 @@ export const emptyProposal = (): Proposal => ({
   name: '', category: 'primo', servings: 4, ingredients: [{ name: '', dose: '', unit: 'gr' }],
   recipe: '', time_min: '', oven: false, route: false, months: MONTHS.map((_, i) => i + 1), flags: [], author: '', notes: '',
 })
+
+/** Il modulo già compilato con una ricetta personale: gruppi e stagione sono quelli ricavati dagli ingredienti. */
+export function fromPersonal(p: Personal, branca: string): Proposal {
+  const d = toDraft(p), r = toRecipe(p)
+  const extra = p.ingredients.filter((i) => i.fuoriLista).map((i) => i.name)
+  return {
+    ...emptyProposal(), name: p.name, category: p.category, servings: p.servings,
+    ingredients: d.ingredients.map(({ name, dose, unit }) => ({ name, dose, unit })),
+    recipe: p.recipe, time_min: d.time_min, oven: p.oven, route: p.route, months: r.months_fresh, flags: r.flags,
+    notes: `Dosi scritte per ${p.servings} ${branca} al campo.${extra.length > 0 ? ` Ingredienti fuori elenco: ${extra.join(', ')}.` : ''}`,
+  }
+}
 
 const num = (s: string) => Number(s.replace(',', '.'))
 

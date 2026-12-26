@@ -2,6 +2,7 @@ import aliasJson from '@data/alias-ricette.json'
 import slotsJson from '@data/meal_slots.json'
 import templatesJson from '@data/menu_templates.json'
 import { RECIPES, slug } from './data'
+import { personalRecipe } from './personali'
 import type { Activity, Branca, Category, Recipe } from './types'
 
 export type Meal = 'colazione' | 'pranzo' | 'merenda' | 'cena'
@@ -50,7 +51,7 @@ const byId = new Map(RECIPES.map((r) => [r.id, r]))
 export const RECIPE_ALIASES: Record<string, string> = aliasJson
 
 export function recipeById(id: string | null | undefined): Recipe | undefined {
-  return id ? byId.get(id) ?? byId.get(RECIPE_ALIASES[id]) : undefined
+  return id ? byId.get(id) ?? byId.get(RECIPE_ALIASES[id]) ?? personalRecipe(id) : undefined
 }
 
 export const TEMPLATES: MenuTemplate[] = (templatesJson as RawTemplate[]).map((t) => ({
@@ -79,7 +80,7 @@ export const BRANCA_LABEL: Record<Branca, string> = {
 /** I pranzi al sacco e trapper: non si sostituiscono quando si ripete un piatto. */
 const isPackedLunch = (id: string | null | undefined) => {
   const r = recipeById(id)
-  return !!r && r.category === 'primo' && r.name.startsWith('Pranzo ')
+  return !!r && !r.mia && r.category === 'primo' && r.name.startsWith('Pranzo ')
 }
 
 /**

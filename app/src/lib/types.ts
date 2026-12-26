@@ -7,6 +7,8 @@ export interface RecipeIngredient {
   /** dose per una persona (bambino/a di riferimento, vedi dosi.ts) */
   dose: number
   unit: string
+  /** solo nelle ricette personali: scritto a mano, non è nell'elenco degli ingredienti. Va solo nella spesa. */
+  fuoriLista?: { reparto: string; /** null = chi l'ha scritto non lo sa */ carnePesce: boolean | null }
 }
 
 export interface Recipe {
@@ -31,6 +33,10 @@ export interface Recipe {
   alternativa_veg?: string
   /** come cucinarla fuori stagione (es. con verdure surgelate o di stagione al posto di quelle indicate) */
   nota_stagione?: string
+  /** ricetta scritta dall'utente (vedi personali.ts): non è in RECIPES e il generatore non la vede */
+  mia?: true
+  /** ricetta personale eliminata, ma tenuta perché un menù la usa ancora */
+  eliminata?: true
 }
 
 export interface Ingredient {
@@ -56,6 +62,10 @@ export interface Ingredient {
   tipo?: string
   /** true = cereale integrale o in chicchi: conta per i «Cereali integrali» del voto */
   integrale?: boolean
+  /** gruppo alimentare (gli stessi di `flags` delle ricette): serve a ricavare i gruppi delle ricette personali */
+  gruppo?: string
+  /** true = legume secco: cotto pesa circa 2,5 volte tanto */
+  secco?: boolean
   /** true = va tenuto in frigo (carne e pesce freschi, latticini freschi, affettati, pasta fresca) */
   frigo?: boolean
   /** reparto della lista della spesa */

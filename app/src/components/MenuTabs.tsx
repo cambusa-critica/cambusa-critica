@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useRef, type ReactNode } from 'react'
 import { Link, useSearchParams } from 'react-router'
-import { ingredientOf } from '../lib/data'
-import type { VegFilter } from '../lib/dieta'
+import { needsLabel, type VegFilter } from '../lib/dieta'
 import type { MenuDay } from '../lib/menu'
 import { euro, itemKg, shoppingList, totalCost } from '../lib/spesa'
 import { dayLists, importOldChecks, itemStatus, needsOf, toggleItem, type Taken } from '../lib/spunte'
@@ -60,7 +59,7 @@ export default function MenuTabs({ title, days, group, storageKey, dayLabel, day
   )
   const onlyDay = tab === 'giorno' ? day : undefined
   const status = Object.fromEntries(items.map((x) => [x.key, itemStatus(needs[x.key], taken[x.key], onlyDay)]))
-  const label = items.filter((x) => ingredientOf(x.name)?.etichetta).map((x) => x.name.toLowerCase())
+  const label = items.filter((x) => needsLabel(x.name)).map((x) => x.name.toLowerCase())
   const people = group.persone
   const [prices, setPrices] = useStored<Record<string, number>>('prezzi', {})
   const [editPrices, setEditPrices] = useStored<boolean>('modifica-prezzi', false)

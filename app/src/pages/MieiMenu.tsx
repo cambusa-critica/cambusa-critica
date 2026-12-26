@@ -4,6 +4,7 @@ import { dayDate } from '../lib/genera'
 import { editKey, importMenu, newId, shareOrDownload } from '../lib/mioMenu'
 import { isNative } from '../lib/native'
 import { isIosBrowser } from '../lib/installa'
+import { addPersonals } from '../lib/personali'
 import { useMenus } from '../lib/useMenus'
 import { evaluate } from '../lib/valuta'
 import BrancaIcon from '../components/BrancaIcon'
@@ -19,7 +20,8 @@ export default function MieiMenu() {
 
   const importa = async (file: File) => {
     try {
-      const { menu, missing } = importMenu(await file.text())
+      const { menu, missing, ricette } = importMenu(await file.text())
+      addPersonals(ricette)
       const now = new Date().toISOString()
       const id = newId()
       setList((all) => [{ ...menu, id, created: now, updated: now }, ...all])

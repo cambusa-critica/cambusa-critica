@@ -14,17 +14,33 @@ export function recipeAllergens(r: Recipe): string[] {
   return Object.keys(ALLERGENS).filter((a) => found.has(a))
 }
 
-/** Prodotti confezionati della ricetta di cui controllare l'etichetta (es. il brodo può contenere glutine). */
+/**
+ * Va letta l'etichetta: prodotti confezionati che secondo la marca possono contenere glutine o altri allergeni (es. il
+ * brodo) e le aggiunte alla spesa delle ricette personali, di cui l'app non conosce gli allergeni.
+ */
+export function needsLabel(name: string): boolean {
+  const i = ingredientOf(name)
+  return !i || !!i.etichetta
+}
+
+/** Gli ingredienti della ricetta di cui controllare l'etichetta. */
 export function labelIngredients(r: Recipe): string[] {
-  return r.ingredients.filter((i) => ingredientOf(i.name)?.etichetta).map((i) => i.name.toLowerCase())
+  return r.ingredients.filter((i) => needsLabel(i.name)).map((i) => i.name.toLowerCase())
 }
 
+/** Le aggiunte alla spesa di una ricetta personale: allergeni non controllati. */
+export function uncheckedIngredients(r: Recipe): string[] {
+  return r.ingredients.filter((i) => i.fuoriLista).map((i) => i.name)
+}
+
+/** Un'aggiunta alla spesa è vegetariana solo se chi l'ha scritta ha indicato che non contiene carne o pesce. */
 export function isVegetarian(r: Recipe): boolean {
-  return r.ingredients.every((i) => ingredientOf(i.name)?.vegetariano !== false)
+  return r.ingredients.every((i) => (i.fuoriLista ? i.fuoriLista.carnePesce === false : ingredientOf(i.name)?.vegetariano !== false))
 }
 
+/** Senza glutine tra gli allergeni noti; mai per le ricette con aggiunte di cui non si conoscono gli allergeni. */
 export function isGlutenFree(r: Recipe): boolean {
-  return !recipeAllergens(r).includes('glutine')
+  return !recipeAllergens(r).includes('glutine') && uncheckedIngredients(r).length === 0
 }
 
 /** Quali ricette vegetariane sono adatte a un certo giorno del menù (forno, stagione…). */
@@ -49,8 +65,8 @@ for (const r of RECIPES) {
 }
 
 /** Ricette vegetariane della categoria, in ordine alfabetico (per i menu a tendina). */
-export function vegetarianOptions(category: string): Recipe[] {
-  return RECIPES.filter((r) => r.category === category && isVegetarian(r)).sort((a, b) => a.name.localeCompare(b.name, 'it'))
+export function vegetarianOptions(category: string, list: Recipe[] = RECIPES): Recipe[] {
+  return list.filter((r) => r.category === category && isVegetarian(r)).sort((a, b) => a.name.localeCompare(b.name, 'it'))
 }
 
 /**

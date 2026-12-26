@@ -18,17 +18,18 @@ export const isPastaDish = (r: Recipe | undefined): boolean => !!r?.ingredients.
 export const isWhole = (day: MenuDay | undefined, slot: string, r = recipeById(day?.[slot])): boolean =>
   day?.[wholeKey(slot)] === 'si' && isPastaDish(r)
 
-const cache = new Map<string, Recipe>()
+// per oggetto e non per id: una ricetta personale modificata è un oggetto nuovo
+const cache = new WeakMap<Recipe, Recipe>()
 /** La stessa ricetta con la pasta integrale al posto di quella normale. */
 export function wholeRecipe(r: Recipe): Recipe {
-  let w = cache.get(r.id)
+  let w = cache.get(r)
   if (!w) {
     w = {
       ...r,
       flags: r.flags.includes('CEREALI') ? r.flags : [...r.flags, 'CEREALI'],
       ingredients: r.ingredients.map((i) => (i.name.toLowerCase() === PASTA ? { ...i, name: PASTA_INTEGRALE } : i)),
     }
-    cache.set(r.id, w)
+    cache.set(r, w)
   }
   return w
 }

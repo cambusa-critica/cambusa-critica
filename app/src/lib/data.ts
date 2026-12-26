@@ -22,6 +22,11 @@ export function slug(s: string): string {
     .replace(/(^-|-$)/g, '')
 }
 
+/** I reparti della lista della spesa, nell'ordine in cui si mostrano. */
+export const SECTIONS = ['Fresco', 'Frigo', 'Carne-Pesce', 'Secco', 'Conserve', 'Condimenti', 'Pane', 'Altro'] as const
+/** Le unità di misura delle ricette. */
+export const UNITS = ['gr', 'ml', 'unità', 'spicchio', 'bustina', 'qb'] as const
+
 /** Le voci "NIENTE" servono solo come segnaposto nei menu: non sono ricette vere. */
 export const RECIPES: Recipe[] = (recipesJson as Omit<Recipe, 'id'>[])
   .filter((r) => r.name !== 'NIENTE')
@@ -29,7 +34,15 @@ export const RECIPES: Recipe[] = (recipesJson as Omit<Recipe, 'id'>[])
 
 export const INGREDIENTS: Ingredient[] = ingredientsJson as Ingredient[]
 
-const ingredientByName = new Map(INGREDIENTS.map((i) => [i.name.toLowerCase(), i]))
+/**
+ * Gli ingredienti con tutti i dati (allergeni, prezzo, fonte, reparto). Gli altri sono residui della 3.1 che nessuna
+ * ricetta usa: non si riconoscono, perché senza allergeni la mozzarella di bufala risulterebbe senza latte.
+ */
+const COMPLETE = INGREDIENTS.filter((i) => i.prezzo !== undefined || i.tipo)
+/** Quelli che si possono scegliere in una ricetta personale. */
+export const CHOOSABLE = COMPLETE.filter((i) => i.tipo !== 'materiale')
+
+const ingredientByName = new Map(COMPLETE.map((i) => [i.name.toLowerCase(), i]))
 export function ingredientOf(name: string): Ingredient | undefined {
   return ingredientByName.get(name.toLowerCase())
 }

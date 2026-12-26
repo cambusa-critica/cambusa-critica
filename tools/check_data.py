@@ -155,6 +155,20 @@ def main():
             errors.append(f"ricetta '{rid}' sparita: i menù salvati la usano. Ripristinala o aggiungi in "
                           f"alias-ricette.json il suo nuovo id")
 
+    # le ricette personali degli utenti ricordano gli ingredienti per nome: uno pubblicato non si toglie e non si rinomina
+    # senza indicare in alias-ingredienti.json (nome vecchio in minuscolo → nome nuovo) dove trovarlo
+    choosable = {i["name"] for i in ingredients if "prezzo" in i or i.get("tipo") == "non_acquistare"}
+    ing_aliases = load("alias-ingredienti.json")
+    for old, new in ing_aliases.items():
+        if new not in choosable:
+            errors.append(f"alias-ingredienti.json: '{old}' → '{new}', che non è un ingrediente completo")
+    ing_published = set(load("ingredienti-pubblicati.json"))
+    for name in sorted(choosable - ing_published):
+        errors.append(f"ingrediente nuovo '{name}': aggiungilo a ingredienti-pubblicati.json, così resterà protetto")
+    for name in sorted(ing_published - choosable):
+        if name.lower() not in ing_aliases:
+            errors.append(f"ingrediente '{name}' sparito o incompleto: le ricette personali lo usano. Aggiungi un alias in alias-ingredienti.json")
+
     calendar = {x["name"]: set(x["mesi"]) for k in ("frutta", "verdura") for x in load("stagionalita.json")[k]}
     for i in ingredients:
         if "calendario" in i and i["calendario"] not in calendar:

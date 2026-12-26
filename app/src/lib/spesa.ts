@@ -1,11 +1,11 @@
-import { INGREDIENTS } from './data'
+import { ingredientOf, SECTIONS } from './data'
 import { vegAlternative, type VegFilter } from './dieta'
 import { totalDose, UNIT_ITEMS } from './dosi'
 import { dishAt } from './integrale'
 import { SLOTS, type MenuDay } from './menu'
 import type { Group, Recipe } from './types'
 
-export const SECTIONS = ['Fresco', 'Frigo', 'Carne-Pesce', 'Secco', 'Conserve', 'Condimenti', 'Pane', 'Altro'] as const
+export { SECTIONS }
 export type Section = (typeof SECTIONS)[number]
 
 export interface ShoppingItem {
@@ -16,8 +16,6 @@ export interface ShoppingItem {
   dose: number
   section: Section
 }
-
-const info = new Map(INGREDIENTS.map((i) => [i.name.toLowerCase(), i]))
 
 /** Arrotondamento per pasto della versione 3.1 (lista spesa); i pezzi interi per eccesso. */
 function roundMeal(dose: number, unit: string): number {
@@ -39,22 +37,22 @@ export function shoppingList(days: MenuDay[], g: Group, dayIndex?: number, vegOk
   const veg = Math.min(people, g.vegetariani ?? 0)
   const celiac = Math.min(people, g.celiaci ?? 0)
 
-  const add = (name: string, unit: string, dose: number) => {
-    const meta = info.get(name.toLowerCase())
+  const add = (name: string, unit: string, dose: number, reparto?: string) => {
+    const meta = ingredientOf(name)
     const key = `${name.toLowerCase()}|${unit}`
     const prev = items.get(key)
     if (prev) prev.dose += dose
-    else items.set(key, { key, name: meta?.name ?? name, unit, dose, section: (meta?.sezione as Section) ?? 'Altro' })
+    else items.set(key, { key, name: meta?.name ?? name, unit, dose, section: ((meta?.sezione ?? reparto) as Section) ?? 'Altro' })
   }
   const addRecipe = (r: Recipe, share: number) => {
     for (const ing of r.ingredients) {
-      const meta = info.get(ing.name.toLowerCase())
+      const meta = ingredientOf(ing.name)
       if (meta?.tipo === 'non_acquistare') continue
-      if (ing.unit === 'qb') { add(ing.name, ing.unit, 0); continue }
+      if (ing.unit === 'qb') { add(ing.name, ing.unit, 0, ing.fuoriLista?.reparto); continue }
       const total = totalDose(ing.dose, ing.unit, ing.name, g) * share
       const sg = meta?.senza_glutine && celiac > 0 && people > 0 ? (total * celiac) / people : 0
       if (sg > 0) add(meta!.senza_glutine!, ing.unit, roundMeal(sg, ing.unit))
-      if (total - sg > 1e-9) add(ing.name, ing.unit, roundMeal(total - sg, ing.unit))
+      if (total - sg > 1e-9) add(ing.name, ing.unit, roundMeal(total - sg, ing.unit), ing.fuoriLista?.reparto)
     }
   }
 
@@ -80,13 +78,13 @@ export function shoppingList(days: MenuDay[], g: Group, dayIndex?: number, vegOk
 export function itemKg(item: ShoppingItem): number | undefined {
   if (item.dose === 0) return undefined
   if (item.unit === 'gr' || item.unit === 'ml') return item.dose / 1000
-  const w = info.get(item.name.toLowerCase())?.peso_unita
+  const w = ingredientOf(item.name)?.peso_unita
   return w ? (item.dose * w) / 1000 : undefined
 }
 
 /** Prezzo al kg/l: quello modificato dall'utente, se c'è, altrimenti quello indicativo. */
 export function priceOf(name: string, overrides: Record<string, number> = {}): number | undefined {
-  return overrides[name.toLowerCase()] ?? info.get(name.toLowerCase())?.prezzo
+  return overrides[name.toLowerCase()] ?? ingredientOf(name)?.prezzo
 }
 
 export function itemCost(item: ShoppingItem, overrides: Record<string, number> = {}): number | undefined {

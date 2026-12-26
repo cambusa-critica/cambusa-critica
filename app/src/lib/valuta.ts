@@ -170,7 +170,8 @@ export function outOfSeason(days: MenuDay[], monthOf: (day: number) => number, t
     const ok = new Set(Array.from({ length: 2 * tolerance + 1 }, (_, k) => shift(m, k - tolerance)))
     for (const s of SLOTS) {
       const r = recipeById(d[s.key])
-      if (r && r.months_fresh.length > 0 && !r.months_fresh.some((x) => ok.has(x))) out.push({ day: i, name: r.name })
+      // una ricetta personale senza mesi ha ingredienti che non sono mai di stagione insieme
+      if (r && (r.months_fresh.length > 0 || r.mia) && !r.months_fresh.some((x) => ok.has(x))) out.push({ day: i, name: r.name })
     }
   })
   return out
