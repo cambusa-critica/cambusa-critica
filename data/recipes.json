@@ -2450,6 +2450,11 @@
     "unit": "qb"
    },
    {
+    "name": "brodo vegetale",
+    "dose": 0,
+    "unit": "qb"
+   },
+   {
     "name": "acqua",
     "dose": 200,
     "unit": "ml"
@@ -2658,6 +2663,11 @@
     "name": "sale marino",
     "dose": 0.3,
     "unit": "gr"
+   },
+   {
+    "name": "brodo vegetale",
+    "dose": 0,
+    "unit": "qb"
    },
    {
     "name": "acqua",
@@ -3807,7 +3817,7 @@
     "unit": "gr"
    }
   ],
-  "recipe": "Scolare e sciacquare i fagioli. Frullare nel mixer fagioli e le fave ancora congelate, le spezie, il sale, la scorza di limone e gli aromi. Unire la farina fino ad ottenere un comparto pastoso e omogeneo. Lavorare il composto su una spianatoia con della farina in aggiunta. Dividere l'impasto formando delle palline da ping pong e schiacciarle come un hamburger. cuocere in padella con un filo d'olio per qualche minuto da entrambe le parti. Servire in un panino con insalata e pomodori.\n[Ricetta inventata da un gruppo di ragazzi delle scuole superiori.",
+  "recipe": "Scolare e sciacquare i fagioli. Frullare nel mixer fagioli e le fave ancora congelate, le spezie, il sale, la scorza di limone e gli aromi. Unire la farina fino ad ottenere un composto pastoso e omogeneo. Lavorare il composto su una spianatoia con della farina in aggiunta. Dividere l'impasto formando delle palline da ping pong e schiacciarle come un hamburger. Cuocere in padella con un filo d'olio per qualche minuto da entrambe le parti. Servire in un panino con insalata e pomodori.\n[Ricetta inventata da un gruppo di ragazzi delle scuole superiori.]",
   "nota_stagione": "Le fave si usano surgelate, quindi va bene tutto l'anno."
  },
  {
@@ -9002,6 +9012,11 @@
     "unit": "gr"
    },
    {
+    "name": "cipolla bianca",
+    "dose": 20,
+    "unit": "gr"
+   },
+   {
     "name": "carote",
     "dose": 60,
     "unit": "gr"
@@ -9023,6 +9038,11 @@
    },
    {
     "name": "pepe",
+    "dose": 0,
+    "unit": "qb"
+   },
+   {
+    "name": "brodo vegetale",
     "dose": 0,
     "unit": "qb"
    },

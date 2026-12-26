@@ -275,7 +275,8 @@
   "kcal": 355,
   "fonte": "CREA 508010 – Cacao amaro, in polvere",
   "prezzo": 15,
-  "sezione": "Secco"
+  "sezione": "Secco",
+  "etichetta": true
  },
  {
   "name": "Caco",
@@ -632,19 +633,22 @@
   "kcal": 318,
   "fonte": "CREA 504010 – Farina di castagne",
   "prezzo": 12,
-  "sezione": "Secco"
+  "sezione": "Secco",
+  "etichetta": true
  },
  {
   "name": "Farina di ceci",
   "kcal": 315,
-  "sezione": "Altro"
+  "sezione": "Altro",
+  "etichetta": true
  },
  {
   "name": "Farina di mais",
   "kcal": 341,
   "fonte": "CREA 000260 – Farina di mais",
   "prezzo": 2,
-  "sezione": "Secco"
+  "sezione": "Secco",
+  "etichetta": true
  },
  {
   "name": "Farina senza glutine",
@@ -704,14 +708,16 @@
  {
   "name": "Fecola di mais",
   "kcal": 346,
-  "sezione": "Altro"
+  "sezione": "Altro",
+  "etichetta": true
  },
  {
   "name": "Fecola di patate",
   "kcal": 346,
   "fonte": "CREA 504100 – Fecola di patate",
   "prezzo": 3,
-  "sezione": "Secco"
+  "sezione": "Secco",
+  "etichetta": true
  },
  {
   "name": "Fettine di tacchino",
@@ -1038,7 +1044,8 @@
   "peso_unita": 16,
   "fonte": "valore tipico da etichetta",
   "prezzo": 30,
-  "sezione": "Secco"
+  "sezione": "Secco",
+  "etichetta": true
  },
  {
   "name": "Limone",
@@ -1051,7 +1058,8 @@
  {
   "name": "Maionese",
   "kcal": 752,
-  "sezione": "Altro"
+  "sezione": "Altro",
+  "etichetta": true
  },
  {
   "name": "Mandarini",
@@ -1080,12 +1088,14 @@
  {
   "name": "Manzo salato",
   "kcal": 141,
-  "sezione": "Altro"
+  "sezione": "Altro",
+  "etichetta": true
  },
  {
   "name": "Margarina vegetale",
   "kcal": 722,
-  "sezione": "Altro"
+  "sezione": "Altro",
+  "etichetta": true
  },
  {
   "name": "Marmellata",
@@ -1176,7 +1186,8 @@
  {
   "name": "Mortadella",
   "kcal": 345,
-  "sezione": "Altro"
+  "sezione": "Altro",
+  "etichetta": true
  },
  {
   "name": "Mozzarella",
@@ -1360,12 +1371,14 @@
  {
   "name": "Pancetta",
   "kcal": 661,
-  "sezione": "Altro"
+  "sezione": "Altro",
+  "etichetta": true
  },
  {
   "name": "Pancetta affumicata",
   "kcal": 621,
-  "sezione": "Altro"
+  "sezione": "Altro",
+  "etichetta": true
  },
  {
   "name": "Pane bianco",
@@ -1684,7 +1697,8 @@
  {
   "name": "Prosciutto cotto",
   "kcal": 193,
-  "sezione": "Altro"
+  "sezione": "Altro",
+  "etichetta": true
  },
  {
   "name": "Prosciutto crudo",
@@ -1841,7 +1855,8 @@
  {
   "name": "Salami di manzo",
   "kcal": 232,
-  "sezione": "Altro"
+  "sezione": "Altro",
+  "etichetta": true
  },
  {
   "name": "Sale marino",
@@ -1873,12 +1888,14 @@
  {
   "name": "Salsiccia di pollo",
   "kcal": 173,
-  "sezione": "Altro"
+  "sezione": "Altro",
+  "etichetta": true
  },
  {
   "name": "Salsiccia di vitello",
   "kcal": 266,
-  "sezione": "Altro"
+  "sezione": "Altro",
+  "etichetta": true
  },
  {
   "name": "Salvia",
@@ -2186,7 +2203,8 @@
   "kcal": 288,
   "fonte": "valore tipico da etichetta",
   "sezione": "Secco",
-  "prezzo": 300
+  "prezzo": 300,
+  "etichetta": true
  },
  {
   "name": "Verza",

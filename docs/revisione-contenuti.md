@@ -411,3 +411,16 @@ punti li prendevano quasi tutti i menù.
 - [x] Regola scelta: qualcosa di integrale ogni giorno (pane, pasta, avena, farro, orzo, bulgur).
 - [x] Pasta integrale a scelta, senza duplicare le ricette. Con il pane integrale a cena e la pasta sempre integrale le
   porzioni integrali sono circa la metà.
+
+## Correzioni da Menù CreAttivi (26/12/2026)
+
+- [x] «Brodo vegetale» q.b. aggiunto a *Risotto alla zucca*, *Risotto ai cuori di carciofo* e *Risotto crescenza e carote*:
+  il procedimento lo usava ma mancava dagli ingredienti (e quindi dalla spesa, dagli allergeni e dagli avvisi). In
+  quest'ultimo anche 20 g di cipolla bianca. Un test controlla che ogni ricetta che usa il brodo lo abbia tra gli ingredienti.
+- [x] *Hamburger vegetariano*: refusi nel procedimento.
+- [x] «Controlla l'etichetta» esteso agli alimenti **a rischio** secondo l'[ABC della dieta del
+  celiaco](https://www.celiachia.it/dieta-senza-glutine/labc-della-dieta-del-celiaco/) (AIC, letto il 26/12/2026): farina di
+  mais, di castagne e di ceci, fecola di patate e di mais, cacao amaro, lievito per dolci, vaniglia (la vanillina è a rischio, il
+  baccello no), maionese, margarina, prosciutto cotto, mortadella, pancetta e gli altri insaccati. Restano senza segno quelli che
+  AIC considera permessi: riso, legumi, passata e pelati, formaggi, yogurt bianco, frutta secca, marmellata, lievito di birra,
+  spezie pure, prosciutto crudo e speck.
