@@ -12,6 +12,8 @@ import { vegAlternative, vegAutoKey, isVegetarian } from './dieta'
 import savedV40 from './fixtures/miei-menu-4.0.json?raw'
 import personalV41 from './fixtures/mie-ricette-4.1.json?raw'
 import exportedV41 from './fixtures/menu-esportato-4.1.cambusa.json?raw'
+import linkV41 from './fixtures/link-4.1.txt?raw'
+import { decodeMenu } from './passaggio'
 import { addPersonals, loadPersonals } from './personali'
 import exportedV1 from './fixtures/menu-esportato-v1.cambusa.json?raw'
 
@@ -116,5 +118,16 @@ describe('compatibilità con i menù salvati', () => {
     expect(imported.missing).toEqual([])
     addPersonals(imported.ricette)
     expect(recipeById(imported.menu.days[1].pr1)?.name).toBe('Pizzoccheri del campo')
+  })
+
+  it('apre i link e i codici QR creati dalla versione 4.1', async () => {
+    expect(await decodeMenu(linkV41.trim())).toEqual(importMenu(exportedV41))
+  })
+
+  it("nell'elenco delle ricette pubblicate si aggiunge solo in coda: i link indicano i piatti con la posizione", async () => {
+    const first = (publishedIds as string[]).slice(0, 214).join('\n')
+    const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(first)))
+    expect([...hash].map((x) => x.toString(16).padStart(2, '0')).join(''), 'ordine cambiato in data/ricette-pubblicate.json')
+      .toBe('3705f20318b2aa09f191c8e777471e10072bc85ed860806ae5a20958e7b61bce')
   })
 })

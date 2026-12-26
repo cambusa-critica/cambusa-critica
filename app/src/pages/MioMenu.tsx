@@ -105,7 +105,7 @@ export default function MioMenu() {
           <Valutazione days={m.days} monthOf={monthOf} notes={notes} onShow={ev.show} />
         </details>
         <MenuTabs title={m.name} printTo={`/menu/${m.id}/stampa`} days={m.days} group={g} storageKey={`menu-${m.id}`} dayLabel={dayLabel} dayShort={dayShort} today={today}
-          shareFile={() => shareOrDownload(m)} vegOk={vegOk}>
+          shareFile={() => shareOrDownload(m)} qrTo={`/menu/${m.id}/passa`} vegOk={vegOk}>
           {ev.c && <Evidenzia c={ev.c} ok={(r) => eligible(r, m.opts, monthOf(0))} onClose={ev.close} />}
           <MenuTable name={m.name} group={g} days={m.days} vegOk={vegOk} dayLabel={dayLabel} dayShort={dayShort} today={today}
             storageId={`menu-${m.id}`} highlight={ev.highlight} jump={ev.jump} />
@@ -147,7 +147,7 @@ export default function MioMenu() {
       </div>
 
       <MenuTabs title={m.name} printTo={`/menu/${m.id}/stampa`} days={m.days} group={m.opts.group} storageKey={`menu-${m.id}`} dayLabel={dayLabel} dayShort={dayShort} today={today}
-        shareFile={() => shareOrDownload(m)} vegOk={(r, d) => eligible(r, m.opts, monthOf(d))}>
+        shareFile={() => shareOrDownload(m)} qrTo={`/menu/${m.id}/passa`} vegOk={(r, d) => eligible(r, m.opts, monthOf(d))}>
         {ev.c && <Evidenzia c={ev.c} editing ok={(r) => eligible(r, m.opts, monthOf(0))} onClose={ev.close} />}
         <EditableMenu
           highlight={ev.highlight}

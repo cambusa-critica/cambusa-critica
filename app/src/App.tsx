@@ -5,12 +5,14 @@ import Icon from './components/Icon'
 import CreaMenu from './pages/CreaMenu'
 import Home from './pages/Home'
 import InArrivo from './pages/InArrivo'
+import Importa from './pages/Importa'
 import Info from './pages/Info'
 import MangiareSano from './pages/MangiareSano'
 import MieiMenu from './pages/MieiMenu'
 import MioMenu from './pages/MioMenu'
 import Modelli from './pages/Modelli'
 import Modello from './pages/Modello'
+import Passa from './pages/Passa'
 import Proponi from './pages/Proponi'
 import Ricetta from './pages/Ricetta'
 import Ricette from './pages/Ricette'
@@ -109,6 +111,8 @@ export default function App() {
           <Route path="/menu" element={<MieiMenu />} />
           <Route path="/menu/:id" element={<MioMenu />} />
           <Route path="/menu/:id/stampa" element={<StampaMenu />} />
+          <Route path="/menu/:id/passa" element={<Passa />} />
+          <Route path="/importa/:dati" element={<Importa />} />
           <Route path="/modelli" element={<Modelli />} />
           <Route path="/modelli/:id" element={<Modello />} />
           <Route path="/modelli/:id/stampa" element={<StampaModello />} />

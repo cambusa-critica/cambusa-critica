@@ -310,9 +310,28 @@ try {
   await visit('/menu')
   if (!(await ev(`document.querySelectorAll('a[href*="/menu/"]').length`))) errors.push('/menu: il menù creato non è in elenco')
 
+  // passaggio con codice QR: il link, aperto su un altro dispositivo, propone il menù e lo salva solo se lo si chiede
+  const piatti = `[...document.querySelectorAll('.days .dish')].map((x) => x.innerText).join('|')`
+  const quanti = `JSON.parse(localStorage.getItem('cc:miei-menu')).length`
+  await visit(menu, 400); const originali = await ev(piatti)
+  await click('Condividi'); await sleep(100); await click('Codice QR', '.share-menu a'); await sleep(500)
+  where = `${menu}/passa`
+  if (!(await ev(`document.querySelector('svg.qr path')?.getAttribute('d').length > 1000`))) errors.push(`${where}: manca il codice QR`)
+  await ev(`Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async (t) => { window.__link = t } } })`)
+  await click('Copia il link'); await sleep(100)
+  const ricevuto = (await ev('window.__link') ?? '').split('#')[1] ?? ''
+  const primaDi = await ev(quanti)
+  await ev(`localStorage.removeItem('cc:mie-ricette')`) // come su un altro dispositivo, che non ha la ricetta personale
+  await visit(ricevuto, 400); where = '/importa'
+  if (!(await ev(`/Importa questo menù/.test(document.body.innerText) && /Pasta della prova/.test(document.body.innerText)`))) errors.push(`${where}: il link non mostra il menù ricevuto`)
+  if (await ev(quanti) !== primaDi) errors.push(`${where}: il menù si salva senza chiederlo`)
+  await click('Salva nei miei menù'); await sleep(400)
+  if (await ev(quanti) !== primaDi + 1 || await ev(piatti) !== originali) errors.push(`${where}: il menù importato non è uguale all'originale`)
+  await visit('/importa/1rovinato'); if (!(await ev(`/incompleto o rovinato/.test(document.body.innerText)`))) errors.push(`${where}: un link rovinato non dà un messaggio`)
+
   // telefono: nessuna pagina deve sbordare in larghezza
   await send('Emulation.setDeviceMetricsOverride', { width: 380, height: 800, deviceScaleFactor: 1, mobile: true })
-  for (const p of ['/', '/crea', menu, `${menu}/stampa`, '/ricette', recipes[0], models[0], '/proponi', '/scrivi', mia, mia.replace('/ricette/', '/scrivi/'), '/strumenti/stagione', '/info']) {
+  for (const p of ['/', '/crea', menu, `${menu}/stampa`, `${menu}/passa`, ricevuto, '/menu', '/ricette', recipes[0], models[0], '/proponi', '/scrivi', mia, mia.replace('/ricette/', '/scrivi/'), '/strumenti/stagione', '/info']) {
     await visit(p, 350)
     if (p === menu && await ev(dayOverflow)) errors.push(`${p}: sul telefono qualcosa esce dalla scheda del giorno`)
     const w = await ev(`document.documentElement.scrollWidth`)

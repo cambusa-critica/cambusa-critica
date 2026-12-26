@@ -85,6 +85,14 @@ lavoro fatto e ciò che resta da fare. Le decisioni sui **contenuti** (ricette, 
     categoria di una ricetta usata non si cambia; un elenco illeggibile si mette da parte (`cc:mie-ricette-danneggiate-…`).
   - Il file esportato contiene le ricette personali del menù (campo `ricette`, sempre `version: 1`). Provato con il codice della
     4.0.3: apre il file e segnala quei piatti come mancanti; in un menù salvato lascia il posto vuoto e conserva l'id.
+- **Codice QR e link per passare un menù** (`passaggio.ts`, `pages/Passa.tsx`, `pages/Importa.tsx`): il menù, compresso, sta nel
+  link `#/importa/<dati>`, che non arriva a nessun server. Dal computer al telefono si inquadra il codice con la fotocamera; dal
+  telefono al computer si manda il link. L'app non usa la fotocamera e non chiede permessi nuovi.
+  - Su un telefono Android la pagina propone «Apri nell'app» (`intent://`, schema `cambusacritica`, serve la 4.1) o «Salva in
+    questo browser». Il menù si salva solo dopo il tocco. **Da provare su un telefono vero.**
+  - Un campo di 14 giorni sta in un codice che si legge bene (provato nei test con un lettore di QR); un menù con molte ricette
+    personali può non starci: allora restano il link e il file.
+- Corretto: i testi condivisi dall'app Android finivano con l'indirizzo `https://localhost/` invece di quello del sito.
 - 30 ingredienti nuovi o completati e gruppo alimentare per ogni ingrediente.
 - Correzioni da Menù CreAttivi: brodo mancante in tre risotti, «controlla l'etichetta» secondo l'ABC della dieta del celiaco (AIC).
 
@@ -194,6 +202,9 @@ pagina dell'esecuzione, sezione **Artifacts**, alla voce `cambusa-critica-debug-
   - Le ricette personali ricordano gli ingredienti per **nome**: un ingrediente pubblicato non si toglie e non si rinomina senza
     un rimando in `data/alias-ingredienti.json`; quelli nuovi vanno in `data/ingredienti-pubblicati.json`.
   - Ogni ricetta nuova va aggiunta a `data/ricette-pubblicate.json`: `tools/check_data.py` e i test lo segnalano.
+    Si aggiunge **solo in coda, senza riordinare**: i link e i codici QR indicano i piatti con la posizione in quell'elenco.
+  - I **link dei menù** già mandati devono continuare ad aprirsi: per cambiare il formato si usa un nuovo numero iniziale in
+    `passaggio.ts`, continuando a leggere il vecchio.
   - Le chiavi dei pasti (`data/meal_slots.json`) e i campi dei menù salvati non si rinominano. Un campo nuovo deve
     avere un valore predefinito; un cambio di formato richiede una migrazione in `loadMenus` / `importMenu`
     (`app/src/lib/mioMenu.ts`), come già fatto per il vecchio gruppo "maschi e femmine".
@@ -259,14 +270,9 @@ pagina dell'esecuzione, sezione **Artifacts**, alla voce `cambusa-critica-debug-
   sullo Store il nome legale del titolare, il paese e l'email dello sviluppatore; indirizzo e telefono no, perché
   l'account è «non commerciante» e l'app non guadagna. Per non mostrare il nome serve un account «Organizzazione»
   intestato a un ente (con codice D-U-N-S) e il trasferimento dell'app, che mantiene utenti, recensioni e chiave.
-- **Dopo l'uscita della 4.0 — passare un menù con un link o un codice QR** (deciso, primo aggiornamento):
-  - il menù, compresso, sta nella parte del link dopo il `#`, che non arriva a nessun server: chi apre il link
-    vede "Importa questo menù" e lo salva con un tocco; dal computer si mostra un QR da inquadrare col telefono;
-  - i piatti si indicano con la loro posizione in `data/ricette-pubblicate.json` (elenco che si allunga e non si
-    riordina), così anche un campo di 14 giorni sta in poche centinaia di caratteri;
-  - il formato del link va protetto come quello dei file esportati: un esempio congelato nei test;
-  - facoltativo: far aprire il link direttamente nell'app Android (App Links), pubblicando
-    `.well-known/assetlinks.json` su `cambusa-critica.github.io` con l'impronta della chiave di firma di Google.
+- **Aprire il link di un menù direttamente nell'app Android** (facoltativo): oggi si passa dal browser e da «Apri
+  nell'app». Con gli App Links si salterebbe un passaggio, pubblicando `.well-known/assetlinks.json` su
+  `cambusa-critica.github.io` (un repository apposta) con l'impronta della chiave di firma di Google.
 - **Contenuti**: vedi `revisione-contenuti.md`. In particolare:
   - le 4 ricette proposte dagli utenti e 12 nuove ricette sono state inserite il 19-20/12/2026 (203 ricette);
   - varianti vegetariane dei pranzi al sacco e trapper, prezzi indicativi e abbinamenti CREA da rivedere;

@@ -1,12 +1,13 @@
 import { vegAlternative, type VegFilter } from './dieta'
 import { dishName } from './integrale'
+import { isNative } from './native'
 import { MEALS, recipeById, SLOTS, type MenuDay } from './menu'
 import { formatShopping, SECTIONS, type ShoppingItem } from './spesa'
 import type { ItemStatus } from './spunte'
 
-/** Indirizzo dell'app, da mettere in fondo ai messaggi. */
+/** Indirizzo della web app, da mettere nei messaggi e nei link (dentro l'app Android `location` è https://localhost). */
 export const appUrl = () =>
-  typeof location === 'undefined' ? 'https://cambusa-critica.github.io/cambusa-critica/' : location.origin + location.pathname
+  typeof location === 'undefined' || isNative ? 'https://cambusa-critica.github.io/cambusa-critica/' : location.origin + location.pathname
 
 const footer = () => `\n— preparato con Cambusa Critica: ${appUrl()}`
 

@@ -1,16 +1,19 @@
 import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router'
 import { telegramLink, whatsappLink } from '../lib/condividi'
 import { isNative, nativeShareText } from '../lib/native'
 import Icon from './Icon'
 
 /**
  * Pulsante "Condividi": il testo leggibile a WhatsApp, Telegram, altre app (se il dispositivo lo permette) o negli
- * appunti; per i menù salvati anche il file da importare in Cambusa Critica (`shareFile`).
+ * appunti; per i menù salvati anche il file da importare in Cambusa Critica (`shareFile`) e il codice QR (`qrTo`).
  */
-export default function ShareMenu({ label, getText, shareFile }: {
+export default function ShareMenu({ label, getText, shareFile, qrTo }: {
   label: string
   getText: () => string
   shareFile?: () => void
+  /** pagina con il codice QR e il link del menù */
+  qrTo?: string
 }) {
   const [open, setOpen] = useState(false)
   const [copied, setCopied] = useState(false)
@@ -59,6 +62,7 @@ export default function ShareMenu({ label, getText, shareFile }: {
           {shareFile && (
             <>
               <p className="muted small share-sep">Per chi usa Cambusa Critica</p>
+              {qrTo && <Link role="menuitem" to={qrTo}>Codice QR o link…</Link>}
               <button role="menuitem" onClick={() => { shareFile(); setOpen(false) }}>File del menù da importare…</button>
             </>
           )}

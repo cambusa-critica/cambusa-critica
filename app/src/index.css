@@ -598,3 +598,8 @@ article.editing { padding-bottom: 3rem; }
 .ricavati p { margin: .2rem 0; }
 .ricavati .attenzione { color: #7a4520; background: #f6e3d3; border-radius: 8px; padding: .5rem .7rem; }
 .proposal fieldset > p.muted { margin: .1rem 0 .6rem; }
+
+/* --- passaggio di un menù con codice QR --- */
+.qr { display: block; width: 100%; max-width: 26rem; margin: .5rem auto; border-radius: 8px; }
+.passa ol { padding-left: 1.3rem; }
+.passa .actions, .importa-azioni { flex-wrap: wrap; align-items: center; margin: .8rem 0; }

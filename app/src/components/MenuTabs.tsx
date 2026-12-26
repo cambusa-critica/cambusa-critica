@@ -16,9 +16,11 @@ import { menuText, shoppingText } from '../lib/condividi'
 type Tab = 'menu' | 'spesa' | 'giorno'
 
 /** Schede Menù / Spesa totale / Spesa del giorno, con la scheda scelta nell'indirizzo (?vista=…). */
-export default function MenuTabs({ title, days, group, storageKey, dayLabel, dayShort, today, vegOk, printTo, shareFile, children }: {
+export default function MenuTabs({ title, days, group, storageKey, dayLabel, dayShort, today, vegOk, printTo, shareFile, qrTo, children }: {
   /** condivide il file del menù salvato (Esporta), offerto nel menù "Condividi" della scheda Menù */
   shareFile?: () => void
+  /** pagina con il codice QR del menù salvato */
+  qrTo?: string
   /** pagina di stampa (menù, spesa totale e di ogni giorno) */
   printTo: string
   /** nome del menù, per i testi da condividere */
@@ -89,6 +91,7 @@ export default function MenuTabs({ title, days, group, storageKey, dayLabel, day
         <div className="tabs-right">
           <ShareMenu
             shareFile={tab === 'menu' ? shareFile : undefined}
+            qrTo={tab === 'menu' ? qrTo : undefined}
             label={tab === 'menu' ? 'Condividi il menù' : 'Condividi la lista della spesa'}
             getText={() => tab === 'menu'
               ? menuText(`Menù: ${title}`, days, dayLabel, { vegetarians: (group.vegetariani ?? 0) > 0, vegOk })

@@ -45,7 +45,7 @@ export default function MieiMenu() {
         </div>
       </div>
       <p className="muted">I menù restano salvati su questo dispositivo. Per passarli a un altro capo o su un altro
-        dispositivo usa <strong>Esporta</strong> e poi <strong>Importa da file</strong>.</p>
+        dispositivo usa <strong>Codice QR</strong>, oppure <strong>Esporta</strong> e poi <strong>Importa da file</strong>.</p>
       {!isNative && list.length > 0 && isIosBrowser() && (
         <p className="nota-scarti">
           <span><strong>Su iPhone e iPad</strong> Safari può cancellare i menù se non usi Cambusa Critica per 7 giorni. Per
@@ -76,6 +76,7 @@ export default function MieiMenu() {
                 </Link>
                 {score !== undefined && <span className={`voto-mini ${score >= 90 ? 'top' : score >= 80 ? 'ok' : 'low'}`}>{score}</span>}
                 <div className="actions">
+                  <Link className="mini" to={`/menu/${m.id}/passa`}><Icon name="qr" size={16} />Codice QR</Link>
                   <button className="mini" onClick={() => shareOrDownload(m)}><Icon name="esporta" size={16} />Esporta</button>
                   <button className="mini" onClick={() => {
                     const now = new Date().toISOString()

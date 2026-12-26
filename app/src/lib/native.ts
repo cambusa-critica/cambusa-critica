@@ -35,6 +35,12 @@ export async function initNative() {
     if (canGoBack) window.history.back()
     else App.exitApp()
   })
+  // link di un menù («Apri nell'app» sulla pagina del codice QR); vale anche se è il link ad avviare l'app
+  const { pageOf } = await import('./passaggio')
+  App.addListener('appUrlOpen', ({ url }) => {
+    const page = pageOf(url)
+    if (page) window.location.hash = page
+  })
 }
 
 /**
