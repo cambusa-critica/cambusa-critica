@@ -96,7 +96,7 @@ export default function App() {
         </NavLink>
         <nav className="nav-top" aria-label="Navigazione principale">
           {NAV.map((n) => (
-            <NavLink key={n.to} to={n.to} end={n.end}>{n.label}</NavLink>
+            <NavLink key={n.to} to={n.to} end={n.end}><Icon name={n.icon} size={22} />{n.label}</NavLink>
           ))}
         </nav>
         <NavLink to="/info" className="info-link" aria-label="Info">

@@ -49,6 +49,27 @@ h3 { font-size: 1.05rem; margin-top: 1.2em; }
 .topbar nav a:hover { background: rgb(255 255 255 / .15); }
 .topbar nav a.active { background: var(--cream); color: var(--green-dark); }
 
+/* computer: testata allineata alla colonna della pagina, logo più grande e icona sopra ogni voce */
+@media (min-width: 761px) {
+  .topbar { padding-left: max(1rem, calc((100% - 1040px) / 2 + 1rem)); padding-right: max(1rem, calc((100% - 1040px) / 2 + 1rem)); }
+  .brand { gap: .75rem; font-size: 1.3rem; }
+  .brand img { width: 3.5rem; height: 3.5rem; }
+  .brand-text small > span { display: block; }
+  .topbar nav { gap: .1rem; margin-right: -.7rem; }
+  .topbar nav a { display: flex; flex-direction: column; align-items: center; gap: .1rem; padding: .35rem .7rem; border-radius: 12px; line-height: 1.25; }
+}
+@media (min-width: 761px) and (max-width: 1000px) {
+  .brand-text small { display: none; }
+  .topbar nav a { padding: .35rem .5rem; font-size: .88rem; }
+}
+@media (min-width: 761px) and (max-width: 860px) {
+  .topbar { gap: .5rem; }
+  .brand { font-size: 1.05rem; gap: .5rem; }
+  .brand-text { max-width: 5rem; }
+  .brand img { width: 3rem; height: 3rem; }
+  .topbar nav a { padding: .35rem .4rem; font-size: .84rem; }
+}
+
 main { max-width: 1040px; margin: 0 auto; padding: 1.25rem 1rem 3rem; }
 
 .hero { display: flex; align-items: center; gap: 1.25rem; margin: 1rem 0 2rem; }
