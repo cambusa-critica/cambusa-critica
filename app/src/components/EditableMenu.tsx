@@ -4,6 +4,7 @@ import { vegAlternative, vegetarianOptions, vegKey } from '../lib/dieta'
 import { eligible, type MenuOptions } from '../lib/genera'
 import { dishName, isPastaDish, isWhole, wholeKey } from '../lib/integrale'
 import { markedDays, MEALS, recipeById, SLOTS, type MenuDay, type Slot } from '../lib/menu'
+import { usePersonals } from '../lib/usePersonals'
 import type { RecipeNav } from '../lib/ricettaNav'
 import RepeatMenu from './RepeatMenu'
 import DayKcal from './DayKcal'
@@ -37,6 +38,7 @@ export default function EditableMenu({ name, storageId, days, opts, dayLabel, da
   const visible = (s: Slot, d: MenuDay) => opts.slots[s.key] || d[s.key] !== null
   const veg = opts.group.vegetariani ?? 0
   const total = opts.group.persone
+  const personals = usePersonals()
   // la ricetta aperta dal menù usa il gruppo del menù, e torna qui
   const nav = (people: number, integrale: boolean): RecipeNav => ({ back: 'Torna al menù', menu: name, group: opts.group, people, integrale })
 
@@ -66,6 +68,9 @@ export default function EditableMenu({ name, storageId, days, opts, dayLabel, da
                   const all = RECIPES.filter((r) => r.category === s.category)
                   const ok = all.filter((r) => eligible(r, opts, monthOf(i)))
                   const other = all.filter((r) => !ok.includes(r))
+                  // le ricette personali della categoria, più quella già nel menù se è stata eliminata
+                  const mine = personals.filter((r) => r.category === s.category)
+                  if (current?.eliminata) mine.push(current)
                   const alt = veg > 0 && current
                     ? vegAlternative(days, i, s.key, (r, d) => eligible(r, opts, monthOf(d)))
                     : undefined
@@ -81,6 +86,11 @@ export default function EditableMenu({ name, storageId, days, opts, dayLabel, da
                           <optgroup label="Adatte al tuo campo">
                             {ok.map((r) => <option key={r.id} value={r.id}>{r.name}</option>)}
                           </optgroup>
+                          {mine.length > 0 && (
+                            <optgroup label="Le mie ricette">
+                              {mine.map((r) => <option key={r.id} value={r.id}>{r.name}</option>)}
+                            </optgroup>
+                          )}
                           {other.length > 0 && (
                             <optgroup label="Altre">
                               {other.map((r) => <option key={r.id} value={r.id}>{r.name}</option>)}
@@ -111,6 +121,13 @@ export default function EditableMenu({ name, storageId, days, opts, dayLabel, da
                               onChange={(e) => onChange(i, vegKey(s.key), e.target.value || null)}>
                               <option value={NONE}>— nessuna alternativa</option>
                               {vegetarianOptions(s.category).map((r) => <option key={r.id} value={r.id}>{r.name}</option>)}
+                              {(() => {
+                                const own = vegetarianOptions(s.category, personals)
+                                if (alt?.eliminata) own.push(alt)
+                                return own.length > 0 && (
+                                  <optgroup label="Le mie ricette">{own.map((r) => <option key={r.id} value={r.id}>{r.name}</option>)}</optgroup>
+                                )
+                              })()}
                             </select>
                             {alt && <Link to={`/ricette/${alt.id}`} state={nav(Math.min(veg, total), isWhole(day, s.key, alt))} className="go" title="Apri la ricetta">↗</Link>}
                             <span className="print-only">🌱 {alt && dishName(day, s.key, alt)}</span>

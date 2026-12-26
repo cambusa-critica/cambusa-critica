@@ -95,7 +95,7 @@ const hrefs = (part) => ev(`[...new Set([...document.querySelectorAll('a[href*="
 try {
   await send('Page.navigate', { url: base + '/' }); await sleep(1000)
 
-  for (const p of ['/', '/crea', '/menu', '/modelli', '/ricette', '/proponi', '/strumenti', '/strumenti/stagione',
+  for (const p of ['/', '/crea', '/menu', '/modelli', '/ricette', '/proponi', '/scrivi', '/strumenti', '/strumenti/stagione',
     '/strumenti/mangiare-sano', '/strumenti/spesa-critica', '/info']) await visit(p)
 
   // menù che arrivano con la home già aperta (importazione dalla 3.1 al primo avvio): si vedono subito
@@ -271,12 +271,48 @@ try {
     errors.push(`${where}: il gruppo "Legumi" non si seleziona`)
   await click('Legumi', 'button.chip')
 
+  // ricetta personale: si scrive, si mette a mano nel menù, entra nella spesa e resta leggibile anche se si elimina
+  await visit('/scrivi'); where = '/scrivi'
+  const field = (label, value) => ev(`(() => { const i = document.querySelector('[aria-label="${label}"]'); if (!i) throw new Error('manca ${label}');
+    i.focus(); Object.getOwnPropertyDescriptor(Object.getPrototypeOf(i), 'value').set.call(i, ${JSON.stringify(value)});
+    i.dispatchEvent(new Event('input', { bubbles: true })); i.dispatchEvent(new Event('change', { bubbles: true })); i.blur(); return true })()`)
+  await setInput('nome della ricetta', 'Pasta della prova'); await sleep(80)
+  await setInput('dosi per quante', 20); await sleep(80)
+  await field('Ingrediente 1', 'Pasta'); await sleep(80); await field('Quantità 1', '2000'); await sleep(80)
+  await click('Aggiungi ingrediente'); await sleep(80)
+  await field('Ingrediente 2', 'zucchina'); await sleep(120)
+  await click('Zucchine'); await sleep(80); await field('Quantità 2', '2000'); await sleep(80)
+  await click('Aggiungi alla spesa'); await sleep(80)
+  await field('Ingrediente 3', 'Salsa di prova'); await sleep(80); await field('Quantità 3', '300'); await sleep(120)
+  if (!(await ev(`/conta come:\\s*verdura/i.test(document.body.innerText)`))) errors.push(`${where}: manca il gruppo ricavato dagli ingredienti`)
+  await click('Salva la ricetta'); await sleep(300)
+  const mia = (await ev('location.hash')).replace(/^#/, ''); where = mia
+  if (!mia.startsWith('/ricette/mia-')) errors.push(`/scrivi: la ricetta non si salva (${mia})`)
+  if (!(await ev(`/Allergeni non controllati.*: Salsa di prova/.test(document.body.innerText) && !/Senza glutine/.test(document.body.innerText)`))) errors.push(`${where}: manca l'avviso sugli allergeni`)
+  await visit('/ricette'); await click('Pasta della prova', '.recipe-list a'); await sleep(200)
+  await visit(menu, 400); where = `${menu} [ricetta personale]`; await click('Modifica'); await sleep(250)
+  await ev(`(() => { const s = document.getElementById('d1-pr1'); s.value = ${JSON.stringify(mia.split('/').pop())}; s.dispatchEvent(new Event('change', { bubbles: true })) })()`); await sleep(200)
+  await click('Salva'); await sleep(200)
+  if (!(await ev(`[...document.querySelectorAll('.dish')].some((x) => x.innerText.includes('Pasta della prova') && x.querySelector('.mia-tag'))`))) errors.push(`${where}: non si vede nel menù`)
+  await click('Spesa totale', 'button[role=tab]'); await sleep(150)
+  if (!(await ev(`document.querySelector('.spesa').innerText.includes('Salsa di prova')`))) errors.push(`${where}: l'aggiunta non è nella spesa`)
+  await visit(`${menu}/stampa`, 300)
+  if (!(await ev(`/Pasta della prova \\(ricetta personale\\)/.test(document.querySelector('.print-doc').innerText)`))) errors.push(`${where}: non è contrassegnata nella stampa`)
+  await visit(mia); await click('Modifica', 'a.mini'); await sleep(200)
+  if (!(await ev(`document.querySelector('.proposal select').disabled`))) errors.push(`${where}: la categoria di una ricetta usata si può cambiare`)
+  await visit(mia); await click('Proponila'); await sleep(200)
+  if ((await ev(`document.querySelector('.proposal input').value`)) !== 'Pasta della prova') errors.push(`${where}: «Proponila» non riempie il modulo`)
+  await visit(mia); await click('Elimina'); await sleep(200)
+  await visit('/ricette'); if (await ev(`document.body.innerText.includes('Pasta della prova')`)) errors.push(`${where}: eliminata ma ancora in elenco`)
+  await visit(menu, 300); if (!(await ev(`document.body.innerText.includes('Pasta della prova')`))) errors.push(`${where}: eliminata, è sparita anche dal menù`)
+  await visit(mia); await click('Ripristina'); await sleep(150)
+
   await visit('/menu')
   if (!(await ev(`document.querySelectorAll('a[href*="/menu/"]').length`))) errors.push('/menu: il menù creato non è in elenco')
 
   // telefono: nessuna pagina deve sbordare in larghezza
   await send('Emulation.setDeviceMetricsOverride', { width: 380, height: 800, deviceScaleFactor: 1, mobile: true })
-  for (const p of ['/', '/crea', menu, `${menu}/stampa`, '/ricette', recipes[0], models[0], '/proponi', '/strumenti/stagione', '/info']) {
+  for (const p of ['/', '/crea', menu, `${menu}/stampa`, '/ricette', recipes[0], models[0], '/proponi', '/scrivi', mia, mia.replace('/ricette/', '/scrivi/'), '/strumenti/stagione', '/info']) {
     await visit(p, 350)
     if (p === menu && await ev(dayOverflow)) errors.push(`${p}: sul telefono qualcosa esce dalla scheda del giorno`)
     const w = await ev(`document.documentElement.scrollWidth`)

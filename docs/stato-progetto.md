@@ -1,6 +1,6 @@
 # Stato del progetto e decisioni (per riprendere il lavoro)
 
-Ultimo aggiornamento: 22 dicembre 2026.
+Ultimo aggiornamento: 26 dicembre 2026.
 
 Questo documento riassume le decisioni prese durante il rilancio di Cambusa Critica (dicembre 2026), il
 lavoro fatto e ciò che resta da fare. Le decisioni sui **contenuti** (ricette, soglie, testi) sono in
@@ -73,6 +73,20 @@ lavoro fatto e ciò che resta da fare. Le decisioni sui **contenuti** (ricette, 
     cambia il piatto, le date o le opzioni del menù. Non vanno nei file esportati;
   - permessi minimi nelle procedure di GitHub, tolto l'accesso all'archivio condiviso dal FileProvider di Android,
     tolto dal repository un profilo del browser finito lì per errore il 14/12.
+
+### Novità della 4.1.0 (26/12/2026, non ancora su Google Play)
+
+- **Ricette personali** («Scrivi una ricetta tua», `personali.ts`, `gruppi.ts`, `pages/Scrivi.tsx`): regole in
+  `revisione-contenuti.md` §6.1.
+  - Stanno in `cc:mie-ricette`, **fuori da `RECIPES`**: generatore, alternative vegetariane automatiche e suggerimenti leggono solo
+    `RECIPES`, quindi non possono proporle. Nei menù si trovano con `recipeById` (id `mia-…`) e si scelgono a mano, nel gruppo «Le
+    mie ricette» delle tendine. Contrassegno «mia» nei menù, «ricetta personale» nella stampa.
+  - Il formato dei menù salvati non cambia. Una ricetta eliminata ma usata da un menù resta nascosta e il menù la mostra ancora; la
+    categoria di una ricetta usata non si cambia; un elenco illeggibile si mette da parte (`cc:mie-ricette-danneggiate-…`).
+  - Il file esportato contiene le ricette personali del menù (campo `ricette`, sempre `version: 1`). Provato con il codice della
+    4.0.3: apre il file e segnala quei piatti come mancanti; in un menù salvato lascia il posto vuoto e conserva l'id.
+- 30 ingredienti nuovi o completati e gruppo alimentare per ogni ingrediente.
+- Correzioni da Menù CreAttivi: brodo mancante in tre risotti, «controlla l'etichetta» secondo l'ABC della dieta del celiaco (AIC).
 
 ### Novità della 4.0.3 (22/12/2026)
 
@@ -177,6 +191,8 @@ pagina dell'esecuzione, sezione **Artifacts**, alla voce `cambusa-critica-debug-
   - I menù salvati contengono l'**id** di ogni ricetta, ricavato da categoria e nome (`primo--pasta-alla-vesuviana`).
     Se una ricetta cambia nome o categoria, o viene accorpata a un'altra, il vecchio id va aggiunto in
     `data/alias-ricette.json` con il nuovo id. Una ricetta pubblicata non si elimina senza alias.
+  - Le ricette personali ricordano gli ingredienti per **nome**: un ingrediente pubblicato non si toglie e non si rinomina senza
+    un rimando in `data/alias-ingredienti.json`; quelli nuovi vanno in `data/ingredienti-pubblicati.json`.
   - Ogni ricetta nuova va aggiunta a `data/ricette-pubblicate.json`: `tools/check_data.py` e i test lo segnalano.
   - Le chiavi dei pasti (`data/meal_slots.json`) e i campi dei menù salvati non si rinominano. Un campo nuovo deve
     avere un valore predefinito; un cambio di formato richiede una migrazione in `loadMenus` / `importMenu`
@@ -261,9 +277,6 @@ pagina dell'esecuzione, sezione **Artifacts**, alla voce `cambusa-critica-debug-
   contare i giorni con affettato invece delle porzioni.
 - **Campi tipici** (indicati il 22/12/2026), da usare nelle prove del generatore: estivo E/G 14 giorni, estivo L/C 7,
   route estiva 7-8, invernali 4; più di 100 persone è improbabile. Con queste durate i menù generati prendono 98-100.
-- **"Le mie ricette"**: decisione aperta (vedi `revisione-contenuti.md` §6.1). Va bene solo se le ricette
-  usano ingredienti dell'elenco e sono classificabili in termini di salute. Prerequisito utile in ogni caso:
-  assegnare i gruppi alimentari agli ingredienti.
 - **Tecnico**:
   - 4 vulnerabilità "moderate" segnalate da `npm audit` nelle dipendenze di build (workbox): non
     finiscono nell'app.

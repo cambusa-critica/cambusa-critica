@@ -53,13 +53,13 @@ export default function MenuTable({ name, group, days, vegOk, dayLabel, dayShort
                       return (
                         <li key={s.key} className={highlight && r!.flags.includes(highlight.flag) ? 'evid' : undefined}>
                           <Link className="dish" to={`/ricette/${r!.id}`} state={nav(alt ? group.persone - veg : group.persone, isWhole(day, s.key))}>
-                            <span>{dishName(day, s.key)}{highlight && r!.flags.includes(highlight.flag) && <em className="evid-tag">{highlight.label.toLowerCase()}</em>}</span>
+                            <span>{dishName(day, s.key)}{r!.mia && <em className="mia-tag">mia</em>}{highlight && r!.flags.includes(highlight.flag) && <em className="evid-tag">{highlight.label.toLowerCase()}</em>}</span>
                             <span className="chev" aria-hidden="true">›</span>
                           </Link>
                           {alt && (
                             <Link className="dish veg" to={`/ricette/${alt.id}`} state={nav(Math.min(veg, group.persone), isWhole(day, s.key, alt))}
                               title="Alternativa per i vegetariani">
-                              <span>🌱 {dishName(day, s.key, alt)}</span><span className="chev" aria-hidden="true">›</span>
+                              <span>🌱 {dishName(day, s.key, alt)}{alt.mia && <em className="mia-tag">mia</em>}</span><span className="chev" aria-hidden="true">›</span>
                             </Link>
                           )}
                         </li>

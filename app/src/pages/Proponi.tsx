@@ -6,7 +6,7 @@ import type { Category } from '../lib/types'
 import { useStored } from '../lib/useStored'
 import { FOOD_GROUPS } from '../lib/valuta'
 
-const UNIT_LABEL: Record<string, string> = { gr: 'g', ml: 'ml', unità: 'pezzi', spicchio: 'spicchi', bustina: 'bustine', qb: 'q.b.' }
+export const UNIT_LABEL: Record<string, string> = { gr: 'g', ml: 'ml', unità: 'pezzi', spicchio: 'spicchi', bustina: 'bustine', qb: 'q.b.' }
 
 export default function Proponi() {
   const [p, setP] = useStored<Proposal>('proposta', emptyProposal())

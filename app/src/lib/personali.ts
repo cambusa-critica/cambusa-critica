@@ -46,11 +46,17 @@ const INGREDIENT_ALIASES = new Map(Object.entries(aliasJson as Record<string, st
 /** L'ingrediente dell'elenco con questo nome, senza badare a maiuscole, accenti e spazi. */
 export const listed = (name: string) => byName.get(plain(name)) ?? byName.get(INGREDIENT_ALIASES.get(plain(name)) ?? '')
 
-/** Fino a 3 ingredienti dell'elenco che cominciano in modo simile («zucchina» → Zucchine). */
+const common = (a: string, b: string) => { let n = 0; while (n < a.length && a[n] === b[n]) n++; return n }
+
+/** Fino a 3 ingredienti dell'elenco con parole che cominciano allo stesso modo, dal più simile («zucchina» → Zucchine). */
 export function similar(name: string): string[] {
-  const words = plain(name).split(' ').filter((w) => w.length >= 4).map((w) => w.slice(0, Math.max(4, w.length - 2)))
-  const rank = (n: string) => words.findIndex((w) => plain(n).split(' ').some((x) => x.startsWith(w)))
-  return CHOOSABLE.filter((i) => rank(i.name) >= 0).sort((a, b) => rank(a.name) - rank(b.name)).slice(0, 3).map((i) => i.name)
+  const words = plain(name).split(' ').filter((w) => w.length >= 4)
+  const score = (n: string) => {
+    const lengths = words.map((w) => Math.max(...plain(n).split(' ').map((x) => common(w, x))))
+    // almeno una parola deve somigliare davvero: 4 lettere, e tutte meno le ultime due
+    return lengths.some((l, k) => l >= Math.max(4, words[k].length - 2)) ? lengths.reduce((x, y) => x + y, 0) : 0
+  }
+  return CHOOSABLE.map((i) => ({ name: i.name, s: score(i.name) })).filter((x) => x.s > 0).sort((x, y) => y.s - x.s).slice(0, 3).map((x) => x.name)
 }
 
 const isPiece = (unit: string) => unit !== 'gr' && unit !== 'ml' && unit !== 'qb'
@@ -131,12 +137,13 @@ export function toDraft(p: Personal): Draft {
 
 /**
  * Dose di base (una persona, L/C) di una quantità scritta per il gruppo: l'inverso di totalDose, che per olio e aglio
- * non è proporzionale. Il ritocco finale evita che 500 g diventino 499,99… e poi, arrotondando per difetto, 490.
+ * non è proporzionale. Il ritocco finale evita che 500 g diventino 499,99… e poi, arrotondando per difetto, 490; non
+ * serve per i pezzi, che si arrotondano per eccesso (2 diventerebbero 3).
  */
 function baseDose(i: RecipeIngredient, p: Personal): number {
   if (i.unit === 'qb') return 0
   const eps = 1e-6
-  return (i.dose / (totalDose(eps, i.unit, i.name, { branca: p.branca, persone: p.servings, activity: 1 }) / eps)) * (1 + 1e-9)
+  return (i.dose / (totalDose(eps, i.unit, i.name, { branca: p.branca, persone: p.servings, activity: 1 }) / eps)) * (isPiece(i.unit) ? 1 : 1 + 1e-9)
 }
 
 export function toRecipe(p: Personal): Recipe {

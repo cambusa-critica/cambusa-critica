@@ -323,7 +323,7 @@ Approvate il 14/12/2026 e realizzate:
 - [x] **Condividi** menù e lista della spesa (anche di un solo giorno) come testo su WhatsApp, Telegram o
   altre app, o copiandolo; della spesa si condividono solo le voci non ancora spuntate (richiesta utenti).
 
-### 6.1 Da decidere: "Le mie ricette"
+### 6.1 "Le mie ricette" (deciso il 26/12/2026)
 
 Richiesta di un utente: poter inserire nel menù una ricetta personale (piatti regionali o già sperimentati,
 torte e budini per le merende) e i relativi ingredienti nella spesa.
@@ -341,7 +341,19 @@ l'app dalle sue finalità. Possibili paletti, se si decide di farlo:
 - dosi controllate: avviso se una porzione supera di molto le kcal tipiche della sua categoria;
 - un pulsante per proporla a Cambusa Critica, così le migliori diventano ricette ufficiali dopo la revisione.
 
-- [ ] **Decisione**: farlo con questi paletti, in forma ridotta (solo "aggiunte alla spesa" libere), o non farlo.
+- [x] **Deciso (26/12/2026)**: si fa, con tutti questi paletti, nella 4.1.0. In più:
+  - quello che manca dall'elenco si può scrivere come **aggiunta alla spesa**: va solo nella lista, non conta per voto, kcal e
+    costo, e la ricetta dice «allergeni non controllati» (mai «senza glutine»; vegetariana solo se chi scrive lo dichiara);
+  - si possono scegliere solo gli ingredienti **completi** (allergeni, prezzo, fonte, reparto). I circa 100 residui incompleti
+    della 3.1 restano in archivio ma l'app non li riconosce: senza allergeni la mozzarella di bufala risulterebbe senza latte;
+  - avviso, senza blocco, se una porzione di base (L/C) supera: colazione 450 kcal, primo 600, secondo 400, contorno 200, piatto
+    unico 650, merenda 350.
+- [x] **Gruppi ricavati dagli ingredienti**: le etichette delle ricette ufficiali fanno fede e non si toccano; le soglie del calcolo
+  si adattano a loro. Grammi per porzione di base: verdura 60 (70 in Menù CreAttivi, dove le porzioni sono da adulto), legumi 55
+  (i secchi valgono 2,5 volte), pesce 30, carne 20, affettati 15, uova 45, formaggio 16, patate 50, frutta 70, integrali 20.
+  Pelati, passata e concentrato non contano come verdura (sono il sugo). A merenda, 10 g di zucchero, miele, marmellata o
+  cioccolato contano come dolce. Le divergenze rimaste sono elencate in `app/src/lib/personali.test.ts` (verdura: 10 ricette su 214).
+- [ ] **Da decidere**: aggiunte alla spesa libere in un menù, fuori da una ricetta (per esempio detersivo, carta).
 
 ## 7. Già corretto
 
@@ -424,3 +436,15 @@ punti li prendevano quasi tutti i menù.
   baccello no), maionese, margarina, prosciutto cotto, mortadella, pancetta e gli altri insaccati. Restano senza segno quelli che
   AIC considera permessi: riso, legumi, passata e pelati, formaggi, yogurt bianco, frutta secca, marmellata, lievito di birra,
   spezie pure, prosciutto crudo e speck.
+
+## Ingredienti nuovi e completati (26/12/2026)
+
+- [x] 23 nuovi e 7 completati (Banana, Farina di ceci, Fontina, Gorgonzola, Mascarpone, Pancetta, Prosciutto crudo), scelti per le
+  ricette personali: passata, concentrato, mais, lenticchie e borlotti secchi, farina e riso integrali, semolino, amido di mais,
+  savoiardi, cocco, olio di girasole, piadine, cavolo cappuccio, cicoria, spinaci surgelati, panna da cucina e fresca, scamorza,
+  speck, salame, lonza, alici. kcal dalle tabelle CREA (codice nel campo `fonte`); **prezzi stimati, da controllare**.
+- [ ] Piadine: circa 310 kcal e 110 g l'una sono valori tipici, da verificare su un'etichetta.
+- [x] Fonti CREA per i tre ingredienti che non l'avevano: tonno sott'olio sgocciolato 192 kcal (era 226), sgombro 170 (180), more 42 (44).
+- [x] Cicoria nel calendario di stagione (ottobre-marzo).
+- [x] Ogni ingrediente ha il suo gruppo alimentare (campo `gruppo`). `check_data.py` controlla che gli ingredienti completi abbiano
+  tutti i dati e che nessuno di quelli pubblicati sparisca (`ingredienti-pubblicati.json`, `alias-ingredienti.json`).

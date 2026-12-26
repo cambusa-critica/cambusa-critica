@@ -131,8 +131,8 @@ function PrintDoc({ back, title, dates, days, group, dayLabel, vegOk }: {
                           const alt = veg > 0 ? vegAlternative(days, i, s.key, vegOk) : undefined
                           return (
                             <span key={s.key}>
-                              {k > 0 && ' · '}{dishName(day, s.key)}
-                              {alt && <span className="pd-veg"> (🌱 {dishName(day, s.key, alt)})</span>}
+                              {k > 0 && ' · '}{dishName(day, s.key)}{recipeById(day[s.key])?.mia && <em className="pd-mia"> (ricetta personale)</em>}
+                              {alt && <span className="pd-veg"> (🌱 {dishName(day, s.key, alt)}{alt.mia && <em className="pd-mia">, ricetta personale</em>})</span>}
                             </span>
                           )
                         })}
@@ -209,6 +209,7 @@ const PRINT_CSS = `
 .print-doc .pd-day p { margin: .1rem 0; }
 .print-doc .pd-meal { font-weight: 600; color: #b0602a; }
 .print-doc .pd-veg { color: #4c6f3a; }
+.print-doc .pd-mia { color: #666; font-size: .85em; }
 .print-doc .pd-list { columns: 2 16rem; column-gap: 1.5rem; }
 .print-doc .pd-rep { break-inside: avoid; margin-bottom: .5rem; }
 .print-doc h4 { margin: .2rem 0; font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: #b0602a; }

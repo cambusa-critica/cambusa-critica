@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router'
 import { CATEGORIES, fridgeIngredients, ingredientOf, MONTHS, recipeCost } from '../lib/data'
-import { ALLERGENS, isGlutenFree, isVegetarian, labelIngredients, recipeAllergens, vegAlternative } from '../lib/dieta'
+import { ALLERGENS, isGlutenFree, isVegetarian, labelIngredients, recipeAllergens, uncheckedIngredients, vegAlternative } from '../lib/dieta'
 import { BRANCA_LABEL, recipeById, SLOTS } from '../lib/menu'
 import { loadMenus } from '../lib/mioMenu'
 import { euro } from '../lib/spesa'
@@ -10,13 +10,18 @@ import { formatKcal, formatKg, recipeKcalFor, recipeWeight } from '../lib/nutriz
 import GroupForm from '../components/GroupForm'
 import Icon from '../components/Icon'
 import { wholeRecipe } from '../lib/integrale'
+import { personalById, removePersonal, restorePersonal, isUsed } from '../lib/personali'
+import { emptyProposal, fromPersonal, type Proposal } from '../lib/proposta'
 import type { RecipeNav } from '../lib/ricettaNav'
 import type { Group } from '../lib/types'
-import { useStored } from '../lib/useStored'
+import { usePersonals } from '../lib/usePersonals'
+import { readStored, useStored } from '../lib/useStored'
 
 export default function Ricetta() {
   const { id } = useParams()
   const nav = useLocation().state as RecipeNav | null
+  usePersonals() // una ricetta personale può cambiare mentre la si guarda
+  const [, setProposal] = useStored<Proposal>('proposta', emptyProposal())
   const plain = recipeById(id)
   // aperta da un menù con la pasta integrale: ingredienti, kcal e costo di quella
   const r = plain && nav?.integrale ? wholeRecipe(plain) : plain
@@ -43,8 +48,10 @@ export default function Ricetta() {
   }
 
   const allergens = recipeAllergens(r)
+  const unchecked = uncheckedIngredients(r)
+  const label = labelIngredients(r).filter((x) => !unchecked.some((u) => u.toLowerCase() === x))
+  const mine = r.mia ? personalById(r.id) : undefined
   const fridge = fridgeIngredients(r)
-  const label = labelIngredients(r)
   const veg = isVegetarian(r)
   const total = g.persone
   // per i vegetariani si propone un'altra ricetta: qui le dosi sono per gli altri
@@ -62,7 +69,32 @@ export default function Ricetta() {
         ? <button className="back linklike" onClick={() => navigate(-1)}>← {nav.back}</button>
         : <Link to="/ricette" className="back">← Ricette</Link>}
       <h1>{r.name}</h1>
-      <p className="meta">{CATEGORIES.find((c) => c.id === r.category)?.label}</p>
+      <p className="meta">{CATEGORIES.find((c) => c.id === r.category)?.label}{r.mia && ' · ricetta mia'}</p>
+      {mine && (mine.eliminata ? (
+        <div className="nota-scarti">
+          <p>Hai eliminato questa ricetta: resta qui perché un tuo menù la usa ancora.</p>
+          <button className="mini" onClick={() => restorePersonal(mine.id)}><Icon name="rigenera" size={16} />Ripristina</button>
+        </div>
+      ) : (
+        <div className="actions mia-azioni">
+          <Link className="mini" to={`/scrivi/${mine.id}`}><Icon name="modifica" size={16} />Modifica</Link>
+          <button className="mini" onClick={() => {
+            const old = readStored<Proposal>('proposta', emptyProposal())
+            if ((old.name.trim() || old.recipe.trim()) && old.name !== mine.name
+              && !confirm('In «Proponi una ricetta» hai già iniziato a scrivere: sostituire con questa ricetta?')) return
+            setProposal(fromPersonal(mine, BRANCA_LABEL[mine.branca]))
+            navigate('/proponi')
+          }}><Icon name="condividi" size={16} />Proponila a Cambusa Critica</button>
+          <button className="mini danger" onClick={() => {
+            const used = isUsed(mine.id)
+            if (!confirm(used
+              ? `Eliminare «${mine.name}» dalle tue ricette? I menù che la usano continueranno a mostrarla.`
+              : `Eliminare «${mine.name}»? Non si può annullare.`)) return
+            removePersonal(mine.id)
+            if (!used) navigate('/ricette', { replace: true })
+          }}><Icon name="elimina" size={16} />Elimina</button>
+        </div>
+      ))}
       {(() => {
         const w = people > 0 ? recipeWeight(r, g, share) : { kg: 0, acqua: 0 }
         const kcalP = people > 0 && r.ingredients.length > 0 ? recipeKcalFor(r, g) : 0
@@ -108,6 +140,7 @@ export default function Ricetta() {
         {allergens.length > 0 && (
           <span className="tag warn">Contiene: {allergens.map((a) => ALLERGENS[a]).join(', ')}</span>
         )}
+        {unchecked.length > 0 && <span className="tag warn">Allergeni non controllati (vedi l'etichetta): {unchecked.join(', ')}</span>}
         {label.length > 0 && (
           <span className="tag warn">Celiaci e allergici: controlla l'etichetta di {label.join(', ')}</span>
         )}

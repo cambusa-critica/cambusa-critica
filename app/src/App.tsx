@@ -14,6 +14,7 @@ import Modello from './pages/Modello'
 import Proponi from './pages/Proponi'
 import Ricetta from './pages/Ricetta'
 import Ricette from './pages/Ricette'
+import Scrivi from './pages/Scrivi'
 import SpesaCritica from './pages/SpesaCritica'
 import Stagione from './pages/Stagione'
 import { StampaMenu, StampaModello } from './pages/Stampa'
@@ -113,6 +114,8 @@ export default function App() {
           <Route path="/modelli/:id/stampa" element={<StampaModello />} />
           <Route path="/ricette" element={<Ricette />} />
           <Route path="/ricette/:id" element={<Ricetta />} />
+          <Route path="/scrivi" element={<Scrivi />} />
+          <Route path="/scrivi/:id" element={<Scrivi />} />
           <Route path="/proponi" element={<Proponi />} />
           <Route path="/strumenti" element={<Strumenti />} />
           <Route path="/strumenti/stagione" element={<Stagione />} />

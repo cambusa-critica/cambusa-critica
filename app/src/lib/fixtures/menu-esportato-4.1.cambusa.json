@@ -1,0 +1,311 @@
+{
+ "format": "cambusa-critica/menu",
+ "version": 1,
+ "name": "Campo estivo reparto",
+ "opts": {
+  "group": {
+   "branca": "eg",
+   "persone": 24,
+   "activity": 1.1,
+   "vegetariani": 3,
+   "celiaci": 1
+  },
+  "start": "2027-07-20",
+  "days": 5,
+  "ele": true,
+  "fresco": true,
+  "integrale": true,
+  "trapper": true,
+  "slots": {
+   "br": true,
+   "pr1": true,
+   "pr2": true,
+   "prc": false,
+   "pr3": true,
+   "prf": true,
+   "prp": true,
+   "sn": true,
+   "ce1": false,
+   "ce2": false,
+   "cec": true,
+   "ce3": true,
+   "cef": true,
+   "cep": true
+  }
+ },
+ "days": [
+  {
+   "br": null,
+   "pr1": {
+    "category": "primo",
+    "name": "Pranzo al sacco da casa"
+   },
+   "pr2": null,
+   "prc": null,
+   "pr3": null,
+   "prf": {
+    "category": "frutta",
+    "name": "Pesca"
+   },
+   "prp": null,
+   "sn": {
+    "category": "merenda",
+    "name": "Macedonia estiva"
+   },
+   "ce1": null,
+   "ce2": null,
+   "cec": {
+    "category": "piatto_unico",
+    "name": "Pasta e piselli"
+   },
+   "ce3": {
+    "category": "contorno",
+    "name": "Spaghetti di carote"
+   },
+   "cef": {
+    "category": "frutta",
+    "name": "Anguria"
+   },
+   "cep": {
+    "category": "pane",
+    "name": "Pane integrale"
+   }
+  },
+  {
+   "br": {
+    "category": "colazione",
+    "name": "Latte/tè con pane e marmellata"
+   },
+   "pr1": {
+    "category": "primo",
+    "name": "Pizzoccheri del campo",
+    "mia": "mia-esempio410"
+   },
+   "pr1~veg": null,
+   "pr2": {
+    "category": "secondo",
+    "name": "Palombo alla livornese"
+   },
+   "prc": null,
+   "pr3": {
+    "category": "contorno",
+    "name": "Pinzimonio di verdure"
+   },
+   "prf": {
+    "category": "frutta",
+    "name": "Prugne"
+   },
+   "prp": {
+    "category": "pane",
+    "name": "Pane bianco"
+   },
+   "sn": {
+    "category": "merenda",
+    "name": "Frutta secca"
+   },
+   "ce1": null,
+   "ce2": null,
+   "cec": {
+    "category": "piatto_unico",
+    "name": "Pasta ai 3 formaggi"
+   },
+   "ce3": {
+    "category": "contorno",
+    "name": "Caponata"
+   },
+   "cef": {
+    "category": "frutta",
+    "name": "Pera"
+   },
+   "cep": {
+    "category": "pane",
+    "name": "Pane integrale"
+   }
+  },
+  {
+   "br": {
+    "category": "colazione",
+    "name": "Yogurt e muesli"
+   },
+   "pr1": {
+    "category": "primo",
+    "name": "Passato di verdure"
+   },
+   "pr2": {
+    "category": "secondo",
+    "name": "Scaloppine al prezzemolo"
+   },
+   "prc": null,
+   "pr3": {
+    "category": "contorno",
+    "name": "Zucchine alla menta"
+   },
+   "prf": {
+    "category": "frutta",
+    "name": "Albicocche"
+   },
+   "prp": {
+    "category": "pane",
+    "name": "Pane bianco"
+   },
+   "sn": {
+    "category": "merenda",
+    "name": "Yogurt e frutta secca"
+   },
+   "ce1": null,
+   "ce2": null,
+   "cec": {
+    "category": "piatto_unico",
+    "name": "Pasta al pesto, fagiolini e patate"
+   },
+   "ce3": {
+    "category": "contorno",
+    "name": "Insalata mista con peperoni"
+   },
+   "cef": {
+    "category": "frutta",
+    "name": "Melone"
+   },
+   "cep": {
+    "category": "pane",
+    "name": "Pane integrale"
+   }
+  },
+  {
+   "br": {
+    "category": "colazione",
+    "name": "Yogurt e biscotti"
+   },
+   "pr1": {
+    "category": "primo",
+    "name": "Pasta ricotta e zucchine"
+   },
+   "pr2": {
+    "category": "secondo",
+    "name": "Merluzzo alla pizzaiola"
+   },
+   "prc": null,
+   "pr3": {
+    "category": "contorno",
+    "name": "Peperoni trifolati"
+   },
+   "prf": {
+    "category": "frutta",
+    "name": "Pesca"
+   },
+   "prp": {
+    "category": "pane",
+    "name": "Pane bianco"
+   },
+   "sn": {
+    "category": "merenda",
+    "name": "Succo e pop-corn"
+   },
+   "ce1": null,
+   "ce2": null,
+   "cec": {
+    "category": "piatto_unico",
+    "name": "Pasta al ragù"
+   },
+   "ce3": {
+    "category": "contorno",
+    "name": "Ratatouille di verdure"
+   },
+   "cef": {
+    "category": "frutta",
+    "name": "Anguria"
+   },
+   "cep": {
+    "category": "pane",
+    "name": "Pane integrale"
+   }
+  },
+  {
+   "br": {
+    "category": "colazione",
+    "name": "Latte/tè con biscotti"
+   },
+   "pr1": {
+    "category": "primo",
+    "name": "Pasta in crema"
+   },
+   "pr2": {
+    "category": "secondo",
+    "name": "Hamburger vegetariano"
+   },
+   "prc": null,
+   "pr3": {
+    "category": "contorno",
+    "name": "Insalata mista con cetrioli"
+   },
+   "prf": {
+    "category": "frutta",
+    "name": "Prugne"
+   },
+   "prp": {
+    "category": "pane",
+    "name": "Pane bianco"
+   },
+   "sn": {
+    "category": "merenda",
+    "name": "Tè freddo, pane e cioccolato"
+   },
+   "ce1": null,
+   "ce2": null,
+   "cec": null,
+   "ce3": null,
+   "cef": null,
+   "cep": null
+  }
+ ],
+ "ricette": [
+  {
+   "id": "mia-esempio410",
+   "name": "Pizzoccheri del campo",
+   "category": "primo",
+   "time_min": 40,
+   "servings": 20,
+   "branca": "eg",
+   "ingredients": [
+    {
+     "name": "Pizzoccheri",
+     "dose": 1600,
+     "unit": "gr"
+    },
+    {
+     "name": "Cavolo cappuccio",
+     "dose": 2000,
+     "unit": "gr"
+    },
+    {
+     "name": "Fontina",
+     "dose": 600,
+     "unit": "gr"
+    },
+    {
+     "name": "Aglio",
+     "dose": 2,
+     "unit": "spicchio"
+    },
+    {
+     "name": "Pepe",
+     "dose": 0,
+     "unit": "qb"
+    },
+    {
+     "name": "Pesto di erbe",
+     "dose": 2,
+     "unit": "unità",
+     "fuoriLista": {
+      "reparto": "Conserve",
+      "carnePesce": false
+     }
+    }
+   ],
+   "recipe": "Cuocere i pizzoccheri con il cavolo, scolare e condire con la fontina.",
+   "oven": false,
+   "route": false,
+   "allYear": false
+  }
+ ]
+}

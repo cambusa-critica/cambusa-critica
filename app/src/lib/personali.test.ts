@@ -49,7 +49,9 @@ describe('ingredienti', () => {
   it('si riconoscono senza badare a maiuscole, accenti e spazi', () => {
     expect(listed('  ZUCCHINE ')?.name).toBe('Zucchine')
     expect(listed('fiocchi d’avena')?.name).toBe("Fiocchi d'avena")
-    expect(similar('zucchina')).toContain('Zucchine')
+    expect(similar('zucchina')[0]).toBe('Zucchine')
+    expect(similar('cavolo capuccio')[0]).toBe('Cavolo cappuccio')
+    expect(similar('unobtanium')).toEqual([])
   })
   it('quelli incompleti della 3.1 non si possono scegliere né riconoscere', () => {
     const incomplete = INGREDIENTS.filter((i) => i.prezzo === undefined && !i.tipo)
@@ -100,6 +102,12 @@ describe('dalla ricetta scritta alle dosi', () => {
     for (let g = 100; g < 1000; g += 10) for (const n of [3, 7, 12, 23]) {
       const r = toRecipe({ ...mia(), ingredients: [{ name: 'Pasta', dose: g, unit: 'gr' }], servings: n })
       expect(formatDose(totalDose(r.ingredients[0].dose, 'gr', 'Pasta', { branca: 'eg', persone: n, activity: 1 }), 'gr')).toBe(`${g} gr`)
+    }
+  })
+  it('i pezzi restano quelli scritti', () => {
+    for (let pezzi = 1; pezzi < 60; pezzi++) for (const n of [3, 7, 20, 23]) {
+      const r = toRecipe({ ...mia(), ingredients: [{ name: 'Uova', dose: pezzi, unit: 'unità' }], servings: n })
+      expect(formatDose(totalDose(r.ingredients[0].dose, 'unità', 'Uova', { branca: 'eg', persone: n, activity: 1 }), 'unità')).toBe(`${pezzi} unità`)
     }
   })
   it('ricava gruppi, stagione, allergeni e kcal', () => {

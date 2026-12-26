@@ -585,3 +585,16 @@ article.editing { padding-bottom: 3rem; }
   .actions .mini { padding-left: .55rem; padding-right: .55rem; gap: .25rem; }
   .actions .mini.salva { padding-left: .9rem; padding-right: .9rem; }
 }
+
+/* Ricette personali */
+.mia-tag { font-style: normal; font-size: .72rem; font-weight: 600; color: var(--green-dark); background: var(--green-light); border-radius: 999px;
+  padding: .05rem .5rem; margin-left: .4rem; white-space: nowrap; }
+.actions.mia-azioni { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 .9rem; }
+.ing-note { background: #fff6e2; border: 1px solid #ecd9a8; border-radius: 8px; padding: .5rem .7rem; margin: 0 0 .6rem; font-size: .92rem; }
+.ing-note p { margin: 0 0 .4rem; }
+.proposal fieldset .mini { max-width: 100%; white-space: normal; text-align: left; }
+.ing-extra { border-bottom: 1px dashed var(--line); padding-bottom: .5rem; margin-bottom: .6rem; }
+.ing-extra-info { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem .6rem; }
+.ricavati p { margin: .2rem 0; }
+.ricavati .attenzione { color: #7a4520; background: #f6e3d3; border-radius: 8px; padding: .5rem .7rem; }
+.proposal fieldset > p.muted { margin: .1rem 0 .6rem; }

@@ -1,0 +1,50 @@
+[
+ {
+  "id": "mia-esempio410",
+  "name": "Pizzoccheri del campo",
+  "category": "primo",
+  "time_min": 40,
+  "servings": 20,
+  "branca": "eg",
+  "ingredients": [
+   {
+    "name": "Pizzoccheri",
+    "dose": 1600,
+    "unit": "gr"
+   },
+   {
+    "name": "Cavolo cappuccio",
+    "dose": 2000,
+    "unit": "gr"
+   },
+   {
+    "name": "Fontina",
+    "dose": 600,
+    "unit": "gr"
+   },
+   {
+    "name": "Aglio",
+    "dose": 2,
+    "unit": "spicchio"
+   },
+   {
+    "name": "Pepe",
+    "dose": 0,
+    "unit": "qb"
+   },
+   {
+    "name": "Pesto di erbe",
+    "dose": 2,
+    "unit": "unità",
+    "fuoriLista": {
+     "reparto": "Conserve",
+     "carnePesce": false
+    }
+   }
+  ],
+  "recipe": "Cuocere i pizzoccheri con il cavolo, scolare e condire con la fontina.",
+  "oven": false,
+  "route": false,
+  "allYear": false
+ }
+]

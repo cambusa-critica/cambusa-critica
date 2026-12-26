@@ -10,6 +10,9 @@ import { RECIPE_ALIASES, recipeById, SLOTS } from './menu'
 import { importMenu, loadMenus, saveMenus } from './mioMenu'
 import { vegAlternative, vegAutoKey, isVegetarian } from './dieta'
 import savedV40 from './fixtures/miei-menu-4.0.json?raw'
+import personalV41 from './fixtures/mie-ricette-4.1.json?raw'
+import exportedV41 from './fixtures/menu-esportato-4.1.cambusa.json?raw'
+import { addPersonals, loadPersonals } from './personali'
 import exportedV1 from './fixtures/menu-esportato-v1.cambusa.json?raw'
 
 // localStorage finto (i test girano in Node)
@@ -101,5 +104,17 @@ describe('compatibilità con i menù salvati', () => {
     const fresh = saveMenus([{ ...m, days: changed }])[0]
     expect(fresh.days[day][vegAutoKey(slot)]!.split('>')[0]).toBe(changed[day][slot])
   })
-})
 
+  it('legge le ricette personali salvate dalla versione 4.1 e i menù esportati che le contengono', () => {
+    store.set('cc:mie-ricette', personalV41)
+    expect(loadPersonals()).toEqual(JSON.parse(personalV41))
+    const r = recipeById('mia-esempio410')!
+    expect(r.ingredients.filter((i) => i.fuoriLista).map((i) => i.name)).toEqual(['Pesto di erbe'])
+    expect(r.flags).toEqual(['VERDURA', 'FORMAGGIO'])
+    store.clear()
+    const imported = importMenu(exportedV41)
+    expect(imported.missing).toEqual([])
+    addPersonals(imported.ricette)
+    expect(recipeById(imported.menu.days[1].pr1)?.name).toBe('Pizzoccheri del campo')
+  })
+})
