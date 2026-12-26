@@ -7,6 +7,7 @@ import { dayLists, importOldChecks, itemStatus, needsOf, toggleItem, type Taken 
 import { formatKg } from '../lib/nutrizione'
 import type { Group } from '../lib/types'
 import { hasStored, readStored, useStored } from '../lib/useStored'
+import AvvisoCeliaci from './AvvisoCeliaci'
 import DayChips from './DayChips'
 import Icon from './Icon'
 import ShoppingList from './ShoppingList'
@@ -94,12 +95,14 @@ export default function MenuTabs({ title, days, group, storageKey, dayLabel, day
             qrTo={tab === 'menu' ? qrTo : undefined}
             label={tab === 'menu' ? 'Condividi il menù' : 'Condividi la lista della spesa'}
             getText={() => tab === 'menu'
-              ? menuText(`Menù: ${title}`, days, dayLabel, { vegetarians: (group.vegetariani ?? 0) > 0, vegOk })
-              : shoppingText(`Spesa per ${tab === 'giorno' ? dayLabel(day) : `${title} (${days.length} giorni)`} · ${people} persone`, items, status)} />
+              ? menuText(`Menù: ${title}`, days, dayLabel, { vegetarians: (group.vegetariani ?? 0) > 0, vegOk, celiacs: (group.celiaci ?? 0) > 0 })
+              : shoppingText(`Spesa per ${tab === 'giorno' ? dayLabel(day) : `${title} (${days.length} giorni)`} · ${people} persone`, items, status, (group.celiaci ?? 0) > 0)} />
           {/* pagina di stampa con menù e liste (nell'app Android stampa con il plugin Stampa) */}
           <Link className="tab azione" to={printTo}><Icon name="stampa" size={18} />Stampa</Link>
         </div>
       </div>
+
+      {(group.celiaci ?? 0) > 0 && people > 0 && <AvvisoCeliaci />}
 
       {tab === 'menu' && children}
 
@@ -120,7 +123,7 @@ export default function MenuTabs({ title, days, group, storageKey, dayLabel, day
           {people > 0 && (group.vegetariani || group.celiaci) ? (
             <p className="muted diet-note">
               {group.vegetariani ? `Comprende le porzioni vegetariane per ${group.vegetariani} ${group.vegetariani === 1 ? 'persona' : 'persone'}. ` : ''}
-              {group.celiaci ? `Per ${group.celiaci} ${group.celiaci === 1 ? 'celiaco' : 'celiaci'} sono indicati i prodotti senza glutine: per loro servono anche pentole, scolapasta e utensili separati, e prodotti con la spiga barrata.${label.length > 0 ? ` Controlla anche l'etichetta di: ${label.join(', ')}.` : ''}` : ''}
+              {group.celiaci ? `Per ${group.celiaci} ${group.celiaci === 1 ? 'celiaco' : 'celiaci'} pasta, pane e altri prodotti sono segnati nella versione senza glutine. Servono anche pentole, scolapasta e utensili separati.${label.length > 0 ? ` Controlla anche l'etichetta di: ${label.join(', ')}.` : ''}` : ''}
             </p>
           ) : null}
           {people === 0 ? <p className="muted">Indica quante persone partecipano.</p> : (

@@ -1,9 +1,13 @@
-import { Link } from 'react-router'
+import { useEffect } from 'react'
+import { Link, useSearchParams } from 'react-router'
 import SulTelefono from '../components/SulTelefono'
 import { isNative } from '../lib/native'
 import { LINEE_GUIDA_CREA_URL, MANUALE_URL } from '../lib/fonti'
 
 export default function Info() {
+  const [params] = useSearchParams()
+  const section = params.get('vai')
+  useEffect(() => { if (section === 'allergie') document.getElementById('allergie')?.scrollIntoView() }, [section])
   return (
     <section className="panel prose">
       <h1>Cos'è Cambusa Critica</h1>
@@ -19,6 +23,22 @@ export default function Info() {
           <SulTelefono />
         </>
       )}
+      <h2 id="allergie">Allergie e celiachia: leggi prima di usare l'app</h2>
+      <p>
+        <strong>Le ricette e i menù di Cambusa Critica non sono pensati per celiaci</strong>, né per chi ha allergie o
+        intolleranze. L'app fa solo un filtro: riconosce gli ingredienti che di solito contengono glutine o altri allergeni e
+        mostra le ricette con ingredienti che non dovrebbero averne. Non è una garanzia e non sostituisce una dieta.
+      </p>
+      <ul>
+        <li>Le indicazioni possono contenere errori e non sono state controllate da medici, dietisti o associazioni di pazienti.</li>
+        <li>L'app non conosce le marche che compri: leggi l'etichetta di ogni prodotto, anche se non è segnalato.</li>
+        <li>L'app non tiene conto delle contaminazioni in cucina, che per un celiaco contano quanto gli ingredienti.</li>
+        <li>Se nel gruppo c'è un celiaco o un allergico, concorda il menù con la famiglia e, nel dubbio, chiedi al medico.</li>
+      </ul>
+      <p>
+        La scelta di ciò che si compra, si cucina e si serve resta di chi organizza e di chi cucina. Per la celiachia fai riferimento
+        all'<a href="https://www.celiachia.it/dieta-senza-glutine/labc-della-dieta-del-celiaco/">Associazione Italiana Celiachia</a>.
+      </p>
       <h2>Chi siamo</h2>
       <p>
         Cambusa Critica è un progetto dell'<strong>Associazione Pace e Scoutismo Segrate (APES)</strong>.

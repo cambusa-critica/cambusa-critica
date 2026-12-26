@@ -38,8 +38,15 @@ export function isVegetarian(r: Recipe): boolean {
   return r.ingredients.every((i) => (i.fuoriLista ? i.fuoriLista.carnePesce === false : ingredientOf(i.name)?.vegetariano !== false))
 }
 
-/** Senza glutine tra gli allergeni noti; mai per le ricette con aggiunte di cui non si conoscono gli allergeni. */
-export function isGlutenFree(r: Recipe): boolean {
+/** Avviso per i testi condivisi e per la stampa, quando nel gruppo ci sono celiaci (nelle pagine: AvvisoCeliaci). */
+export const AVVISO_CELIACI = 'Attenzione: ricette e menù non sono pensati per celiaci. L\'app fa solo un filtro sugli ingredienti che non dovrebbero '
+  + 'contenere glutine: può sbagliare, e non sa niente di marche e contaminazioni. Controlla ogni etichetta e decidi con la famiglia.'
+
+/**
+ * Nessun ingrediente con glutine tra quelli noti; mai per le ricette con aggiunte di cui non si conoscono gli allergeni. Non vuol
+ * dire «senza glutine», che per un prodotto è una dicitura di legge: nell'app non si scrive mai così di una ricetta.
+ */
+export function noKnownGluten(r: Recipe): boolean {
   return !recipeAllergens(r).includes('glutine') && uncheckedIngredients(r).length === 0
 }
 

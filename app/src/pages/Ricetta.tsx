@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router'
 import { CATEGORIES, fridgeIngredients, ingredientOf, MONTHS, recipeCost } from '../lib/data'
-import { ALLERGENS, isGlutenFree, isVegetarian, labelIngredients, recipeAllergens, uncheckedIngredients, vegAlternative } from '../lib/dieta'
+import { ALLERGENS, isVegetarian, labelIngredients, noKnownGluten, recipeAllergens, uncheckedIngredients, vegAlternative } from '../lib/dieta'
 import { BRANCA_LABEL, recipeById, SLOTS } from '../lib/menu'
 import { loadMenus } from '../lib/mioMenu'
 import { euro } from '../lib/spesa'
 import { formatDose, normalizeGroup, totalDose } from '../lib/dosi'
 import { formatKcal, formatKg, recipeKcalFor, recipeWeight } from '../lib/nutrizione'
+import AvvisoCeliaci from '../components/AvvisoCeliaci'
 import GroupForm from '../components/GroupForm'
 import Icon from '../components/Icon'
 import { wholeRecipe } from '../lib/integrale'
@@ -136,7 +137,7 @@ export default function Ricetta() {
         {fridge.length > 0 && <span className="tag"><Icon name="frigo" size={15} /> Da frigo: {fridge.join(', ')}</span>}
         {r.route === 1 && <span className="tag">{r.solo_route ? 'Pensata per la route' : 'Adatta alla route'}</span>}
         {veg && <span className="tag ok">Vegetariana</span>}
-        {isGlutenFree(r) && label.length === 0 && <span className="tag ok">Senza glutine</span>}
+        {noKnownGluten(r) && label.length === 0 && <span className="tag">Ingredienti che non dovrebbero contenere glutine</span>}
         {allergens.length > 0 && (
           <span className="tag warn">Contiene: {allergens.map((a) => ALLERGENS[a]).join(', ')}</span>
         )}
@@ -216,11 +217,12 @@ export default function Ricetta() {
               🌱 Per i {g.vegetariani} vegetariani: <Link to={`/ricette/${vegAlt.id}`} state={{ back: r.name } satisfies RecipeNav}>{vegAlt.name}</Link>
             </p>
           )}
-          {celiaci > 0 && !isGlutenFree(r) && (
+          {celiaci > 0 && !noKnownGluten(r) && (
             <p className="muted small">
-              Per i celiaci: cuoci le loro porzioni in pentole separate e usa prodotti con la spiga barrata.
+              Per i celiaci servono almeno pentole e utensili separati, e prodotti con la scritta «senza glutine».
             </p>
           )}
+          {celiaci > 0 && <AvvisoCeliaci />}
         </section>
 
         <section className="panel">

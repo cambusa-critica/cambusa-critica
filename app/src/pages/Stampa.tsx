@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { useLocation, useNavigate, useParams } from 'react-router'
 import { slug } from '../lib/data'
-import { vegAlternative, type VegFilter } from '../lib/dieta'
+import { AVVISO_CELIACI, vegAlternative, type VegFilter } from '../lib/dieta'
 import { normalizeGroup } from '../lib/dosi'
 import { dishName } from '../lib/integrale'
 import { dayDate, eligible } from '../lib/genera'
@@ -111,6 +111,7 @@ function PrintDoc({ back, title, dates, days, group, dayLabel, vegOk }: {
             {veg > 0 && `, di cui ${veg} vegetariani`}
             {(group.celiaci ?? 0) > 0 && `, ${group.celiaci} celiaci`}
           </p>
+          {(group.celiaci ?? 0) > 0 && <p className="pd-avviso">{AVVISO_CELIACI}</p>}
         </header>
 
         {inc.menu && (
@@ -202,6 +203,7 @@ const PRINT_CSS = `
   padding: 1rem 1.2rem; max-width: 60rem; margin: 0 auto; line-height: 1.35; font-size: 15px; border-radius: 8px; }
 .print-doc h1 { font-size: 1.5rem; margin: 0 0 .2rem; color: #36502a; }
 .print-doc .pd-sub { margin: 0 0 1rem; color: #555; }
+.print-doc .pd-avviso { margin: 0 0 1rem; padding: .4rem .6rem; border: 2px solid #b0602a; border-radius: 6px; font-weight: 600; }
 .print-doc h2 { font-size: 1.2rem; border-bottom: 2px solid #4c6f3a; padding-bottom: .15rem; margin: 1.2rem 0 .6rem; color: #36502a; }
 .print-doc h3 { font-size: 1rem; margin: 0 0 .25rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; }
 .print-doc h3 small { font-weight: normal; color: #666; font-size: .85rem; }

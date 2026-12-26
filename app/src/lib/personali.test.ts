@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { INGREDIENTS, ingredientOf, RECIPES, recipeKcal } from './data'
-import { isGlutenFree, isVegetarian, labelIngredients, recipeAllergens, vegAlternative } from './dieta'
+import { noKnownGluten, isVegetarian, labelIngredients, recipeAllergens, vegAlternative } from './dieta'
 import { formatDose, totalDose } from './dosi'
 import { DEFAULT_SLOTS, generateMenu, type MenuOptions } from './genera'
 import { groupsOf } from './gruppi'
@@ -152,7 +152,7 @@ describe('aggiunte alla spesa', () => {
     expect(item).toMatchObject({ dose: 300, unit: 'gr', section: 'Conserve' })
   })
   it('mai senza glutine; vegetariana solo se lo si è dichiarato; sempre da controllare in etichetta', () => {
-    expect(isGlutenFree(con(false))).toBe(false)
+    expect(noKnownGluten(con(false))).toBe(false)
     expect(isVegetarian(con(false))).toBe(true)
     expect(isVegetarian(con(true))).toBe(false)
     expect(isVegetarian(con(null))).toBe(false)
@@ -161,7 +161,7 @@ describe('aggiunte alla spesa', () => {
   it('un nome uguale a un ingrediente incompleto resta un\'aggiunta', () => {
     const r = toRecipe(mia(draft({ ingredients: [row('Riso', '1000'), row('Mozzarella di bufala', '300', 'gr', { reparto: 'Frigo', carnePesce: false })] })))
     expect(r.ingredients[1].fuoriLista).toBeDefined()
-    expect(isGlutenFree(r)).toBe(false)
+    expect(noKnownGluten(r)).toBe(false)
   })
 })
 

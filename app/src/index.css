@@ -384,6 +384,7 @@ button.link { background: none; border: none; padding: 0; color: var(--green-dar
 .nota-scarti { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .8rem; background: #fff6e2; border: 1px solid #ecd9a8;
   border-radius: 8px; padding: .5rem .75rem; margin: .5rem 0 .75rem; font-size: .9rem; }
 .nota-scarti p { margin: 0; flex: 1 1 18rem; }
+.avviso-celiaci { margin: .8rem 0; border-color: #b5532b; }
 a.tab { text-decoration: none; display: inline-block; }
 /* Condividi e Stampa: azioni, non schede */
 .tab.azione { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; border-radius: 10px; border-color: var(--line); background: none; }
@@ -598,6 +599,8 @@ article.editing { padding-bottom: 3rem; }
 .ricavati p { margin: .2rem 0; }
 .ricavati .attenzione { color: #7a4520; background: #f6e3d3; border-radius: 8px; padding: .5rem .7rem; }
 .proposal fieldset > p.muted { margin: .1rem 0 .6rem; }
+
+h2#allergie { scroll-margin-top: calc(var(--topbar-h, 0px) + 1rem); }
 
 /* --- passaggio di un menù con codice QR --- */
 .qr { display: block; width: 100%; max-width: 26rem; margin: .5rem auto; border-radius: 8px; }

@@ -1,4 +1,4 @@
-import { vegAlternative, type VegFilter } from './dieta'
+import { AVVISO_CELIACI, vegAlternative, type VegFilter } from './dieta'
 import { dishName } from './integrale'
 import { isNative } from './native'
 import { MEALS, recipeById, SLOTS, type MenuDay } from './menu'
@@ -13,7 +13,7 @@ const footer = () => `\n— preparato con Cambusa Critica: ${appUrl()}`
 
 /** Il menù come testo semplice, giorno per giorno (con le alternative vegetariane, se richieste). */
 export function menuText(title: string, days: MenuDay[], dayLabel: (i: number) => string,
-  opts: { vegetarians?: boolean; vegOk?: VegFilter } = {}): string {
+  opts: { vegetarians?: boolean; vegOk?: VegFilter; celiacs?: boolean } = {}): string {
   const lines = [title, '']
   days.forEach((day, i) => {
     lines.push(dayLabel(i).toUpperCase())
@@ -29,11 +29,12 @@ export function menuText(title: string, days: MenuDay[], dayLabel: (i: number) =
     lines.push('')
   })
   if (opts.vegetarians) lines.push('🌱 = alternativa per i vegetariani')
+  if (opts.celiacs) lines.push('', AVVISO_CELIACI)
   return lines.join('\n').trimEnd() + '\n' + footer()
 }
 
 /** La lista della spesa come testo, per reparto; se qualcosa è già stato preso, solo quello che manca. */
-export function shoppingText(title: string, items: ShoppingItem[], status: Record<string, ItemStatus> = {}): string {
+export function shoppingText(title: string, items: ShoppingItem[], status: Record<string, ItemStatus> = {}, celiacs = false): string {
   const todo = items.filter((x) => !status[x.key]?.done)
     .map((x) => (status[x.key]?.taken > 0 ? { ...x, dose: status[x.key].left } : x))
   const lines = [title]
@@ -44,6 +45,7 @@ export function shoppingText(title: string, items: ShoppingItem[], status: Recor
     if (list.length === 0) continue
     lines.push('', sec.toUpperCase(), ...list.map((x) => `- ${x.name}: ${formatShopping(x)}`))
   }
+  if (celiacs) lines.push('', AVVISO_CELIACI)
   return lines.join('\n') + '\n' + footer()
 }
 

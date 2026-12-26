@@ -2,7 +2,8 @@ import jsQR from 'jsqr'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { RECIPES } from './data'
 import { DEFAULT_SLOTS, generateMenu, type MenuOptions } from './genera'
-import { exportMenu, importMenu, type SavedMenu } from './mioMenu'
+import { isVegetarian, vegAutoKey } from './dieta'
+import { exportMenu, importMenu, saveMenus, type SavedMenu } from './mioMenu'
 import { androidLink, decodeMenu, encodeMenu, menuLink, pageOf, qrPath } from './passaggio'
 import { addPersonals } from './personali'
 import personalV41 from './fixtures/mie-ricette-4.1.json?raw'
@@ -78,5 +79,22 @@ describe('menù in un link e nel codice QR', () => {
     expect(androidLink('1abc')).toContain('intent://importa/1abc#Intent;scheme=cambusacritica;')
     expect(pageOf('cambusacritica://importa/1aB-_9')).toBe('/importa/1aB-_9')
     for (const u of ['https://example.org/importa/1abc', 'cambusacritica://altro/1abc', 'cambusacritica://importa/1abc?x=1', 'cambusacritica://importa/']) expect(pageOf(u)).toBeNull()
+  })
+
+  it('le alternative vegetariane restano quelle dell\'originale, anche se scelte prima di cambiare altri piatti', async () => {
+    let m = saveMenus([menu(7)])[0]
+    const secondi = RECIPES.filter((r) => r.category === 'secondo')
+    // si cambia un piatto al giorno: le altre alternative restano fissate, ma ricalcolandole ne uscirebbero di diverse
+    m = saveMenus([{ ...m, days: m.days.map((d, i) => ({ ...d, cec: secondi[i * 5].id })) }])[0]
+    const fissate = m.days.flatMap((d) => Object.keys(d).filter((k) => k.endsWith('~vegauto')))
+    expect(fissate.length).toBeGreaterThan(0)
+    // un'alternativa che di sicuro non è quella che si calcolerebbe
+    const [slot, day] = ['cec', m.days.findIndex((d) => d[vegAutoKey('cec')])]
+    const [main, alt] = m.days[day][vegAutoKey(slot)]!.split('>')
+    const altra = secondi.find((r) => isVegetarian(r) && r.id !== alt)!
+    m = saveMenus([{ ...m, days: m.days.map((d, i) => (i === day ? { ...d, [vegAutoKey(slot)]: `${main}>${altra.id}` } : d)) }])[0]
+    for (const r of [importMenu(exportMenu(m)), await decodeMenu(await encodeMenu(m))]) {
+      expect(saveMenus([{ ...m, ...r.menu }])[0].days).toEqual(m.days)
+    }
   })
 })

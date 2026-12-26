@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link, useNavigate } from 'react-router'
+import AvvisoCeliaci from '../components/AvvisoCeliaci'
 import GroupForm, { BRANCHE } from '../components/GroupForm'
 import Icon from '../components/Icon'
 import { DEFAULT_SLOTS, generateMenu, type MenuOptions } from '../lib/genera'
@@ -139,6 +140,7 @@ export default function CreaMenu() {
       <div className="steps">
         <Step {...stepProps(0)} title="Chi partecipa">
           <GroupForm value={o.group} onChange={(group) => set({ group })} />
+          {(g.celiaci ?? 0) > 0 && <AvvisoCeliaci />}
         </Step>
 
         <Step {...stepProps(1)} title="Quando">

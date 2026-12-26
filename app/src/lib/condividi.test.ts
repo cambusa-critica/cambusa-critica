@@ -33,4 +33,12 @@ describe('testi da condividere', () => {
     expect(whatsappLink('a b')).toBe('https://wa.me/?text=a%20b')
     expect(telegramLink('x')).toMatch(/^https:\/\/t\.me\/share\/url\?url=.+&text=x$/)
   })
+
+  it('con celiaci nel gruppo, menù e spesa condivisi dicono che non sono pensati per loro', () => {
+    const warn = /non sono pensati per celiaci/
+    expect(menuText('M', TEMPLATES[0].days, String, { celiacs: true })).toMatch(warn)
+    expect(menuText('M', TEMPLATES[0].days, String)).not.toMatch(warn)
+    expect(shoppingText('S', [], {}, true)).toMatch(warn)
+    expect(shoppingText('S', [])).not.toMatch(warn)
+  })
 })

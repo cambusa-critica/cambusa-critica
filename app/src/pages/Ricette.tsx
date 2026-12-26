@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 import { Link } from 'react-router'
 import { CATEGORIES, fridgeIngredients, RECIPES } from '../lib/data'
 import { ALLERGENS, isVegetarian, labelIngredients, recipeAllergens, uncheckedIngredients } from '../lib/dieta'
+import AvvisoCeliaci from '../components/AvvisoCeliaci'
 import Icon from '../components/Icon'
 import type { Category, Recipe } from '../lib/types'
 import { usePersonals } from '../lib/usePersonals'
@@ -113,6 +114,11 @@ export default function Ricette() {
           ))}
         </div>
       </div>
+      {f.senza.includes('glutine') && <AvvisoCeliaci />}
+      {f.senza.length > 0 && !f.senza.includes('glutine') && (
+        <p className="muted small">Il filtro guarda solo gli ingredienti scritti nelle ricette: non è una garanzia per chi è allergico.
+          Controlla sempre le etichette. <Link to="/info?vai=allergie">Leggi le avvertenze</Link></p>
+      )}
       <p className="muted">{list.length} ricette</p>
       <ul className="recipe-list">
         {list.map((r) => (

@@ -187,6 +187,8 @@ try {
   if (!(await ev(`document.body.innerText.includes('🌱')`))) errors.push(`${menu}: nessuna alternativa 🌱 nel menù`)
   await click('Spesa totale', 'button[role=tab]'); await sleep(150)
   if (!(await ev(`/senza glutine/i.test(document.body.innerText)`))) errors.push(`${menu}: con un celiaco la spesa non contiene prodotti senza glutine`)
+  const avviso = `/non sono pensati per celiaci/.test(document.body.innerText)`
+  if (!(await ev(avviso))) errors.push(`${menu}: con un celiaco manca l'avviso`)
   await click('Menù', 'button[role=tab]'); await sleep(150)
   const changed = await ev(`(() => { const s = document.querySelector('select'); const o = [...s.options].find(o => !o.selected && o.value);
     s.value = o.value; s.dispatchEvent(new Event('change', { bubbles: true })); return o.value })()`)
@@ -241,6 +243,7 @@ try {
     await visit(p, 400)
     const h2 = await ev(`[...document.querySelectorAll('.print-doc h2')].map(h => h.innerText).join('|')`)
     if (!/^Menù\|Spesa per \d+ giorni.*\|Spesa di ogni giorno$/.test(h2)) errors.push(`${p}: sezioni di stampa sbagliate (${h2})`)
+    if (p.startsWith(menu) && !(await ev(avviso))) errors.push(`${p}: con un celiaco manca l'avviso nella stampa`)
     const n = await ev(`document.querySelectorAll('.pd-giorno').length`)
     if (!(n > 1)) errors.push(`${p}: mancano le spese giornaliere`)
   }
@@ -288,7 +291,7 @@ try {
   await click('Salva la ricetta'); await sleep(300)
   const mia = (await ev('location.hash')).replace(/^#/, ''); where = mia
   if (!mia.startsWith('/ricette/mia-')) errors.push(`/scrivi: la ricetta non si salva (${mia})`)
-  if (!(await ev(`/Allergeni non controllati.*: Salsa di prova/.test(document.body.innerText) && !/Senza glutine/.test(document.body.innerText)`))) errors.push(`${where}: manca l'avviso sugli allergeni`)
+  if (!(await ev(`/Allergeni non controllati.*: Salsa di prova/.test(document.body.innerText) && !/non dovrebbero contenere glutine/.test(document.querySelector('.diet-tags').innerText)`))) errors.push(`${where}: manca l'avviso sugli allergeni`)
   await visit('/ricette'); await click('Pasta della prova', '.recipe-list a'); await sleep(200)
   await visit(menu, 400); where = `${menu} [ricetta personale]`; await click('Modifica'); await sleep(250)
   await ev(`(() => { const s = document.getElementById('d1-pr1'); s.value = ${JSON.stringify(mia.split('/').pop())}; s.dispatchEvent(new Event('change', { bubbles: true })) })()`); await sleep(200)
@@ -306,6 +309,13 @@ try {
   await visit('/ricette'); if (await ev(`document.body.innerText.includes('Pasta della prova')`)) errors.push(`${where}: eliminata ma ancora in elenco`)
   await visit(menu, 300); if (!(await ev(`document.body.innerText.includes('Pasta della prova')`))) errors.push(`${where}: eliminata, è sparita anche dal menù`)
   await visit(mia); await click('Ripristina'); await sleep(150)
+
+  // filtro «Senza: glutine»: sempre con l'avviso, che porta alle avvertenze complete
+  await visit('/ricette'); where = '/ricette [senza glutine]'; await click('glutine', 'button.chip'); await sleep(150)
+  if (!(await ev(avviso))) errors.push(`${where}: manca l'avviso`)
+  await click('Leggi le avvertenze', 'a'); await sleep(300)
+  if (!(await ev(`(() => { const y = document.getElementById('allergie')?.getBoundingClientRect().top; return y > 0 && y < 200 })()`))) errors.push(`${where}: il link non porta alle avvertenze`)
+  await visit('/ricette'); if (await ev(`document.querySelector('button.chip[aria-pressed="true"]')?.innerText`)) await click('glutine', 'button.chip')
 
   await visit('/menu')
   if (!(await ev(`document.querySelectorAll('a[href*="/menu/"]').length`))) errors.push('/menu: il menù creato non è in elenco')

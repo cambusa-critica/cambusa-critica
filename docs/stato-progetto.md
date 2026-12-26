@@ -92,6 +92,12 @@ lavoro fatto e ciò che resta da fare. Le decisioni sui **contenuti** (ricette, 
     questo browser». Il menù si salva solo dopo il tocco. **Da provare su un telefono vero.**
   - Un campo di 14 giorni sta in un codice che si legge bene (provato nei test con un lettore di QR); un menù con molte ricette
     personali può non starci: allora restano il link e il file.
+- **Avvertenze su celiachia e allergie** (richieste il 26/12/2026): ricette e menù **non sono pensati per celiaci**, l'app fa solo un
+  filtro sugli ingredienti. Testo completo in Info (`/info?vai=allergie`); avviso (`AvvisoCeliaci.tsx`, `AVVISO_CELIACI` in `dieta.ts`)
+  in Crea, menù, spesa, ricetta, stampa e testi condivisi quando nel gruppo ci sono celiaci, e nel filtro «Senza: glutine».
+  Di una ricetta non si scrive più «Senza glutine» ma «Ingredienti che non dovrebbero contenere glutine». Lo stesso in Menù CreAttivi.
+- Corretto: file esportati e link non contenevano le alternative vegetariane scelte in automatico, e chi importava il menù poteva
+  vederne di diverse. Ora ci sono (chiavi `…~vegauto`); le versioni precedenti le ignorano e le ricalcolano, come prima.
 - Corretto: i testi condivisi dall'app Android finivano con l'indirizzo `https://localhost/` invece di quello del sito.
 - 30 ingredienti nuovi o completati e gruppo alimentare per ogni ingrediente.
 - Correzioni da Menù CreAttivi: brodo mancante in tre risotti, «controlla l'etichetta» secondo l'ABC della dieta del celiaco (AIC).

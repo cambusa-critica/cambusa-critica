@@ -13,6 +13,7 @@ import savedV40 from './fixtures/miei-menu-4.0.json?raw'
 import personalV41 from './fixtures/mie-ricette-4.1.json?raw'
 import exportedV41 from './fixtures/menu-esportato-4.1.cambusa.json?raw'
 import linkV41 from './fixtures/link-4.1.txt?raw'
+import linkVegV41 from './fixtures/link-4.1-vegetariani.txt?raw'
 import { decodeMenu } from './passaggio'
 import { addPersonals, loadPersonals } from './personali'
 import exportedV1 from './fixtures/menu-esportato-v1.cambusa.json?raw'
@@ -129,5 +130,16 @@ describe('compatibilità con i menù salvati', () => {
     const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(first)))
     expect([...hash].map((x) => x.toString(16).padStart(2, '0')).join(''), 'ordine cambiato in data/ricette-pubblicate.json')
       .toBe('3705f20318b2aa09f191c8e777471e10072bc85ed860806ae5a20958e7b61bce')
+  })
+
+  it('nei link della versione 4.1 le alternative vegetariane automatiche restano quelle di chi li ha creati', async () => {
+    const { menu, missing } = await decodeMenu(linkVegV41.trim())
+    expect(missing).toEqual([])
+    expect(menu.days.flatMap((d, i) => Object.entries(d).filter(([k]) => k.endsWith('~vegauto')).map(([k, v]) => `${i} ${k} ${v}`)).sort()).toEqual([
+      '1 pr2~vegauto secondo--palombo-alla-livornese>secondo--fagioli-e-cipolle',
+      '2 pr2~vegauto secondo--scaloppine-al-prezzemolo>secondo--frittata-di-ricotta',
+      '3 pr2~vegauto secondo--merluzzo-alla-pizzaiola>secondo--sformato-di-ceci',
+      '3 cec~vegauto piatto_unico--pasta-al-ragu>piatto_unico--pasta-zucchine-e-cannellini',
+    ].sort())
   })
 })
