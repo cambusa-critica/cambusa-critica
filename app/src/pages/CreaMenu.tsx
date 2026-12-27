@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { Link, useNavigate } from 'react-router'
 import AvvisoCeliaci from '../components/AvvisoCeliaci'
 import GroupForm, { BRANCHE } from '../components/GroupForm'
@@ -6,7 +6,6 @@ import Icon from '../components/Icon'
 import { DEFAULT_SLOTS, generateMenu, type MenuOptions } from '../lib/genera'
 import { MEALS, SLOTS } from '../lib/menu'
 import { addMenu, todayISO } from '../lib/mioMenu'
-import { useMediaQuery } from '../lib/useMediaQuery'
 import { useStored } from '../lib/useStored'
 
 const daysBetween = (a: string, b: string) =>
@@ -36,27 +35,18 @@ function Check({ icon, label, checked, onChange, extra, children }: {
 }
 
 /**
- * Una sezione del modulo. Sul telefono (`stepped`) si apre una sezione alla volta, con «Avanti»;
- * le altre mostrano una riga di riepilogo e si riaprono toccandole. Sul computer sono tutte aperte.
+ * Una sezione del modulo. Se ne apre una alla volta, con «Avanti»; le altre mostrano una riga di riepilogo
+ * e si riaprono toccandole.
  */
-function Step({ n, title, summary, open, stepped, onOpen, onNext, full, children }: {
-  n: number; title: string; summary: string; open: boolean; stepped: boolean
-  onOpen: () => void; onNext?: () => void; full?: boolean; children: ReactNode
+function Step({ n, title, summary, open, onOpen, onNext, children }: {
+  n: number; title: string; summary: string; open: boolean
+  onOpen: () => void; onNext?: () => void; children: ReactNode
 }) {
-  const ref = useRef<HTMLElement>(null)
-  if (!stepped) {
-    return (
-      <section className={full ? 'panel full' : 'panel'}>
-        <h2><span className="step">{n}</span> {title}</h2>
-        {children}
-      </section>
-    )
-  }
   return (
-    <section ref={ref} className={`panel passo ${open ? 'aperto' : 'chiuso'}`}>
+    <section className={`panel passo ${open ? 'aperto' : 'chiuso'}`}>
       {open ? (
         <>
-          <h2><span className="step">{n}</span> {title}</h2>
+          <h2 tabIndex={-1}><span className="step">{n}</span> {title}</h2>
           {children}
           {onNext && <p className="passo-avanti"><button className="avanti" onClick={onNext}>Avanti ›</button></p>}
         </>
@@ -87,14 +77,13 @@ export default function CreaMenu() {
   useEffect(() => {
     if (o.start && o.start < todayISO()) set({ start: todayISO(7), end: todayISO(6 + (n >= 1 && n <= 30 ? n : 7)) })
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
-  // telefono: una domanda alla volta (sul computer c'è spazio per vedere tutto insieme)
-  const stepped = useMediaQuery('(max-width: 760px)')
   const [step, setStep] = useState(0)
   const go = (i: number) => {
     setStep(i)
     // la sezione appena aperta in cima allo schermo, sotto l'intestazione
     requestAnimationFrame(() => {
       const el = document.querySelectorAll('.steps > .panel')[i] as HTMLElement | undefined
+      el?.querySelector('h2')?.focus({ preventScroll: true }) // chi usa la tastiera riparte da qui
       const top = (el?.getBoundingClientRect().top ?? 0) + window.scrollY
       const bar = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--topbar-h')) || 0
       window.scrollTo({ top: Math.max(0, top - bar - 12), behavior: 'smooth' })
@@ -115,7 +104,7 @@ export default function CreaMenu() {
     }).filter(Boolean).join(' · ') || 'Nessun pasto',
   ]
   const stepProps = (i: number) => ({
-    n: i + 1, summary: summaries[i], open: step === i, stepped,
+    n: i + 1, summary: summaries[i], open: step === i,
     onOpen: () => go(i), onNext: i < 3 ? () => go(i + 1) : undefined,
   })
 
@@ -130,7 +119,7 @@ export default function CreaMenu() {
   }
 
   return (
-    <section>
+    <section className="crea">
       <h1>Crea un menù</h1>
       <p className="muted">
         Quattro domande e Cambusa Critica ti propone un menù equilibrato e di stagione, da modificare piatto per
@@ -209,7 +198,7 @@ export default function CreaMenu() {
           </div>
         </Step>
 
-        <Step {...stepProps(3)} title="Quali pasti" full>
+        <Step {...stepProps(3)} title="Quali pasti">
           <div className="struttura">
             {MEALS.map((m) => (
               <fieldset key={m.id}>
@@ -229,7 +218,7 @@ export default function CreaMenu() {
 
       {error && <p className="error" role="alert">{error}</p>}
       <button className="primary" onClick={genera}>Genera il menù</button>
-      {stepped && step < 3 && <p className="muted small">Puoi generare subito: per le domande che salti valgono le scelte già indicate.</p>}
+      {step < 3 && <p className="muted small">Puoi generare subito: per le domande che salti valgono le scelte già indicate.</p>}
     </section>
   )
 }
