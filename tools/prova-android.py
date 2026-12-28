@@ -127,6 +127,7 @@ def sfondo():
 
 adb("install", "-r", APK)
 adb("shell", "pm", "clear", APP)
+time.sleep(8)  # Android finisce di cancellare i dati in ritardo e chiuderebbe l'app appena avviata
 avvia()
 controlla(bool(aspetta("Ricette", 60)), "l'app si apre")
 time.sleep(5)  # al primo avvio l'emulatore ridisegna tardi le barre
