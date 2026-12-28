@@ -22,12 +22,14 @@ export async function nativeShareFile(name: string, content: string, title?: str
 
 /**
  * Avvio dentro l'app Android:
- * - testo bianco nella barra di stato (sopra l'intestazione verde), scuro nella barra di navigazione;
+ * - testo bianco nella barra di stato (sopra l'intestazione verde), scuro nella barra di navigazione; con un componente
+ *   web precedente al 140 la pagina comincia sotto la barra, che resta del colore chiaro della finestra: testo scuro;
  * - il tasto "indietro" torna alla schermata precedente e chiude l'app solo dalla prima.
  */
 export async function initNative() {
   if (!isNative) return
-  SystemBars.setStyle({ style: SystemBarsStyle.Dark, bar: SystemBarType.StatusBar }).catch(() => {})
+  const webView = Number(/Chrome\/(\d+)/.exec(navigator.userAgent)?.[1] ?? 0)
+  SystemBars.setStyle({ style: webView >= 140 ? SystemBarsStyle.Dark : SystemBarsStyle.Light, bar: SystemBarType.StatusBar }).catch(() => {})
   SystemBars.setStyle({ style: SystemBarsStyle.Light, bar: SystemBarType.NavigationBar }).catch(() => {})
   const { App } = await import('@capacitor/app')
   keepListening(() => App.addListener('backButton', ({ canGoBack }) => {
