@@ -4,10 +4,13 @@ Controlla quello che nel browser non si può provare: il tasto «indietro» e i 
 il telefono è lento ad avviare l'app.
 uso: python3 tools/prova-android.py app-debug.apk cartella-schermate
 """
+import json
 import re
+import struct
 import subprocess
 import sys
 import time
+import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -37,11 +40,11 @@ def schermo():
     raise RuntimeError("schermo non leggibile")
 
 
-def aspetta(testo, sec=25):
+def aspetta(testo, sec=25, esatto=False):
     fine = time.time() + sec
     while time.time() < fine:
         for t, b in schermo():
-            if testo in t and b[2] > b[0] and b[3] > b[1]:
+            if (testo == t.strip() if esatto else testo in t) and b[2] > b[0] and b[3] > b[1]:
                 return b
         time.sleep(.5)
     return None
@@ -58,8 +61,8 @@ def controlla(ok, cosa):
         foto(f"errore-{len(errori)}")
 
 
-def tocca(testo):
-    b = aspetta(testo)
+def tocca(testo, esatto=False):
+    b = aspetta(testo, esatto=esatto)
     if not b:
         controlla(False, f"manca «{testo}»")
         return
@@ -89,11 +92,37 @@ def chiudi():
     time.sleep(1)
 
 
+def togli_ascoltatori():
+    """Toglie gli ascoltatori come fa Capacitor quando la pagina comincia a caricarsi tardi (si può solo nell'APK di prova)."""
+    pid = adb("shell", "pidof", APP).decode().split()[0]
+    adb("forward", "tcp:9333", f"localabstract:webview_devtools_remote_{pid}")
+    pagine = json.load(urllib.request.urlopen("http://127.0.0.1:9333/json", timeout=10))
+    ws = next(p["webSocketDebuggerUrl"] for p in pagine if p["type"] == "page")
+    js = """const ws = new WebSocket(process.argv[1])
+      ws.onopen = () => ws.send(JSON.stringify({ id: 1, method: 'Runtime.evaluate', params: { awaitPromise: true,
+        expression: "Capacitor.Plugins.App.removeAllListeners().then(() => 'tolti')" } }))
+      ws.onmessage = (m) => { console.log(m.data); process.exit() }
+      ws.onerror = (e) => { console.log('errore', e.message); process.exit(1) }"""
+    out = subprocess.run(["node", "-e", js, ws], capture_output=True, timeout=30).stdout.decode()
+    if '"tolti"' not in out:
+        raise RuntimeError(f"ascoltatori non tolti: {out}")
+
+
+def barra_leggibile():
+    """Nella barra di stato le scritte devono staccare dallo sfondo."""
+    d = adb("exec-out", "screencap")
+    w, h = struct.unpack("<II", d[:8])
+    inizio = len(d) - w * h * 4
+    luce = [sum(d[i:i + 3]) / 3 for y in range(30, 110, 2) for i in range(inizio + y * w * 4, inizio + (y + 1) * w * 4, 12)]
+    controlla(max(luce) - min(luce) > 110, f"ora e batteria si leggono (contrasto {max(luce) - min(luce):.0f})")
+
+
 adb("install", "-r", APK)
 adb("shell", "pm", "clear", APP)
 avvia()
 controlla(bool(aspetta("Ricette", 60)), "l'app si apre")
 foto("1-inizio")
+barra_leggibile()
 
 # avvii a freddo con il processore occupato, come su un telefono lento; nessun tocco prima di «indietro»
 for giro in range(1, 7):
@@ -111,6 +140,21 @@ for giro in range(1, 7):
         apri_link()
         controlla(bool(aspetta("Importa questo menù", 10)), f"avvio lento {giro}: il link di un menù si apre con l'app già avviata")
 
+# il caso peggiore, provocato apposta: gli ascoltatori spariscono dopo l'avvio
+for cosa in ("indietro", "link"):
+    chiudi()
+    avvia()
+    aspetta("Ricette", 40)
+    time.sleep(6)
+    togli_ascoltatori()
+    tocca("Come funziona")
+    if cosa == "indietro":
+        indietro()
+        controlla(not davanti(), "ascoltatori persi: dopo un tocco «indietro» chiude l'app")
+    else:
+        apri_link()
+        controlla(bool(aspetta("Importa questo menù", 10)), "ascoltatori persi: dopo un tocco il link di un menù si apre")
+
 chiudi()
 avvia()
 aspetta("Ricette", 40)
@@ -123,18 +167,28 @@ controlla(bool(aspetta("Copia il testo")), "si apre il menù Condividi")
 foto("3-condividi")
 indietro()
 controlla(davanti() and not aspetta("Copia il testo", 2) and bool(aspetta("Condividi", 5)), "«indietro» chiude Condividi e resta sul menù")
-tocca("Ricette")
-controlla(not aspetta("Condividi", 2), "si passa alle ricette")
+tocca("Ricette", esatto=True)
+controlla(bool(aspetta("Scrivi una ricetta tua", 8)), "si passa alle ricette")
 indietro()
 controlla(davanti() and bool(aspetta("Condividi", 5)), "«indietro» torna di una pagina sola")
 
 chiudi()
 apri_link()
 controlla(bool(aspetta("Importa questo menù", 40)), "il link di un menù avvia l'app e si apre")
-tocca("Ricette")
+tocca("Ricette", esatto=True)
 time.sleep(6)
 controlla(not aspetta("Importa questo menù", 2), "lo stesso link non si apre una seconda volta")
 foto("4-ricette")
+
+# con il telefono in tema scuro la barra deve restare leggibile
+adb("shell", "cmd", "uimode", "night", "yes")
+chiudi()
+avvia()
+controlla(bool(aspetta("Ricette", 40)), "si apre anche con il tema scuro")
+time.sleep(2)
+foto("5-tema-scuro")
+barra_leggibile()
+adb("shell", "cmd", "uimode", "night", "no")
 
 registro = adb("logcat", "-d").decode("utf8", "ignore")
 (USCITA / "registro.txt").write_text(registro)
