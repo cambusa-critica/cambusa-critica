@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { Link, useSearchParams } from 'react-router'
+import Aspetto from '../components/Aspetto'
 import SulTelefono from '../components/SulTelefono'
 import { isNative } from '../lib/native'
 import { LINEE_GUIDA_CREA_URL, MANUALE_URL } from '../lib/fonti'
@@ -17,6 +18,8 @@ export default function Info() {
         <strong>sprechi</strong>. È gratuita, senza pubblicità e non raccoglie dati: tutto quello che inserisci
         resta sul tuo dispositivo (<a href={`${import.meta.env.BASE_URL}privacy.html`}>informativa sulla privacy</a>).
       </p>
+      <h2>Aspetto</h2>
+      <Aspetto />
       {!isNative && (
         <>
           <h2>Sul telefono e senza rete</h2>

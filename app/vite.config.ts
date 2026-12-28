@@ -42,5 +42,5 @@ export default defineConfig({
       workbox: { globPatterns: ['**/*.{js,css,html,png,svg,json}'], navigateFallbackDenylist: [/privacy\.html$/] },
     }),
   ],
-  test: { environment: 'node' },
+  test: { css: true, environment: 'node' },
 })

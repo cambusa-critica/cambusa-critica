@@ -272,6 +272,11 @@ pagina dell'esecuzione, sezione **Artifacts**, alla voce `cambusa-critica-debug-
   si usa `keepListening` (`lib/ascolta.ts`), mai `App.addListener` da solo. Prima di un rilascio lanciare a mano
   «Prova Android su emulatore» (Actions): prova questi casi su Android 13 e 16.
 
+- **Tema scuro** (28/12/2026): Info → «Aspetto» (Automatico, Chiaro, Scuro; `lib/tema.ts`, memoria `cc:tema`). Tutti i colori
+  sono variabili in cima a `index.css`: un colore nuovo va messo nei due blocchi, mai scritto a mano nelle regole. Le stampe
+  e il codice QR restano sempre chiari. `smoke.mjs` controlla il contrasto dei testi (4,5:1) nei due temi; il tema chiaro è
+  stato scurito di poco (grigi, arancioni, mesi fuori stagione) per rispettarlo.
+
 ## Statistiche della web app
 
 - Nessun contatore di visite nell'app (scelta del 20/12/2026: niente tracciamento). Si usa solo **Google Search

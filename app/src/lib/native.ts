@@ -1,5 +1,6 @@
 import { Capacitor, registerPlugin, SystemBars, SystemBarsStyle, SystemBarType } from '@capacitor/core'
 import { keepListening } from './ascolta'
+import { TEMA_CHANGED } from './tema'
 
 /** true dentro l'app Android (Capacitor), false nel browser. */
 export const isNative = Capacitor.isNativePlatform()
@@ -21,16 +22,29 @@ export async function nativeShareFile(name: string, content: string, title?: str
 }
 
 /**
+ * Colore delle scritte nelle barre di sistema (Dark = scritte chiare). La pagina arriva fin sotto le barre: in alto c'è
+ * la testata, sempre verde, in basso il colore del tema scelto. Con un componente web precedente al 140 invece si ferma
+ * prima, e dietro le barre si vede la finestra, che segue il tema del telefono (`sfondo_finestra`).
+ */
+function setBars() {
+  const underBars = Number(/Chrome\/(\d+)/.exec(navigator.userAgent)?.[1] ?? 0) >= 140
+  const phoneDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+  const appDark = document.documentElement.dataset.tema === 'scuro'
+  const set = (bar: SystemBarType, dark: boolean) =>
+    SystemBars.setStyle({ style: dark ? SystemBarsStyle.Dark : SystemBarsStyle.Light, bar }).catch(() => {})
+  set(SystemBarType.StatusBar, underBars || phoneDark)
+  set(SystemBarType.NavigationBar, underBars ? appDark : phoneDark)
+}
+
+/**
  * Avvio dentro l'app Android:
- * - testo bianco nella barra di stato (sopra l'intestazione verde), scuro nella barra di navigazione; con un componente
- *   web precedente al 140 la pagina comincia sotto la barra, che resta del colore chiaro della finestra: testo scuro;
+ * - scritte delle barre di sistema leggibili (setBars), anche quando cambia il tema;
  * - il tasto "indietro" torna alla schermata precedente e chiude l'app solo dalla prima.
  */
 export async function initNative() {
   if (!isNative) return
-  const webView = Number(/Chrome\/(\d+)/.exec(navigator.userAgent)?.[1] ?? 0)
-  SystemBars.setStyle({ style: webView >= 140 ? SystemBarsStyle.Dark : SystemBarsStyle.Light, bar: SystemBarType.StatusBar }).catch(() => {})
-  SystemBars.setStyle({ style: SystemBarsStyle.Light, bar: SystemBarType.NavigationBar }).catch(() => {})
+  setBars()
+  window.addEventListener(TEMA_CHANGED, setBars)
   const { App } = await import('@capacitor/app')
   keepListening(() => App.addListener('backButton', ({ canGoBack }) => {
     // un menù a comparsa aperto (es. Condividi) si chiude prima di cambiare pagina

@@ -90,6 +90,30 @@ const setInput = (labelText, value) => ev(`(() => {
 // un elemento dell'intestazione di un giorno (titolo, kcal, Rigenera) che esce dalla sua scheda
 const dayOverflow = `[...document.querySelectorAll('.day')].some(d => { const r = d.getBoundingClientRect().right;
   return [...d.querySelectorAll('.day-head *')].some(c => c.getBoundingClientRect().right > r + 1) })`
+// testi con contrasto sotto 4,5:1 (3:1 se grandi), come chiedono le linee guida per l'accessibilità
+const LOW_CONTRAST = `(() => {
+  const rgba = (c) => { const m = c.match(/[\\d.]+/g).map(Number); return m.length < 4 ? [...m, 1] : m }
+  const over = (a, b) => [0, 1, 2].map((i) => a[i] * a[3] + b[i] * (1 - a[3]))
+  const lum = (c) => { const [r, g, b] = c.map((v) => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b }
+  const back = (e) => { const all = []; for (; e; e = e.parentElement) { const b = rgba(getComputedStyle(e).backgroundColor); all.push(b); if (b[3] === 1) break }
+    return all.reverse().reduce((under, b) => over(b, under), [255, 255, 255]) }
+  const low = new Set(), walk = document.createTreeWalker(document.getElementById('root'), 4)
+  while (walk.nextNode()) {
+    const text = walk.currentNode.textContent.trim(), e = walk.currentNode.parentElement
+    if (!text || !e.getClientRects().length || e.closest(':disabled, option, .sr-only, [aria-hidden=true], .kcal-icon')) continue
+    let opacity = 1; for (let x = e; x; x = x.parentElement) opacity *= getComputedStyle(x).opacity
+    const s = getComputedStyle(e), b = back(e), fg = rgba(s.color); fg[3] *= opacity
+    const [x, y] = [lum(over(fg, b)), lum(b)].sort((p, q) => q - p), ratio = (x + .05) / (y + .05), size = parseFloat(s.fontSize)
+    if (ratio < (size >= 24 || (size >= 18.6 && s.fontWeight >= 700) ? 3 : 4.45)) low.add((e.className || e.tagName) + ' «' + text.slice(0, 25) + '» ' + ratio.toFixed(2))
+  }
+  return [...low].slice(0, 6).join('; ') })()`
+async function contrasti(dove) {
+  for (const tema of ['scuro', 'chiaro']) {
+    await ev(`document.documentElement.dataset.tema = '${tema}'`); await sleep(60)
+    const low = await ev(LOW_CONTRAST)
+    if (low) errors.push(`${dove} (tema ${tema}): testo poco leggibile: ${low}`)
+  }
+}
 const hrefs = (part) => ev(`[...new Set([...document.querySelectorAll('a[href*="${part}"]')].map(a => a.getAttribute('href').replace(/^.*#/, '')))]`)
 
 try {
@@ -339,13 +363,31 @@ try {
   if (await ev(quanti) !== primaDi + 1 || await ev(piatti) !== originali) errors.push(`${where}: il menù importato non è uguale all'originale`)
   await visit('/importa/1rovinato'); if (!(await ev(`/incompleto o rovinato/.test(document.body.innerText)`))) errors.push(`${where}: un link rovinato non dà un messaggio`)
 
-  // telefono: nessuna pagina deve sbordare in larghezza
+  // aspetto: la scelta in Info vale subito, resta alla riapertura e «Automatico» segue il telefono
+  const temaOra = `document.documentElement.dataset.tema`
+  await visit('/info'); where = '/info [aspetto]'
+  await click('Scuro', 'button.chip'); if (await ev(temaOra) !== 'scuro') errors.push(`${where}: «Scuro» non cambia l'aspetto`)
+  await send('Page.reload'); await sleep(900); if (await ev(temaOra) !== 'scuro') errors.push(`${where}: la scelta non resta`)
+  await click('Automatico', 'button.chip')
+  for (const [value, atteso] of [['dark', 'scuro'], ['light', 'chiaro']]) {
+    await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value }] }); await sleep(150)
+    if (await ev(temaOra) !== atteso) errors.push(`${where}: «Automatico» non segue il telefono (${value})`)
+  }
+
+  // telefono: nessuna pagina deve sbordare in larghezza, e i testi devono staccare dallo sfondo nei due temi
   await send('Emulation.setDeviceMetricsOverride', { width: 380, height: 800, deviceScaleFactor: 1, mobile: true })
-  for (const p of ['/', '/crea', menu, `${menu}/stampa`, `${menu}/passa`, ricevuto, '/menu', '/ricette', recipes[0], models[0], '/proponi', '/scrivi', mia, mia.replace('/ricette/', '/scrivi/'), '/strumenti/stagione', '/info']) {
+  for (const p of ['/', '/crea', menu, `${menu}/stampa`, `${menu}/passa`, ricevuto, '/menu', '/ricette', recipes[0], models[0], '/proponi', '/scrivi', mia, mia.replace('/ricette/', '/scrivi/'), '/strumenti', '/strumenti/stagione',
+    '/strumenti/mangiare-sano', '/strumenti/spesa-critica', '/modelli', '/info']) {
     await visit(p, 350)
     if (p === menu && await ev(dayOverflow)) errors.push(`${p}: sul telefono qualcosa esce dalla scheda del giorno`)
     const w = await ev(`document.documentElement.scrollWidth`)
     if (w > 381) errors.push(`${p}: sul telefono la pagina è larga ${w}px e sborda`)
+    await contrasti(p)
+    if (p === menu || p === models[0]) {
+      await ev(`document.querySelectorAll('details').forEach((d) => { d.open = true })`); await contrasti(`${p} [valutazione]`)
+      await click('Condividi'); await sleep(100); await contrasti(`${p} [condividi]`)
+      for (const t of ['Spesa totale', 'Spesa del giorno']) { await click(t, 'button[role=tab]'); await sleep(150); await contrasti(`${p} [${t}]`) }
+    }
   }
 
   // "Crea un menù" a passi, su telefono e computer: una sezione aperta alla volta con il riepilogo delle altre

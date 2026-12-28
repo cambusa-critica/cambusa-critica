@@ -117,6 +117,14 @@ def barra_leggibile():
     controlla(max(luce) - min(luce) > 110, f"ora e batteria si leggono (contrasto {max(luce) - min(luce):.0f})")
 
 
+def sfondo():
+    """Luminosità del bordo sinistro della pagina, sotto la testata: lì non ci sono testi."""
+    d = adb("exec-out", "screencap")
+    w, h = struct.unpack("<II", d[:8])
+    i = len(d) - w * h * 4 + (h // 3 * w + 4) * 4
+    return sum(d[i:i + 3]) / 3
+
+
 adb("install", "-r", APK)
 adb("shell", "pm", "clear", APP)
 avvia()
@@ -186,9 +194,24 @@ adb("shell", "cmd", "uimode", "night", "yes")
 chiudi()
 avvia()
 controlla(bool(aspetta("Ricette", 40)), "si apre anche con il tema scuro")
-time.sleep(2)
+time.sleep(4)
 foto("5-tema-scuro")
 barra_leggibile()
+controlla(sfondo() < 60, "con il telefono in tema scuro l'app è scura")
+# app chiara su telefono scuro: la scelta vale subito e le barre restano leggibili
+tocca("Info")
+tocca("Chiaro", esatto=True)
+time.sleep(2)
+foto("6-scelta-chiaro")
+barra_leggibile()
+controlla(sfondo() > 180, "in Info si può scegliere il tema chiaro")
+chiudi()
+avvia()
+aspetta("Ricette", 40)
+time.sleep(4)
+foto("7-chiaro-riaperta")
+barra_leggibile()
+controlla(sfondo() > 180, "la scelta resta alla riapertura")
 adb("shell", "cmd", "uimode", "night", "no")
 
 registro = adb("logcat", "-d").decode("utf8", "ignore")

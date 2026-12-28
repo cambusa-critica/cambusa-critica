@@ -12,5 +12,7 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(StampaPlugin.class);
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
+        // finché la pagina non è pronta: lo sfondo dell'app, scuro se il telefono è in tema scuro
+        if (getBridge() != null) getBridge().getWebView().setBackgroundColor(getColor(R.color.sfondo_finestra));
     }
 }
