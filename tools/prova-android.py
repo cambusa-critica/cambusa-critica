@@ -121,6 +121,7 @@ adb("install", "-r", APK)
 adb("shell", "pm", "clear", APP)
 avvia()
 controlla(bool(aspetta("Ricette", 60)), "l'app si apre")
+time.sleep(5)  # al primo avvio l'emulatore ridisegna tardi le barre
 foto("1-inizio")
 barra_leggibile()
 
