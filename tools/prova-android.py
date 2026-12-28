@@ -14,12 +14,16 @@ from pathlib import Path
 APK, USCITA = sys.argv[1], Path(sys.argv[2])
 USCITA.mkdir(parents=True, exist_ok=True)
 APP = "org.qtproject.example.CambusaCritica"
+SCHERMATA = f"{APP}/org.qtproject.example.CambusaCritica.MainActivity"
 LINK = "cambusacritica://importa/" + (Path(__file__).parent.parent / "app/src/lib/fixtures/link-4.1.txt").read_text().strip()
 errori = []
 
 
 def adb(*a):
-    return subprocess.run(["adb", *a], check=True, capture_output=True).stdout
+    r = subprocess.run(["adb", *a], capture_output=True)
+    if r.returncode:
+        raise RuntimeError(f"adb {a}: {(r.stdout + r.stderr).decode('utf8', 'ignore')}")
+    return r.stdout
 
 
 def schermo():
@@ -73,11 +77,11 @@ def davanti():
 
 
 def avvia():
-    adb("shell", "am", "start", "-W", "-a", "android.intent.action.MAIN", "-c", "android.intent.category.LAUNCHER", "-p", APP)
+    adb("shell", "am", "start", "-W", "-a", "android.intent.action.MAIN", "-c", "android.intent.category.LAUNCHER", "-n", SCHERMATA)
 
 
 def apri_link():
-    adb("shell", "am", "start", "-W", "-a", "android.intent.action.VIEW", "-d", LINK, "-p", APP)
+    adb("shell", "am", "start", "-W", "-a", "android.intent.action.VIEW", "-d", LINK, "-n", SCHERMATA)
 
 
 def chiudi():
