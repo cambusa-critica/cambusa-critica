@@ -91,7 +91,7 @@ export default function App() {
           <img src="./icon-192.png" alt="" width={36} height={36} />
           <span className="brand-text">
             <span>Cambusa Critica</span>
-            <small><span>menù sani, menù etici:</span> <span>una sfida per capi e campi scout</span></small>
+            <small>una sfida per capi e campi scout</small>
           </span>
         </NavLink>
         <nav className="nav-top" aria-label="Navigazione principale">
