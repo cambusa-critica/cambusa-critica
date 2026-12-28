@@ -267,6 +267,11 @@ pagina dell'esecuzione, sezione **Artifacts**, alla voce `cambusa-critica-debug-
   `env(safe-area-inset-top)`, Capacitor 9 lascia la WebView a tutto schermo) e il tasto "indietro" chiudeva
   l'app (ora `@capacitor/app` torna alla pagina precedente). Da riprovare sul telefono.
 
+- **Tasto «indietro» e link dei menù con avvio lento** (28/12/2026): Capacitor toglie gli ascoltatori dei plugin quando la
+  pagina comincia a caricarsi, e su un telefono lento lo fa dopo che l'app è partita. Per ogni evento di `@capacitor/app`
+  si usa `keepListening` (`lib/ascolta.ts`), mai `App.addListener` da solo. Prima di un rilascio lanciare a mano
+  «Prova Android su emulatore» (Actions): prova questi casi su Android 13 e 16.
+
 ## Statistiche della web app
 
 - Nessun contatore di visite nell'app (scelta del 20/12/2026: niente tracciamento). Si usa solo **Google Search

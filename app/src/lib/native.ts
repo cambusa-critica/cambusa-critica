@@ -1,4 +1,5 @@
 import { Capacitor, registerPlugin, SystemBars, SystemBarsStyle, SystemBarType } from '@capacitor/core'
+import { keepListening } from './ascolta'
 
 /** true dentro l'app Android (Capacitor), false nel browser. */
 export const isNative = Capacitor.isNativePlatform()
@@ -29,18 +30,18 @@ export async function initNative() {
   SystemBars.setStyle({ style: SystemBarsStyle.Dark, bar: SystemBarType.StatusBar }).catch(() => {})
   SystemBars.setStyle({ style: SystemBarsStyle.Light, bar: SystemBarType.NavigationBar }).catch(() => {})
   const { App } = await import('@capacitor/app')
-  App.addListener('backButton', ({ canGoBack }) => {
+  keepListening(() => App.addListener('backButton', ({ canGoBack }) => {
     // un menù a comparsa aperto (es. Condividi) si chiude prima di cambiare pagina
     if (document.querySelector('.share-menu')) { document.body.click(); return }
     if (canGoBack) window.history.back()
     else App.exitApp()
-  })
+  }))
   // link di un menù («Apri nell'app» sulla pagina del codice QR); vale anche se è il link ad avviare l'app
   const { pageOf } = await import('./passaggio')
-  App.addListener('appUrlOpen', ({ url }) => {
+  keepListening(() => App.addListener('appUrlOpen', ({ url }) => {
     const page = pageOf(url)
     if (page) window.location.hash = page
-  })
+  }))
 }
 
 /**
