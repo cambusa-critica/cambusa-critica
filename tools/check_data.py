@@ -184,6 +184,21 @@ def main():
             if off:
                 errors.append(f"ricetta '{r['name']}': di stagione nei mesi {off}, ma '{i['name']}' no")
 
+    # errori già trovati una volta: sale con la virgola persa, legumi secchi senza ammollo (i fagioli rossi poco cotti
+    # sono tossici), refusi. Le lenticchie non hanno bisogno dell'ammollo.
+    typo = re.compile(r" {2}|\bun p[òó]|\bun po(?!['’a-zà])| [,.;]|[,;][a-z]|[a-zà]\.[A-Z]")
+    for r in recipes:
+        for i in r["ingredients"]:
+            info, name = by_name.get(i["name"].lower(), {}), i["name"].lower()
+            if name.startswith("sale") and i["unit"] == "gr" and i["dose"] > 2:
+                errors.append(f"ricetta '{r['name']}': {i['dose']} g di sale a testa, il massimo è 2")
+            if (info.get("sezione") == "Secco" and info.get("gruppo") == "LEGUMI"
+                    and not name.startswith(("farina", "lenticchie")) and not re.search(r"ammoll", r["recipe"].lower())):
+                errors.append(f"ricetta '{r['name']}': '{i['name']}' è un legume secco ma il testo non parla di ammollo")
+        found = typo.search(r["recipe"])
+        if found:
+            errors.append(f"ricetta '{r['name']}': refuso vicino a «{r['recipe'][max(0, found.start() - 15):found.end() + 10]}»")
+
     to_check = [i["name"] for i in ingredients if "da verificare" in i.get("note", "")]
     used = {i["name"].lower() for r in recipes for i in r["ingredients"]}
     no_source = sorted(i["name"] for i in ingredients

@@ -451,3 +451,13 @@ punti li prendevano quasi tutti i menù.
 - [x] Cicoria nel calendario di stagione (ottobre-marzo).
 - [x] Ogni ingrediente ha il suo gruppo alimentare (campo `gruppo`). `check_data.py` controlla che gli ingredienti completi abbiano
   tutti i dati e che nessuno di quelli pubblicati sparisca (`ingredienti-pubblicati.json`, `alias-ingredienti.json`).
+
+## Correzioni alle ricette (31/12/2026)
+
+- [x] Dosi: farina del Tortino di nasello 3 g (era 30), acqua di Polenta e spezzatino 400 ml (era 40), ricotta salata nella Pasta
+  alla norma, tolte le carote mai usate dalla Polenta semplice. Insalata di verza e Radicchio alla mentuccia: 8 g di acciughe
+  (erano 20) e niente sale.
+- [x] Tempi: Indivia al forno 45 minuti, Tortino di porri e patate 80, Minestra d'orzo 75.
+- [x] Piselli alla salvia, Risi e Bisi: usano piselli in scatola, quindi sono disponibili tutto l'anno.
+- [x] Testi allineati agli ingredienti (Pizza alle verdure, Caponata semplice con carote, Baccalà con ceci e altri) e refusi.
+- [x] `check_data.py` rifiuta più di 2 g di sale a testa, i legumi secchi senza ammollo nel testo e i refusi già trovati.
