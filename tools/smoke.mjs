@@ -363,9 +363,11 @@ try {
   if (await ev(quanti) !== primaDi + 1 || await ev(piatti) !== originali) errors.push(`${where}: il menù importato non è uguale all'originale`)
   await visit('/importa/1rovinato'); if (!(await ev(`/incompleto o rovinato/.test(document.body.innerText)`))) errors.push(`${where}: un link rovinato non dà un messaggio`)
 
-  // aspetto: la scelta in Info vale subito, resta alla riapertura e «Automatico» segue il telefono
+  // aspetto: di partenza chiaro anche se il telefono è scuro; la scelta in Info vale subito, resta alla riapertura e «Automatico» segue il telefono
   const temaOra = `document.documentElement.dataset.tema`
   await visit('/info'); where = '/info [aspetto]'
+  await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: 'dark' }] })
+  await send('Page.reload'); await sleep(900); if (await ev(temaOra) !== 'chiaro') errors.push(`${where}: di partenza non è chiara con il telefono scuro`)
   await click('Scuro', 'button.chip'); if (await ev(temaOra) !== 'scuro') errors.push(`${where}: «Scuro» non cambia l'aspetto`)
   await send('Page.reload'); await sleep(900); if (await ev(temaOra) !== 'scuro') errors.push(`${where}: la scelta non resta`)
   await click('Automatico', 'button.chip')

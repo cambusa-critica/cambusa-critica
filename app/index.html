@@ -10,7 +10,7 @@
     <script>
       try {
         const t = localStorage.getItem('cc:tema')
-        if (t === 'scuro' || (t !== 'chiaro' && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.dataset.tema = 'scuro'
+        if (t === 'scuro' || (t === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.dataset.tema = 'scuro'
       } catch {}
     </script>
     <meta name="description" content="Crea in pochi secondi il menù sano e di stagione per il tuo campo scout, con le dosi per il gruppo, la lista della spesa e oltre 200 ricette. Gratuita, senza pubblicità, funziona anche senza rete." />

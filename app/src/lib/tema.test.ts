@@ -1,6 +1,8 @@
 import css from '../index.css?raw'
 import { expect, test } from 'vitest'
-import { isDark } from './tema'
+import { isDark, readTema } from './tema'
+
+test('finché non si sceglie, l’app è chiara', () => { expect(readTema()).toBe('chiaro') })
 
 test('automatico segue il telefono, le altre scelte no', () => {
   expect([isDark('auto', true), isDark('auto', false)]).toEqual([true, false])

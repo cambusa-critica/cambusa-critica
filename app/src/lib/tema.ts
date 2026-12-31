@@ -1,4 +1,4 @@
-/** Aspetto dell'app: chiaro, scuro, o come il telefono o il computer (predefinito). I colori sono in index.css. */
+/** Aspetto dell'app: chiaro (predefinito), scuro, o come il telefono o il computer. I colori sono in index.css. */
 export type Tema = 'auto' | 'chiaro' | 'scuro'
 
 const KEY = 'cc:tema' // letta anche da index.html, che mette il tema prima di disegnare la pagina
@@ -9,8 +9,8 @@ const system = () => window.matchMedia('(prefers-color-scheme: dark)')
 export function readTema(): Tema {
   try {
     const t = localStorage.getItem(KEY)
-    return t === 'chiaro' || t === 'scuro' ? t : 'auto'
-  } catch { return 'auto' }
+    return t === 'auto' || t === 'scuro' ? t : 'chiaro'
+  } catch { return 'chiaro' }
 }
 
 /** true se con questa scelta l'app è scura. */
@@ -25,8 +25,7 @@ export function applyTema(tema = readTema()) {
 
 export function setTema(tema: Tema) {
   try {
-    if (tema === 'auto') localStorage.removeItem(KEY)
-    else localStorage.setItem(KEY, tema)
+    localStorage.setItem(KEY, tema)
   } catch { /* memoria non disponibile: vale fino alla chiusura */ }
   applyTema(tema)
 }
