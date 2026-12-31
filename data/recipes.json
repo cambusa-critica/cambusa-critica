@@ -3767,7 +3767,7 @@
   ],
   "ingredients": [
    {
-    "name": "fagioli rossi",
+    "name": "fagioli rossi in scatola",
     "dose": 20,
     "unit": "gr"
    },
@@ -3777,7 +3777,7 @@
     "unit": "gr"
    },
    {
-    "name": "fagioli borlotti",
+    "name": "fagioli borlotti in scatola",
     "dose": 20,
     "unit": "gr"
    },
@@ -6825,7 +6825,7 @@
    },
    {
     "name": "sale marino",
-    "dose": 75,
+    "dose": 0.75,
     "unit": "gr"
    }
   ],

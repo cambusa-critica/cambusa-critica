@@ -675,6 +675,14 @@
   "gruppo": "LEGUMI"
  },
  {
+  "name": "Fagioli borlotti in scatola",
+  "kcal": 102,
+  "fonte": "CREA 004130 – Fagioli, Borlotti, in scatola, scolati",
+  "prezzo": 2.5,
+  "sezione": "Conserve",
+  "gruppo": "LEGUMI"
+ },
+ {
   "name": "Fagioli borlotti secchi",
   "kcal": 312,
   "fonte": "CREA 004120 – Fagioli, Borlotti, secchi",
@@ -705,6 +713,14 @@
   "fonte": "CREA 004130 – Fagioli, Borlotti, in scatola, scolati",
   "prezzo": 4,
   "sezione": "Secco",
+  "gruppo": "LEGUMI"
+ },
+ {
+  "name": "Fagioli rossi in scatola",
+  "kcal": 124,
+  "fonte": "USDA FDC 174285 – Beans, kidney, red, canned, drained solids",
+  "prezzo": 2.5,
+  "sezione": "Conserve",
   "gruppo": "LEGUMI"
  },
  {
