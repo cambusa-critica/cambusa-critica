@@ -84,6 +84,8 @@ def main():
         name, group = i["name"], i.get("gruppo")
         if not i.get("fonte"):
             errors.append(f"ingrediente '{name}': manca la fonte delle kcal")
+        elif not re.match(r"CREA \d{6} – |USDA FDC \d{6} – |calcolo: ", i["fonte"]):
+            errors.append(f"ingrediente '{name}': la fonte delle kcal deve essere una voce CREA o USDA con il codice, o un calcolo")
         if i.get("sezione") == "Altro":
             errors.append(f"ingrediente '{name}': manca il reparto della spesa")
         if group is not None and group not in GROUPS:

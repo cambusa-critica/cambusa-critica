@@ -60,7 +60,8 @@ export default function Info() {
       <p>
         Le calorie degli ingredienti vengono dalle{' '}
         <a href="https://www.alimentinutrizione.it/tabelle-nutrizionali">Tabelle di composizione degli alimenti</a>{' '}
-        del CREA – Centro di ricerca Alimenti e Nutrizione. La valutazione dei menù segue le{' '}
+        del CREA – Centro di ricerca Alimenti e Nutrizione e, per gli alimenti che lì mancano, da{' '}
+        <a href="https://fdc.nal.usda.gov/">FoodData Central</a> dell’USDA. La valutazione dei menù segue le{' '}
         <a href={LINEE_GUIDA_CREA_URL}>Linee guida per una sana alimentazione</a> (CREA, 2018). Le kcal indicate per le ricette sono una
         stima per la dose di base, cioè per un bambino di 10 anni.
       </p>

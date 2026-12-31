@@ -34,7 +34,7 @@ lavoro fatto e ciò che resta da fare. Le decisioni sui **contenuti** (ricette, 
 
 ## Funzioni della versione 4.0.0
 
-- Ricette con dosi per il gruppo, kcal (tabelle CREA), costo a porzione, allergeni, vegetariana e senza
+- Ricette con dosi per il gruppo, kcal (tabelle CREA e, dove mancano, USDA), costo a porzione, allergeni, vegetariana e senza
   glutine; filtri per categoria, forno, route, stagione, vegetariane, allergeni.
 - Menù modello (6) con valutazione e lista della spesa; "Personalizza" li copia tra i propri menù.
 - Crea menù: generatore che sceglie il migliore tra 30 candidati (voto tipico 85-95).

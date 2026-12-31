@@ -280,8 +280,11 @@ Nella lista della spesa compaiono su righe separate:
 - [ ] **Da controllare**: alcuni abbinamenti sono una scelta. Per esempio "Affettato" → prosciutto cotto,
   "Vitellone in pezzo unico" → taglio da spezzatino, "Vitellone magro tritato" → girello, "Latte" →
   parzialmente scremato, "Succo di frutta 100%" → succo di frutta generico.
-- [x] **Senza voce CREA** (32, per lo più spezie, prodotti pronti e semi): completati con valori tipici da
-  etichetta (`fonte: "valore tipico da etichetta"`), per esempio casera 357, taralli 490, fresella 380.
+- [x] **Senza voce CREA** (rivisto il 31/12/2026): i 48 «valori tipici da etichetta» sono stati sostituiti con una voce CREA o,
+  dove manca, di [FoodData Central](https://fdc.nal.usda.gov/) dell'USDA (SR Legacy), con il codice in `fonte`. «(voce più simile)» indica
+  gli alimenti che le tabelle non hanno (es. taralli → grissini, fresella → pane azzimo, casera → fontina); i due impasti per pizza sono
+  calcolati dagli ingredienti. Effetto sulle ricette: pizze -50 kcal a porzione, focaccia -26, ravioli -20, le altre 10 o meno.
+  `tools/check_data.py` non accetta più fonti senza codice.
 
 ---
 

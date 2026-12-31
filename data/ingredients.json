@@ -13,8 +13,8 @@
  },
  {
   "name": "Aceto",
-  "kcal": 20,
-  "fonte": "valore tipico da etichetta",
+  "kcal": 19,
+  "fonte": "USDA FDC 172240 – Vinegar, red wine",
   "allergeni": [
    "solfiti"
   ],
@@ -77,7 +77,7 @@
  {
   "name": "Alloro",
   "kcal": 313,
-  "fonte": "valore tipico da etichetta",
+  "fonte": "USDA FDC 170917 – Spices, bay leaf",
   "sezione": "Condimenti",
   "prezzo": 30
  },
@@ -228,8 +228,8 @@
  },
  {
   "name": "Biscotti senza glutine",
-  "kcal": 470,
-  "fonte": "valore tipico da etichetta",
+  "kcal": 404,
+  "fonte": "CREA 000950 – Biscotti, secchi (voce più simile)",
   "prezzo": 6,
   "sezione": "Secco"
  },
@@ -268,8 +268,8 @@
  },
  {
   "name": "Brodo vegetale",
-  "kcal": 11,
-  "fonte": "valore tipico da etichetta",
+  "kcal": 5,
+  "fonte": "USDA FDC 171583 – Soup, vegetable broth, ready to serve",
   "allergeni": [
    "sedano"
   ],
@@ -280,7 +280,7 @@
  {
   "name": "Bulgur",
   "kcal": 342,
-  "fonte": "valore tipico da etichetta",
+  "fonte": "USDA FDC 170688 – Bulgur, dry",
   "allergeni": [
    "glutine"
   ],
@@ -331,14 +331,14 @@
  {
   "name": "Cannella",
   "kcal": 247,
-  "fonte": "valore tipico da etichetta",
+  "fonte": "USDA FDC 171320 – Spices, cinnamon, ground",
   "prezzo": 30,
   "sezione": "Condimenti"
  },
  {
   "name": "Capperi",
-  "kcal": 25,
-  "fonte": "valore tipico da etichetta",
+  "kcal": 23,
+  "fonte": "USDA FDC 172238 – Capers, canned",
   "prezzo": 15,
   "sezione": "Conserve"
  },
@@ -389,8 +389,8 @@
  },
  {
   "name": "Casera",
-  "kcal": 357,
-  "fonte": "valore tipico da etichetta",
+  "kcal": 361,
+  "fonte": "CREA 162020 – Fontina (voce più simile)",
   "allergeni": [
    "latte"
   ],
@@ -595,8 +595,8 @@
  },
  {
   "name": "Cous cous di mais senza glutine",
-  "kcal": 360,
-  "fonte": "valore tipico da etichetta",
+  "kcal": 341,
+  "fonte": "CREA 000260 – Farina di mais (voce più simile)",
   "prezzo": 4,
   "sezione": "Secco"
  },
@@ -625,14 +625,14 @@
  {
   "name": "Cumino",
   "kcal": 375,
-  "fonte": "valore tipico da etichetta",
+  "fonte": "USDA FDC 170923 – Spices, cumin seed",
   "prezzo": 30,
   "sezione": "Condimenti"
  },
  {
   "name": "Curry",
   "kcal": 325,
-  "fonte": "valore tipico da etichetta",
+  "fonte": "USDA FDC 170924 – Spices, curry powder",
   "prezzo": 30,
   "sezione": "Condimenti",
   "etichetta": true
@@ -657,7 +657,7 @@
  {
   "name": "Erba cipollina",
   "kcal": 30,
-  "fonte": "valore tipico da etichetta",
+  "fonte": "USDA FDC 169994 – Chives, raw",
   "prezzo": 30,
   "sezione": "Fresco"
  },
@@ -788,8 +788,8 @@
  },
  {
   "name": "Farina senza glutine",
-  "kcal": 350,
-  "fonte": "valore tipico da etichetta",
+  "kcal": 332,
+  "fonte": "CREA 000270 – Farina di riso (voce più simile)",
   "prezzo": 4,
   "sezione": "Secco"
  },
@@ -811,8 +811,8 @@
  },
  {
   "name": "Farina tipo 2",
-  "kcal": 340,
-  "fonte": "valore tipico da etichetta",
+  "kcal": 313,
+  "fonte": "CREA 000240 – Farina di frumento, integrale (voce più simile)",
   "allergeni": [
    "glutine"
   ],
@@ -930,8 +930,8 @@
  },
  {
   "name": "Fiocchi d'avena senza glutine",
-  "kcal": 370,
-  "fonte": "valore tipico da etichetta",
+  "kcal": 367,
+  "fonte": "CREA 003030 – Fiocchi d'avena",
   "prezzo": 6,
   "sezione": "Secco",
   "integrale": true
@@ -969,8 +969,8 @@
  },
  {
   "name": "Fresella",
-  "kcal": 380,
-  "fonte": "valore tipico da etichetta",
+  "kcal": 395,
+  "fonte": "USDA FDC 172740 – Crackers, matzo, plain (voce più simile)",
   "allergeni": [
    "glutine"
   ],
@@ -1027,8 +1027,8 @@
  },
  {
   "name": "Gnocchi senza glutine",
-  "kcal": 160,
-  "fonte": "valore tipico da etichetta",
+  "kcal": 164,
+  "fonte": "CREA 006590 – Gnocchi di patate, crudi (voce più simile)",
   "prezzo": 6,
   "sezione": "Frigo",
   "frigo": true
@@ -1059,8 +1059,8 @@
  },
  {
   "name": "Impasto lievitato per pizza",
-  "kcal": 250,
-  "fonte": "valore tipico da etichetta",
+  "kcal": 220,
+  "fonte": "calcolo: 60% farina (CREA 000230 – Farina di frumento, tipo 0), 3% olio (CREA 009210), acqua",
   "allergeni": [
    "glutine"
   ],
@@ -1071,8 +1071,8 @@
  },
  {
   "name": "Impasto per pizza senza glutine",
-  "kcal": 250,
-  "fonte": "valore tipico da etichetta",
+  "kcal": 226,
+  "fonte": "calcolo: 60% farina (CREA 000270 – Farina di riso), 3% olio (CREA 009210), acqua",
   "prezzo": 10,
   "sezione": "Frigo",
   "frigo": true
@@ -1126,8 +1126,8 @@
  },
  {
   "name": "Lasagne senza glutine",
-  "kcal": 350,
-  "fonte": "valore tipico da etichetta",
+  "kcal": 357,
+  "fonte": "USDA FDC 168899 – Pasta, gluten-free, corn, dry (voce più simile)",
   "prezzo": 10,
   "sezione": "Secco"
  },
@@ -1215,9 +1215,9 @@
  },
  {
   "name": "Lievito per dolci",
-  "kcal": 100,
+  "kcal": 97,
   "peso_unita": 16,
-  "fonte": "valore tipico da etichetta",
+  "fonte": "USDA FDC 172805 – Leavening agents, baking powder, low-sodium (voce più simile)",
   "prezzo": 30,
   "sezione": "Secco",
   "etichetta": true
@@ -1327,8 +1327,8 @@
  },
  {
   "name": "Melagrana",
-  "kcal": 63,
-  "fonte": "valore tipico",
+  "kcal": 68,
+  "fonte": "CREA 007100 – Melagrane, fresche",
   "prezzo": 4,
   "sezione": "Fresco",
   "calendario": "Melagrane",
@@ -1461,7 +1461,7 @@
  {
   "name": "Noce moscata",
   "kcal": 525,
-  "fonte": "valore tipico da etichetta",
+  "fonte": "USDA FDC 171326 – Spices, nutmeg, ground",
   "sezione": "Condimenti",
   "prezzo": 40
  },
@@ -1549,7 +1549,7 @@
  {
   "name": "Origano",
   "kcal": 265,
-  "fonte": "valore tipico da etichetta",
+  "fonte": "USDA FDC 171328 – Spices, oregano, dried",
   "prezzo": 25,
   "sezione": "Condimenti"
  },
@@ -1583,8 +1583,8 @@
  },
  {
   "name": "Pan grattato senza glutine",
-  "kcal": 370,
-  "fonte": "valore tipico da etichetta",
+  "kcal": 357,
+  "fonte": "CREA 000570 – Pangrattato (voce più simile)",
   "prezzo": 8,
   "sezione": "Secco"
  },
@@ -1630,8 +1630,8 @@
  },
  {
   "name": "Pane senza glutine",
-  "kcal": 260,
-  "fonte": "valore tipico da etichetta",
+  "kcal": 248,
+  "fonte": "USDA FDC 174100 – Bread, gluten-free, white, made with rice flour, corn starch, and/or tapioca",
   "prezzo": 10,
   "sezione": "Pane"
  },
@@ -1649,9 +1649,9 @@
  },
  {
   "name": "Panini senza glutine",
-  "kcal": 260,
+  "kcal": 239,
   "peso_unita": 60,
-  "fonte": "valore tipico da etichetta",
+  "fonte": "USDA FDC 171862 – Rolls, gluten-free, white, made with rice flour, rice starch, and corn starch",
   "prezzo": 10,
   "sezione": "Pane"
  },
@@ -1732,8 +1732,8 @@
  },
  {
   "name": "Pasta senza glutine",
-  "kcal": 355,
-  "fonte": "valore tipico da etichetta",
+  "kcal": 357,
+  "fonte": "USDA FDC 168899 – Pasta, gluten-free, corn, dry",
   "prezzo": 4,
   "sezione": "Secco"
  },
@@ -1832,16 +1832,15 @@
  },
  {
   "name": "Piadine",
-  "kcal": 310,
-  "fonte": "valore tipico da etichetta",
+  "kcal": 297,
+  "fonte": "USDA FDC 167535 – Tortillas, ready-to-bake or -fry, flour, shelf stable (voce più simile)",
   "prezzo": 5,
   "sezione": "Pane",
   "allergeni": [
    "glutine"
   ],
   "senza_glutine": "Pane senza glutine",
-  "peso_unita": 110,
-  "note": "kcal da verificare"
+  "peso_unita": 110
  },
  {
   "name": "Pinoli",
@@ -1874,8 +1873,8 @@
  },
  {
   "name": "Pizzoccheri",
-  "kcal": 340,
-  "fonte": "valore tipico da etichetta",
+  "kcal": 329,
+  "fonte": "CREA 000050 – Grano saraceno (voce più simile)",
   "allergeni": [
    "glutine"
   ],
@@ -1936,7 +1935,7 @@
  {
   "name": "Pomodorini secchi",
   "kcal": 258,
-  "fonte": "valore tipico da etichetta",
+  "fonte": "USDA FDC 168567 – Tomatoes, sun-dried",
   "prezzo": 20,
   "sezione": "Secco"
  },
@@ -2049,8 +2048,8 @@
  },
  {
   "name": "Ravioli senza glutine",
-  "kcal": 280,
-  "fonte": "valore tipico da etichetta",
+  "kcal": 265,
+  "fonte": "CREA 000875 – Ravioli, crudi, freschi (voce più simile)",
   "allergeni": [
    "uova",
    "latte"
@@ -2061,8 +2060,8 @@
  },
  {
   "name": "Ravioli spinaci e ricotta",
-  "kcal": 280,
-  "fonte": "valore tipico da etichetta",
+  "kcal": 265,
+  "fonte": "CREA 000875 – Ravioli, crudi, freschi (voce più simile)",
   "allergeni": [
    "glutine",
    "uova",
@@ -2109,8 +2108,8 @@
  },
  {
   "name": "Ricotta salata",
-  "kcal": 290,
-  "fonte": "valore tipico da etichetta",
+  "kcal": 263,
+  "fonte": "CREA 160860 – Caciottina fresca (voce più simile)",
   "allergeni": [
    "latte"
   ],
@@ -2177,7 +2176,7 @@
  {
   "name": "Sale marino",
   "kcal": 0,
-  "fonte": "valore tipico da etichetta",
+  "fonte": "USDA FDC 173468 – Salt, table",
   "prezzo": 0.5,
   "sezione": "Condimenti"
  },
@@ -2242,7 +2241,7 @@
   "name": "Scalogno",
   "kcal": 72,
   "peso_unita": 20,
-  "fonte": "valore tipico da etichetta",
+  "fonte": "USDA FDC 170499 – Shallots, raw",
   "prezzo": 6,
   "sezione": "Fresco"
  },
@@ -2281,7 +2280,7 @@
  {
   "name": "Scorza limone",
   "kcal": 47,
-  "fonte": "valore tipico da etichetta",
+  "fonte": "USDA FDC 167749 – Lemon peel, raw",
   "sezione": "Fresco",
   "prezzo": 2.5
  },
@@ -2299,28 +2298,28 @@
  {
   "name": "Semi di finocchio",
   "kcal": 345,
-  "fonte": "valore tipico da etichetta",
+  "fonte": "USDA FDC 171323 – Spices, fennel seed",
   "prezzo": 25,
   "sezione": "Condimenti"
  },
  {
   "name": "Semi di girasole",
   "kcal": 584,
-  "fonte": "valore tipico da etichetta",
+  "fonte": "USDA FDC 170562 – Seeds, sunflower seed kernels, dried",
   "prezzo": 8,
   "sezione": "Secco"
  },
  {
   "name": "Semi di mais",
-  "kcal": 375,
-  "fonte": "valore tipico da etichetta",
+  "kcal": 357,
+  "fonte": "CREA 000060 – Mais",
   "prezzo": 3,
   "sezione": "Secco"
  },
  {
   "name": "Semi di sesamo",
   "kcal": 573,
-  "fonte": "valore tipico da etichetta",
+  "fonte": "USDA FDC 170150 – Seeds, sesame seeds, whole, dried",
   "allergeni": [
    "sesamo"
   ],
@@ -2329,8 +2328,8 @@
  },
  {
   "name": "Semi di zucca",
-  "kcal": 570,
-  "fonte": "valore tipico da etichetta",
+  "kcal": 559,
+  "fonte": "USDA FDC 170556 – Seeds, pumpkin and squash seed kernels, dried",
   "prezzo": 15,
   "sezione": "Secco"
  },
@@ -2470,8 +2469,8 @@
  },
  {
   "name": "Taralli",
-  "kcal": 490,
-  "fonte": "valore tipico da etichetta",
+  "kcal": 421,
+  "fonte": "CREA 002000 – Grissini (voce più simile)",
   "allergeni": [
    "glutine"
   ],
@@ -2481,8 +2480,8 @@
  },
  {
   "name": "Taralli senza glutine",
-  "kcal": 480,
-  "fonte": "valore tipico da etichetta",
+  "kcal": 456,
+  "fonte": "USDA FDC 174103 – Crackers, gluten-free, multigrain and vegetable, made with corn starch and white rice flour (voce più simile)",
   "prezzo": 16,
   "sezione": "Secco"
  },
@@ -2494,7 +2493,7 @@
  {
   "name": "Timo",
   "kcal": 101,
-  "fonte": "valore tipico da etichetta",
+  "fonte": "USDA FDC 173470 – Thyme, fresh",
   "sezione": "Condimenti",
   "prezzo": 30
  },
@@ -2542,7 +2541,7 @@
   "name": "Tè in bustine",
   "kcal": 1,
   "peso_unita": 2,
-  "fonte": "valore tipico da etichetta",
+  "fonte": "USDA FDC 173227 – Beverages, tea, black, brewed, prepared with tap water",
   "prezzo": 40,
   "sezione": "Secco"
  },
@@ -2583,7 +2582,7 @@
  {
   "name": "Vaniglia",
   "kcal": 288,
-  "fonte": "valore tipico da etichetta",
+  "fonte": "USDA FDC 173471 – Vanilla extract",
   "sezione": "Secco",
   "prezzo": 300,
   "etichetta": true
@@ -2647,7 +2646,7 @@
   "name": "Zafferano",
   "kcal": 310,
   "peso_unita": 0.125,
-  "fonte": "valore tipico da etichetta",
+  "fonte": "USDA FDC 170934 – Spices, saffron",
   "prezzo": 12000,
   "sezione": "Condimenti"
  },
