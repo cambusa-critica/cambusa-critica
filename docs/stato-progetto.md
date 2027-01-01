@@ -36,7 +36,8 @@ lavoro fatto e ciò che resta da fare. Le decisioni sui **contenuti** (ricette, 
 
 - Ricette con dosi per il gruppo, kcal (tabelle CREA e, dove mancano, USDA), costo a porzione, allergeni, vegetariana e senza
   glutine; filtri per categoria, forno, route, stagione, vegetariane, allergeni.
-- Menù modello (6) con valutazione e lista della spesa; "Personalizza" li copia tra i propri menù.
+- Menù modello (6) con valutazione e lista della spesa; "Personalizza" li copia tra i propri menù. La pagina si apre sul menù:
+  descrizione e valutazione sono righe apribili, le persone per le dosi si cambiano sopra la spesa.
 - Crea menù: generatore che sceglie il migliore tra 30 candidati (voto tipico 85-95).
 - I miei menù: più menù salvati, modificabili piatto per piatto, rigenerabili, esportabili e importabili.
   Un piatto si può **ripetere in tutti i giorni o a giorni alterni** (⇉, come "Sempre/Alterni" della 3.1,

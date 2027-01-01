@@ -174,6 +174,12 @@ try {
 
   // valutazione → «Mostra nel menù»: piatti evidenziati e giorni segnati; «Chiudi» toglie tutto
   where = '/modelli/campo-estivo-segrate-s-bovio-lc [mostra nel menù]'; await visit('/modelli/campo-estivo-segrate-s-bovio-lc', 400)
+  if (await ev(`!!document.querySelector('details[open]') || !!document.querySelector('.branche')`)) errors.push(`${where}: il modello deve aprirsi sul menù, con la valutazione chiusa e senza il gruppo`)
+  await click('Spesa totale', 'button[role=tab]'); await sleep(150)
+  await ev(`document.querySelector('.gruppo').parentElement.open = true`); await setInput('partecipanti', 33); await sleep(200)
+  if (!(await ev(`document.querySelector('.spesa-head').innerText.includes('33 persone')`))) errors.push(`${where}: cambiando le persone la spesa non si aggiorna`)
+  await click('Menù', 'button[role=tab]'); await sleep(150)
+  await ev(`document.querySelector('.valutazione').closest('details').open = true`); await sleep(100)
   await ev(`[...document.querySelectorAll('.criteri button.lbl')].find(b => b.innerText.includes('Carne rossa')).click()`); await sleep(150)
   await click('Mostra nel menù'); await sleep(500)
   if (!(await ev(`document.querySelectorAll('.dishes li.evid').length > 0 && document.querySelectorAll('.day-chip.marked').length > 0 && !!document.getElementById('evidenzia')`)))

@@ -3,15 +3,31 @@ import type { MenuDay } from '../lib/menu'
 import { evaluate, explain } from '../lib/valuta'
 import Icon from './Icon'
 
-/** Pagella del menù: punteggio su 100 e dettaglio dei 12 criteri della 3.1. */
-export default function Valutazione({ days, notes = [], monthOf, onShow }: {
+interface Props {
   days: MenuDay[]
   /** «Mostra nel menù»: evidenzia nel menù i piatti del criterio (o suggerisce cosa aggiungere) */
   onShow?: (flag: string) => void
   notes?: { ok: boolean; text: string }[]
   /** mese di ogni giorno, se le date del campo sono note: attiva la penalità per i piatti fuori stagione */
   monthOf?: (day: number) => number
-}) {
+}
+
+/** Valutazione in una riga con il voto, che si apre al tocco: così in cima alla pagina resta il menù. */
+export default function Valutazione(p: Props) {
+  const score = evaluate(p.days, p.monthOf)?.score
+  return (
+    <details className="dettagli no-print">
+      <summary>
+        Valutazione del menù
+        {score !== undefined && <span className={`voto-mini small ${score >= 90 ? 'top' : score >= 80 ? 'ok' : 'low'}`}>{score}/100</span>}
+      </summary>
+      <Pagella {...p} />
+    </details>
+  )
+}
+
+/** Pagella del menù: punteggio su 100 e dettaglio dei 12 criteri della 3.1. */
+function Pagella({ days, notes = [], monthOf, onShow }: Props) {
   const [open, setOpen] = useState<string | null>(null)
   const e = evaluate(days, monthOf)
   if (!e) return <section className="panel"><h2>Valutazione</h2><p className="muted">Servono almeno due giorni con dei piatti per valutare il menù.</p></section>

@@ -506,6 +506,11 @@ a.tab { text-decoration: none; display: inline-block; }
 .dettagli { margin: 0 0 .75rem; }
 .dettagli > summary { cursor: pointer; color: var(--green-dark); font-weight: 600; padding: .3rem 0; }
 .dettagli[open] > summary { margin-bottom: .5rem; }
+.dettagli + .dettagli { margin-top: -.5rem; }
+.dettagli p { margin: 0 0 .5rem; }
+.gruppo { max-width: 40rem; margin-bottom: .75rem; }
+.primary.adatta { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; }
+@media (max-width: 520px) { .primary.adatta { width: 100%; } }
 article.editing { padding-bottom: 3rem; }
 .edit-bar {
   position: fixed; left: 0; right: 0; bottom: var(--nav-bottom-h, 0px); z-index: 15;

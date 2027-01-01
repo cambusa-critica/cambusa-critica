@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, type ReactNode } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { needsLabel, type VegFilter } from '../lib/dieta'
-import type { MenuDay } from '../lib/menu'
+import { BRANCA_LABEL, type MenuDay } from '../lib/menu'
 import { euro, itemKg, shoppingList, totalCost } from '../lib/spesa'
 import { dayLists, importOldChecks, itemStatus, needsOf, toggleItem, type Taken } from '../lib/spunte'
 import { formatKg } from '../lib/nutrizione'
@@ -17,7 +17,9 @@ import { menuText, shoppingText } from '../lib/condividi'
 type Tab = 'menu' | 'spesa' | 'giorno'
 
 /** Schede Menù / Spesa totale / Spesa del giorno, con la scheda scelta nell'indirizzo (?vista=…). */
-export default function MenuTabs({ title, days, group, storageKey, dayLabel, dayShort, today, vegOk, printTo, shareFile, qrTo, children }: {
+export default function MenuTabs({ title, days, group, storageKey, dayLabel, dayShort, today, vegOk, printTo, shareFile, qrTo, groupForm, children }: {
+  /** nei menù modello: persone e branca per le dosi, da cambiare sopra la spesa */
+  groupForm?: ReactNode
   /** condivide il file del menù salvato (Esporta), offerto nel menù "Condividi" della scheda Menù */
   shareFile?: () => void
   /** pagina con il codice QR del menù salvato */
@@ -105,6 +107,13 @@ export default function MenuTabs({ title, days, group, storageKey, dayLabel, day
       {(group.celiaci ?? 0) > 0 && people > 0 && <AvvisoCeliaci />}
 
       {tab === 'menu' && children}
+
+      {tab !== 'menu' && groupForm && (
+        <details className="dettagli no-print">
+          <summary>Dosi per {people} {people === 1 ? 'persona' : 'persone'} · {BRANCA_LABEL[group.branca]} (cambia)</summary>
+          <section className="panel gruppo">{groupForm}</section>
+        </details>
+      )}
 
       {tab === 'giorno' && days.length > 1 && (
         <div className="day-strip no-print" ref={strip}>

@@ -101,7 +101,7 @@ try {
     .map(a => a.getAttribute('href').replace(/^.*#/, '')).find(h => h.includes(${JSON.stringify(process.env.MODELLO ?? 'campo-estivo-eg')})) ?? ''`)
   if (!model) throw new Error('manca il modello di campo estivo')
   await go(model); await shot('3-menu')
-  await scrollTo('section.valutazione'); await shot('4-voto')
+  await ev(`document.querySelector('.valutazione').closest('details').open = true`); await scrollTo('section.valutazione'); await shot('4-voto')
   await click('Spesa totale', 'button[role=tab]'); await sleep(300)
   await click('Ho capito').catch(() => {}); await sleep(200); await scrollTo('[role=tablist]'); await shot('5-spesa')
 

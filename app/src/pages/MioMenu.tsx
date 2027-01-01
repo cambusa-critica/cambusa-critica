@@ -15,7 +15,7 @@ import { normalizeGroup } from '../lib/dosi'
 import { editKey, shareOrDownload, type SavedMenu } from '../lib/mioMenu'
 import { useMenus } from '../lib/useMenus'
 import { useStored } from '../lib/useStored'
-import { daysWithoutWholegrain, evaluate, outOfSeason } from '../lib/valuta'
+import { daysWithoutWholegrain, outOfSeason } from '../lib/valuta'
 
 const fmtDay = (d: Date) => d.toLocaleDateString('it-IT', { weekday: 'short', day: 'numeric', month: 'short' })
 
@@ -81,7 +81,6 @@ export default function MioMenu() {
   }
   // le modifiche sono già sul dispositivo (si salvano mentre si fanno): «Salva» conferma e torna alla consultazione
   const salva = () => { setSnapshot(null); setSaved(true) }
-  const voto = evaluate(m.days, monthOf)
   const g = m.opts.group
   const vegOk = (r: Parameters<typeof eligible>[0], d: number) => eligible(r, m.opts, monthOf(d))
 
@@ -97,13 +96,7 @@ export default function MioMenu() {
           {g.vegetariani ? ` (${g.vegetariani} vegetariani)` : ''}{g.celiaci ? ` · ${g.celiaci} celiaci` : ''}
           {' · '}{fmtDay(dayDate(m.opts.start, 0))} – {fmtDay(last)}
         </p>
-        <details className="dettagli no-print">
-          <summary>
-            Valutazione del menù
-            {voto && <span className={`voto-mini small ${voto.score >= 90 ? 'top' : voto.score >= 80 ? 'ok' : 'low'}`}>{voto.score}/100</span>}
-          </summary>
-          <Valutazione days={m.days} monthOf={monthOf} notes={notes} onShow={ev.show} />
-        </details>
+        <Valutazione days={m.days} monthOf={monthOf} notes={notes} onShow={ev.show} />
         <MenuTabs title={m.name} printTo={`/menu/${m.id}/stampa`} days={m.days} group={g} storageKey={`menu-${m.id}`} dayLabel={dayLabel} dayShort={dayShort} today={today}
           shareFile={() => shareOrDownload(m)} qrTo={`/menu/${m.id}/passa`} vegOk={vegOk}>
           {ev.c && <Evidenzia c={ev.c} ok={(r) => eligible(r, m.opts, monthOf(0))} onClose={ev.close} />}
@@ -138,13 +131,11 @@ export default function MioMenu() {
         {!m.opts.ele && ' · senza forno'}{!m.opts.frigo && ' · senza frigo'}
       </p>
 
-      <div className="grid2">
-        <section className="panel no-print">
-          <h2>Il tuo gruppo</h2>
-          <GroupForm value={m.opts.group} onChange={(group) => update({ opts: { ...m.opts, group } })} />
-        </section>
-        <Valutazione days={m.days} monthOf={monthOf} notes={notes} onShow={ev.show} />
-      </div>
+      <section className="panel gruppo no-print">
+        <h2>Il tuo gruppo</h2>
+        <GroupForm value={m.opts.group} onChange={(group) => update({ opts: { ...m.opts, group } })} />
+      </section>
+      <Valutazione days={m.days} monthOf={monthOf} notes={notes} onShow={ev.show} />
 
       <MenuTabs title={m.name} printTo={`/menu/${m.id}/stampa`} days={m.days} group={m.opts.group} storageKey={`menu-${m.id}`} dayLabel={dayLabel} dayShort={dayShort} today={today}
         shareFile={() => shareOrDownload(m)} qrTo={`/menu/${m.id}/passa`} vegOk={(r, d) => eligible(r, m.opts, monthOf(d))}>

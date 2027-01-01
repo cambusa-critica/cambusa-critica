@@ -11,6 +11,7 @@ import type { Group, Recipe } from '../lib/types'
 import { useStored } from '../lib/useStored'
 import { normalizeGroup } from '../lib/dosi'
 import BrancaIcon from '../components/BrancaIcon'
+import Icon from '../components/Icon'
 
 export default function Modello() {
   const { id } = useParams()
@@ -52,23 +53,20 @@ export default function Modello() {
       <Link to="/modelli" className="back">← Menù modello</Link>
       <div className="title-row">
         <h1 className="with-icon"><BrancaIcon branca={t.branca} size={56} />{t.nome} · {BRANCA_LABEL[t.branca]}</h1>
-        <button className="primary no-print" onClick={personalizza}>Personalizza questo menù</button>
       </div>
       <p className="meta">
         {t.durata} giorni{t.stagione && ` · ${t.stagione}`} · a cura di {t.autore}
         {t.ele === 1 && ' · nessun piatto richiede il forno'}
       </p>
-      <p>{t.descrizione}</p>
+      <details className="dettagli no-print">
+        <summary>Su questo menù</summary>
+        <p>{t.descrizione}</p>
+      </details>
+      <Valutazione days={t.days} onShow={ev.show} />
+      <button className="primary adatta no-print" onClick={personalizza}><Icon name="modifica" size={18} />Personalizza per il tuo gruppo</button>
 
-      <div className="grid2">
-        <section className="panel no-print">
-          <h2>Il tuo gruppo</h2>
-          <GroupForm value={g} onChange={setG} />
-        </section>
-        <Valutazione days={t.days} onShow={ev.show} />
-      </div>
-
-      <MenuTabs title={`${t.nome} ${BRANCA_LABEL[t.branca]}`} printTo={`/modelli/${t.id}/stampa`} days={t.days} group={g} vegOk={vegOk} storageKey={`modello-${t.id}`} dayLabel={(i) => `Giorno ${i + 1}`} dayShort={(i) => `G${i + 1}`}>
+      <MenuTabs title={`${t.nome} ${BRANCA_LABEL[t.branca]}`} printTo={`/modelli/${t.id}/stampa`} days={t.days} group={g} vegOk={vegOk} storageKey={`modello-${t.id}`} dayLabel={(i) => `Giorno ${i + 1}`} dayShort={(i) => `G${i + 1}`}
+        groupForm={<GroupForm value={g} onChange={setG} />}>
         {ev.c && <Evidenzia c={ev.c} modello ok={vegOk} onClose={ev.close} />}
         <MenuTable name={`${t.nome} ${BRANCA_LABEL[t.branca]}`} group={g} days={t.days} vegOk={vegOk}
           highlight={ev.highlight} jump={ev.jump} />
